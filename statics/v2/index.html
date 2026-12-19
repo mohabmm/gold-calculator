@@ -468,7 +468,7 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .rinp::placeholder{color:#8a90a6;opacity:1}
 .rinp:focus{outline:none;border-color:#2E5BFF;box-shadow:0 0 0 4px rgba(46,91,255,.18)}
 #run{color-scheme:light}
-.rq.v2{top:auto;bottom:max(14px,env(safe-area-inset-bottom));box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.rq.v2{top:auto;bottom:max(14px,env(safe-area-inset-bottom));max-height:calc(100% - 64px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .rq.v2 .ro{min-height:64px}
 bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .rspd{position:absolute;inset:-10%;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;will-change:opacity,transform;
@@ -477,6 +477,30 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .rspd.on{opacity:.55;animation:rspd .5s linear infinite}
 .mx{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}
 .mshare{display:block;width:100%;border:0;border-radius:16px;padding:12px 14px;margin:0 0 10px;font:inherit;font-weight:800;text-align:start;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 0 #0b5e54;cursor:pointer;min-height:52px}.mshare b{color:#FFF3B0}.mshd{margin:0 0 10px;font-size:13px;color:#159a5f;font-weight:700}
+.rscr.home{align-items:flex-end;background:linear-gradient(180deg,rgba(8,10,30,0) 30%,rgba(8,10,30,.55))}
+.rcard.glass{background:rgba(18,22,54,.55);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 60px rgba(0,0,0,.35);margin-bottom:max(6px,env(safe-area-inset-bottom))}
+.hm{text-align:center}.hmtop{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.hmchip{border:0;font:inherit;font-weight:800;font-size:14px;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;min-height:36px}.hmchip.lnk{cursor:pointer}
+.hmt{font-family:Lalezar,"Lilita One",var(--display);font-weight:400;font-size:54px;line-height:.95;margin:14px 0 4px;background:linear-gradient(180deg,#fff 30%,#FFD23F);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;letter-spacing:.5px}
+.hmteach{margin:0 0 14px;font-weight:700;color:#d9defa;font-size:15px}
+.hmplay{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;border:0;border-radius:22px;padding:16px;font:inherit;cursor:pointer;color:#141622;background:linear-gradient(180deg,#FFE27A,#FFB800);box-shadow:0 6px 0 #c47f00,0 14px 30px rgba(255,184,0,.35);animation:hmPulse 2.4s ease-in-out infinite}
+.hmplay b{font-family:Lalezar,"Lilita One",var(--display);font-weight:400;font-size:38px;line-height:1}.hmplay small{font-weight:700;font-size:13.5px;opacity:.8}
+.hmplay:active{transform:translateY(4px);box-shadow:0 2px 0 #c47f00}
+@keyframes hmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.hmrow{display:flex;gap:8px;margin-top:14px}
+.hmtile{flex:1;border:0;border-radius:16px;padding:10px 4px;font:inherit;font-weight:800;font-size:13px;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;position:relative}
+.hmtile i{font-style:normal;font-size:24px}.hmtile.hot::after,.hmtile.hot2::after{content:'';position:absolute;top:8px;inset-inline-end:10px;width:9px;height:9px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 3px rgba(255,59,92,.3)}
+.hmtile.hot2{background:linear-gradient(135deg,rgba(37,211,102,.45),rgba(18,140,126,.45))}
+.rback{text-align:start;margin:-4px 0 6px}
+.rphone{position:absolute;z-index:4;top:calc(max(10px,env(safe-area-inset-top)) + 54px);left:12px;right:12px;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:18px;background:rgba(20,22,40,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.3);animation:phIn .45s cubic-bezier(.2,1.3,.4,1) both}
+.rphone[hidden]{display:none}.rphone.out{animation:phOut .4s ease-in both}.rphone i{font-style:normal;font-size:26px;width:44px;height:44px;border-radius:12px;background:#22C77F;display:grid;place-items:center;flex:none}
+.rphone b{display:block;font-size:14px}.rphone b small{font-weight:600;opacity:.7}.rphone p{margin:2px 0 0;font-size:14px;line-height:1.45}
+@keyframes phIn{from{transform:translateY(-130%);opacity:0}to{transform:none;opacity:1}}@keyframes phOut{to{transform:translateY(-130%);opacity:0}}
+.rmp{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(255,184,0,.35),rgba(8,10,30,.55) 60%);animation:mpIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.rmp[hidden]{display:none}.rmp.out{animation:mpOut .45s ease-in both}
+.rmp b{font-family:Lalezar,"Lilita One",var(--display);font-weight:400;font-size:56px;line-height:1;background:linear-gradient(180deg,#fff 20%,#FFD23F);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-4deg);text-transform:uppercase}
+.rmp span{font-size:44px;color:#FFD23F;letter-spacing:4px;text-shadow:0 4px 0 rgba(0,0,0,.25)}.rmp small{font-weight:800;font-size:18px;color:#fff}
+@keyframes mpIn{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}@keyframes mpOut{to{transform:scale(.9);opacity:0}}
 .mstk{font-weight:800;font-size:13px;background:#FFF1E6;color:#B54708;border-radius:999px;padding:6px 10px}
 .rmast{display:flex;align-items:center;gap:6px;margin-top:4px;position:relative}.rmast i{display:block;height:6px;border-radius:4px;background:#22C77F;max-width:60px;flex:none}.rmast b{font-size:11.5px;color:#159a5f}
 .mwal,.swal{display:inline-flex;align-items:center;gap:6px;background:#141622;color:#FFD23F;border-radius:999px;padding:8px 14px;font-weight:700}
@@ -508,7 +532,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .rhb{display:block;margin:8px auto 0;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:13px;background:#141622;color:#FFD23F;cursor:pointer}
 .ro.cut{opacity:.25!important;filter:grayscale(1)}
 .rqtools{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
-.rtl{border:0;font:inherit;font-weight:800;font-size:12.5px;border-radius:999px;padding:6px 11px;background:#EEF1FF;color:#1d2a6b;cursor:pointer;min-height:32px}
+.rtl{border:0;font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:8px 13px;background:#EEF1FF;color:#1d2a6b;cursor:pointer;min-height:40px}
 .rtl.rhb{margin:0;display:inline-block;background:#141622;color:#FFD23F}
 .rqh .tag.ag{background:#FFF1C2;color:#7a5300}
 .rqt.en,.rqo.en span{direction:ltr!important;unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -522,7 +546,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .cdisp{background:#0b0d16;border-radius:10px;padding:6px 10px;color:#fff;font-family:ui-monospace,Menlo,monospace;display:flex;align-items:baseline;gap:8px;min-height:40px;overflow:hidden}
 .cdisp small{color:#7FD6FF;font-size:10px;font-weight:800}.cdisp span{flex:1;font-size:16px;white-space:nowrap;overflow-x:auto;text-align:left}.cdisp b{color:#FFD23F;font-size:17px;white-space:nowrap}
 .ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
-.ck{border:0;border-radius:10px;background:#2a2f45;color:#fff;font:inherit;font-weight:700;font-size:15px;min-height:38px;cursor:pointer;padding:0}
+.ck{border:0;border-radius:10px;background:#2a2f45;color:#fff;font:inherit;font-weight:700;font-size:15px;min-height:42px;cursor:pointer;padding:0}
 .ck.op{background:#3b4470;color:#FFD23F}.ck.eq{grid-column:span 2;background:#22C77F;color:#062b19}
 .ck:active{transform:translateY(1px);filter:brightness(1.2)}
 .rcn b{font-family:var(--display);font-weight:400;font-size:16px}
@@ -535,7 +559,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .rcity.here{background:#fff7d6;box-shadow:0 4px 0 #f0d070,0 0 0 3px #FFD23F;animation:wrunP 2.2s ease-in-out infinite}
 .rpin{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:19px;color:#fff;background:#2E5BFF;box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .rcity.c1 .rpin{background:#A855F7}.rcity.c2 .rpin{background:#FF7A1A}.rcity.c3 .rpin{background:#141622;color:#FFD23F}.rcity.lock .rpin{background:#c9cede}.rcity.did .rpin{background:#22C77F;color:#fff}
-.rsx em.go{color:#b45309}
+.rsx em.go{color:#b45309;display:inline-block;white-space:nowrap}
 .rroad{display:block;width:4px;height:18px;margin:2px auto;border-radius:4px;background:repeating-linear-gradient(180deg,#c9cede 0 5px,transparent 5px 9px)}
 .rsoon{margin-top:10px;text-align:center;font-size:12.5px;color:#6b7089;background:#f6f7fc;border-radius:12px;padding:8px}
 .radapt{background:#ecfbf3;border-radius:16px;padding:12px;margin:8px 0;text-align:center}.radapt b{font-family:Lalezar,var(--display);font-weight:400;font-size:21px}.radapt p{margin:4px 0 0;color:#3b3f55}
@@ -549,7 +573,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191900';
+const BUILD='12191915';
 {
 /* =========================================================
    Settings
@@ -1170,7 +1194,7 @@ const WT = () => WTX[S.lang];
 /* ---------- Exam practice bank: original questions in the style of the ministry exam, 3 levels per lesson ---------- */
 const QB = {
  m1:[
-  {lv:1,t:'tf',a:true,q:{en:'The resultant of two forces is largest when they act in the same direction.',ar:'محصلة قوتين بتبقى أكبر ما يمكن لما يكونوا في نفس الاتجاه.'},exp:{en:'At θ = 0°: R = F₁ + F₂, the maximum.',ar:'عند $θ = 0°$: $R = F₁ + F₂$ وده أكبر قيمة.'}},
+  {lv:1,t:'tf',a:true,q:{en:'The resultant of two forces is largest when they act in the same direction.',ar:'يكون مقدار محصلة قوتين أكبر ما يمكن عندما تعملان في اتجاه واحد.'},exp:{en:'At θ = 0°: R = F₁ + F₂, the maximum.',ar:'عند $θ = 0°$: $R = F₁ + F₂$ وده أكبر قيمة.'}},
   {lv:1,t:'mc',q:{en:'Two forces of 6 N and 8 N act at a point at right angles. The magnitude of their resultant =',ar:'قوتان مقدارهما 6 و8 نيوتن تؤثران في نقطة والزاوية بينهما قائمة. مقدار المحصلة ='},o:{en:['10 N','14 N','2 N','12 N'],ar:['10 نيوتن','14 نيوتن','2 نيوتن','12 نيوتن']},exp:{en:'R = √(6² + 8²) = √100 = 10 N.',ar:'$R = √(6² + 8²) = √100 = 10$ نيوتن.'}},
   {lv:2,t:'mc',q:{en:'Two forces of 5 N and 3 N act at a point with 60° between them. The magnitude of the resultant =',ar:'قوتان مقدارهما 5 و3 نيوتن وقياس الزاوية بينهما $60°$. مقدار المحصلة ='},o:{en:['7 N','8 N','√34 N','2 N'],ar:['7 نيوتن','8 نيوتن','$√34$ نيوتن','2 نيوتن']},exp:{en:'R² = 25 + 9 + 2(5)(3)cos 60° = 34 + 15 = 49, so R = 7 N.',ar:'$R² = 25 + 9 + 2(5)(3) cos 60° = 34 + 15 = 49$، يعني $R = 7$ نيوتن.'}},
   {lv:2,t:'mc',q:{en:'The greatest resultant of two forces is 14 N and the least is 2 N. The two forces are',ar:'أكبر محصلة لقوتين 14 نيوتن وأصغر محصلة 2 نيوتن. القوتان هما'},o:{en:['8 N and 6 N','7 N and 7 N','10 N and 4 N','12 N and 2 N'],ar:['8 و6 نيوتن','7 و7 نيوتن','10 و4 نيوتن','12 و2 نيوتن']},exp:{en:'F₁ + F₂ = 14 and F₁ − F₂ = 2, so F₁ = 8 N and F₂ = 6 N.',ar:'$F₁ + F₂ = 14$ و$F₁ − F₂ = 2$، يعني $F₁ = 8$ و$F₂ = 6$ نيوتن.'}},
@@ -1179,23 +1203,23 @@ const QB = {
  ],
  m2:[
   {lv:1,t:'mc',q:{en:'A force of 10 N makes 60° with the x-axis. Its component along the x-axis =',ar:'قوة مقدارها 10 نيوتن تميل على محور السينات بزاوية $60°$. مركبتها في اتجاه محور السينات ='},o:{en:['5 N','5√3 N','10 N','0'],ar:['5 نيوتن','$5√3$ نيوتن','10 نيوتن','صفر']},exp:{en:'X = F cos θ = 10 cos 60° = 5 N.',ar:'$X = F cos θ = 10 cos 60° = 5$ نيوتن.'}},
-  {lv:1,t:'tf',a:true,q:{en:'If a force is resolved into two perpendicular components X and Y, then F = √(X² + Y²).',ar:'لو قوة اتحللت لمركبتين متعامدتين X وY يبقى $F = √(X² + Y²)$.'},exp:{en:'The two components and F make a right triangle.',ar:'المركبتين والقوة بيعملوا مثلث قائم.'}},
+  {lv:1,t:'tf',a:true,q:{en:'If a force is resolved into two perpendicular components X and Y, then F = √(X² + Y²).',ar:'إذا حُللت قوة إلى مركبتين متعامدتين X وY فإن $F = √(X² + Y²)$.'},exp:{en:'The two components and F make a right triangle.',ar:'المركبتين والقوة بيعملوا مثلث قائم.'}},
   {lv:2,t:'mc',q:{en:'A force of 20 N acts towards the north-east. Its component towards the east =',ar:'قوة مقدارها 20 نيوتن تعمل في اتجاه الشمال الشرقي. مركبتها في اتجاه الشرق ='},o:{en:['10√2 N','10 N','20 N','20√2 N'],ar:['$10√2$ نيوتن','10 نيوتن','20 نيوتن','$20√2$ نيوتن']},exp:{en:'North-east is 45° from east: 20 cos 45° = 10√2 N.',ar:'الشمال الشرقي بيميل $45°$ على الشرق: $20 cos 45° = 10√2$ نيوتن.'}},
   {lv:2,t:'mc',q:{en:'A body of weight 40 N rests on a smooth plane inclined at 30° to the horizontal. The component of the weight along the plane =',ar:'جسم وزنه 40 نيوتن موضوع على مستوى أملس يميل على الأفقي بزاوية $30°$. مركبة الوزن في اتجاه خط أكبر ميل ='},o:{en:['20 N','20√3 N','40 N','10 N'],ar:['20 نيوتن','$20√3$ نيوتن','40 نيوتن','10 نيوتن']},exp:{en:'Along the plane: W sin 30° = 20 N. Perpendicular: W cos 30° = 20√3 N.',ar:'على المستوى: $W sin 30° = 20$ نيوتن، والعمودية: $W cos 30° = 20√3$ نيوتن.'}},
   {lv:3,t:'mc',q:{en:'Resolve a force of 30 N into two components, each making 60° with it.',ar:'حلّل قوة مقدارها 30 نيوتن إلى مركبتين تصنع كل منهما مع القوة زاوية $60°$.'},o:{en:['30 N each','15 N each','15√3 N each','60 N each'],ar:['30 نيوتن لكل واحدة','15 نيوتن لكل واحدة','$15√3$ نيوتن لكل واحدة','60 نيوتن لكل واحدة']},exp:{en:'F₁ = F sin β / sin(α + β) = 30 sin 60° / sin 120° = 30 N, and the same for F₂.',ar:'$F₁ = F sin β / sin(α + β) = 30 sin 60° / sin 120° = 30$ نيوتن، ونفس الكلام للتانية.'}},
   {lv:3,t:'mc',q:{en:'Resolve a force of 12 N into two perpendicular components, one of which makes 30° with the force. The components are',ar:'حلّل قوة مقدارها 12 نيوتن إلى مركبتين متعامدتين إحداهما تصنع مع القوة زاوية $30°$. المركبتان هما'},o:{en:['6√3 N and 6 N','6 N and 6 N','12 N and 6√3 N','4√3 N and 8 N'],ar:['$6√3$ و6 نيوتن','6 و6 نيوتن','12 و$6√3$ نيوتن','$4√3$ و8 نيوتن']},exp:{en:'12 cos 30° = 6√3 N and 12 sin 30° = 6 N.',ar:'$12 cos 30° = 6√3$ نيوتن و$12 sin 30° = 6$ نيوتن.'}}
  ],
  m3:[
-  {lv:1,t:'tf',a:true,q:{en:'If ΣX = 0 and ΣY = 0 for forces acting at a point, their resultant is zero.',ar:'لو $ΣX = 0$ و$ΣY = 0$ لمجموعة قوى في نقطة، تبقى المحصلة صفر.'},exp:{en:'R = √((ΣX)² + (ΣY)²) = 0.',ar:'$R = √((ΣX)² + (ΣY)²) = 0$.'}},
+  {lv:1,t:'tf',a:true,q:{en:'If ΣX = 0 and ΣY = 0 for forces acting at a point, their resultant is zero.',ar:'إذا كان $ΣX = 0$ و$ΣY = 0$ لمجموعة قوى متلاقية في نقطة، فإن المحصلة تساوي صفرًا.'},exp:{en:'R = √((ΣX)² + (ΣY)²) = 0.',ar:'$R = √((ΣX)² + (ΣY)²) = 0$.'}},
   {lv:1,t:'mc',q:{en:'Forces of 7 N east and 3 N west act at a point. The resultant =',ar:'قوتان 7 نيوتن شرق و3 نيوتن غرب تؤثران في نقطة. المحصلة ='},o:{en:['4 N east','10 N east','4 N west','10 N west'],ar:['4 نيوتن شرق','10 نيوتن شرق','4 نيوتن غرب','10 نيوتن غرب']},exp:{en:'Opposite directions: 7 − 3 = 4 N towards the bigger one, east.',ar:'اتجاهين عكس بعض: $7 − 3 = 4$ نيوتن في اتجاه الأكبر، الشرق.'}},
   {lv:2,t:'mc',q:{en:'Forces of 2, 4 and 6 N act east, north and west at a point. The magnitude of the resultant =',ar:'قوى مقاديرها 2 و4 و6 نيوتن تعمل في اتجاهات الشرق والشمال والغرب. مقدار المحصلة ='},o:{en:['4√2 N','12 N','8 N','4 N'],ar:['$4√2$ نيوتن','12 نيوتن','8 نيوتن','4 نيوتن']},exp:{en:'ΣX = 2 − 6 = −4, ΣY = 4, R = √(16 + 16) = 4√2 N.',ar:'$ΣX = 2 − 6 = −4$ و$ΣY = 4$، يعني $R = √(16 + 16) = 4√2$ نيوتن.'}},
   {lv:2,t:'mc',q:{en:'ΣX = 6 N and ΣY = 6√3 N. The resultant makes with the positive x-axis an angle of',ar:'$ΣX = 6$ نيوتن و$ΣY = 6√3$ نيوتن. المحصلة تصنع مع الاتجاه الموجب لمحور السينات زاوية'},o:{en:['60°','30°','45°','120°'],ar:['$60°$','$30°$','$45°$','$120°$']},exp:{en:'tan θ = ΣY / ΣX = √3, both positive, so θ = 60° (and R = 12 N).',ar:'$tan θ = ΣY / ΣX = √3$ والاتنين موجبين، يبقى $θ = 60°$ و$R = 12$ نيوتن.'}},
-  {lv:3,t:'mc',q:{en:'Forces of 4 N, 2√2 N and 2 N act at a point along ox, at 135° to ox, and along oy downwards. Their resultant =',ar:'قوى مقاديرها 4 و$2√2$ و2 نيوتن تعمل في اتجاه محور السينات، وبزاوية $135°$ معه، وفي اتجاه محور الصادات لتحت. المحصلة ='},o:{en:['2 N along ox','4 N along ox','2√2 N at 45°','zero'],ar:['2 نيوتن في اتجاه محور السينات','4 نيوتن في اتجاه محور السينات','$2√2$ نيوتن بزاوية $45°$','صفر']},exp:{en:'ΣX = 4 + 2√2 cos 135° = 4 − 2 = 2, ΣY = 2√2 sin 135° − 2 = 0, so R = 2 N along ox.',ar:'$ΣX = 4 + 2√2 cos 135° = 2$ و$ΣY = 2√2 sin 135° − 2 = 0$، يبقى $R = 2$ نيوتن في اتجاه محور السينات.'}},
+  {lv:3,t:'mc',q:{en:'Forces of 4 N, 2√2 N and 2 N act at a point along ox, at 135° to ox, and along oy downwards. Their resultant =',ar:'قوى مقاديرها 4 و$2√2$ و2 نيوتن تعمل في اتجاه محور السينات، وبزاوية $135°$ معه، وفي الاتجاه السالب لمحور الصادات. مقدار المحصلة ='},o:{en:['2 N along ox','4 N along ox','2√2 N at 45°','zero'],ar:['2 نيوتن في اتجاه محور السينات','4 نيوتن في اتجاه محور السينات','$2√2$ نيوتن بزاوية $45°$','صفر']},exp:{en:'ΣX = 4 + 2√2 cos 135° = 4 − 2 = 2, ΣY = 2√2 sin 135° − 2 = 0, so R = 2 N along ox.',ar:'$ΣX = 4 + 2√2 cos 135° = 2$ و$ΣY = 2√2 sin 135° − 2 = 0$، يبقى $R = 2$ نيوتن في اتجاه محور السينات.'}},
   {lv:3,t:'mc',q:{en:'Forces of 8 N east and 6 N north act at a point. The magnitude of the single force that balances them =',ar:'قوتان 8 نيوتن شرقًا و6 نيوتن شمالًا تؤثران في نقطة. مقدار القوة الواحدة التي تتزن معهما ='},o:{en:['10 N','14 N','2 N','7 N'],ar:['10 نيوتن','14 نيوتن','2 نيوتن','7 نيوتن']},exp:{en:'F must cancel the resultant of the other two: √(8² + 6²) = 10 N, in the opposite direction.',ar:'F لازم تلغي محصلة التانيين: $√(8² + 6²) = 10$ نيوتن في الاتجاه العكسي.'}}
  ],
  m4:[
   {lv:1,t:'mc',q:{en:'A weight of 10 N hangs at rest from one vertical string. The tension =',ar:'ثقل 10 نيوتن معلق في خيط رأسي وفي حالة سكون. الشد ='},o:{en:['10 N','5 N','20 N','0'],ar:['10 نيوتن','5 نيوتن','20 نيوتن','صفر']},exp:{en:'Two forces in equilibrium are equal and opposite: T = W = 10 N.',ar:'قوتين في اتزان متساويتين ومتضادتين: $T = W = 10$ نيوتن.'}},
-  {lv:1,t:'tf',a:true,q:{en:'Lami: if three forces at a point are in equilibrium, each is proportional to the sine of the angle between the other two.',ar:'قاعدة لامي: لو تلات قوى في نقطة في اتزان، كل قوة تتناسب مع جيب الزاوية بين التانيتين.'},exp:{en:'F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃.',ar:'$F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃$.'}},
+  {lv:1,t:'tf',a:true,q:{en:'Lami: if three forces at a point are in equilibrium, each is proportional to the sine of the angle between the other two.',ar:'قاعدة لامي: إذا اتزنت ثلاث قوى مستوية متلاقية في نقطة، فإن مقدار كل قوة يتناسب مع جيب الزاوية المحصورة بين القوتين الأخريين.'},exp:{en:'F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃.',ar:'$F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃$.'}},
   {lv:2,t:'mc',q:{en:'A weight of 30 N hangs from two equal strings, each making 60° with the vertical. The tension in each string =',ar:'ثقل 30 نيوتن معلق بخيطين متساويين كل منهما يميل على الرأسي بزاوية $60°$. الشد في كل خيط ='},o:{en:['30 N','15 N','15√3 N','60 N'],ar:['30 نيوتن','15 نيوتن','$15√3$ نيوتن','60 نيوتن']},exp:{en:'2T cos 60° = 30, so T = 30 N.',ar:'$2T cos 60° = 30$، يعني $T = 30$ نيوتن.'}},
   {lv:2,t:'mc',q:{en:'A weight W hangs from a string and is pulled aside by a horizontal force of 10 N. At rest the string makes 30° with the vertical. W =',ar:'ثقل W معلق في خيط وشُد بقوة أفقية 10 نيوتن، فاتزن والخيط يميل على الرأسي بزاوية $30°$. W ='},o:{en:['10√3 N','10 N','20 N','5√3 N'],ar:['$10√3$ نيوتن','10 نيوتن','20 نيوتن','$5√3$ نيوتن']},exp:{en:'tan 30° = P / W, so W = 10 / tan 30° = 10√3 N.',ar:'$tan 30° = P / W$، يعني $W = 10 / tan 30° = 10√3$ نيوتن.'}},
   {lv:3,t:'mc',q:{en:'A weight of 50 N hangs from two strings on opposite sides of the vertical, inclined at 30° and 60° to it. The tension in the string inclined at 30° =',ar:'ثقل 50 نيوتن معلق بخيطين على جانبي الرأسي يميلان عليه بزاويتي $30°$ و$60°$. الشد في الخيط المائل بزاوية $30°$ ='},o:{en:['25√3 N','25 N','50 N','50√3 N'],ar:['$25√3$ نيوتن','25 نيوتن','50 نيوتن','$50√3$ نيوتن']},exp:{en:'The strings are 90° apart. Lami: T₁ / sin 120° = 50 / sin 90°, so T₁ = 25√3 N (and T₂ = 25 N).',ar:'الزاوية بين الخيطين $90°$. لامي: $T₁ / sin 120° = 50 / sin 90°$، يبقى $T₁ = 25√3$ نيوتن و$T₂ = 25$ نيوتن.'}},
@@ -2225,7 +2249,7 @@ function runOpen(i){ return i===0 || allMode() || runDone(i-1) || !!S.done[QUEST
 function runInit(){
  if(document.getElementById('run')) return;
  const d = document.createElement('div'); d.id = 'run'; d.className = 'run'; d.hidden = true;
- d.innerHTML = `<canvas id="rc"></canvas><div id="rhud" class="rhud"></div><div id="rq" class="rq" hidden></div><div id="rspd" class="rspd"></div><div id="rmsg" class="rmsg"></div><div id="rfl" class="rflash"></div><div id="rtip" class="rtip" hidden></div><div id="rscr" class="rscr" hidden></div>`;
+ d.innerHTML = `<canvas id="rc"></canvas><div id="rhud" class="rhud"></div><div id="rq" class="rq" hidden></div><div id="rspd" class="rspd"></div><div id="rmsg" class="rmsg"></div><div id="rphone" class="rphone" hidden></div><div id="rmp" class="rmp" hidden></div><div id="rfl" class="rflash"></div><div id="rtip" class="rtip" hidden></div><div id="rscr" class="rscr" hidden></div>`;
  document.body.appendChild(d);
  rcv = d.querySelector('#rc'); rcx = rcv.getContext ? rcv.getContext('2d') : null;
  d.addEventListener('click', runClick);
@@ -2257,16 +2281,18 @@ function kitSt(){ try{ return JSON.parse(localStorage.getItem(KK)||'{}')||{}; }c
 function kitSave(k){ try{ localStorage.setItem(KK, JSON.stringify(k)); }catch(e){} }
 if(V2){ const tq = new URLSearchParams(location.search).get('t'); if(tq){ const k = kitSt(); k.teacher = String(tq).replace(/[<>&"'`\\]/g,'').trim().slice(0,40); kitSave(k); } }
 const escH = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function v2Teacher(){ const k = kitSt(); return k.teacher ? `<span class="rtc">🎓 ${RT().withT} ${escH(k.teacher)}</span>` : ''; }
+function v2Teacher(){ const k = kitSt(); return k.teacher ? `<span class="rtc">🎓 ${S.lang==='ar'?'مع':'With'} ${escH(tName(k.teacher))}</span>` : ''; }
 function v2SendBtn(){ if(!V2 || !R) return ''; const k = kitSt(); return `<button class="rbtn tch" data-ract="v2send">${k.teacher?RT().send:RT().sendN}</button>`; }
 function v2Send(){ if(!R) return; const k = kitSt();
  if(!k.name){ const inp = document.getElementById('v2name'); if(!inp){ const b = document.querySelector('[data-ract="v2send"]'); if(b) b.insertAdjacentHTML('beforebegin', `<input id="v2name" class="rinp" maxlength="30" autocomplete="given-name" enterkeyhint="send" placeholder="${RT().yourName}">`); setTimeout(()=>{ const i = document.getElementById('v2name'); if(i) i.focus(); }, 30); return; }
   const v = inp.value.replace(/[<>&"'`\\]/g,'').trim().slice(0,30); if(!v){ inp.focus(); return; } k.name = v; kitSave(k); }
- const d = {v:'v2', n:k.name||'', tc:k.teacher||'', s:R.ok, of:R.done||R.nG, ls:[[R.si,R.ok,R.done||R.nG]], w:[], at:Date.now(), l:S.lang};
+ const d = {v:'v2', n:k.name||'', tc:k.teacher||'', s:R.ok, of:R.nG, stop:R.phase==='won' ? 0 : R.done, ls:[[R.si,R.ok,R.nG]], w:[], at:Date.now(), l:S.lang};
  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  const url = location.origin+'/statics/report/?d='+b64, txt = S.lang==='ar' ? `تقرير ${k.name||''} في الاستاتيكا (جري في الشارع): ${num(R.ok)} من ${num(d.of)}` : `${k.name||''} Statics report (Street run): ${R.ok}/${d.of}`;
- if(!S.test && typeof SHEET_URL!=='undefined' && window.fetch){ try{ fetch(SHEET_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({kind:'lead', stage:'نتيجة من لعبة الاستاتيكا', name:k.name||'-', role:'طالب', phone:'', parent:'', gov:'', email:'', score:Math.round(R.ok/d.of*100), src:'لعبة الاستاتيكا v2', vid:S.dev, flag:`لعبة الاستاتيكا · نسخة v2 · ${k.teacher?'مستر '+k.teacher:'من غير مدرس'} · ${R.ok} من ${d.of}`})}).catch(()=>{}); }catch(e){} }
- ev('send_open'); const rew = () => { if(!R || R.sentRew) return; R.sentRew = 1; gAdd(30); save(); rFlash(GT().sendGot, '#7CFFB2'); };
+ const sheet = () => { if(R && R.sheetSent) return; if(R) R.sheetSent = 1;
+  if(!S.test && typeof SHEET_URL!=='undefined' && window.fetch){ try{ fetch(SHEET_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({kind:'lead', stage:'نتيجة من لعبة الاستاتيكا', name:k.name||'-', role:'طالب', phone:'', parent:'', gov:'', email:'', score:Math.round(R.ok/d.of*100), src:'لعبة الاستاتيكا v2', vid:S.dev, flag:`لعبة الاستاتيكا · نسخة v2 · ${k.teacher?'مستر '+k.teacher:'من غير مدرس'} · ${R.ok} من ${d.of}`})}).catch(()=>{}); }catch(e){} }
+ };
+ ev('send_open'); const rew = () => { sheet(); const b = document.querySelector('[data-ract="v2send"]'); if(b){ b.textContent = '✓ '+(S.lang==='ar'?'اتبعتت':'Sent'); b.classList.add('sent'); } if(!R || R.sentRew) return; R.sentRew = 1; const key = today()+'_'+R.si; S.sendD = S.sendD || {}; if(S.sendD[key]) return; S.sendD = {[key]:1}; gAdd(30); save(); rFlash(GT().sendGot, '#7CFFB2'); };
  if(navigator.share){ navigator.share({title:txt, text:txt, url}).then(()=>{ ev('send_done'); rew(); }).catch(()=>{}); } else { ev('send_wa'); window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank'); rew(); }
 }
 function rDbg(){ const on = G3 && G3.on && G3.q, f = on && G3.fpsT ? Math.round(G3.fpsN*1000/G3.fpsT) : 0;
@@ -2285,17 +2311,35 @@ function rMenu(){
  const t = RT(); document.getElementById('run').dir = S.lang==='ar' ? 'rtl' : 'ltr';
  document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true; document.getElementById('rhud').innerHTML = '';
  const M = MISSIONS_();
- const cards = `<div class="rmap">` + QUESTS.map((q,i)=>{ const open = runOpen(i), b = (S.run||{})[q.id], here = open && !b && (i===0 || runDone(i-1) || allMode());
+ // home: one big play button, everything else one tap away
+ if(V2 && rMenu.view!=='map'){ gInit(); const g = GT(), k = kitSt(), gift = dailyGift();
+  let nx = QUESTS.findIndex((q,i)=>runOpen(i) && !runDone(i)); if(nx<0) nx = 3;
+  const ar = S.lang==='ar', share = S.shareD!==today();
+  rScr(`<div class="hm">
+   <div class="hmtop"><span class="hmchip">🪙 ${num(S.coins||0)}</span>${S.streak ? `<span class="hmchip">🔥 ${num(S.streak)}</span>` : ''}<button class="hmchip lnk" data-ract="lang">${ar?'EN':'ع'}</button><button class="hmchip lnk" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>
+   <h1 class="hmt">${ar ? 'جري<br>الاستاتيكا' : 'Statics<br>Run'}</h1>
+   ${k.teacher ? `<p class="hmteach">🎓 ${escH(ar ? 'مع '+tName(k.teacher) : 'with '+tName(k.teacher))}</p>` : `<p class="hmteach">${ar ? 'تانية ثانوي · الترم الأول' : 'Year 2 secondary · Term 1'}</p>`}
+   <button class="hmplay" data-ract="play" data-i="${nx}"><b>▶ ${ar ? 'العب' : 'Play'}</b><small>${escH(g.cities[nx])} · ${ar ? 'درس' : 'Lesson'} ${M[nx].n}</small></button>
+   <div class="hmrow">
+    <button class="hmtile" data-ract="map"><i>🗺️</i><span>${ar?'المدن':'Cities'}</span></button>
+    <button class="hmtile" data-ract="shop"><i>🛒</i><span>${ar?'المحل':'Shop'}</span></button>
+    ${gift ? `<button class="hmtile hot" data-ract="gift"><i>🎁</i><span>${ar?'هدية':'Gift'}</span></button>` : ''}
+    ${share ? `<button class="hmtile hot2" data-ract="story"><i>📸</i><span>${ar?'ستوري +٥٠':'Story +50'}</span></button>` : ''}
+   </div></div>`);
+  const cd = document.querySelector('#rscr .rcard'); if(cd) cd.classList.add('glass'); document.getElementById('rscr').classList.add('home');
+  if(share) setTimeout(storyPrep, 400); return; }
+ document.getElementById('rscr').classList.remove('home');
+ const cards = `<div class="rback"><button class="rlink" data-ract="home">${S.lang==='ar'?'→ رجوع':'← Back'}</button></div><div class="rmap">` + QUESTS.map((q,i)=>{ const open = runOpen(i), b = (S.run||{})[q.id], here = open && !b && (i===0 || runDone(i-1) || allMode());
   return `<button class="rcity c${i}${open?'':' lock'}${b?' did':''}${here?' here':''}" data-ract="${open?'play':'lock'}" data-i="${i}">
    <span class="rpin">${open ? (b ? '★' : num(i+1)) : '🔒'}</span><span class="rsx"><b>${GT().cities[i]}</b><small>${t.lessonT(M[i].n)} · ${M[i].topic}</small>${b?`<em>${'★'.repeat(b.stars||1)}${'☆'.repeat(3-(b.stars||1))}</em>`:here?`<em class="go">${GT().startHere}</em>`:''}${mastOf(i)!=null?`<span class="rmast"><i style="width:${Math.max(4,mastOf(i)*.6)}px"></i><b>${GT().mast(num(mastOf(i)))}</b></span>`:''}</span></button>`; }).join('<i class="rroad"></i>') + `<div class="rsoon">🔜 ${GT().soon}</div></div>`;
  rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p>${V2?v2Teacher():''}</div></div>
-  ${menuExtras()}${cards}
+  ${V2 ? menuExtras(true) : menuExtras()}${cards}
   <div class="rrow">${V2?'':`<button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>`}${WEEK && !V2?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
   ${/[?&#]debug\b/.test(location.search+location.hash) && r3Init.err && r3Init.err!=="ok" ? `<p style="font-size:11px;color:#888;direction:ltr">3d: ${String(r3Init.err).replace(/[<>&]/g,'')}</p>` : ''}  <div class="rrow small"><button class="rlink" data-ract="lang">${t.lang}</button><button class="rlink" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>`);
 }
 /* ---------- usage counters (no setup: public counters, nothing personal is sent; test devices never count) ---------- */
 const ANS = 'statics_v2_mm_2026';
-const AME = () => { try{ if(/[#&?]test\b/.test(location.search+location.hash)) localStorage.setItem('st2_me','1'); return localStorage.getItem('st2_me')==='1' || !/\.vercel\.app$/i.test(location.hostname); }catch(e){ return true; } };
+const AME = () => { try{ localStorage.removeItem('st2_me'); return /[#&?]test\b/.test(location.search+location.hash) || !/\.vercel\.app$/i.test(location.hostname); }catch(e){ return true; } };
 const A_ME = AME();
 function ev(k){ if(A_ME || !window.fetch) return; try{ fetch('https://abacus.jasoncameron.dev/hit/'+ANS+'/'+k, {mode:'no-cors', cache:'no-store', keepalive:true}).catch(()=>{}); }catch(e){} }
 function evOnce(k, dev){ const key = 'st2o_'+k; try{ const st = dev ? localStorage : sessionStorage; if(st.getItem(key)) return; st.setItem(key,'1'); }catch(e){} ev(k); }
@@ -2303,13 +2347,13 @@ function evDay(k){ evOnce(k+'_'+dkey(new Date()).replace(/-/g,''), true); }
 (function(){
  ev('visit'); evOnce('visitor', true);
  try{ const d = dkey(new Date()), last = localStorage.getItem('st2_day'); if(last !== d){ ev('day_dev'); if(last) ev('return_dev'); localStorage.setItem('st2_day', d); } }catch(e){}
- if(/[?&]t=/.test(location.search)) evOnce('with_teacher'); else evOnce('no_teacher');
+ if(/[?&]t=/.test(location.search)) evOnce('with_teacher'); else evOnce('no_teacher'); if(/[?&]s=1\b/.test(location.search)) evOnce('from_share');
  // time actually spent with the game open (counted once per visit when each mark is passed)
  let sec = 0; const marks = [1,3,5,10,20,30]; setInterval(()=>{ if(document.hidden) return; sec += 5; marks.forEach(m=>{ if(sec === m*60) ev('time_'+m+'m'); }); }, 5000);
  // where people leave: the screen they were on when they closed or switched away
- const where = () => { if(R){ if(R.phase==='run') return 'run_c'+R.si+'_g'+Math.min(7,R.done); return R.phase+'_c'+R.si; } const sc = document.getElementById('rscr'); if(sc && !sc.hidden){ if(sc.querySelector('.shop,.rshop')) return 'shop'; return 'menu'; } return 'home'; };
+ const where = () => { if(R){ if(R.phase==='run') return 'run_c'+R.si+'_g'+Math.min(7,R.done); return R.phase+'_c'+R.si; } const sc = document.getElementById('rscr'); if(sc && !sc.hidden){ if(sc.querySelector('.stabs,.slist')) return 'shop'; return 'menu'; } return 'home'; };
  let left = false; const bye = () => { if(left) return; left = true; ev('left_'+where()); };
- window.addEventListener('pagehide', bye); document.addEventListener('visibilitychange', ()=>{ if(document.hidden) bye(); else left = false; });
+ window.addEventListener('pagehide', bye); document.addEventListener('visibilitychange', ()=>{ if(document.hidden) bye(); });
 })();
 const EV_CLICK = {shop:1, gift:1, harder:1, next:1, menu:1, hint:1, qlang:1, calc:1, v2send:1, lang:1, learnok:1, gname:1, resume:1, pause:1};
 function runClick(e){
@@ -2332,6 +2376,8 @@ function runClick(e){
   case 'stab': SFX.tap(); rShop(b.dataset.k); break;
   case 'buy': case 'equip': shopAct(a, b.dataset.k, b.dataset.id); break;
   case 'story': shareStory(); break;
+  case 'map': SFX.tap(); rMenu.view = 'map'; rMenu(); break;
+  case 'home': SFX.tap(); rMenu.view = ''; rMenu(); break;
   case 'gift': takeGift(); rMenu(); rFlash(GT().took, '#FFD23F'); break;
   case 'gname': { const inp = document.getElementById('gname'); const v = inp ? inp.value.replace(/[<>&"'`\\]/g,'').trim().slice(0,30) : ''; if(!v){ if(inp) inp.focus(); break; } const k = kitSt(); k.name = v; kitSave(k); SFX.tap(); rMenu(); rFlash(GT().hi(v), '#7CFFB2'); break; }
   case 'revq': SFX.tap(); if(R && R.phase==='over' && !R.lrev) reviveQ(); break;
@@ -2358,13 +2404,22 @@ function rHow(i){
 }
 function screenFlash(red){ const f = document.getElementById('rfl'); if(!f || reduced) return; f.classList.toggle('red', !!red); f.classList.add('on'); setTimeout(()=>f.classList.remove('on'), red ? 110 : 90); }
 // thunder: a low rumble made from noise (no sound files)
-function thunder(){ const a = acx && acx(); if(!a || !S.sound) return; try{ const n = a.sampleRate*1.6, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); let lp = 0; for(let i=0;i<n;i++){ lp += ((Math.random()*2-1)-lp)*.02; d[i] = lp*Math.pow(1-i/n, 1.5)*6; }
+function thunder(){ const a = acx && acx(); if(!a || !S.sound) return; try{ let b = thunder.b; if(!b){ const n = a.sampleRate*1.6; b = thunder.b = a.createBuffer(1, n, a.sampleRate); const d = b.getChannelData(0); let lp = 0; for(let i=0;i<n;i++){ lp += ((Math.random()*2-1)-lp)*.02; d[i] = lp*Math.pow(1-i/n, 1.5)*6; } }
  const s = a.createBufferSource(), g = a.createGain(); s.buffer = b; g.gain.value = .5; s.connect(g); g.connect(a.destination); s.start(); }catch(e){} }
 // storms: Tanta gets a rain shower in the middle of the run, Alexandria a winter storm with thunder
 function weatherStep(dt){ if(!R || R.phase!=='run') return; const s = R.si; R.wx = R.wx || {rain:0, t:rnd(9,14)};
  const want = s===2 ? (R.done>=1 ? 1 : 0) : s===1 ? (R.done>=2 && R.done<=4 ? .7 : 0) : 0; R.wx.rain += (want - R.wx.rain)*Math.min(1, dt*.5);
  if(s===2 && R.wx.rain > .5 && !(R.gate && R.gate.shown && R.frozen)){ R.wx.t -= dt; if(R.wx.t <= 0){ R.wx.t = rnd(8,15); R.wx.bolt = .5; screenFlash(false); setTimeout(()=>screenFlash(false), 160); R.shake = Math.max(R.shake||0, .3); setTimeout(thunder, 350); if(!R.wx.said){ R.wx.said = 1; rFlash(GT().storm, '#7FD6FF'); } } }
  if(R.wx.bolt > 0) R.wx.bolt -= dt; }
+// a text from the teacher with this city's mission (like a phone notification)
+function missionMsg(){ const el = document.getElementById('rphone'); if(!el || !R) return; const k = kitSt(), g = GT(), who = k.teacher ? tName(k.teacher) : (S.lang==='ar' ? 'الكابتن' : 'Coach');
+ el.innerHTML = `<i>📱</i><div><b>${escH(who)} <small>· ${g.missionFrom}</small></b><p>${escH(g.mission(who, g.cities[R.si].split(' · ')[0], num(R.nG)))}</p></div>`;
+ clearTimeout(missionMsg.t); el.hidden = false; el.classList.remove('out'); setTimeout(()=>{ tone([[880,.06,'sine'],[1320,.09,'sine']]); }, 500);
+ missionMsg.t = setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; }, 400); }, 4600); }
+// big "mission passed" moment before the results card
+function missionPassed(){ const el = document.getElementById('rmp'); if(!el || !R) return; const g = GT(), pc = Math.round(100*R.ok/Math.max(1,R.nG)), st = R.ok>=5 ? 3 : R.ok>=3 ? 2 : 1;
+ el.innerHTML = `<b>${g.missionDone}</b><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><small>${g.rightPct(num(pc))} · +${num(R.earned||0)} 🪙</small>`; el.hidden = false; el.classList.remove('out');
+ setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; }, 450); }, 1700); }
 function rFlash(msg,col){ const m = document.getElementById('rmsg'); if(!m) return; m.textContent = msg; m.style.color = col||'#fff'; m.classList.remove('on'); requestAnimationFrame(()=>m.classList.add('on')); }
 function rPause(){ if(!R || R.phase!=='run') return; R.paused = true; SFX.tap(); const t = RT();
  if(RSND) rideSoundStop(); rScr(`<h3 class="rh">${t.pause}</h3><button class="rbtn" data-ract="resume">${t.resume}</button><button class="rbtn ghost" data-ract="snd">${S.sound?'🔊':'🔇'} ${GT().mute}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); }
@@ -2381,8 +2436,8 @@ function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) s
  rScrHide(); streakTick(); ev('start_c'+si); evOnce('start_dev_c'+si, true); const st = RST[si]; if(G3){ G3.fpsN = 0; G3.fpsT = 0; }
  R = {lv0:lv0||1, si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v*(lv0>1 ? 1.12 : 1), t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
   fol:0, ok:0, done:0, nG:7, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null, earned:0, missed:[], log:{ok:0,n:0}, streakQ:0};
- R.lv = R.lv0; gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; setTimeout(()=>{ try{ if(acx()) [S.ride||'scooter','sand','surf','plane'].forEach(rideBuf); }catch(e){} }, 400);
- { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|surf|plane)\b/); if(tr) R.ride = {kind:tr[1], from:22, to:22+rideLen(tr[1]), on:false}; } // test only: start with a ride
+ R.lv = R.lv0; gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; { const ks = [S.ride||'scooter','plane','sand','surf'].filter(k=>!RBUF[k]), idle = window.requestIdleCallback || (f=>setTimeout(f,300)); const one = () => { const k = ks.shift(); if(!k) return; try{ if(acx()) rideBuf(k); }catch(e){} idle(one, {timeout:2000}); }; setTimeout(()=>idle(one, {timeout:2000}), 600); }
+ { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|surf|car|plane)\b/); if(tr){ R.ride = {kind:tr[1], from:22, to:22+rideLen(tr[1]), on:false}; R.tut = null; } } // test only: start with a ride
  document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true;
  if(!S.runHow){
   R.tut = {step:0, steps:[{k:'move', z:36}, {k:'jump', z:74}, {k:'duck', z:110}]};
@@ -2391,7 +2446,8 @@ function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) s
   [-1,0,1].forEach(l=>R.objs.push({k:'ban', z:110, lane:l, full:true, tut:1})); rSpawnCoins(118, 0, 4);
   R.spawnZ = 135; rSchedule(150);
  } else { rSchedule(40); for(let k=0;k<3;k++) rSpawnCoins(26+k*6, 0, 4); }
- rUpdHud(); setTimeout(()=>{ if(R && R.phase==='run') rFlash(RT().chaseIn(CH().name), '#FFD23F'); }, 300);
+ R.intro = V2 && G3 && G3.on && !reduced && !R.tut ? 2.6 : 0; if(V2) missionMsg();
+ rUpdHud(); setTimeout(()=>{ if(R && R.phase==='run') rFlash(RT().chaseIn(CH().name), '#FFD23F'); }, V2 ? 5200 : 300);
 }
 function rSchedule(fromZ){
  // rhythm per gate: calm after the last gate -> a real stretch of dodging -> a clear empty road (with a heads-up) -> the question card
@@ -2410,7 +2466,8 @@ function rSpawn(){
  const z = R.spawnZ, st = R.st, s = R.si, g = R.gate;
  if(g && !g.placed && z >= g.z){ rPlaceGate(); R.spawnZ = g.z + 10; return; }
  if(R.phase!=='run' || R.done>=R.nG){ R.spawnZ += 20; return; }
- if(rCalm(z)){ const ln = pick([-1,0,1]); if(inRide(z)){ if(R.ride.kind==='plane'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:(G3 && G3.on ? 9.2 : 5.2)+Math.sin((z+k*2.2)*.3)*.9}); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 6, Math.random()<.5); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 4); R.spawnZ += 14; return; }
+ if(rCalm(z)){ const ln = pick([-1,0,1]); if(inRide(z)){ if(R.ride.kind==='car'){ if(z > R.ride.from+30 && z < R.ride.to-25){ const ls = [-1,0,1].sort(()=>Math.random()-.5); R.objs.push({k:pick(['car','taxi','tuk','micro']), z, lane:ls[0], onc:true}); if(Math.random()<.35+R.si*.1) R.objs.push({k:pick(['car','taxi']), z:z+rnd(4,8), lane:ls[1], onc:true}); rSpawnCoins(z+2, ls[2], 4); } R.spawnZ += 15; return; }
+  if(R.ride.kind==='plane'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:(G3 && G3.on ? 9.2 : 5.2)+Math.sin((z+k*2.2)*.3)*.9}); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 6, Math.random()<.5); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 4); R.spawnZ += 14; return; }
  if(V2 && !R.tut && rPrize(z)) return;
  const gap = Math.max(s>=2 ? 8 : 9, st.gap - R.t*.03 - R.done*.35) * (R.lv0>1 ? .9 : 1);
  const r = Math.random(), lanes = [-1,0,1].sort(()=>Math.random()-.5);
@@ -2428,12 +2485,12 @@ function rSpawn(){
  }
  R.spawnZ += gap + rnd(0,5);
 }
-const RIDE_LEN = {sand:90, surf:90, plane:80, scooter:90, skate:85, bike:95, hover:90};
+const RIDE_LEN = {car:90, sand:90, surf:90, plane:80, scooter:90, skate:85, bike:95, hover:90};
 // a won ride lasts long enough to enjoy (about 15 seconds), and the next question waits until it is over
-const RIDE_SEC = {plane:15, sand:16, surf:16, scooter:15, skate:15, bike:15, hover:15};
+const RIDE_SEC = {plane:15, sand:16, surf:16, car:15, scooter:15, skate:15, bike:15, hover:15};
 const rideLen = k => V2 && R ? Math.round((RIDE_SEC[k]||15) * R.vBase * (k==='plane' ? 1.6 : 1.5)) : RIDE_LEN[k];
 function rideMakeRoom(){ const g = R.gate, rd = R.ride; if(!g || g.hit || !rd) return; const d = (rd.to + 40) - (g.at - g.lead); if(d <= 0) return; g.at += d; g.z += d; const o = R.objs.find(x=>x.k==='gate' && x.g===g); if(o) o.z += d; }
-const CITY_RIDES = [['plane','own'], ['own','plane'], ['surf','own','surf'], ['sand','plane','sand']];
+const CITY_RIDES = [['car','plane','own'], ['own','car','plane'], ['surf','car','surf'], ['sand','plane','car']];
 const nextRide = () => { const l = CITY_RIDES[R ? R.si : 0] || ['own','plane']; const k = l[(R && R.rides||0) % l.length]; return k==='own' ? (S.ride||'scooter') : k; };
 // one ride prize per stretch between gates (sand board, then plane, alternating), plus the odd heart or magnet
 function rPrize(z){
@@ -2452,13 +2509,14 @@ function rTakePrize(o){
   for(const x of R.objs){ const zz = x.z - R.dist; if(zz < 0 || zz > L+16 || x.gone) continue;
    if(x.k==='coin'){ if(o.t==='plane') x.h = (G3 && G3.on ? 9.2 : 5.2) + Math.sin(x.z*.3)*.9; continue; }
    if(x.k!=='gate' && x.k!=='fin' && x.k.slice(0,2)!=='pw') x.gone = true; }
+  if(o.t==='car'){ rFlash(GT().boxOpen, '#FFD23F'); screenFlash(false); }
   tone([[523,.08,'triangle'],[659,.08,'triangle'],[784,.12,'triangle'],[1047,.18,'triangle']]); }
 }
 function rPlaceGate(){ const g = R.gate; g.placed = true; R.objs.push({k:'gate', z:g.z, g}); if(g.wall) R.objs.push({k:'wall', z:g.z, lane:0}); }
 function rPrepGate(){
  const g = R.gate, q = rPick(R.id, g.lv); g.q = q; R.q = q;
  let lanes;
- if(q.t==='tf'){ lanes = [{lane:-1, txt:RT().T, ok:q.a===true}, {lane:1, txt:RT().F, ok:q.a===false}]; }
+ if(q.t==='tf'){ lanes = [{lane:-1, txt:tfTxt(q,-1), ok:q.a===true}, {lane:1, txt:tfTxt(q,1), ok:q.a===false}]; }
  else { const idx = [0, ...[1,2,3].filter(j=>j<q.o.length).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
   lanes = idx.map((j,k)=>({lane:k-1, txt:stripM(q.o[j]), ok:j===0, j})); }
  g.lanes = lanes; if(q.t==='tf') g.wall = true;
@@ -2469,7 +2527,7 @@ function rShowQ(){
  const g = R.gate, q = g.q, t = RT(), el = document.getElementById('rq'); g.shown = true; const en = q.l==='en';
  const ord = [-1,0,1].map(l=>g.lanes.find(x=>x.lane===l));
  el.innerHTML = `<div class="rqh"><span class="tag lv${g.lv}">${t.lv[g.lv-1]}</span>${q.again?`<span class="tag ag">🔁 ${GT().again2}</span>`:''}<span class="rgn">${t.gateN(num(R.done+1),num(R.nG))}</span></div>
-  <div class="rqtools"><button class="rtl" data-ract="qlang">${en ? 'ع عربي' : 'EN English'}</button><button class="rtl" data-ract="calc">🧮 ${GT().calc}</button>${q.t!=='tf' && !g.hinted ? `<button class="rtl rhb" data-ract="hint">💡 ${GT().hint} · ${num(GT().hintCost)}🪙</button>` : ''}</div>
+  <div class="rqtools"><button class="rtl" data-ract="qlang">${en ? 'ع عربي' : 'EN English'}</button><button class="rtl" data-ract="calc">🧮 ${GT().calc}</button>${q.t!=='tf' && !g.hinted && (S.coins||0) >= GT().hintCost ? `<button class="rtl rhb" data-ract="hint">💡 ${GT().hint} · ${num(GT().hintCost)}🪙</button>` : ''}</div>
   <div class="rqt${en?' en':''}">${bidi(q.q)}</div>
   <div class="rqo${en?' en':''}">${ord.map((x,k)=> x ? `<button class="ro c${k}" data-ract="lane" data-l="${k-1}"><i>${['⬅','⬆','➡'][k]}</i><span>${q.t==='tf' ? tfTxt(q, x.lane) : bidi(q.o[x.j])}</span></button>` : `<div class="ro wall"><i>⛔</i></div>`).join('')}</div>
   <div class="calc" id="calc" hidden></div>
@@ -2494,6 +2552,8 @@ function calcDraw(){ const c = document.getElementById('calc'); if(!c) return;
 function calcKey(k){
  if(k==='C'){ CX.e = ''; CX.out = ''; } else if(k==='⌫'){ CX.e = CX.e.replace(/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|√\(|Ans|.)$/,''); }
  else if(k==='='){ const v = calcEval(CX.e); CX.out = v==null ? (S.lang==='ar'?'خطأ':'Error') : calcFmt(v); if(v!=null) CX.ans = v; }
+ else if(CX.out!=='' && CX.e && /^[0-9.]$|^(sin|cos|tan|√)/.test(k)){ CX.e = ''; CX.out = ''; calcKey(k); return; }
+ else if(CX.out!=='' && CX.e && '÷×−+'.includes(k) && k.length===1){ CX.e = 'Ans'+k; CX.out = ''; }
  else if(['sin','cos','tan','sin⁻¹','cos⁻¹','tan⁻¹','√'].includes(k)) CX.e += k+'(';
  else if(k==='x²') CX.e += '²'; else CX.e += k;
  tone([[700,.03,'triangle']]); calcDraw();
@@ -2531,10 +2591,10 @@ function rGateHit(o){
  const ok = !!(pickd && pickd.ok), right = g.lanes.find(x=>x.ok), q = g.q;
  ev((ok?'ans_ok_c':'ans_no_c')+R.si); if(q.l==='en') ev('ans_in_en'); if(R.done===1) evOnce('first_answer');
  if(ok){
-  R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.shield = 1; R.boost = 2.2; sGateOk(); R.streakQ = (R.streakQ||0)+1; const cg = [15,25,40][g.lv-1] * (R.streakQ>=3 ? 2 : 1); if(R.streakQ===3) setTimeout(()=>{ if(R && R.phase==='run') rFlash(GT().x2, '#FFD23F'); }, 3400); gAdd(cg); stuLog(true); dqRight(); save(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
+  R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.shield = 1; R.boost = 2.2; sGateOk(); R.streakQ = (R.streakQ||0)+1; const cg = [15,25,40][g.lv-1] * (R.streakQ>=3 ? 2 : 1); if(R.streakQ>=3 && R.streakQ%3===0) setTimeout(()=>{ if(R && R.phase==='run'){ R.fire = 10; rFlash(GT().fireOn, '#FF9F1C'); screenFlash(false); tone([[392,.08,'sawtooth'],[523,.08,'sawtooth'],[659,.1,'sawtooth'],[784,.18,'sawtooth']]); } }, 2600); gAdd(cg); stuLog(true); dqRight(); save(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
   rFlash(t.ok+'  '+GT().runCoins(num(cg)), '#7CFFB2'); if(R.lv<3) R.lv++; R.lastOk = true; missDrop(q); r3Win();
   if(V2 && R.done<R.nG) setTimeout(()=>{ if(R && R.phase==='run') rFlash(GT().prize(GT().rides[nextRide()]), '#FFD23F'); }, 1700);
- } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
+ } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.fire = 0; R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
  el.className = 'rq '+(V2?'v2 ':'')+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
  (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
  R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true;
@@ -2571,13 +2631,13 @@ function rWin(){
  S.run = S.run||{}; const old = S.run[id]||{}; S.run[id] = {best:Math.max(old.best||0, R.fol), stars:Math.max(old.stars||0, stars), ok:Math.max(old.ok||0,R.ok), at:Date.now()};
  if(!S.done[id]) S.done[id] = {at:Date.now(), ok:R.ok};
  bumpStreak(); save(); try{ addXP(R.fol); }catch(e){ S.xp = (S.xp||0)+R.fol; save(); }
- SFX.win(); confetti(40);
+ SFX.win(); confetti(40); if(V2) missionPassed();
  const allNow = QUESTS.every((q,i)=>runDone(i)), fresh = first && allNow;
  setTimeout(()=>{ if(!R || R.phase!=='won') return; document.getElementById('rq').hidden = true;
   rScr(`<h3 class="rh">${t.doneH}</h3><div class="rstars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div>
    <div class="rstat"><b>${t.gates(num(R.ok),num(R.nG))}</b><span>🪙 +${num(R.earned||0)}</span></div>
    ${adaptBox(si, fresh)}
-   ${v2SendBtn()}${!V2 && !fresh && !S.contact ? `<button class="rbtn soft" data-ract="final">${t.signSoft}</button>` : ''}<button class="rbtn ghost" data-ract="retry" data-i="${si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); showRank(); }, 1100);
+   ${v2SendBtn()}${!V2 && !fresh && !S.contact ? `<button class="rbtn soft" data-ract="final">${t.signSoft}</button>` : ''}<button class="rbtn ghost" data-ract="retry" data-i="${si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); showRank(); }, V2 ? 2100 : 1100);
 }
 // after a stage: strong students choose to stay with harder questions or move to the next lesson; weak ones are offered the same lesson again, easier
 function adaptBox(si, fresh){ const t = RT(), g = GT(), nx = si<3 ? g.cities[si+1] : '';
@@ -2603,6 +2663,8 @@ function rStep(dt){
  if(!nowRide && R.riding){ rFlash(R.riding==='plane'?RT().landPlane:RT().land, '#fff'); R.ride = null; rideSoundStop(); sLand(); }
  if(!!nowRide !== !!R.riding){ const sp = document.getElementById('rspd'); if(sp) sp.classList.toggle('on', !!nowRide); }
  R.riding = nowRide; if(nowRide) tgt = R.vBase*(nowRide==='plane'?1.6:1.5);
+ if(R.fire>0){ R.fire -= dt; if(!nowRide && !(g && R.dist > g.at)) tgt *= 1.22; }
+ if(R.intro>0) R.intro -= dt;
  if(R.mag>0){ R.mag -= dt; if(R.mag<=0) R.mag = 0; }
  if(R.boost>0){ R.boost -= dt; tgt += 6; }
  if(!live) tgt = R.phase==='won' ? R.vBase*.7 : 0;
@@ -2639,6 +2701,7 @@ function rStep(dt){
  if(R.mag>0) for(const o of R.objs){ if(o.k!=='coin' || o.gone) continue; const z = o.z-R.dist; if(z<18 && z>-.5) o.lane += (R.x-o.lane)*Math.min(1, dt*7); }
  // some vehicles change lane in front of you (from Tanta on): a short horn first
  for(const o of R.objs){ if(!o.sw || o.gone || o.hit) continue; const z = o.z - R.dist; if(!o.swd && z<18 && z>7){ o.swd = 1; o.tl = o.lane===0 ? (R.lane!==0 ? R.lane : pick([-1,1])) : 0; if(live) sweep(420, 380, .18, 'square', .05); } if(o.swd) o.lane += (o.tl-o.lane)*Math.min(1, dt*2.6); }
+ for(const o of R.objs){ if(o.onc && !o.gone && !o.hit) o.z -= 11*dt; }
  // collisions
  for(const o of R.objs){
   const z = o.z - R.dist; if(o.gone || o.hit || z>1.2) continue;
@@ -2647,11 +2710,12 @@ function rStep(dt){
   if(z < -1.2 || !live) continue;
   const same = Math.abs(R.x-o.lane) < .55;
   if(o.k.charCodeAt(0)===112 && o.k.charCodeAt(1)===119){ if(Math.abs(z)<1 && same && Math.abs(R.y+.9-o.h)<1.8) rTakePrize(o); continue; }
-  if(o.k==='coin'){ if(Math.abs(z)<.9 && same && Math.abs((R.y+.9)-o.h) < 1.1){ o.gone = true; R.fol += 5; R.combo++; R.cf = (R.cf||0)+1; if(R.cf%5===0){ S.coins = (S.coins||0)+1; R.earned = (R.earned||0)+1; rUpdHudCoins(); } /* road coins: 1 per 5, so right answers stay the main way to earn */ if(R.t - (R.lastTone||0) > .09){ R.lastTone = R.t; tone([[880+Math.min(R.combo,12)*30,.035,'sine']]); } const p = rProj(o.lane*LW, 0, o.h); rBurst(p[0],p[1],5,['#FF5C8A','#FFD23F']); rUpdHudLite(); } continue; }
+  if(o.k==='coin'){ if(Math.abs(z)<.9 && same && Math.abs((R.y+.9)-o.h) < 1.1){ o.gone = true; R.fol += 5; R.combo++; R.cf = (R.cf||0)+(R.fire>0 ? 2 : 1); if(R.cf%5===0 || (R.fire>0 && R.cf%5===1)){ S.coins = (S.coins||0)+1; R.earned = (R.earned||0)+1; rUpdHudCoins(); } /* road coins: 1 per 5, so right answers stay the main way to earn */ if(R.t - (R.lastTone||0) > .09){ R.lastTone = R.t; tone([[880+Math.min(R.combo,12)*30,.035,'sine']]); } const p = rProj(o.lane*LW, 0, o.h); rBurst(p[0],p[1],5,['#FF5C8A','#FFD23F']); rUpdHudLite(); } continue; }
   if(Math.abs(z)>(o.k==='bar'?.5:.7) || !same) continue;
   if(o.k==='wall'){ o.hit = true; R.v *= .6; continue; }
   if(o.k==='bar'){ if(R.y < .55) rHit(o); }
   else if(o.k==='ban'){ if(R.slide<=0) rHit(o); }
+  else if(R.riding==='car'){ o.hit = true; R.ride.to = R.dist + 2; R.shake = .7; screenFlash(true); sHit(); rFlash(GT().carCrash, '#FFB4A8'); if(navigator.vibrate) try{ navigator.vibrate(150); }catch(e){} }
   else rHit(o);
  }
  if((R.fc = (R.fc||0)+1) % 30 === 0) R.objs = R.objs.filter(o=> o.z-R.dist >= -CB-8 || (o.k==='gate' && !o.g.hit));
@@ -2682,9 +2746,9 @@ const SIGNC = [
  ['ليل؟ الفوكس شغال','شاي للسهرانين','النجوم بتشجعك','فلوكة وحلم كبير','اتزان؟ تحت إيدك','آخر محطة يا بطل','بازار نوبي','كركديه ساقع','توابل','فلوكة للإيجار']
 ];
 const CITY3 = [
- {pal:['#E9C9A3','#D9A77E','#F1DDBF','#C98F6B','#E7B98F','#E8D5B0','#D7B08A','#F0C9A0'], fl:[3,5], awn:['#e74c3c','#2E5BFF','#22C77F','#FF9F1C']},
- {pal:['#B5654A','#C9845E','#A0522D','#D29B6C','#8E5B45','#C77B58'], fl:[3,4], awn:['#FF9F1C','#2b6cb0','#4a5568','#c53030']},
- {pal:['#F5F0E6','#EAD7C3','#D6E4EC','#F2E3C6','#E8D0D6','#FFFFFF'], fl:[4,5], awn:['#1E88E5','#00ACC1','#ffffff','#FF7043']},
+ {pal:['#FFB8A1','#FFD58A','#A8E6CF','#B5C7FF','#FFC8DD','#FDE68A','#9AE6E0','#F5B7FF'], fl:[3,5], awn:['#FF5C8A','#2E5BFF','#22C77F','#FFB800']},
+ {pal:['#FF9F6B','#FFC36B','#F28C8C','#F7B267','#E9A27A','#FFD3A5'], fl:[3,4], awn:['#FF6B35','#2E5BFF','#7C3AED','#E11D48']},
+ {pal:['#FFFFFF','#E0F2FE','#FDE2E4','#E2ECE9','#FFF1C1','#D7E3FC'], fl:[4,5], awn:['#0EA5E9','#06B6D4','#F43F5E','#FB923C']},
  {pal:['#6FB7D9','#F2C14E','#EFE7D2','#8FD3C1','#E78F6A','#B8A1E3'], nub:true, awn:['#F2C14E','#E78F6A','#6FB7D9','#ffffff']}
 ];
 const cityIx = st => Math.max(0, RST.indexOf(st));
@@ -2814,7 +2878,7 @@ function shadowAt(c,x,z,w){ const p = rProj(x,z,0), k = p[2]; c.fillStyle = 'rgb
 function rObj(c,o,z,st,now){
  const x = (o.lane||0)*LW, p = rProj(x,z,0), k = p[2];
  if(k < .6) return;
- if(o.t){ const q = rProj(x,z,o.h+Math.sin(now/250)*.15), r = k*.6; c.fillStyle = {heart:'#ff4d6d',magnet:'#FFD23F',sand:'#e9b872',surf:'#00B8D9',plane:'#7FD6FF',scooter:'#22C77F',skate:'#A855F7',bike:'#E23B4E',hover:'#22D3EE'}[o.t]||'#fff'; c.strokeStyle = '#141622'; c.lineWidth = Math.max(2,k*.08); c.beginPath(); c.arc(q[0],q[1],r,0,7); c.fill(); c.stroke(); c.fillStyle = '#141622'; c.font = `${Math.round(r*1.1)}px system-ui`; c.textAlign = 'center'; c.textBaseline = 'middle'; if(GROUND.includes(o.t) || o.t==='surf') rideIcon(c, o.t, q[0], q[1], r/56); else c.fillText({heart:'❤',magnet:'U',sand:'▬',plane:'✈'}[o.t]||'', q[0], q[1]); return; }
+ if(o.t){ const q = rProj(x,z,o.h+Math.sin(now/250)*.15), r = k*.6; c.fillStyle = {heart:'#ff4d6d',magnet:'#FFD23F',sand:'#e9b872',surf:'#00B8D9',car:'#7C3AED',plane:'#7FD6FF',scooter:'#22C77F',skate:'#A855F7',bike:'#E23B4E',hover:'#22D3EE'}[o.t]||'#fff'; c.strokeStyle = '#141622'; c.lineWidth = Math.max(2,k*.08); c.beginPath(); c.arc(q[0],q[1],r,0,7); c.fill(); c.stroke(); c.fillStyle = '#141622'; c.font = `${Math.round(r*1.1)}px system-ui`; c.textAlign = 'center'; c.textBaseline = 'middle'; if(GROUND.includes(o.t) || o.t==='surf') rideIcon(c, o.t, q[0], q[1], r/56); else c.fillText({heart:'❤',magnet:'U',sand:'▬',plane:'✈',car:'?'}[o.t]||'', q[0], q[1]); return; }
  if(o.k==='coin'){
   const q = rProj(x,z,o.h), r = k*.36, sx = Math.abs(Math.cos(now/220 + o.z));
   c.fillStyle = 'rgba(255,210,63,.25)'; c.beginPath(); c.arc(q[0],q[1],r*1.6,0,7); c.fill();
@@ -2839,7 +2903,7 @@ function rObj(c,o,z,st,now){
 }
 function rVehicle(c,o,x,z,k,st,now){
  const kind = o.k, W = kind==='tuk'?1.35 : kind==='cart'?1.5 : kind==='micro'?1.95 : 1.8, H = kind==='micro'?2.2 : kind==='tuk'?1.75 : kind==='cart'?1.3 : 1.45;
- if(!o.col) o.col = kind==='taxi' ? '#f5f5f5' : kind==='micro' ? '#f8fafc' : kind==='tuk' ? pick(['#d62828','#1d4ed8','#15803d']) : kind==='cart' ? '#8b5a2b' : pick(['#3b82f6','#ef4444','#111827','#9ca3af','#f59e0b','#10b981']);
+ if(!o.col) o.col = kind==='taxi' ? '#f5f5f5' : kind==='micro' ? '#f8fafc' : kind==='tuk' ? pick(['#d62828','#1d4ed8','#15803d']) : kind==='cart' ? '#8b5a2b' : pick(['#3b82f6','#ef4444','#8b5cf6','#06b6d4','#f59e0b','#10b981','#ec4899']);
  shadowAt(c,x,z,W*1.15);
  const bl = rProj(x-W/2,z,.25), tr = rProj(x+W/2,z,H), bw = tr[0]-bl[0], bh = bl[1]-tr[1], X = bl[0], Y = tr[1];
  // wheels
@@ -2963,7 +3027,7 @@ function rLoop(now){
  if(G3 && G3.on && G3.q){ try{ r3Draw(now); }catch(e){ r3Init.err = 'draw: '+(e && e.message); G3.q = 0; } } // a 3D error never freezes the game: it falls back to the flat view
  else { if(G3 && G3.on && !G3.q){ G3.on = false; G3.cv.style.display = 'none'; document.getElementById('rc').style.display = ''; } rDraw(now); }
 }
-window.__r = {openRun, closeRun, rStart, get R(){return R}, rStep, rMove, rJump, rSlide, rUpdHud, rMenu, calcEval};
+window.__r = {openRun, closeRun, rStart, get R(){return R}, rStep, rMove, rJump, rSlide, rUpdHud, rMenu, calcEval, missionPassed};
 
 /* ---------- Street Run in real 3D (three.js from a CDN). Falls back to the 2D renderer if WebGL or the CDN is not there. Original low-poly art. ---------- */
 let G3 = null;
@@ -2977,8 +3041,8 @@ function r3Init(){
    const T = window.__T3 || await import('/statics/vendor/three-0.160.0.module.min.js').catch(()=>import(T3URL));
    try{ await Promise.race([document.fonts.load('64px Lalezar'), document.fonts.load('64px "Lilita One"'), new Promise(r=>setTimeout(r,1500))]); }catch(e){}
    const cv = document.createElement('canvas'); cv.id = 'r3'; cv.className = 'r3';
-   const ren = new T.WebGLRenderer({canvas:cv, antialias:true, powerPreference:'high-performance'});
-   const lowEnd = (navigator.hardwareConcurrency||8) <= 4 || (navigator.deviceMemory||8) <= 3; ren.setPixelRatio(Math.min(lowEnd ? 1.5 : 2, window.devicePixelRatio||1)); ren.shadowMap.enabled = false;
+   const lowEnd = (navigator.hardwareConcurrency||8) <= 4 || (navigator.deviceMemory||8) <= 4, dpr = window.devicePixelRatio||1;
+   const ren = new T.WebGLRenderer({canvas:cv, antialias: !lowEnd && dpr < 1.5, powerPreference:'high-performance'}); ren.setPixelRatio(Math.min(lowEnd ? 1.5 : 2, window.devicePixelRatio||1)); ren.shadowMap.enabled = false;
    ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
    const run = document.getElementById('run'); run.insertBefore(cv, run.querySelector('#rhud'));
    r3Init.err = 'ok'; G3 = {T, ren, cv, on:true, live:[], pool:{}, mats:{}, bmats:{}, tex:{}, frames:0, slow:0, q:1, ema:16, prep:[], fno:0, pr:Math.min(lowEnd ? 1.5 : 2, window.devicePixelRatio||1)};
@@ -3056,6 +3120,7 @@ function r3Build(){
  G3.lamps = []; for(let sd of [-1,1]) for(let k=0;k<4;k++) G3.lamps.push(r3MakeLamp(sd, k));
  G3.bunts = []; for(let k=0;k<3;k++) G3.bunts.push(r3MakeBunt(k));
  G3.player = r3MakePlayer(); sc.add(G3.player.g);
+ { const car = r3Make({k:'car'}); car.scale.setScalar(.78); car.visible = false; G3.player.g.add(car); G3.player.car = car; }
  G3.clouds = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), new T.MeshLambertMaterial({color:'#ffffff', emissive:'#9fb7d6', emissiveIntensity:.35, flatShading:true}), 32); G3.clouds.frustumCulled = false; G3.clouds.visible = false; sc.add(G3.clouds);
  G3.cl = Array.from({length:8}, (_,c)=>({x:(c%2?1:-1)*(9+hsh(c*7)*12), y:(c%3 ? 9 : 3.5)+hsh(c*3)*4, z:c*22, s:1.6+hsh(c*11)*1.6}));
  // particles and coins: one draw call each
@@ -3069,21 +3134,22 @@ function r3Build(){
  G3.shGeo = new T.CircleGeometry(1, 16); G3.shMat = new T.MeshBasicMaterial({color:'#000', transparent:true, opacity:.26, depthWrite:false});
  G3.stageSet = -1; G3.chKey = '';
 }
+// modern stylised front: clean wall, big rounded glass windows, a glowing glass shop at street level (no clutter)
 function r3Facade(g,W,H,fl,night){
  g.fillStyle = night ? '#000000' : '#ffffff'; g.fillRect(0,0,W,H); const fh = H/fl;
+ const rr = (x,y,w,h,r) => { g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); };
  for(let f=0; f<fl; f++){
   const y0 = f*fh, ground = f===fl-1;
-  if(!night){ g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(0, y0+fh-5, W, 5); }
-  if(ground){ g.fillStyle = night ? '#b8873a' : '#7b8088'; g.fillRect(W*.08, y0+fh*.25, W*.84, fh*.75); if(!night){ g.fillStyle = 'rgba(0,0,0,.18)'; for(let k=0;k<8;k++) g.fillRect(W*.08, y0+fh*.25+k*fh*.09, W*.84, 2); } continue; }
-  for(let w=0; w<3; w++){ const x = W*(.1+w*.3), y = y0+fh*.22, ww = W*.2, wh = fh*.56;
-   const lit = night && hsh(f*7+w*3+fl) > .4;
-   g.fillStyle = night ? (lit ? '#ffd98a' : '#000000') : '#3b4a63'; g.fillRect(x, y, ww, wh);
-   if(night) continue;
-   g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(x-3, y+wh, ww+6, 4);
-   if(!night){ g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x+ww*.1, y+wh*.1, ww*.25, wh*.8); }
-   if(hsh(f*13+w*5+fl*3) > .7){ g.fillStyle = night ? '#8d93a8' : '#f4f4f4'; g.fillRect(x+ww*.15, y+wh*.95, ww*.7, fh*.16); g.fillStyle = '#9aa3b5'; g.fillRect(x+ww*.2, y+wh*1.0, ww*.6, 3); }
+  if(ground){ const gr = g.createLinearGradient(0,y0,0,y0+fh); if(night){ gr.addColorStop(0,'#ffe3a8'); gr.addColorStop(1,'#ff9e5e'); } else { gr.addColorStop(0,'#c9f1ff'); gr.addColorStop(1,'#6fc3ea'); } g.fillStyle = gr; rr(W*.06, y0+fh*.2, W*.88, fh*.8, 10); g.fill();
+   if(!night){ g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.moveTo(W*.12,y0+fh*.95); g.lineTo(W*.3,y0+fh*.28); g.lineTo(W*.38,y0+fh*.28); g.lineTo(W*.2,y0+fh*.95); g.fill(); g.fillStyle = '#ffffff'; g.fillRect(W*.06, y0+fh*.2, W*.88, 5); } continue; }
+  if(!night){ g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, y0+fh-6, W, 6); }
+  for(let w=0; w<2; w++){ const x = W*(.1+w*.45), y = y0+fh*.2, ww = W*.35, wh = fh*.58;
+   const lit = night && hsh(f*7+w*3+fl) > .35;
+   if(night){ g.fillStyle = lit ? '#ffd98a' : '#000000'; rr(x, y, ww, wh, 12); g.fill(); continue; }
+   const gl = g.createLinearGradient(x,y,x+ww,y+wh); gl.addColorStop(0,'#bfe9ff'); gl.addColorStop(1,'#5aa9e6'); g.fillStyle = gl; rr(x, y, ww, wh, 12); g.fill();
+   g.lineWidth = 5; g.strokeStyle = '#ffffff'; g.stroke(); g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.moveTo(x+ww*.15,y+wh*.85); g.lineTo(x+ww*.55,y+wh*.15); g.lineTo(x+ww*.7,y+wh*.15); g.lineTo(x+ww*.3,y+wh*.85); g.fill();
+   if(hsh(f*13+w*5+fl*3) > .6){ g.fillStyle = 'rgba(255,255,255,.9)'; rr(x-4, y+wh-2, ww+8, 9, 4); g.fill(); g.fillStyle = ['#22C77F','#FF5C8A','#FFB800'][Math.floor(hsh(f+w*9)*3)]; for(let p=0;p<3;p++){ g.beginPath(); g.arc(x+ww*(.2+p*.3), y+wh-6, 7, 0, 7); g.fill(); } }
   }
-  if(!night && f>0 && hsh(f*31+fl) > .5){ g.fillStyle = 'rgba(80,60,50,.55)'; g.fillRect(W*.05, y0+fh*.78, W*.9, 5); }
  }
 }
 /* Nubian house front: painted band, arched door, small windows (Aswan) */
@@ -3130,7 +3196,8 @@ function r3MakeBld(sd, k){
  const b = {grp, body, mat, awn, tank, sign, dome, sd, i:k, key:''}; r3Bld(b, k); return b;
 }
 function r3sign(n){ const ci = G3.city||0, ar = S.lang==='ar', word = ar ? SIGNC[ci][n%SIGNC[ci].length] : SIGNS.en[n%SIGNS.en.length], key = 'sg'+S.lang+ci+'_'+n;
- return G3.tex[key] || (G3.tex[key] = r3text(word, 384, 110, ['#fffaf0','#FFF3B0','#E8FBFF','#FFE8F0'][n%4], '#2b2233', word.length>12 ? 40 : 50, ['#e74c3c','#2E5BFF','#14A35F','#8e44ad','#FF9F1C'][(n+ci)%5])); }
+ return G3.tex[key] || (G3.tex[key] = r3neon(word, ['#FF5C8A','#22D3EE','#FFD23F','#7CFF6B','#C084FC'][(n+ci)%5], word.length>12 ? 40 : 50)); }
+function r3neon(txt, col, size){ return r3canvas(384, 110, (g,W,H)=>{ g.fillStyle = '#141633'; rRound(g, 6, 6, W-12, H-12, H*.42); g.fill(); g.lineWidth = 6; g.strokeStyle = col; g.shadowColor = col; g.shadowBlur = 14; g.stroke(); g.shadowBlur = 10; g.fillStyle = '#ffffff'; g.font = `${size}px ${S.lang==='ar'?'Lalezar':'"Lilita One"'}, "Readex Pro", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = /[\u0600-\u06FF]/.test(txt) ? 'rtl' : 'ltr'; g.fillText(txt, W/2, H/2+size*.06, W*.86); g.shadowBlur = 0; }); }
 function r3Bld(b, i){
  const sd = b.sd, cs = CITY3[G3.city||0];
  let fl, h; if(cs.nub){ fl = 3; h = 4.2 + hsh(i*2+sd)*1.6; } else { fl = cs.fl[0] + Math.floor(hsh(i*2+sd)*(cs.fl[1]-cs.fl[0]+1)); h = fl*3.2; }
@@ -3303,6 +3370,7 @@ function rideIcon(g, t, x, y, k){
 function r3PrizeTex(t){
  return G3.tex['pw'+t] || (G3.tex['pw'+t] = r3canvas(128,128,(g,W,H)=>{
   const col = {heart:'#ff4d6d', magnet:'#FFD23F', sand:'#f2c27b', surf:'#00B8D9', plane:'#5cc8ff', scooter:'#22C77F', skate:'#A855F7', bike:'#E23B4E', hover:'#22D3EE'}[t];
+  if(t==='car'){ g.fillStyle = '#7C3AED'; g.beginPath(); g.arc(64,64,60,0,7); g.fill(); g.lineWidth = 7; g.strokeStyle = '#FFD23F'; g.beginPath(); g.arc(64,64,54,0,7); g.stroke(); g.fillStyle = '#FFD23F'; g.fillRect(34,50,60,44); g.fillStyle = '#FF5C8A'; g.fillRect(30,40,68,14); g.fillRect(58,40,12,54); g.fillStyle = '#141622'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 47, 76); return; }
   if(GROUND.includes(t) || t==='surf'){ g.fillStyle = col; g.beginPath(); g.arc(64,64,60,0,7); g.fill(); g.lineWidth = 7; g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(64,64,54,0,7); g.stroke(); rideIcon(g, t, 64, 66, 1); return; }
   g.fillStyle = col; g.beginPath(); g.arc(64,64,60,0,7); g.fill(); g.lineWidth = 7; g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(64,64,54,0,7); g.stroke();
   g.fillStyle = '#ffffff'; g.strokeStyle = '#141622'; g.lineWidth = 5; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath();
@@ -3326,7 +3394,7 @@ function r3Make(o){
    const gl = new T.Sprite(G3.headGlow || (G3.headGlow = new T.SpriteMaterial({map:G3.glowTex, color:'#fff6c8', transparent:true, blending:T.AdditiveBlending, depthWrite:false}))); gl.scale.set(1.6,1.6,1); gl.position.set(s*(w/2-.25), y, z-.1); g.add(gl); g.userData.glows = (g.userData.glows||[]).concat(gl); }); };
  const glass = r3mat('#2c4a66'); const blob = (w,d) => { const m = new T.Mesh(G3.shGeo, G3.shMat); m.rotation.x = -Math.PI/2; m.scale.set(w*.6, d*.55, 1); m.position.y = .03; g.add(m); };
  if(k==='car' || k==='taxi'){
-  const col = k==='taxi' ? '#f5f5f5' : pick(['#3b82f6','#ef4444','#111827','#9ca3af','#f59e0b','#10b981']);
+  const col = k==='taxi' ? '#f5f5f5' : pick(['#3b82f6','#ef4444','#8b5cf6','#06b6d4','#f59e0b','#10b981','#ec4899']);
   box(1.8,.62,3.9,col,0,.62,0); box(1.55,.55,2.0,col,0,1.2,.25); box(1.45,.45,.06,glass,0,1.2,-.76,false); box(1.5,.5,1.9,glass,0,1.2,.25,false).scale.set(1.04,.9,.96);
   if(k==='taxi'){ const ck = r3canvas(128,16,(gg,W,H)=>{ for(let j=0;j<16;j++){ gg.fillStyle = j%2?'#111':'#fff'; gg.fillRect(j*W/16,0,W/16,H/2); gg.fillStyle = j%2?'#fff':'#111'; gg.fillRect(j*W/16,H/2,W/16,H/2); } });
    [-1,1].forEach(s=>{ const m = new T.Mesh(new T.PlaneGeometry(3.8,.22), new T.MeshBasicMaterial({map:ck})); m.rotation.y = s*Math.PI/2; m.position.set(s*.91,.75,0); g.add(m); }); box(.5,.2,.3,'#facc15',0,1.58,.2); }
@@ -3404,7 +3472,7 @@ function r3Burst(x,y,z,n,col){ let c = 0; G3.col.set(col); for(let k=0;k<G3.part
 /* compile every shader and upload every texture before the run starts, so nothing new appears mid-run */
 function r3Warm(){
  const T = G3.T, made = [];
- ['car','car','taxi','taxi','micro','tuk','tuk','cart','bar','bar','bar','ban','ban','ban','wall','pwheart','pwmagnet','pwsand','pwsurf','pwplane','pwscooter','pwskate','pwbike','pwhover'].forEach(k=>{ const g = r3Make({k}); g.position.set(0,0,-20); made.push([k,g]); });
+ ['car','car','taxi','taxi','micro','tuk','tuk','cart','bar','bar','bar','ban','ban','ban','wall','pwheart','pwmagnet','pwsand','pwsurf','pwcar','pwplane','pwscooter','pwskate','pwbike','pwhover'].forEach(k=>{ const g = r3Make({k}); g.position.set(0,0,-20); made.push([k,g]); });
  const fin = r3Make({k:'fin'}); fin.position.set(0,0,-30); made.push(['fin'+S.lang, fin]);
  const fake = {lanes:[{lane:-1,txt:'A',ok:true},{lane:0,txt:'B',ok:false},{lane:1,txt:'C',ok:false}]}; const gm = r3Make({k:'gate', g:fake}); gm.position.z = -25;
  [G3.fac[0].day,G3.fac[1].day,G3.fac[2].day,G3.fac[0].night,G3.fac[1].night,G3.fac[2].night,G3.coinTex,G3.glowTex].forEach(t=>{ try{ G3.ren.initTexture(t); }catch(e){} });
@@ -3426,7 +3494,7 @@ function r3Stage(st){
  G3.hemi.intensity = G3.hemiBase = night ? (st.nubian ? .95 : .55) : 1.1; G3.hemi.color.set(night ? '#8fa2ff' : '#dff1ff'); G3.hemi.groundColor.set(night ? '#2a2440' : '#8a7458');
  G3.sun.intensity = night ? (st.nubian ? .95 : .5) : st.tint ? 1.5 : 1.9; G3.sun.color.set(night ? '#b8c4ff' : st.tint ? '#ffb27a' : '#fff1d6');
  G3.sunDisc.material.color.set(st.sun);
- const ci = cityIx(st); G3.city = ci; G3.lm.forEach((g,k)=>g.visible = k===ci); G3.nile.scale.x = st.sea ? -1 : 1; G3.props.visible = ci===1;
+ const ci = cityIx(st); G3.city = ci; for(let n=0;n<10;n++){ const tx = r3sign(n); try{ G3.ren.initTexture(tx); }catch(e){} } G3.lm.forEach((g,k)=>g.visible = k===ci); G3.nile.scale.x = st.sea ? -1 : 1; G3.props.visible = ci===1;
  G3.water.material.color.set(night ? '#14245e' : st.sea ? '#1c8fbf' : '#2f86c9');
  G3.lamps.forEach(l=>{ l.glow.visible = night; });
  G3.bld.forEach(b=>{ b.mat.emissiveIntensity = night ? .9 : 0; });
@@ -3476,7 +3544,7 @@ function r3Draw(now){
    o._f = fno;
    o.m.position.set(o.k==='gate'||o.k==='fin' ? 0 : (o.lane||0)*LW, o.t ? Math.sin(now/260+o.z)*.18 : 0, -z);
    if(o.t){ o.m.userData.spin.rotation.z = now/380; }
-   if(o.swd) o.m.rotation.y = (o.lane-o.tl)*.45;
+   o.m.rotation.y = o.swd ? (o.lane-o.tl)*.45 : o.onc ? Math.PI : 0;
    if(o.k==='gate' && o.g.hit && z < -.6){ o.m.visible = false; continue; }
    if(o.k==='gate' && o.g.hit && !o.g.tinted){ o.g.tinted = 1; const T = G3.T; o.g.lanes.forEach(L=>{ L.mesh.material = r3basic(L.ok ? '#22C77F' : '#9ca3af', {transparent:true, opacity:.45, side:T.DoubleSide, depthWrite:false}); }); }
    if(o.m.userData.glows && o.m.userData.night !== st.night){ o.m.userData.night = st.night; o.m.userData.glows.forEach(gl=>gl.visible = st.night); }
@@ -3486,6 +3554,8 @@ function r3Draw(now){
  // player
  const p = G3.player, px = D.x*LW; p.g.position.set(px, D.y, 0); p.g.rotation.z = -(D.lean||0)*.35; p.g.rotation.y = 0;
  r3Pose(p, D, now);
+ { const inCar = ride==='car'; if(p.car.visible !== inCar){ p.car.visible = inCar; p.body.visible = !inCar; } if(inCar){ p.g.rotation.z = 0; p.car.rotation.y = -(D.lean||0)*.25; } }
+ if(R && R.fire>0 && (G3.fno%2)===0) r3Burst(px + rnd(-.3,.3), .6 + D.y, .8, 2, pick(['#FF7A1A','#FFD23F','#FF3B5C']));
  const blink = R && R.inv>0 && R.phase==='run' && Math.floor(now/90)%2; p.g.visible = !blink;
  p.shadow.position.set(px, .03, 0); p.shadow.scale.setScalar(1/(1+D.y*.6));
  p.bubble.visible = !!(R && R.shield>0); if(p.bubble.visible) p.bubble.material.opacity = .18 + Math.sin(now/150)*.06;
@@ -3498,12 +3568,13 @@ function r3Draw(now){
  // particles
  { let n = 0; for(let k=0;k<G3.parts.length;k++){ const p = G3.parts[k]; if(p.life<=0){ D3.scale.set(0,0,0); } else { p.life -= 1/60; p.x += p.vx/60; p.y += p.vy/60; p.z += p.vz/60; p.vy -= 12/60; D3.position.set(p.x,p.y,p.z); const sc = Math.max(0,p.life/.55); D3.scale.set(sc,sc,sc); n = k+1; } D3.rotation.set(0,0,0); D3.updateMatrix(); G3.pIM.setMatrixAt(k, D3.matrix); } G3.pIM.count = n; G3.pIM.instanceMatrix.needsUpdate = true; }
  // camera
- const cam = G3.cam, boost = R && (R.boost>0 || R.riding);
+ const cam = G3.cam, boost = R && (R.boost>0 || R.riding || R.fire>0);
  if(R) R.camX += (px*.55 - R.camX)*.1; const cx = R ? R.camX : 0;
  const shake = R && R.shake>0 ? R.shake : 0;
- const flyY = Math.max(0, D.y-1.8), camY = (sand ? 3.0 : 3.5) + flyY*.82, camZ = sand ? 5.8 : 6.4;
+ const flyY = Math.max(0, D.y-1.8), inCar = ride==='car', camY = (sand ? 3.0 : inCar ? 4.4 : 3.5) + flyY*.82, camZ = sand ? 5.8 : inCar ? 8.6 : 6.4;
  cam.position.set(cx + rnd(-1,1)*shake*.4, camY + rnd(-1,1)*shake*.3 + (R ? Math.abs(Math.sin(D.ph))*.03 : 0), camZ);
- cam.lookAt(cx*.6, (sand ? .6 : 1.25) + flyY*.9, -9);
+ if(R && R.intro>0){ const k = Math.max(0, R.intro/2.6), e = k*k*(3-2*k); cam.position.x += Math.sin(e*1.6)*9*e; cam.position.y += 16*e; cam.position.z += 10*e; }
+ cam.lookAt(cx*.6, (sand ? .6 : 1.25) + flyY*.9, -9 - (R && R.intro>0 ? 20*Math.max(0,R.intro/2.6) : 0));
  G3.kick = (G3.kick||0)*.9; const fov = (R && R.frozen ? cam.fov : boost ? 72 : 63) + G3.kick; if(Math.abs(cam.fov-fov) > .1){ cam.fov += (fov-cam.fov)*(G3.kick>.5 ? .35 : .08); cam.updateProjectionMatrix(); }
  G3.sky.position.copy(cam.position); G3.sunDisc.position.set(cam.position.x+60, 70, cam.position.z-240); G3.sunDisc.lookAt(cam.position);
  G3.skyline.position.x = cx*.2;
@@ -3515,7 +3586,7 @@ function r3Draw(now){
  G3.ren.render(G3.scene, cam);
  // adapt quality if the phone struggles: measure, then step down without recompiling anything
  const dtm = now - (G3.lastNow||now); G3.lastNow = now; if(dtm>0 && dtm<200) G3.ema += (dtm-G3.ema)*.05; if(R && R.phase==='run' && dtm>0 && dtm<200){ G3.fpsN = (G3.fpsN||0)+1; G3.fpsT = (G3.fpsT||0)+dtm; }
- G3.frames++; if(R && R.phase==='run' && !(R.gate && R.gate.shown) && G3.frames>180 && G3.frames%120===0){
+ G3.frames++; if(R && R.phase==='run' && !(R.gate && R.gate.shown) && G3.frames>120 && G3.frames%60===0){
   // a phone on a 30 fps cap (low power mode) is not a slow phone: never drop to the flat 2D view, only trim resolution once or twice
   if(G3.ema > 22 && G3.ema < 31.5 || G3.ema >= 36){ G3.slow++;
    // sharp first: on a retina phone never go below 1.5x, so the street never looks pixelated
@@ -3530,13 +3601,13 @@ Object.defineProperty(window.__r, 'G3', {get(){ return G3; }}); window.__r.r3Dra
 const GTX = {
  ar:{ coins:'عملات', shop:'المحل', shopSub:'اصرف عملاتك. أكتر حاجة بتجيب عملات: الإجابة الصح.', tRides:'ركوبات', tLooks:'لبس', tBoost:'قبل الجري',
   buy:'اشتري', use:'استخدم', using:'شغالة ✓', have:n=>`معاك ${n}`, need:n=>`ناقصك ${n} 🪙`, bought:'اتشرت ✓', back:'رجوع',
-  rides:{scooter:'سكوتر كهربا', skate:'سكيت بورد', bike:'عجلة', hover:'هوفربورد', sand:'لوح رمل', surf:'لوح موج', plane:'طيارة'},
-  rideOn:{scooter:'🛴 سكوتر! لم العملات', skate:'🛹 سكيت! على الأسفلت', bike:'🚲 عجلة! بدّل بسرعة', hover:'🛸 هوفربورد! طاير فوق الأرض', sand:'🏜️ تزحلق على كثبان أسوان!', surf:'🌊 اركب الموج يا اسكندراني!', plane:'✈️ طيران فوق السطوح! لم كل اللي في السما'},
+  rides:{scooter:'سكوتر كهربا', skate:'سكيت بورد', bike:'عجلة', hover:'هوفربورد', sand:'لوح رمل', surf:'لوح موج', car:'عربية', plane:'طيارة'},
+  rideOn:{scooter:'🛴 سكوتر! لم العملات', skate:'🛹 سكيت! على الأسفلت', bike:'🚲 عجلة! بدّل بسرعة', hover:'🛸 هوفربورد! طاير فوق الأرض', sand:'🏜️ تزحلق على كثبان أسوان!', surf:'🌊 اركب الموج يا اسكندراني!', car:'🚗 سوق يا اسطى! اتفادى العربيات', plane:'✈️ طيران فوق السطوح! لم كل اللي في السما'},
   rideDesc:'الركوبة اللي مختارها بتطلعلك جايزة بعد الإجابة الصح.',
   looks:{blue:'هودي أزرق', red:'هودي أحمر', green:'هودي أخضر', black:'هودي أسود', pink:'هودي بينك', gold:'هودي دهبي'},
   boosts:{shield:'درع من أول الجري', heart:'قلب رابع', magnet:'مغناطيس من البداية'}, boostDesc:'بيشتغل في الجري الجاي بس.', ready:n=>`جاهز للجري الجاي (${n})`,
   qOk:n=>`+${n} 🪙 علشان الإجابة الصح`, combo:n=>`سلسلة صح ×${n} 🔥 +١٠`, learnBonus:'+٢ 🪙 علشان قريت الشرح',
-  hint:'شيل إجابة غلط', hintCost:20, storm:'⛈️ نوّة إسكندرية! خلّي بالك', shareStory:'شارك اللعبة على الستوري واكسب', shareGot:'تسلم! ❤️ قلب زيادة في الجرية الجاية + ٥٠ 🪙', sendGot:'✓ اتبعتت للمدرس · +٣٠ 🪙', shareDone:'شاركت النهاردة ✓ استنى بكرة لهدية جديدة', calc:'آلة حاسبة', again2:'سؤال راجعلك تاني', noCoins:'عملاتك مش مكفية',
+  hint:'شيل إجابة غلط', hintCost:20, boxOpen:'🎁 صندوق مفاجأة! 🚗 سوق واتفادى العربيات', carCrash:'💥 خبطت! العربية رجعت، كمّل جري', fireOn:'🔥 وضع النار! سرعة وعملات دبل', mission:(t,c,n)=>`المهمة: عدّي ${n} بوابات في ${c} وجاوب صح. يلا يا بطل 💪`, missionFrom:'رسالة جديدة', missionDone:'المهمة خلصت', rightPct:n=>`${n}٪ صح`, storm:'⛈️ نوّة إسكندرية! خلّي بالك', shareStory:'شارك اللعبة على الستوري واكسب', shareGot:'تسلم! ❤️ قلب زيادة في الجرية الجاية + ٥٠ 🪙', sendGot:'✓ اتبعتت للمدرس · +٣٠ 🪙', shareDone:'شاركت النهاردة ✓ استنى بكرة لهدية جديدة', calc:'آلة حاسبة', again2:'سؤال راجعلك تاني', noCoins:'عملاتك مش مكفية',
   overH:'وقعت 😵', overP:'عندك طريقتين ترجع بيهم:', revQ:'📘 جاوب صح وكمّل (ببلاش)', revQh:'جاوب السؤال ده صح وترجع بقلب', revC:n=>`🪙 ارجع بـ ${n}`, revNo:'الإجابة مش دي. اقرا الحل وجرّب تاني من الأول، أو ارجع بالعملات.', revOk:'رجعت! ❤️',
   gift:(n,d)=>`🎁 هدية النهارده: +${n} 🪙${d>1?` · ${d} أيام ورا بعض 🔥`:''}`, take:'خد الهدية', took:'اتضافت ✓',
   dq:(a,b,l)=>`تحدي النهارده: ${b} إجابات صح في درس ${l} (${a}/${b})`, dqDone:'تحدي النهارده خلص ✓ +٦٠ 🪙',
@@ -3545,13 +3616,13 @@ const GTX = {
  },
  en:{ coins:'Coins', shop:'Shop', shopSub:'Spend your coins. Right answers earn the most.', tRides:'Rides', tLooks:'Looks', tBoost:'Before the run',
   buy:'Buy', use:'Use', using:'Using ✓', have:n=>`You have ${n}`, need:n=>`${n} 🪙 short`, bought:'Bought ✓', back:'Back',
-  rides:{scooter:'E-scooter', skate:'Skateboard', bike:'Bike', hover:'Hoverboard', sand:'Sandboard', surf:'Surfboard', plane:'Plane'},
-  rideOn:{scooter:'🛴 Scooter! Grab the coins', skate:'🛹 Skate time!', bike:'🚲 Bike! Pedal fast', hover:'🛸 Hoverboard! Float on', sand:'🏜️ Sandboard the dunes!', surf:'🌊 Ride the waves!', plane:'✈️ Take off! Grab everything in the sky'},
+  rides:{scooter:'E-scooter', skate:'Skateboard', bike:'Bike', hover:'Hoverboard', sand:'Sandboard', surf:'Surfboard', car:'Car', plane:'Plane'},
+  rideOn:{scooter:'🛴 Scooter! Grab the coins', skate:'🛹 Skate time!', bike:'🚲 Bike! Pedal fast', hover:'🛸 Hoverboard! Float on', sand:'🏜️ Sandboard the dunes!', surf:'🌊 Ride the waves!', car:'🚗 Drive! Dodge the traffic', plane:'✈️ Take off! Grab everything in the sky'},
   rideDesc:'Your chosen ride shows up as a prize after a right answer.',
   looks:{blue:'Blue hoodie', red:'Red hoodie', green:'Green hoodie', black:'Black hoodie', pink:'Pink hoodie', gold:'Gold hoodie'},
   boosts:{shield:'Shield from the start', heart:'A 4th heart', magnet:'Magnet from the start'}, boostDesc:'Works on your next run only.', ready:n=>`Ready for next run (${n})`,
   qOk:n=>`+${n} 🪙 for the right answer`, combo:n=>`Answer streak ×${n} 🔥 +10`, learnBonus:'+2 🪙 for reading the solution',
-  hint:'Remove a wrong answer', hintCost:20, storm:'⛈️ Winter storm! Watch out', shareStory:'Share the game on your story and get', shareGot:'Thanks! ❤️ An extra heart next run + 50 🪙', sendGot:'✓ Sent to your teacher · +30 🪙', shareDone:'Shared today ✓ Come back tomorrow for another gift', calc:'Calculator', again2:'Back again', noCoins:'Not enough coins',
+  hint:'Remove a wrong answer', hintCost:20, boxOpen:'🎁 Mystery box! 🚗 Drive and dodge the traffic', carCrash:'💥 Crash! Back on foot, keep running', fireOn:'🔥 FIRE MODE! Speed and double coins', mission:(t,c,n)=>`Mission: clear ${n} gates in ${c} with right answers. Go, champ 💪`, missionFrom:'New message', missionDone:'MISSION PASSED', rightPct:n=>`${n}% right`, storm:'⛈️ Winter storm! Watch out', shareStory:'Share the game on your story and get', shareGot:'Thanks! ❤️ An extra heart next run + 50 🪙', sendGot:'✓ Sent to your teacher · +30 🪙', shareDone:'Shared today ✓ Come back tomorrow for another gift', calc:'Calculator', again2:'Back again', noCoins:'Not enough coins',
   overH:'You fell 😵', overP:'Two ways back in:', revQ:'📘 Answer right to continue (free)', revQh:'Get this one right and you are back with a heart', revC:n=>`🪙 Continue for ${n}`, revNo:'Not that one. Read the solution, then run again or use coins.', revOk:'Back in! ❤️',
   gift:(n,d)=>`🎁 Today's gift: +${n} 🪙${d>1?` · ${d} days in a row 🔥`:''}`, take:'Take it', took:'Added ✓',
   dq:(a,b,l)=>`Today's challenge: ${b} right in lesson ${l} (${a}/${b})`, dqDone:"Today's challenge done ✓ +60 🪙",
@@ -3610,6 +3681,7 @@ function rideBuf(kind){
   else if(kind==='bike'){ const ph = t%.125; s = .6*lp + (ph<.006 ? (1-ph/.006)*.35*w : 0) + .08*hp*(.6+.4*Math.sin(TAU*.5*t)); }
   else if(kind==='hover'){ s = (.2*Math.sin(TAU*110*t) + .12*Math.sin(TAU*220.5*t) + .07*Math.sin(TAU*331*t))*(.8+.2*Math.sin(TAU*3*t)) + .04*lp2; }
   else if(kind==='sand'){ s = .35*lp2*(.55+.45*Math.sin(TAU*.5*t)) + .5*lp; }
+  else if(kind==='car'){ const saw = ((t*55)%1)*2-1, saw2 = ((t*110.5)%1)*2-1; s = (.18*saw + .08*saw2)*(.8+.2*Math.sin(TAU*6*t)) + .35*lp; }
   else if(kind==='surf'){ s = .5*lp2*(.35+.65*Math.pow(Math.max(0,Math.sin(TAU*.4*t)),2)) + .35*lp + .05*hp*Math.max(0,Math.sin(TAU*.4*t)); }
   else if(kind==='plane'){ const saw = ((t*95)%1)*2-1, saw2 = ((t*190)%1)*2-1; s = (.16*saw + .07*saw2)*(.7+.3*Math.sin(TAU*24*t)) + .5*lp; }
   ch[i] = s; }
@@ -3659,24 +3731,31 @@ function mastOf(i){ const x = (S.ls||{})[i]; return x && x.n >= 3 ? Math.round(1
 // days in a row the student played
 function streakTick(){ const d = today(), y = dkey(new Date(Date.now()-864e5)); if(S.lastDay===d) return; S.streak = S.lastDay===y ? (S.streak||0)+1 : 1; S.lastDay = d; save(); }
 /* ---------- share the game on a story: picture + link with the teacher's name; reward once a day ---------- */
-const tName = t => /^(مستر|ميس|أستاذ|استاذ|أ\.|د\.|Mr|Ms|Mrs|Dr)/i.test(t) ? t : (S.lang==='ar' ? 'مستر '+t : 'Mr '+t);
+const tName = t => /^(مستر|ميس|مس |أستاذ|استاذ|أ\.|د\.|Mr|Ms|Mrs|Miss|Dr)/i.test(t) ? t : (S.lang==='ar' ? 'مستر '+t : 'Mr '+t);
 let STORY = null;
 function storyText(){ const k = kitSt(), ar = S.lang==='ar', t = k.teacher ? tName(k.teacher) : '';
  return ar ? `بلعب لعبة الاستاتيكا${t ? ' مع '+t : ''} 🔥 تحدّاني!` : `I'm playing the Statics game${t ? ' with '+t : ''} 🔥 Beat me!`; }
-function storyUrl(){ const k = kitSt(); return location.origin+'/statics/v2/?lang='+S.lang+(k.teacher ? '&t='+encodeURIComponent(k.teacher) : ''); }
-function storyPrep(){ try{
- const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d'), ar = S.lang==='ar', k = kitSt();
- const bg = g.createLinearGradient(0,0,0,1920); bg.addColorStop(0,'#1b1f5e'); bg.addColorStop(.55,'#5b2a86'); bg.addColorStop(1,'#ff7a59'); g.fillStyle = bg; g.fillRect(0,0,1080,1920);
- g.fillStyle = '#2d2f45'; g.beginPath(); g.moveTo(380,1100); g.lineTo(700,1100); g.lineTo(1080,1920); g.lineTo(0,1920); g.fill();
- g.strokeStyle = '#ffffff'; g.lineWidth = 14; g.setLineDash([60,60]); g.beginPath(); g.moveTo(540,1110); g.lineTo(540,1920); g.stroke(); g.setLineDash([]);
- for(let i=0;i<9;i++){ g.fillStyle = 'rgba(255,210,63,.9)'; g.beginPath(); g.arc(420+((i*137)%260), 1240+i*70, 26+i*3, 0, 7); g.fill(); }
- g.textAlign = 'center'; g.direction = ar ? 'rtl' : 'ltr'; const F = s2 => `${s2}px ${ar ? 'Lalezar' : '"Lilita One"'}, "Readex Pro", sans-serif`;
- g.fillStyle = '#FFD23F'; g.font = F(92); g.fillText(ar ? 'بلعب لعبة الاستاتيكا' : "I'm playing Statics", 540, 300);
- if(k.teacher){ g.fillStyle = '#ffffff'; g.font = F(110); g.fillText((ar ? 'مع ' : 'with ')+tName(k.teacher)+' 🔥', 540, 450); }
- const done = Object.keys(S.run||{}).length, lines = [ar ? `خلّصت ${num(done)} من ${num(4)} مدن` : `${done} of 4 cities done`, `🪙 ${num(S.coins||0)}`+(S.streak ? `   🔥 ${num(S.streak)}` : '')];
- g.font = F(70); g.fillStyle = '#ffffff'; lines.forEach((l,j)=>g.fillText(l, 540, 640+j*100));
- g.fillStyle = '#141622'; g.beginPath(); if(g.roundRect) g.roundRect(170,860,740,150,75); else g.rect(170,860,740,150); g.fill(); g.fillStyle = '#FFD23F'; g.font = F(84); g.fillText(ar ? 'تحدّاني!' : 'Beat me!', 540, 960);
- g.font = '600 40px "Readex Pro", sans-serif'; g.fillStyle = '#ffffff'; g.direction = 'ltr'; g.fillText(location.host+'/statics/v2', 540, 1820);
+function storyUrl(){ const k = kitSt(); return location.origin+'/statics/v2/?lang='+S.lang+(k.teacher ? '&t='+encodeURIComponent(k.teacher) : '')+'&s=1'; }
+function storyPrep(){ try{ const sig = [S.lang, Object.keys(S.run||{}).length, S.coins, S.streak, kitSt().teacher].join('|'); if(STORY && storyPrep.sig===sig) return; storyPrep.sig = sig;
+ const c = storyPrep.c || (storyPrep.c = document.createElement('canvas')); c.width = 1080; c.height = 1920; const g = c.getContext('2d'), ar = S.lang==='ar', k = kitSt();
+ const bg = g.createLinearGradient(0,0,1080,1920); bg.addColorStop(0,'#3b2ccf'); bg.addColorStop(.5,'#b23ccf'); bg.addColorStop(1,'#ff8a4c'); g.fillStyle = bg; g.fillRect(0,0,1080,1920);
+ [[180,260,260,'rgba(255,255,255,.10)'],[930,520,200,'rgba(255,210,63,.18)'],[880,1560,320,'rgba(255,255,255,.08)'],[120,1500,180,'rgba(34,199,127,.18)']].forEach(([x,y,r,col])=>{ g.fillStyle = col; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); });
+ const F = (s2,w) => `${w||''} ${s2}px ${ar ? 'Lalezar' : '"Lilita One"'}, "Readex Pro", sans-serif`, rr = (x,y,w,h,r) => { g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,r); else g.rect(x,y,w,h); };
+ g.textAlign = 'center'; g.direction = ar ? 'rtl' : 'ltr';
+ g.fillStyle = 'rgba(255,255,255,.9)'; g.font = F(56); g.fillText(ar ? 'بذاكر استاتيكا وأنا بلعب 🎮' : 'Studying Statics by playing 🎮', 540, 250, 980);
+ // glass result card
+ g.fillStyle = 'rgba(255,255,255,.16)'; rr(90,340,900,900,60); g.fill(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; g.stroke();
+ const L = S.ls||{}; let ok = 0, n = 0; for(const i in L){ ok += L[i].ok||0; n += L[i].n||0; } const pc = n ? Math.round(100*ok/n) : 0, done = Object.keys(S.run||{}).length, stars = Object.values(S.run||{}).reduce((a,x)=>a+(x.stars||0),0);
+ g.fillStyle = '#FFD23F'; g.font = F(200); g.fillText(n ? num(pc)+(ar?'٪':'%') : '🔥', 540, 640, 860);
+ g.fillStyle = '#fff'; g.font = F(60); g.fillText(n ? (ar ? 'من إجاباتي صح' : 'of my answers are right') : (ar ? 'لسه بادئ' : 'Just started'), 540, 740, 860);
+ g.font = F(54); g.fillStyle = 'rgba(255,255,255,.92)';
+ g.fillText((ar ? `خلّصت ${num(done)} من ${num(4)} مدن` : `${done} of 4 cities done`)+'  '+'★'.repeat(Math.min(12,stars)), 540, 880, 860);
+ g.fillText(`🪙 ${num(S.coins||0)}`+(S.streak ? `   🔥 ${num(S.streak)} ${ar ? (S.streak==1?'يوم':'أيام') : 'days'}` : ''), 540, 980, 860);
+ g.fillStyle = 'rgba(20,22,34,.85)'; rr(170,1060,740,130,65); g.fill(); g.fillStyle = '#FFD23F'; g.font = F(64); g.fillText(ar ? 'القاهرة ← طنطا ← إسكندرية ← أسوان' : 'Cairo → Tanta → Alex → Aswan', 540, 1145, 680);
+ // the teacher, big
+ if(k.teacher){ g.fillStyle = '#fff'; g.font = F(64); g.fillText(ar ? 'بذاكر مع' : 'Studying with', 540, 1390, 980); g.font = F(118); g.fillStyle = '#FFE27A'; g.fillText(tName(k.teacher), 540, 1540, 980);
+  g.font = F(52); g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText(ar ? 'عايز تذاكر كده؟ انضم للمجموعة 👇' : 'Want to study like this? Join the class 👇', 540, 1660, 980); }
+ g.font = '600 38px "Readex Pro", sans-serif'; g.fillStyle = 'rgba(255,255,255,.8)'; g.direction = 'ltr'; g.fillText(location.host+'/statics/v2', 540, 1840);
  c.toBlob(b=>{ if(b) try{ STORY = new window.File([b], 'statics-game.png', {type:'image/png'}); }catch(e){} }, 'image/png');
 }catch(e){} }
 function storyReward(){ if(S.shareD===today()) return; S.shareD = today(); gInit(); S.coins += 50; S.bst.heart = (S.bst.heart||0)+1; save(); ev('share_reward'); SFX.win(); rFlash(GT().shareGot, '#FFD23F'); if(!R) setTimeout(rMenu, 400); }
@@ -3684,11 +3763,11 @@ function shareStory(){ ev('share_open'); const txt = storyText(), url = storyUrl
  try{ if(STORY && navigator.canShare && navigator.canShare({files:[STORY]})){ navigator.share({files:[STORY], text:txt+' '+url}).then(()=>{ ev('share_done'); storyReward(); }).catch(()=>{}); return; }
   if(navigator.share){ navigator.share({title:txt, text:txt, url}).then(()=>{ ev('share_done'); storyReward(); }).catch(()=>{}); return; } }catch(e){}
  ev('share_wa'); window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank'); storyReward(); }
-function menuExtras(){
- gInit(); const g = GT(), k = kitSt(), gift = dailyGift(); let h = `<div class="mx"><span class="mwal">🪙 <b>${num(S.coins)}</b></span>${S.streak && S.lastDay ? `<span class="mstk">${g.streak(num(S.streak))}</span>` : ''}<button class="mshop" data-ract="shop">🛒 ${g.shop}</button></div>`;
- setTimeout(storyPrep, 200);
- h += S.shareD===today() ? `<p class="mshd">${g.shareDone}</p>` : `<button class="mshare" data-ract="story"><span>📲 ${g.shareStory} <b>❤️ + ${num(50)}🪙</b></span></button>`;
- if(gift) h += `<button class="mgift" data-ract="gift">${g.gift(num(gift.coins), gift.n)}<em>${g.take}</em></button>`;
+function menuExtras(slim){
+ gInit(); const g = GT(), k = kitSt(), gift = dailyGift(); let h = slim ? '' : `<div class="mx"><span class="mwal">🪙 <b>${num(S.coins)}</b></span>${S.streak && S.lastDay ? `<span class="mstk">${g.streak(num(S.streak))}</span>` : ''}<button class="mshop" data-ract="shop">🛒 ${g.shop}</button></div>`;
+ if(!slim && S.shareD!==today()) setTimeout(storyPrep, 200);
+ if(!slim) h += S.shareD===today() ? `<p class="mshd">${g.shareDone}</p>` : `<button class="mshare" data-ract="story"><span>📲 ${g.shareStory} <b>❤️ + ${num(50)}🪙</b></span></button>`;
+ if(gift && !slim) h += `<button class="mgift" data-ract="gift">${g.gift(num(gift.coins), gift.n)}<em>${g.take}</em></button>`;
  h += `<button class="mdq${S.dq.done?' done':''}" data-ract="${S.dq.done?'noop':'play'}" data-i="${S.dq.si}"><span>${S.dq.done ? g.dqDone : g.dq(num(Math.min(S.dq.ok,DQ_N)), num(DQ_N), MISSIONS_()[S.dq.si].n)}</span><i><b style="transform:scaleX(${Math.min(1,S.dq.ok/DQ_N).toFixed(2)})"></b></i></button>`;
  if(k.teacher && !k.name && Object.keys(S.run||{}).length) h += `<div class="mname"><p>${g.name}</p><div><input id="gname" class="rinp" maxlength="30" autocomplete="given-name" enterkeyhint="done" placeholder="${S.lang==='ar'?'اسمك':'Your name'}"><button class="rbtn" data-ract="gname">${g.nameBtn}</button></div></div>`;
  return h;
@@ -3711,7 +3790,7 @@ function reviveQ(){
  R.revOpts = opts; R.revQ = q;
  rScr(`<h3 class="rh">📘 ${g.revQh}</h3><div class="rqt">${bidi(q.q)}</div><div class="rvo">${opts.map((o,k)=>`<button class="rvb" data-ract="revans" data-i="${k}">${o.h}</button>`).join('')}</div>`);
 }
-function reviveAns(k){ ev('revive_q');
+function reviveAns(k){
  const o = R.revOpts && R.revOpts[k]; if(!o) return; const q = R.revQ, g = GT();
  document.querySelectorAll('.rvb').forEach((b,i)=>{ b.disabled = true; if(R.revOpts[i].ok) b.classList.add('ok'); else if(i===k) b.classList.add('no'); });
  if(o.ok){ sGateOk(); stuLog(true); dqRight(); setTimeout(()=>{ if(R && R.phase==='over') reviveNow(); }, 900); return; }
@@ -3719,7 +3798,7 @@ function reviveAns(k){ ev('revive_q');
  document.querySelector('.rvo').insertAdjacentHTML('afterend', `<div class="rfb bad"><b>${g.revNo}</b><p>${bidi(q.exp)}</p></div>
   <button class="rbtn coin${S.coins<REV_COST[Math.min(2,R.coinRev||0)]?' poor':''}" data-ract="revc">${g.revC(num(REV_COST[Math.min(2,R.coinRev||0)]))}</button><button class="rbtn ghost" data-ract="retry" data-i="${R.si}">${RT().retry}</button><button class="rbtn ghost" data-ract="menu">${RT().stagesB}</button>`);
 }
-function reviveCoins(){ ev('revive_coins'); const cost = REV_COST[Math.min(2, R.coinRev||0)]; if(!gSpend(cost)) return; R.coinRev = (R.coinRev||0)+1; reviveNow(); }
+function reviveCoins(){ const cost = REV_COST[Math.min(2, R.coinRev||0)]; if(!gSpend(cost)) return; ev('revive_coins'); R.coinRev = (R.coinRev||0)+1; reviveNow(); }
 
 function missAdd(q){ if(q==null || q.j==null) return; gInit(); S.miss = S.miss || {}; const a = S.miss[q.id] || (S.miss[q.id] = []); if(!a.includes(q.j)) a.push(q.j); if(a.length>12) a.shift(); save(); }
 function missDrop(q){ if(q==null || q.j==null || !S.miss || !S.miss[q.id]) return; S.miss[q.id] = S.miss[q.id].filter(j=>j!==q.j); save(); }
@@ -3815,10 +3894,10 @@ setInterval(()=>{ if(Math.abs((S.px||0)-P.x)+Math.abs((S.py||0)-P.y)>20){ S.px =
 function boot(){
  S = load();
  if(!S.dev) S.dev = Math.random().toString(36).slice(2,10)+Date.now().toString(36);
- if(/[#&?]test\b/.test(location.hash+location.search)) S.test = true;
+ S.test = /[#&?]test\b/.test(location.hash+location.search); /* only for this visit, never sticky */
  const want = (location.search+location.hash).match(/\blang=(ar|en)\b|#(ar|en)\b/);
  if(want) S.lang = want[1]||want[2];
- if(S.lang!=='ar' && S.lang!=='en') S.lang = 'en';
+ if(S.lang!=='ar' && S.lang!=='en') S.lang = 'ar';
  Object.assign(T.en,{title:WTX.en.title}); Object.assign(T.ar,{title:WTX.ar.title});
  if(S.px && S.py && walkable(S.px,S.py)){ P.x = S.px; P.y = S.py; }
  applyLang(); save(); world(); flush(); loadWeek();
