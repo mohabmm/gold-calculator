@@ -590,7 +590,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12192028';
+const BUILD='12192029';
 {
 /* =========================================================
    Settings
@@ -2526,7 +2526,7 @@ function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) s
   [-1,0,1].forEach(l=>R.objs.push({k:'ban', z:110, lane:l, full:true, tut:1})); rSpawnCoins(118, 0, 4);
   R.spawnZ = 135; rSchedule(150);
  } else { rSchedule(40); for(let k=0;k<3;k++) rSpawnCoins(26+k*6, 0, 4); }
- R.intro = V2 && G3 && G3.on && !reduced ? 2.6 : 0; if(V2){ msnInit(); missionMsg(); }
+ R.intro = V2 && G3 && G3.on && !reduced ? 2.6 : 0; if(!R.tut){ R.safeZ = 130; R.safeT = R.intro + 2.5; } if(V2){ msnInit(); missionMsg(); }
  rUpdHud(); if(!V2) setTimeout(()=>{ if(R && R.phase==='run') rFlash(RT().chaseIn(CH().name), '#FFD23F'); }, 300);
 }
 function rSchedule(fromZ){
@@ -2539,7 +2539,7 @@ function rSchedule(fromZ){
  if(!V2 && (R.done===1 || R.done===3)){ R.ride = {kind:R.done===1?'scooter':'sand', from:R.gate.z+30, to:R.gate.z+30+95, on:false}; }
  rPrepGate();
 }
-function rCalm(z){ const g = R.gate, rd = R.ride; return (g && z > g.at-g.lead && z < g.z+g.after) || (rd && z > rd.from-8 && z < rd.to+14); }
+function rCalm(z){ const g = R.gate, rd = R.ride; return (g && z > g.at-g.lead && z < g.z+g.after) || (rd && z > rd.from-8 && z < rd.to+22); }
 const inRide = z => R.ride && z > R.ride.from && z < R.ride.to;
 function rSpawnCoins(z, lane, n, arc){ for(let k=0;k<n;k++) R.objs.push({k:'coin', z:z+k*2.2, lane, h: arc ? .9+Math.sin(k/(n-1)*Math.PI)*1.6 : .9}); }
 function rSpawn(){
@@ -2549,6 +2549,7 @@ function rSpawn(){
  if(rCalm(z)){ const ln = pick([-1,0,1]); if(inRide(z)){ if(R.ride.kind==='car'){ if(z > R.ride.from+30 && z < R.ride.to-25){ const ls = [-1,0,1].sort(()=>Math.random()-.5); R.objs.push({k:pick(['car','taxi','tuk','micro']), z, lane:ls[0], onc:true}); if(Math.random()<.35+R.si*.1) R.objs.push({k:pick(['car','taxi']), z:z+rnd(4,8), lane:ls[1], onc:true}); rSpawnCoins(z+2, ls[2], 4); } R.spawnZ += 15; return; }
   if(R.ride.kind==='jet'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:5.1+Math.sin((z+k*2.2)*.4)*.5}); R.spawnZ += 14; return; }
   if(R.ride.kind==='plane'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:(G3 && G3.on ? 9.2 : 5.2)+Math.sin((z+k*2.2)*.3)*.9}); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 6, Math.random()<.5); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 4); R.spawnZ += 14; return; }
+ if(!R.tut && z < (R.safeZ||0)){ rSpawnCoins(z, pick([-1,0,1]), 4); R.spawnZ += 12; return; }
  if(V2 && !R.tut && rPrize(z)) return;
  const gap = Math.max(s>=2 ? 7.5 : 8.5, st.gap - R.t*.04 - R.done*.5) * (R.hard ? .9 : 1);
  const r = Math.random(), lanes = [-1,0,1].sort(()=>Math.random()-.5);
@@ -2689,7 +2690,7 @@ function rMove(d){ if(R && R.frozen) return; if(!R || R.phase!=='run' || R.pause
 function rJump(){ if(!R || R.phase!=='run' || R.paused || R.riding || R.learn) return; if(R.y<=0.01){ R.vy = 9.2; R.slide = 0; sJump(); } }
 function rSlide(){ if(!R || R.phase!=='run' || R.paused || R.riding || R.learn) return; R.slide = .75; if(R.y>0) R.vy = -14; sSlide(); }
 function rHit(o){
- if(R.inv>0) return;
+ if(R.inv>0 || R.t < (R.safeT||0)) return;
  if(o.tut){ o.hit = true; R.v *= .5; SFX.bad(); return; }
  if(R.shield>0){ R.shield = 0; R.inv = 1; rBurst(rW/2, rH*.7, 22, ['#7FD6FF','#fff']); rFlash(RT().shieldUsed, '#9BE3FF'); SFX.tap(); o.hit = true; return; }
  R.hearts--; R.hurt = true; R.nmC = 0; R.chaseT = 3; R.inv = 1.6; R.shake = .6; screenFlash(true); if(navigator.vibrate) try{ navigator.vibrate(120); }catch(e){} R.flash = .35; R.v *= .55; R.combo = 0; sHit(); rFlash(RT().ouch, '#FFB4A8'); o.hit = true;
@@ -2744,7 +2745,7 @@ function rStep(dt){
  if(g && R.dist > g.at && R.dist < g.z) tgt = g.vs;
  const rd = R.ride, nowRide = live && rd && R.dist > rd.from && R.dist < rd.to ? rd.kind : null;
  if(nowRide && !R.riding){ rd.on = true; seenMark(nowRide==='car'||nowRide==='plane'||nowRide==='sand'||nowRide==='surf'||nowRide==='jet' ? nowRide : 'own'); if(nowRide!=='plane') R.y = 0; R.vy = 0; R.slide = 0; rFlash(GT().rideOn[nowRide]||RT().rideS, '#7CFFB2'); SFX.combo(); rideSound(nowRide); }
- if(!nowRide && R.riding){ rFlash(R.riding==='plane'?RT().landPlane:RT().land, '#fff'); R.ride = null; rideSoundStop(); sLand(); }
+ if(!nowRide && R.riding){ rFlash(R.riding==='plane'?RT().landPlane:RT().land, '#fff'); R.ride = null; R.safeT = Math.max(R.safeT||0, R.t+1.2); rideSoundStop(); sLand(); }
  if(!!nowRide !== !!R.riding){ const sp = document.getElementById('rspd'); if(sp) sp.classList.toggle('on', !!nowRide); }
  R.riding = nowRide; if(nowRide) tgt = R.vBase*(nowRide==='plane'?1.6:1.5);
  if(R.fire>0){ R.fire -= dt; if(!nowRide && !(g && R.dist > g.at)) tgt *= 1.22; }
@@ -3911,7 +3912,7 @@ function powPage(){ gInit(); const ar = S.lang==='ar', L = ar ? 'ar' : 'en', sn 
   <button class="rbtn" data-ract="home">${ar ? '▶ يلا نلعب' : '▶ Let’s play'}</button>`); const rs = document.getElementById('rscr'); if(rs) rs.classList.remove('home'); }
 /* ---------- revive by answering a question (free) or with coins ---------- */
 const REV_COST = [80, 160, 320];
-function reviveNow(){ R.revived = true; R.hearts = 1; R.phase = 'run'; R.inv = 2.5; R.chaseT = 2; R.objs.forEach(o=>{ const z = o.z-R.dist; if(z>-1 && z<18 && o.k!=='coin' && o.k!=='gate' && o.k!=='fin') o.gone = true; });
+function reviveNow(){ R.revived = true; R.hearts = 1; R.phase = 'run'; R.inv = 2.5; R.chaseT = 2; R.objs.forEach(o=>{ const z = o.z-R.dist; if(z>-1 && z<34 && o.k!=='coin' && o.k!=='gate' && o.k!=='fin') o.gone = true; }); R.safeZ = Math.max(R.safeZ||0, R.dist+40);
  rScrHide(); rUpdHud(); rFlash(GT().revOk, '#7CFFB2'); const el = document.getElementById('rq'); if(R.gate && R.gate.shown && !R.gate.hit) el.hidden = false; }
 function overScreen(){
  const t = RT(), g = GT(), cost = REV_COST[Math.min(2, R.coinRev||0)];
