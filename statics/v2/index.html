@@ -472,7 +472,7 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 #run{color-scheme:light}
 .rq.v2{top:auto;bottom:max(14px,env(safe-area-inset-bottom));max-height:calc(100% - 64px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .rq.v2 .ro{min-height:64px}
-.rq.v2.mini{top:calc(max(10px,env(safe-area-inset-top)) + 158px);z-index:5;bottom:auto;max-height:none;overflow:hidden;padding:8px 12px;pointer-events:none;border-radius:16px;animation:rqIn .2s ease-out both}.rq.mini .rfb{margin:0;font-size:15px}.rq.mini .rfb b{margin:0}.rq.mini .rfb small{display:block;font-size:12px;color:#6b7085}
+.rq.v2.mini{top:calc(max(10px,env(safe-area-inset-top)) + 158px);z-index:5;bottom:auto;max-height:none;overflow:hidden;padding:8px 12px;pointer-events:none;border-radius:16px;animation:rqIn .2s ease-out both}.rq.mini .rfb{margin:0;font-size:15px}.rq.mini .rfb b{margin:0}.rq.mini .rfb small{display:block;font-size:12px;color:#6b7085}.rq.mini .rfb p{font-size:13px;line-height:1.5;margin-top:2px;color:#3b3f55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .rspd{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;will-change:opacity,transform;
  background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,0) 0deg 5deg,rgba(255,255,255,.55) 5.4deg 5.8deg,rgba(255,255,255,0) 6.2deg 11deg);
@@ -512,6 +512,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .rmsn[hidden]{display:none}.rmsn>b{display:block;font-size:11px;color:#FFD23F;letter-spacing:.5px;margin-bottom:2px}
 .rmsn .ms{display:flex;align-items:center;gap:6px;padding:2px 0;font-weight:700}.rmsn .ms i{font-style:normal;width:18px;text-align:center}.rmsn .ms span{flex:1;line-height:1.3}.rmsn .ms em{font-style:normal;font-weight:800;color:#FFD23F;white-space:nowrap}
 .rform{margin:4px 0 8px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #f0d9a8}.rform summary{cursor:pointer;font-weight:800;color:#b45309}.rform p{margin:6px 0 0;font-size:13px;line-height:1.6}
+.rlearn{margin:10px 0 0;padding:10px 12px;border-radius:16px;background:#eef6ff;color:#12305a;text-align:start}.rlearn b{display:block;margin-bottom:4px}.rlearn p{margin:2px 0;font-size:13.5px;line-height:1.5}
 .rrecap{margin:10px 0;padding:10px 12px;border-radius:16px;background:#fff7e6;color:#3b2a00;text-align:start}.rrecap>b{display:block;margin-bottom:6px}.rrecap div{padding:6px 0;border-top:1px dashed #f0d9a8}.rrecap p{margin:0;font-size:13px;line-height:1.5}.rrecap span{display:block;font-weight:800;color:#15803d;font-size:13px}.rrecap small{display:block;margin-top:6px;color:#8a6a1f}.rrecap .rbtn{margin-top:8px}
 .pwbar{display:block;height:8px;border-radius:8px;background:#eef0f7;overflow:hidden;margin:4px 0 10px}.pwbar b{display:block;height:100%;background:linear-gradient(90deg,#FFB800,#FF6B3D);transform-origin:inline-start}
 .pwl{display:flex;flex-direction:column;gap:8px;text-align:start;margin-bottom:12px}.pw{display:flex;gap:10px;align-items:center;padding:10px;border-radius:16px;background:#f4f5fa;animation:pwIn .45s cubic-bezier(.2,1.3,.4,1) both}.pw>i{font-style:normal;font-size:30px;width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:#fff;filter:grayscale(.85);opacity:.7}.pw.got>i{filter:none;opacity:1;background:#fff4d6;animation:pwBob 2.2s ease-in-out infinite}.pw b{display:block;font-size:15px}.pw b em{font-style:normal;color:#16a34a;font-size:13px}.pw b em.lk{color:#9aa0b4}.pw span{display:block;font-size:13px;font-weight:700;color:#b45309}.pw small{display:block;font-size:12px;color:#5b6078}
@@ -590,7 +591,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12192029';
+const BUILD='12192030';
 {
 /* =========================================================
    Settings
@@ -2479,7 +2480,9 @@ function fixAns(k){ const o = R.fixOpts && R.fixOpts[k]; if(!o || R.fixLock===R.
  document.querySelector('.rvo').insertAdjacentHTML('afterend', `<div class="rfb ${o.ok?'good':'bad'}"><b>${o.ok ? (ar ? 'صح ✓ +١٠ 🪙' : 'Right ✓ +10 🪙') : (ar ? 'لسه، شوف الحل:' : 'Not yet, here is how:')}</b><p>${bidi(q.exp)}</p></div><button class="rbtn" data-ract="fixnx">${ar ? 'التالي ◀' : 'Next ▶'}</button>`); }
 function fixEnd(){ const ar = S.lang==='ar', n = R.fixL.length; ev('fix_done'); save();
  rScr(`<h3 class="rh">${ar ? `صحّحت ${num(R.fixOk)} من ${num(n)} 👏` : `You fixed ${R.fixOk} of ${n} 👏`}</h3><p class="rp">${ar ? 'اللي لسه غلط هيرجعلك في الجولة الجاية.' : 'The ones still wrong come back next round.'}</p><button class="rbtn" data-ract="retry" data-i="${R.si}">${RT().retry}</button>${R.si<3 && runDone(R.si) ? `<button class="rbtn ghost" data-ract="next" data-i="${R.si+1}">${GT().moveOn(GT().cities[R.si+1])}</button>` : ''}<button class="rbtn ghost" data-ract="menu">${RT().stagesB}</button>`); }
-function reviewBox(){ const rc = recapBox(), r = reviewRefs(); if(!r.length) return rc; return `<div class="rrev"><b>📖 ${GT().studyTitle}</b><small>${escH(BOOK[S.lang==='ar'?'ar':'en'])}</small>${r.map(x=>`<span>${escH(x)}</span>`).join('')}${helpBtn((R.missed||[])[R.missed.length-1], null)}</div>` + rc; }
+function learnBox(){ if(!R) return ''; const ar = S.lang==='ar', M = MISSIONS_()[R.si], ms = mastOf(R.si), miss = missU().length, ok = R.ok, n = Math.max(R.done, ok+miss);
+ return `<div class="rlearn"><b>${ar ? '📚 الجولة دي' : '📚 This round'}</b><p>${ar ? `${num(ok)} صح من ${num(n)} في درس ${M.n} «${escH(M.topic)}»` : `${ok} right of ${n} in lesson ${M.n} (${escH(M.topic)})`}</p>${ms!=null ? `<p>${ar ? `إتقانك للدرس: ${num(ms)}٪` : `Lesson mastery: ${ms}%`}</p>` : ''}<p>${miss ? (ar ? 'راجع غلطاتك تحت قبل الجولة الجاية 👇' : 'Review your mistakes below before the next round 👇') : (ar ? 'ولا غلطة 👏 جرّب الأصعب أو المدينة الجاية' : 'No mistakes 👏 try harder or the next city')}</p></div>`; }
+function reviewBox(){ const lb = learnBox(), rc = recapBox(), r = reviewRefs(); if(!r.length) return lb + rc; return lb + `<div class="rrev"><b>📖 ${GT().studyTitle}</b><small>${escH(BOOK[S.lang==='ar'?'ar':'en'])}</small>${r.map(x=>`<span>${escH(x)}</span>`).join('')}${helpBtn((R.missed||[])[R.missed.length-1], null)}</div>` + rc; }
 /* ---------- 3 clear missions in every city, always on screen ---------- */
 const MSN = [[['streak',2,20],['coins',60,20],['dodge',10,20]], [['streak',3,25],['coins',80,25],['dodge',12,25]], [['streak',3,30],['coins',100,30],['dodge',15,30]], [['streak',4,40],['coins',120,40],['dodge',18,40]]];
 const MSN_IC = {streak:'🔥', coins:'🪙', dodge:'🚗'};
@@ -2514,7 +2517,7 @@ function rPick(id,lv){
 }
 function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) sp.classList.remove('on'); }
  rScrHide(); streakTick(); ev('start_c'+si); evOnce('start_dev_c'+si, true); const st = RST[si]; if(G3){ G3.fpsN = 0; G3.fpsT = 0; }
- R = {lv0:lv0||(si>=2 ? 2 : 1), hard:lv0>1, si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v*(lv0>1 ? 1.12 : 1), t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
+ R = {lv0:lv0||(si>=2 ? 2 : 1), hard:lv0>1, si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v*(lv0>1 ? 1.12 : 1)*1.05, t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
   fol:0, ok:0, done:0, nG:7, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null, earned:0, missed:[], log:{ok:0,n:0}, streakQ:0};
  R.lv = R.lv0; R.first = !(S.run||{})[R.id]; R.hurt = false; gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; { const ks = [S.ride||'scooter','plane','jet','car','sand','surf'].filter(k=>!RBUF[k]), idle = window.requestIdleCallback || (f=>setTimeout(f,300)); const one = () => { const k = ks.shift(); if(!k) return; try{ if(acx()) rideBuf(k); }catch(e){} idle(one, {timeout:2000}); }; setTimeout(()=>idle(one, {timeout:2000}), 600); }
  { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|surf|car|jet|plane)\b/); if(tr){ R.ride = {kind:tr[1], from:22, to:22+rideLen(tr[1]), on:false}; R.tut = null; } } // test only: start with a ride
@@ -2551,7 +2554,7 @@ function rSpawn(){
   if(R.ride.kind==='plane'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:(G3 && G3.on ? 9.2 : 5.2)+Math.sin((z+k*2.2)*.3)*.9}); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 6, Math.random()<.5); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 4); R.spawnZ += 14; return; }
  if(!R.tut && z < (R.safeZ||0)){ rSpawnCoins(z, pick([-1,0,1]), 4); R.spawnZ += 12; return; }
  if(V2 && !R.tut && rPrize(z)) return;
- const gap = Math.max(s>=2 ? 7.5 : 8.5, st.gap - R.t*.04 - R.done*.5) * (R.hard ? .9 : 1);
+ const gap = Math.max(s>=2 ? 7 : 8, st.gap*.93 - R.t*.04 - R.done*.5) * (R.hard ? .9 : 1);
  const r = Math.random(), lanes = [-1,0,1].sort(()=>Math.random()-.5);
  const veh = () => pick(s===0 ? ['car','taxi','tuk'] : ['car','taxi','tuk','micro','cart']);
  if(Math.random()<.55){ const pl = R.lane; lanes.sort((a,b)=>(a===pl?-1:0)-(b===pl?-1:0)); }
@@ -2579,7 +2582,7 @@ function rPrize(z){
  const g = R.gate; if(!g || z < (R.prizeZ||0)) return false; const room = g.at - g.lead - z;
  const l = pick([-1,0,1]), put = t => { R.pwN = (R.pwN||0)+1; R.objs.push({k:'pw'+t, t, z, lane:l, h:1.1}); rSpawnCoins(z-12, l, 4); R.prizeZ = z + 40; R.spawnZ += 16; return true; };
  if(!g.tok && !R.ride && !R.tut && R.done>=1 && (R.lastOk || R.prizeNext)){ R.prizeNext = false; const kind = nextRide(); if(room > 30){ g.tok = 1; R.rides = (R.rides||0)+1; return put(kind); } }
- if(Math.random() < .08){ if(R.hearts===1 && !R.hpGiven){ R.hpGiven = 1; return put('heart'); } if(!R.mag) return put('magnet'); }
+ if(Math.random() < .08){ if(R.hearts===1 && !R.hpGiven && R.done>=4 && Math.random()<.5){ R.hpGiven = 1; return put('heart'); } if(!R.mag) return put('magnet'); }
  return false;
 }
 function rTakePrize(o){
@@ -2673,14 +2676,15 @@ function rGateHit(o){
  const ok = !!(pickd && pickd.ok), right = g.lanes.find(x=>x.ok), q = g.q;
  ev((ok?'ans_ok_c':'ans_no_c')+R.si); if(q.l==='en') ev('ans_in_en'); if(R.done===1) evOnce('first_answer');
  if(ok){
-  R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.shield = 1; R.boost = 2.2; sGateOk(); R.streakQ = (R.streakQ||0)+1; msnSet('streak', R.streakQ); const cg = [8,12,20][g.lv-1] * (R.streakQ>=2 ? 2 : 1); const gift1 = !(S.seen||{}).jet && R.done>=1 && R.streakQ===1 && !R.jetGift; if(gift1) R.jetGift = true; if(gift1 || (R.streakQ>=2 && R.streakQ%2===0)) setTimeout(()=>{ if(R && R.phase==='run'){ R.fire = 10; seenMark('fire'); rFlash(gift1 ? (S.lang==='ar' ? '🎁 أول جت باك ليك هدية! بعد كده: ٢ صح ورا بعض' : '🎁 Your first jetpack is free! Next: 2 right in a row') : GT().fireOn, '#FF9F1C'); setTimeout(jetStart, 1800); screenFlash(false); tone([[392,.08,'sawtooth'],[523,.08,'sawtooth'],[659,.1,'sawtooth'],[784,.18,'sawtooth']]); } }, 2600); gAdd(cg); stuLog(true); dqRight(); save(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
+  R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.boost = 2.2; sGateOk(); R.streakQ = (R.streakQ||0)+1; msnSet('streak', R.streakQ); const cg = [8,12,20][g.lv-1] * (R.streakQ>=2 ? 2 : 1); const gift1 = !(S.seen||{}).jet && R.done>=1 && R.streakQ===1 && !R.jetGift; if(gift1) R.jetGift = true; if(gift1 || (R.streakQ>=2 && R.streakQ%2===0)) setTimeout(()=>{ if(R && R.phase==='run'){ R.fire = 10; seenMark('fire'); rFlash(gift1 ? (S.lang==='ar' ? '🎁 أول جت باك ليك هدية! بعد كده: ٢ صح ورا بعض' : '🎁 Your first jetpack is free! Next: 2 right in a row') : GT().fireOn, '#FF9F1C'); setTimeout(jetStart, 1800); screenFlash(false); tone([[392,.08,'sawtooth'],[523,.08,'sawtooth'],[659,.1,'sawtooth'],[784,.18,'sawtooth']]); } }, 2600); gAdd(cg); stuLog(true); dqRight(); save(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
   rFlash(t.ok+'  '+GT().runCoins(num(cg)), '#7CFFB2'); if(R.lv < (R.first && R.done<4 ? 2 : 3)) R.lv++; R.lastOk = true; missDrop(q); r3Win();
   if(V2 && R.done<R.nG) setTimeout(()=>{ if(R && R.phase==='run') rFlash(GT().prize(GT().rides[nextRide()]), '#FFD23F'); }, 1700);
+  if(V2 && R.streakQ===3) setTimeout(()=>{ if(R && R.phase==='run') rFlash((S.lang==='ar' ? '💪 إنت ماسك ' : '💪 You’ve got ')+MISSIONS_()[R.si].topic, '#7CFFB2'); }, 5200);
   if(V2 && R.streakQ%2===1 && !gift1 && R.done<R.nG) setTimeout(()=>{ if(R && R.phase==='run' && R.streakQ%2===1) rFlash(S.lang==='ar' ? '🔥 صح كمان واحدة ورا بعض = وضع النار + 🚀 جت باك' : '🔥 One more right in a row = fire mode + 🚀 jetpack', '#FF9F1C'); }, 3600);
  } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.fire = 0; R.nmC = 0; if(V2 && R.hearts>1){ R.hearts--; R.hurt = true; R.shield = 0; R.chaseT = 3.5; R.shake = .45; screenFlash(true); setTimeout(rUpdHud, 50); } R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; if(!V2) rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
  el.className = 'rq '+(V2?'v2 ':'')+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
  (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>${ok ? '' : `<p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}`}${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
- if(V2){ el.innerHTML = `<div class="rfb"><b>${ok ? '✓ '+t.ok : '✗ '+(S.lang==='ar' ? 'الإجابة الصح: ' : 'Right answer: ')+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b>${ok ? '' : `<small>${S.lang==='ar' ? 'الشرح هيستناك في آخر الجولة ✍️' : 'The explanation waits for you at the end ✍️'}</small>`}</div>`; el.classList.add('mini'); R.fbT = ok ? .9 : 2.6; }
+ if(V2){ el.innerHTML = `<div class="rfb"><b>${ok ? '✓ '+t.ok : '✗ '+(S.lang==='ar' ? 'الإجابة الصح: ' : 'Right answer: ')+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b>${ok ? '' : `<p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>`}</div>`; el.classList.add('mini'); R.fbT = ok ? .9 : 4.2; }
  else { R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true; }
  if(R.done>=R.nG){ R.gate = null; R.objs.push({k:'fin', z:o.z+R.vBase*5.5}); }
  else rSchedule(o.z);
