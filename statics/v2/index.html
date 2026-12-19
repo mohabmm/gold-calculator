@@ -389,7 +389,13 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .rhud{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;z-index:3;pointer-events:none}
 .rh1{display:flex;align-items:center;gap:8px;direction:ltr}
 .rhp{pointer-events:auto;display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:999px;background:rgba(10,14,40,.72);color:#fff;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.18)}
-.rhp i{font-style:normal;color:rgba(255,255,255,.25);font-size:15px}.rhp i.on{color:#FF3B5C;text-shadow:0 0 8px rgba(255,59,92,.6)}
+.rhp i{font-style:normal;color:rgba(255,255,255,.25);font-size:15px;display:inline-block}.rhp i.on{color:#FF3B5C;text-shadow:0 0 8px rgba(255,59,92,.6)}
+.rhp i.drop{animation:hpDrop .9s ease-in both}.rhp i.pop{animation:hpPop .5s ease-out both}.rhp.hit{animation:hpShake .45s ease-in-out;border-color:#FF3B5C}
+@keyframes hpDrop{0%{color:#FF3B5C;transform:none;opacity:1}35%{color:#FF3B5C;transform:translateY(-6px) scale(1.4)}100%{color:#FF3B5C;transform:translateY(46px) rotate(70deg) scale(.6);opacity:0}}
+@keyframes hpPop{0%{transform:scale(.2)}60%{transform:scale(1.6)}100%{transform:none}}
+@keyframes hpShake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.rflash{position:absolute;inset:0;z-index:2;pointer-events:none;background:#fff;opacity:0;transition:opacity .08s}.rflash.on{opacity:.75}.rflash.red{background:#ff2a4a}
+@media (prefers-reduced-motion: reduce){.rflash{display:none}}
 .rf b{font-family:var(--display);font-weight:400;font-size:16px}
 .rdots{gap:5px}.rdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}.rdots i.d{background:#FFD23F;box-shadow:0 0 6px #FFD23F}
 .rpz{margin-inline-start:auto;cursor:pointer;font-size:15px}
@@ -470,6 +476,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
  -webkit-mask-image:radial-gradient(circle at 50% 46%,transparent 0 34%,#000 70%);mask-image:radial-gradient(circle at 50% 46%,transparent 0 34%,#000 70%)}
 .rspd.on{opacity:.55;animation:rspd .5s linear infinite}
 .mx{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}
+.mshare{display:block;width:100%;border:0;border-radius:16px;padding:12px 14px;margin:0 0 10px;font:inherit;font-weight:800;text-align:start;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 0 #0b5e54;cursor:pointer;min-height:52px}.mshare b{color:#FFF3B0}.mshd{margin:0 0 10px;font-size:13px;color:#159a5f;font-weight:700}
 .mstk{font-weight:800;font-size:13px;background:#FFF1E6;color:#B54708;border-radius:999px;padding:6px 10px}
 .rmast{display:flex;align-items:center;gap:6px;margin-top:4px;position:relative}.rmast i{display:block;height:6px;border-radius:4px;background:#22C77F;max-width:60px;flex:none}.rmast b{font-size:11.5px;color:#159a5f}
 .mwal,.swal{display:inline-flex;align-items:center;gap:6px;background:#141622;color:#FFD23F;border-radius:999px;padding:8px 14px;font-weight:700}
@@ -542,7 +549,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191845';
+const BUILD='12191900';
 {
 /* =========================================================
    Settings
@@ -2218,7 +2225,7 @@ function runOpen(i){ return i===0 || allMode() || runDone(i-1) || !!S.done[QUEST
 function runInit(){
  if(document.getElementById('run')) return;
  const d = document.createElement('div'); d.id = 'run'; d.className = 'run'; d.hidden = true;
- d.innerHTML = `<canvas id="rc"></canvas><div id="rhud" class="rhud"></div><div id="rq" class="rq" hidden></div><div id="rspd" class="rspd"></div><div id="rmsg" class="rmsg"></div><div id="rtip" class="rtip" hidden></div><div id="rscr" class="rscr" hidden></div>`;
+ d.innerHTML = `<canvas id="rc"></canvas><div id="rhud" class="rhud"></div><div id="rq" class="rq" hidden></div><div id="rspd" class="rspd"></div><div id="rmsg" class="rmsg"></div><div id="rfl" class="rflash"></div><div id="rtip" class="rtip" hidden></div><div id="rscr" class="rscr" hidden></div>`;
  document.body.appendChild(d);
  rcv = d.querySelector('#rc'); rcx = rcv.getContext ? rcv.getContext('2d') : null;
  d.addEventListener('click', runClick);
@@ -2259,7 +2266,8 @@ function v2Send(){ if(!R) return; const k = kitSt();
  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  const url = location.origin+'/statics/report/?d='+b64, txt = S.lang==='ar' ? `تقرير ${k.name||''} في الاستاتيكا (جري في الشارع): ${num(R.ok)} من ${num(d.of)}` : `${k.name||''} Statics report (Street run): ${R.ok}/${d.of}`;
  if(!S.test && typeof SHEET_URL!=='undefined' && window.fetch){ try{ fetch(SHEET_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({kind:'lead', stage:'نتيجة من لعبة الاستاتيكا', name:k.name||'-', role:'طالب', phone:'', parent:'', gov:'', email:'', score:Math.round(R.ok/d.of*100), src:'لعبة الاستاتيكا v2', vid:S.dev, flag:`لعبة الاستاتيكا · نسخة v2 · ${k.teacher?'مستر '+k.teacher:'من غير مدرس'} · ${R.ok} من ${d.of}`})}).catch(()=>{}); }catch(e){} }
- ev('send_open'); if(navigator.share){ navigator.share({title:txt, text:txt, url}).then(()=>ev('send_done')).catch(()=>{}); } else { ev('send_wa'); window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank'); }
+ ev('send_open'); const rew = () => { if(!R || R.sentRew) return; R.sentRew = 1; gAdd(30); save(); rFlash(GT().sendGot, '#7CFFB2'); };
+ if(navigator.share){ navigator.share({title:txt, text:txt, url}).then(()=>{ ev('send_done'); rew(); }).catch(()=>{}); } else { ev('send_wa'); window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank'); rew(); }
 }
 function rDbg(){ const on = G3 && G3.on && G3.q, f = on && G3.fpsT ? Math.round(G3.fpsN*1000/G3.fpsT) : 0;
  return `<p class="rdbg">${on ? '3D' : '2D'}${f ? ' · '+f+' fps' : ''}${on ? ' · '+G3.pr : ''} · ${typeof BUILD!=='undefined'?BUILD:''}</p>`; }
@@ -2323,6 +2331,7 @@ function runClick(e){
   case 'shop': SFX.tap(); rShop('rides'); break;
   case 'stab': SFX.tap(); rShop(b.dataset.k); break;
   case 'buy': case 'equip': shopAct(a, b.dataset.k, b.dataset.id); break;
+  case 'story': shareStory(); break;
   case 'gift': takeGift(); rMenu(); rFlash(GT().took, '#FFD23F'); break;
   case 'gname': { const inp = document.getElementById('gname'); const v = inp ? inp.value.replace(/[<>&"'`\\]/g,'').trim().slice(0,30) : ''; if(!v){ if(inp) inp.focus(); break; } const k = kitSt(); k.name = v; kitSave(k); SFX.tap(); rMenu(); rFlash(GT().hi(v), '#7CFFB2'); break; }
   case 'revq': SFX.tap(); if(R && R.phase==='over' && !R.lrev) reviveQ(); break;
@@ -2347,6 +2356,15 @@ function rHow(i){
    <div><span class="rsw">⇆</span><p>${t.how[0]}</p></div><div><span class="rsw">⇅</span><p>${t.how[1]}</p></div><div><span class="rsw">🚪</span><p>${t.how[2]}</p></div></div>
    <button class="rbtn" data-ract="go" data-i="${i}">${t.go}</button>`);
 }
+function screenFlash(red){ const f = document.getElementById('rfl'); if(!f || reduced) return; f.classList.toggle('red', !!red); f.classList.add('on'); setTimeout(()=>f.classList.remove('on'), red ? 110 : 90); }
+// thunder: a low rumble made from noise (no sound files)
+function thunder(){ const a = acx && acx(); if(!a || !S.sound) return; try{ const n = a.sampleRate*1.6, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); let lp = 0; for(let i=0;i<n;i++){ lp += ((Math.random()*2-1)-lp)*.02; d[i] = lp*Math.pow(1-i/n, 1.5)*6; }
+ const s = a.createBufferSource(), g = a.createGain(); s.buffer = b; g.gain.value = .5; s.connect(g); g.connect(a.destination); s.start(); }catch(e){} }
+// storms: Tanta gets a rain shower in the middle of the run, Alexandria a winter storm with thunder
+function weatherStep(dt){ if(!R || R.phase!=='run') return; const s = R.si; R.wx = R.wx || {rain:0, t:rnd(9,14)};
+ const want = s===2 ? (R.done>=1 ? 1 : 0) : s===1 ? (R.done>=2 && R.done<=4 ? .7 : 0) : 0; R.wx.rain += (want - R.wx.rain)*Math.min(1, dt*.5);
+ if(s===2 && R.wx.rain > .5 && !(R.gate && R.gate.shown && R.frozen)){ R.wx.t -= dt; if(R.wx.t <= 0){ R.wx.t = rnd(8,15); R.wx.bolt = .5; screenFlash(false); setTimeout(()=>screenFlash(false), 160); R.shake = Math.max(R.shake||0, .3); setTimeout(thunder, 350); if(!R.wx.said){ R.wx.said = 1; rFlash(GT().storm, '#7FD6FF'); } } }
+ if(R.wx.bolt > 0) R.wx.bolt -= dt; }
 function rFlash(msg,col){ const m = document.getElementById('rmsg'); if(!m) return; m.textContent = msg; m.style.color = col||'#fff'; m.classList.remove('on'); requestAnimationFrame(()=>m.classList.add('on')); }
 function rPause(){ if(!R || R.phase!=='run') return; R.paused = true; SFX.tap(); const t = RT();
  if(RSND) rideSoundStop(); rScr(`<h3 class="rh">${t.pause}</h3><button class="rbtn" data-ract="resume">${t.resume}</button><button class="rbtn ghost" data-ract="snd">${S.sound?'🔊':'🔇'} ${GT().mute}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); }
@@ -2361,7 +2379,7 @@ function rPick(id,lv){
 }
 function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) sp.classList.remove('on'); }
  rScrHide(); streakTick(); ev('start_c'+si); evOnce('start_dev_c'+si, true); const st = RST[si]; if(G3){ G3.fpsN = 0; G3.fpsT = 0; }
- R = {lv0:lv0||1, si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v, t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
+ R = {lv0:lv0||1, si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v*(lv0>1 ? 1.12 : 1), t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
   fol:0, ok:0, done:0, nG:7, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null, earned:0, missed:[], log:{ok:0,n:0}, streakQ:0};
  R.lv = R.lv0; gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; setTimeout(()=>{ try{ if(acx()) [S.ride||'scooter','sand','surf','plane'].forEach(rideBuf); }catch(e){} }, 400);
  { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|surf|plane)\b/); if(tr) R.ride = {kind:tr[1], from:22, to:22+rideLen(tr[1]), on:false}; } // test only: start with a ride
@@ -2394,11 +2412,11 @@ function rSpawn(){
  if(R.phase!=='run' || R.done>=R.nG){ R.spawnZ += 20; return; }
  if(rCalm(z)){ const ln = pick([-1,0,1]); if(inRide(z)){ if(R.ride.kind==='plane'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:(G3 && G3.on ? 9.2 : 5.2)+Math.sin((z+k*2.2)*.3)*.9}); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 6, Math.random()<.5); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 4); R.spawnZ += 14; return; }
  if(V2 && !R.tut && rPrize(z)) return;
- const gap = Math.max(9.5, st.gap - R.t*.02);
+ const gap = Math.max(s>=2 ? 8 : 9, st.gap - R.t*.03 - R.done*.35) * (R.lv0>1 ? .9 : 1);
  const r = Math.random(), lanes = [-1,0,1].sort(()=>Math.random()-.5);
  const veh = () => pick(s===0 ? ['car','taxi','tuk'] : ['car','taxi','tuk','micro','cart']);
  if(Math.random()<.55){ const pl = R.lane; lanes.sort((a,b)=>(a===pl?-1:0)-(b===pl?-1:0)); }
- if(s===0 || r<.45){ // one thing in one lane, coins in another
+ if(s===0 && R.done<2 || r < .45 - R.done*.03 - s*.04){ // one thing in one lane, coins in another
   const kind = Math.random()<(s===0?.7:.55) ? veh() : pick(['bar','ban']);
   R.objs.push({k:kind, z, lane:lanes[0], sw: ['car','taxi','tuk','micro','cart'].includes(kind) && Math.random() < (st.sw||0)}); rSpawnCoins(z-4, lanes[1], 4, false);
  } else if(r<.75){ // two vehicles, one free lane
@@ -2531,13 +2549,14 @@ function rHit(o){
  if(R.inv>0) return;
  if(o.tut){ o.hit = true; R.v *= .5; SFX.bad(); return; }
  if(R.shield>0){ R.shield = 0; R.inv = 1; rBurst(rW/2, rH*.7, 22, ['#7FD6FF','#fff']); rFlash(RT().shieldUsed, '#9BE3FF'); SFX.tap(); o.hit = true; return; }
- R.hearts--; R.chaseT = 3; R.inv = 1.6; R.shake = .45; R.flash = .35; R.v *= .55; R.combo = 0; sHit(); rFlash(RT().ouch, '#FFB4A8'); o.hit = true;
+ R.hearts--; R.chaseT = 3; R.inv = 1.6; R.shake = .6; screenFlash(true); if(navigator.vibrate) try{ navigator.vibrate(120); }catch(e){} R.flash = .35; R.v *= .55; R.combo = 0; sHit(); rFlash(RT().ouch, '#FFB4A8'); o.hit = true;
  if(navigator.vibrate) try{ navigator.vibrate(120); }catch(e){}
  rUpdHud(); if(R.hearts<=0) rOver();
 }
 function rUpdHud(){
  const h = document.getElementById('rhud'); if(!h || !R) return; const t = RT();
- h.innerHTML = `<div class="rh1"><span class="rhp">${Array.from({length:Math.max(3,R.hearts)},(_,k)=>`<i class="${k<R.hearts?'on':''}">❤</i>`).join('')}</span>
+ const hp0 = R.hpPrev==null ? R.hearts : R.hpPrev, lost = R.hearts < hp0, won = R.hearts > hp0; R.hpPrev = R.hearts;
+ h.innerHTML = `<div class="rh1"><span class="rhp${lost?' hit':''}">${Array.from({length:Math.max(3,R.hearts,hp0)},(_,k)=>`<i class="${k<R.hearts?'on':''}${lost && k>=R.hearts && k<hp0?' drop':''}${won && k===R.hearts-1?' pop':''}">❤</i>`).join('')}</span>
   <span class="rhp rcn">🪙 <b>${num(S.coins||0)}</b></span>
   <span class="rhp rdots">${Array.from({length:R.nG},(_,k)=>`<i class="${k<R.done?'d':''}"></i>`).join('')}</span>
   <button class="rhp rsn2" data-ract="hsnd" aria-label="${GT().mute}">${S.sound?'🔊':'🔇'}</button><button class="rhp rpz" data-ract="pause" aria-label="${t.pause}"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#fff"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#fff"/></svg></button></div>`;
@@ -2574,6 +2593,7 @@ function rStep(dt){
  if(!R || R.paused) return;
  const live = R.phase==='run';
  if(R.slowT>0){ R.slowT -= dt; dt *= .35; }
+ weatherStep(dt);
  R.t += dt;
  // speed
  const g = R.gate; let tgt = R.vBase*Math.min(1.4, (1+R.t*.005)*(1+R.done*.03));
@@ -2943,7 +2963,7 @@ function rLoop(now){
  if(G3 && G3.on && G3.q){ try{ r3Draw(now); }catch(e){ r3Init.err = 'draw: '+(e && e.message); G3.q = 0; } } // a 3D error never freezes the game: it falls back to the flat view
  else { if(G3 && G3.on && !G3.q){ G3.on = false; G3.cv.style.display = 'none'; document.getElementById('rc').style.display = ''; } rDraw(now); }
 }
-window.__r = {openRun, closeRun, rStart, get R(){return R}, rStep, rMove, rJump, rSlide};
+window.__r = {openRun, closeRun, rStart, get R(){return R}, rStep, rMove, rJump, rSlide, rUpdHud, rMenu, calcEval};
 
 /* ---------- Street Run in real 3D (three.js from a CDN). Falls back to the 2D renderer if WebGL or the CDN is not there. Original low-poly art. ---------- */
 let G3 = null;
@@ -3029,6 +3049,9 @@ function r3Build(){
  G3.fac = [3,4,5].map(fl=>({fl, day:r3canvas(256, 64*fl, (g,W,H)=>r3Facade(g,W,H,fl,false)), night:r3canvas(256, 64*fl, (g,W,H)=>r3Facade(g,W,H,fl,true))}));
  G3.nub = {day:r3canvas(256,128,(g,W,H)=>r3Nubian(g,W,H,false)), night:r3canvas(256,128,(g,W,H)=>r3Nubian(g,W,H,true))};
  r3Landmarks(sc);
+ { // rain: two stacked boxes of streaks that slide down, so nothing is rebuilt per frame
+  const n = 360, pos = new Float32Array(n*12); for(let k=0;k<n;k++){ const x = (Math.random()-.5)*26, y = Math.random()*14, z = -Math.random()*34 + 4; for(let L=0;L<2;L++){ const o = k*12 + L*6, yy = y + L*14; pos[o] = x; pos[o+1] = yy; pos[o+2] = z; pos[o+3] = x+.06; pos[o+4] = yy-.9; pos[o+5] = z+.25; } }
+  const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.BufferAttribute(pos, 3)); G3.rain = new T.LineSegments(gg, new T.LineBasicMaterial({color:'#d6ecff', transparent:true, opacity:0, depthWrite:false, fog:false})); G3.rain.frustumCulled = false; G3.rain.visible = false; sc.add(G3.rain); }
  G3.bld = []; for(let sd of [-1,1]) for(let k=0;k<11;k++) G3.bld.push(r3MakeBld(sd, k));
  G3.lamps = []; for(let sd of [-1,1]) for(let k=0;k<4;k++) G3.lamps.push(r3MakeLamp(sd, k));
  G3.bunts = []; for(let k=0;k<3;k++) G3.bunts.push(r3MakeBunt(k));
@@ -3398,8 +3421,9 @@ function r3Warm(){
 function r3Stage(st){
  const night = st.night, T = G3.T;
  G3.sky.material.uniforms.top.value.set(st.sky[0]); G3.sky.material.uniforms.mid.value.set(st.sky[1]); G3.sky.material.uniforms.bot.value.set(st.sky[2]);
+ G3.skyBase = st.sky.map(c=>new T.Color(c)); G3.skyRain = -1;
  G3.scene.fog.color.set(night ? '#1a1f4a' : st.sky[2]); G3.scene.fog.near = night ? 28 : 40; G3.scene.fog.far = night ? 105 : 125;
- G3.hemi.intensity = night ? (st.nubian ? .95 : .55) : 1.1; G3.hemi.color.set(night ? '#8fa2ff' : '#dff1ff'); G3.hemi.groundColor.set(night ? '#2a2440' : '#8a7458');
+ G3.hemi.intensity = G3.hemiBase = night ? (st.nubian ? .95 : .55) : 1.1; G3.hemi.color.set(night ? '#8fa2ff' : '#dff1ff'); G3.hemi.groundColor.set(night ? '#2a2440' : '#8a7458');
  G3.sun.intensity = night ? (st.nubian ? .95 : .5) : st.tint ? 1.5 : 1.9; G3.sun.color.set(night ? '#b8c4ff' : st.tint ? '#ffb27a' : '#fff1d6');
  G3.sunDisc.material.color.set(st.sun);
  const ci = cityIx(st); G3.city = ci; G3.lm.forEach((g,k)=>g.visible = k===ci); G3.nile.scale.x = st.sea ? -1 : 1; G3.props.visible = ci===1;
@@ -3484,6 +3508,10 @@ function r3Draw(now){
  G3.sky.position.copy(cam.position); G3.sunDisc.position.set(cam.position.x+60, 70, cam.position.z-240); G3.sunDisc.lookAt(cam.position);
  G3.skyline.position.x = cx*.2;
  G3.sun.position.set(px+6, 14, 6); G3.sun.target.position.set(px, 0, -4);
+ { const wx = R && R.wx, rain = wx ? wx.rain : 0; G3.rain.visible = rain > .05 && !G3.low;
+  if(G3.rain.visible){ G3.rain.material.opacity = rain*.55; G3.rain.position.set(cam.position.x, cam.position.y - 3 - ((now/1000*22) % 14), 0); }
+  if(G3.skyBase && Math.abs(rain - G3.skyRain) > .02){ G3.skyRain = rain; const U = G3.sky.material.uniforms, grey = G3.greyC || (G3.greyC = new G3.T.Color('#4a5266')); ['top','mid','bot'].forEach((k,j)=>U[k].value.copy(G3.skyBase[j]).lerp(grey, rain*.7)); G3.sunDisc.visible = rain < .5; }
+  const hb = (G3.hemiBase||1)*(1 - rain*.35) + (wx && wx.bolt > 0 ? wx.bolt*3 : 0); if(Math.abs(G3.hemi.intensity - hb) > .01) G3.hemi.intensity = hb; }
  G3.ren.render(G3.scene, cam);
  // adapt quality if the phone struggles: measure, then step down without recompiling anything
  const dtm = now - (G3.lastNow||now); G3.lastNow = now; if(dtm>0 && dtm<200) G3.ema += (dtm-G3.ema)*.05; if(R && R.phase==='run' && dtm>0 && dtm<200){ G3.fpsN = (G3.fpsN||0)+1; G3.fpsT = (G3.fpsT||0)+dtm; }
@@ -3508,7 +3536,7 @@ const GTX = {
   looks:{blue:'هودي أزرق', red:'هودي أحمر', green:'هودي أخضر', black:'هودي أسود', pink:'هودي بينك', gold:'هودي دهبي'},
   boosts:{shield:'درع من أول الجري', heart:'قلب رابع', magnet:'مغناطيس من البداية'}, boostDesc:'بيشتغل في الجري الجاي بس.', ready:n=>`جاهز للجري الجاي (${n})`,
   qOk:n=>`+${n} 🪙 علشان الإجابة الصح`, combo:n=>`سلسلة صح ×${n} 🔥 +١٠`, learnBonus:'+٢ 🪙 علشان قريت الشرح',
-  hint:'شيل إجابة غلط', hintCost:20, calc:'آلة حاسبة', again2:'سؤال راجعلك تاني', noCoins:'عملاتك مش مكفية',
+  hint:'شيل إجابة غلط', hintCost:20, storm:'⛈️ نوّة إسكندرية! خلّي بالك', shareStory:'شارك اللعبة على الستوري واكسب', shareGot:'تسلم! ❤️ قلب زيادة في الجرية الجاية + ٥٠ 🪙', sendGot:'✓ اتبعتت للمدرس · +٣٠ 🪙', shareDone:'شاركت النهاردة ✓ استنى بكرة لهدية جديدة', calc:'آلة حاسبة', again2:'سؤال راجعلك تاني', noCoins:'عملاتك مش مكفية',
   overH:'وقعت 😵', overP:'عندك طريقتين ترجع بيهم:', revQ:'📘 جاوب صح وكمّل (ببلاش)', revQh:'جاوب السؤال ده صح وترجع بقلب', revC:n=>`🪙 ارجع بـ ${n}`, revNo:'الإجابة مش دي. اقرا الحل وجرّب تاني من الأول، أو ارجع بالعملات.', revOk:'رجعت! ❤️',
   gift:(n,d)=>`🎁 هدية النهارده: +${n} 🪙${d>1?` · ${d} أيام ورا بعض 🔥`:''}`, take:'خد الهدية', took:'اتضافت ✓',
   dq:(a,b,l)=>`تحدي النهارده: ${b} إجابات صح في درس ${l} (${a}/${b})`, dqDone:'تحدي النهارده خلص ✓ +٦٠ 🪙',
@@ -3523,7 +3551,7 @@ const GTX = {
   looks:{blue:'Blue hoodie', red:'Red hoodie', green:'Green hoodie', black:'Black hoodie', pink:'Pink hoodie', gold:'Gold hoodie'},
   boosts:{shield:'Shield from the start', heart:'A 4th heart', magnet:'Magnet from the start'}, boostDesc:'Works on your next run only.', ready:n=>`Ready for next run (${n})`,
   qOk:n=>`+${n} 🪙 for the right answer`, combo:n=>`Answer streak ×${n} 🔥 +10`, learnBonus:'+2 🪙 for reading the solution',
-  hint:'Remove a wrong answer', hintCost:20, calc:'Calculator', again2:'Back again', noCoins:'Not enough coins',
+  hint:'Remove a wrong answer', hintCost:20, storm:'⛈️ Winter storm! Watch out', shareStory:'Share the game on your story and get', shareGot:'Thanks! ❤️ An extra heart next run + 50 🪙', sendGot:'✓ Sent to your teacher · +30 🪙', shareDone:'Shared today ✓ Come back tomorrow for another gift', calc:'Calculator', again2:'Back again', noCoins:'Not enough coins',
   overH:'You fell 😵', overP:'Two ways back in:', revQ:'📘 Answer right to continue (free)', revQh:'Get this one right and you are back with a heart', revC:n=>`🪙 Continue for ${n}`, revNo:'Not that one. Read the solution, then run again or use coins.', revOk:'Back in! ❤️',
   gift:(n,d)=>`🎁 Today's gift: +${n} 🪙${d>1?` · ${d} days in a row 🔥`:''}`, take:'Take it', took:'Added ✓',
   dq:(a,b,l)=>`Today's challenge: ${b} right in lesson ${l} (${a}/${b})`, dqDone:"Today's challenge done ✓ +60 🪙",
@@ -3630,8 +3658,36 @@ function applyBoosts(){ gInit(); const b = S.bst; let any = false;
 function mastOf(i){ const x = (S.ls||{})[i]; return x && x.n >= 3 ? Math.round(100*x.ok/x.n) : null; }
 // days in a row the student played
 function streakTick(){ const d = today(), y = dkey(new Date(Date.now()-864e5)); if(S.lastDay===d) return; S.streak = S.lastDay===y ? (S.streak||0)+1 : 1; S.lastDay = d; save(); }
+/* ---------- share the game on a story: picture + link with the teacher's name; reward once a day ---------- */
+const tName = t => /^(مستر|ميس|أستاذ|استاذ|أ\.|د\.|Mr|Ms|Mrs|Dr)/i.test(t) ? t : (S.lang==='ar' ? 'مستر '+t : 'Mr '+t);
+let STORY = null;
+function storyText(){ const k = kitSt(), ar = S.lang==='ar', t = k.teacher ? tName(k.teacher) : '';
+ return ar ? `بلعب لعبة الاستاتيكا${t ? ' مع '+t : ''} 🔥 تحدّاني!` : `I'm playing the Statics game${t ? ' with '+t : ''} 🔥 Beat me!`; }
+function storyUrl(){ const k = kitSt(); return location.origin+'/statics/v2/?lang='+S.lang+(k.teacher ? '&t='+encodeURIComponent(k.teacher) : ''); }
+function storyPrep(){ try{
+ const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d'), ar = S.lang==='ar', k = kitSt();
+ const bg = g.createLinearGradient(0,0,0,1920); bg.addColorStop(0,'#1b1f5e'); bg.addColorStop(.55,'#5b2a86'); bg.addColorStop(1,'#ff7a59'); g.fillStyle = bg; g.fillRect(0,0,1080,1920);
+ g.fillStyle = '#2d2f45'; g.beginPath(); g.moveTo(380,1100); g.lineTo(700,1100); g.lineTo(1080,1920); g.lineTo(0,1920); g.fill();
+ g.strokeStyle = '#ffffff'; g.lineWidth = 14; g.setLineDash([60,60]); g.beginPath(); g.moveTo(540,1110); g.lineTo(540,1920); g.stroke(); g.setLineDash([]);
+ for(let i=0;i<9;i++){ g.fillStyle = 'rgba(255,210,63,.9)'; g.beginPath(); g.arc(420+((i*137)%260), 1240+i*70, 26+i*3, 0, 7); g.fill(); }
+ g.textAlign = 'center'; g.direction = ar ? 'rtl' : 'ltr'; const F = s2 => `${s2}px ${ar ? 'Lalezar' : '"Lilita One"'}, "Readex Pro", sans-serif`;
+ g.fillStyle = '#FFD23F'; g.font = F(92); g.fillText(ar ? 'بلعب لعبة الاستاتيكا' : "I'm playing Statics", 540, 300);
+ if(k.teacher){ g.fillStyle = '#ffffff'; g.font = F(110); g.fillText((ar ? 'مع ' : 'with ')+tName(k.teacher)+' 🔥', 540, 450); }
+ const done = Object.keys(S.run||{}).length, lines = [ar ? `خلّصت ${num(done)} من ${num(4)} مدن` : `${done} of 4 cities done`, `🪙 ${num(S.coins||0)}`+(S.streak ? `   🔥 ${num(S.streak)}` : '')];
+ g.font = F(70); g.fillStyle = '#ffffff'; lines.forEach((l,j)=>g.fillText(l, 540, 640+j*100));
+ g.fillStyle = '#141622'; g.beginPath(); if(g.roundRect) g.roundRect(170,860,740,150,75); else g.rect(170,860,740,150); g.fill(); g.fillStyle = '#FFD23F'; g.font = F(84); g.fillText(ar ? 'تحدّاني!' : 'Beat me!', 540, 960);
+ g.font = '600 40px "Readex Pro", sans-serif'; g.fillStyle = '#ffffff'; g.direction = 'ltr'; g.fillText(location.host+'/statics/v2', 540, 1820);
+ c.toBlob(b=>{ if(b) try{ STORY = new window.File([b], 'statics-game.png', {type:'image/png'}); }catch(e){} }, 'image/png');
+}catch(e){} }
+function storyReward(){ if(S.shareD===today()) return; S.shareD = today(); gInit(); S.coins += 50; S.bst.heart = (S.bst.heart||0)+1; save(); ev('share_reward'); SFX.win(); rFlash(GT().shareGot, '#FFD23F'); if(!R) setTimeout(rMenu, 400); }
+function shareStory(){ ev('share_open'); const txt = storyText(), url = storyUrl();
+ try{ if(STORY && navigator.canShare && navigator.canShare({files:[STORY]})){ navigator.share({files:[STORY], text:txt+' '+url}).then(()=>{ ev('share_done'); storyReward(); }).catch(()=>{}); return; }
+  if(navigator.share){ navigator.share({title:txt, text:txt, url}).then(()=>{ ev('share_done'); storyReward(); }).catch(()=>{}); return; } }catch(e){}
+ ev('share_wa'); window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank'); storyReward(); }
 function menuExtras(){
  gInit(); const g = GT(), k = kitSt(), gift = dailyGift(); let h = `<div class="mx"><span class="mwal">🪙 <b>${num(S.coins)}</b></span>${S.streak && S.lastDay ? `<span class="mstk">${g.streak(num(S.streak))}</span>` : ''}<button class="mshop" data-ract="shop">🛒 ${g.shop}</button></div>`;
+ setTimeout(storyPrep, 200);
+ h += S.shareD===today() ? `<p class="mshd">${g.shareDone}</p>` : `<button class="mshare" data-ract="story"><span>📲 ${g.shareStory} <b>❤️ + ${num(50)}🪙</b></span></button>`;
  if(gift) h += `<button class="mgift" data-ract="gift">${g.gift(num(gift.coins), gift.n)}<em>${g.take}</em></button>`;
  h += `<button class="mdq${S.dq.done?' done':''}" data-ract="${S.dq.done?'noop':'play'}" data-i="${S.dq.si}"><span>${S.dq.done ? g.dqDone : g.dq(num(Math.min(S.dq.ok,DQ_N)), num(DQ_N), MISSIONS_()[S.dq.si].n)}</span><i><b style="transform:scaleX(${Math.min(1,S.dq.ok/DQ_N).toFixed(2)})"></b></i></button>`;
  if(k.teacher && !k.name && Object.keys(S.run||{}).length) h += `<div class="mname"><p>${g.name}</p><div><input id="gname" class="rinp" maxlength="30" autocomplete="given-name" enterkeyhint="done" placeholder="${S.lang==='ar'?'اسمك':'Your name'}"><button class="rbtn" data-ract="gname">${g.nameBtn}</button></div></div>`;
