@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{if(/github\.io$/i.test(location.hostname))location.replace("https://qureo-practice-zeyo.vercel.app/ghorab/natayeg-8q3.html"+location.search);}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>نتيجة تجربة الحاسبة - غراب جيولري</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:#14110c;color:#f5efe3;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+h1{color:#f6d77a;font-size:1.3rem;margin:6px 0 2px}
+h2{color:#f6d77a;font-size:1.08rem;margin:20px 0 6px}
+.sub{color:#cdbb95;font-size:.92rem;margin:0}
+.card{background:#211a10;border:1px solid #4a3a1c;border-radius:14px;padding:12px;margin-top:10px}
+.verdict{font-size:1.12rem;font-weight:800}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #3a2d16}
+.chk:first-child{border-top:0}
+.chk .ic{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;background:#3a2d16;color:#cdbb95}
+.chk .ic.ok{background:#1fa855;color:#fff}.chk .ic.no{background:#8a3a22;color:#fff}
+.chk b{display:block}
+.chk span{font-size:.9rem;color:#d9ccb3}
+.big3{display:flex;gap:8px}
+.big3 div{flex:1;min-width:0;background:#2b2214;border-radius:12px;padding:10px 6px;text-align:center}
+.big3 .n{font-size:1.6rem;font-weight:900;color:#f6d77a;direction:ltr}
+.big3 .l{font-size:.82rem;color:#cdbb95}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{font-size:.8rem;color:#cdbb95;font-weight:600;text-align:center;padding:4px 2px}
+td{padding:6px 3px;border-top:1px solid #3a2d16;text-align:center}
+td:first-child,th:first-child{text-align:right}
+td.n{font-weight:800;direction:ltr}
+.bar{height:8px;background:#3a2d16;border-radius:4px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:#e3b341}
+.fld{display:flex;gap:8px;margin-top:8px}
+.fld > div{flex:1;min-width:0}
+.fld label{display:block;font-size:.82rem;color:#cdbb95;margin-bottom:2px}
+input{width:100%;font-size:1.05rem;padding:8px;border-radius:10px;border:2px solid #6b5426;background:#fffaf0;color:#1b1408;font-family:inherit;direction:ltr;text-align:right}
+button{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#f6d77a,#d9a52b);color:#1b1408;font-weight:800;font-family:inherit;font-size:1rem;cursor:pointer}
+button.alt{background:#2b2214;color:#f6d77a;border:1px solid #6b5426}
+small,.small{color:#bfae8a;font-size:.84rem}
+.old{color:#8f826a}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>نتيجة تجربة حاسبة البدل</h1>
+<p class="sub">غراب جيولري. الأرقام دي من أجهزة المحل بس، من ضغطات البياعين على «تمت الصفقة» بعد كل حسبة.</p>
+
+<div class="card"><p class="verdict" id="verdict">بنحمّل الأرقام...</p><p class="small" id="prog"></p></div>
+
+<div class="big3" style="margin-top:10px">
+ <div><div class="n" id="bCalc">؟</div><div class="l">حسبة على أجهزة المحل</div></div>
+ <div><div class="n" id="bYes">؟</div><div class="l">صفقة تمت</div></div>
+ <div><div class="n" id="bRate">؟</div><div class="l">من الحسبات اللي اتعلّم عليها</div></div>
+</div>
+
+<h2>اتفقنا إن التجربة تنجح لو</h2>
+<div class="card" id="rules"></div>
+
+<h2>كل يوم</h2>
+<div class="card"><table><thead><tr><th>اليوم</th><th>حسبات</th><th>تمت</th><th>ما تمتش</th></tr></thead><tbody id="days"></tbody></table>
+<p class="small">«هيفكر ويرجع» بيتحسب في المجموع تحت، مش في الجدول ده.</p></div>
+
+<h2>الحسبات خلصت على إيه</h2>
+<div class="card"><table><tbody id="outc"></tbody></table></div>
+
+<h2>اللي ما اشتروش، ليه؟</h2>
+<div class="card"><table><tbody id="why"></tbody></table><p class="small">البياع بيختار السبب لو يعرفه، فالمجموع ممكن يبقى أقل من عدد «ما تمتش».</p></div>
+
+<h2>خصم حالة القطعة القديمة</h2>
+<div class="card"><table><tbody id="cond"></tbody></table><p class="small">لما الخصم وسببه بيبانوا للزبون قدامه، المفروض الصفقة تكمل حتى لو فيه خصم.</p></div>
+
+<h2>الزبون خد قد إيه</h2>
+<div class="card"><table><tbody id="tm"></tbody></table><p class="small">من أول رقم اتكتب في الحسبة لحد ضغطة «تمت» أو «ما تمتش».</p></div>
+
+<h2>حجم الصفقات اللي تمت</h2>
+<div class="card"><table><tbody id="gr"></tbody></table><p class="small">بالجرام: وزن الجديد، ولو مفيش جديد فوزن القديم اللي المحل اشتراه.</p></div>
+
+<h2>من برا المحل</h2>
+<div class="card"><table><tbody id="cust"></tbody></table><p class="small">الضغطة على واتساب معناها إن الزبون فتح المحادثة، مش إنه بعت.</p></div>
+
+<h2>أرقام ما قبل التجربة</h2>
+<div class="card">
+ <p class="small" style="margin:0">بتتكتب مرة واحدة يوم بداية التجربة، من دفتر المحل أو من ذاكرة صاحبه، عن الأسبوع اللي فات.</p>
+ <div class="fld">
+  <div><label for="fS">يوم بداية التجربة</label><input type="date" id="fS"></div>
+ </div>
+ <div class="fld">
+  <div><label for="fA">زباين جم يبدّلوا أو يبيعوا أو يشتروا</label><input type="text" inputmode="numeric" id="fA" placeholder="مثلا 30"></div>
+  <div><label for="fB">منهم كام اشترى فعلا</label><input type="text" inputmode="numeric" id="fB" placeholder="مثلا 12"></div>
+ </div>
+ <button id="fSave">احفظ واحسب</button>
+ <button class="alt" id="fLink">انسخ لينك الصفحة دي بالأرقام دي</button>
+</div>
+
+<button id="re">حدّث الأرقام</button>
+<p class="small">الأرقام بتتحدث لما تفتح الصفحة. الرمادي من آخر مرة اتحملت. الأجهزة اللي اتفتح عليها اللينك بـ #test في آخره ما بتتعدّش.</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var AR = "٠١٢٣٤٥٦٧٨٩";
+var params = new URLSearchParams(location.search);
+var tns = (params.get("tns")||"").replace(/[^a-z0-9_]/gi,"").slice(0,40);
+var NS = tns ? "ghorab_tt_" + tns : "ghorab_trial";
+function toNum(s){ s = String(s==null?"":s).replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[^\d.]/g,""); return s === "" ? NaN : Number(s); }
+function pct(x){ return isFinite(x) ? Math.round(x*100) + "%" : "؟"; }
+function today(){ try{ var s = new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}); if (/^\d{4}-\d\d-\d\d$/.test(s)) return s; }catch(e){} return new Date().toISOString().slice(0,10); }
+function addDays(iso, n){ var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); }
+var DAYN = ["الحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"];
+function dayName(iso){ var d = new Date(iso + "T12:00:00Z"); return DAYN[d.getUTCDay()] + " " + d.getUTCDate() + "/" + (d.getUTCMonth()+1); }
+
+/* ===== أرقام ما قبل التجربة ===== */
+var B = {}; try{ B = JSON.parse(localStorage.getItem("ghorab_base") || "{}") || {}; }catch(e){ B = {}; }
+if (params.get("s")) B.s = params.get("s");
+if (params.get("a")) B.a = params.get("a");
+if (params.get("b")) B.b = params.get("b");
+if (!/^\d{4}-\d\d-\d\d$/.test(B.s || "")) B.s = today();
+$("fS").value = B.s; $("fA").value = B.a || ""; $("fB").value = B.b || "";
+function readB(){
+  var s = $("fS").value, a = toNum($("fA").value), b = toNum($("fB").value);
+  B = {s: /^\d{4}-\d\d-\d\d$/.test(s) ? s : today()};
+  if (a > 0) B.a = String(Math.round(a));
+  if (b >= 0 && a > 0 && b <= a) B.b = String(Math.round(b));
+  try{ localStorage.setItem("ghorab_base", JSON.stringify(B)); }catch(e){}
+}
+$("fSave").onclick = function(){ readB(); $("fA").value = B.a || ""; $("fB").value = B.b || ""; draw(); load(); };
+$("fLink").onclick = function(){
+  readB();
+  var u = location.origin + location.pathname + "?s=" + B.s + (B.a ? "&a=" + B.a : "") + (B.b ? "&b=" + B.b : "");
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function(){ $("fLink").textContent = "اللينك اتنسخ"; }, function(){ window.prompt("انسخ اللينك:", u); });
+  else window.prompt("انسخ اللينك:", u);
+};
+
+/* ===== المفاتيح ===== */
+var TOT = ["c_ex","c_old","c_new","unmarked","deal_y","deal_m","deal_n","deal_y_ex","deal_y_old","deal_y_new",
+  "why_price","why_ded","why_shop","why_model","why_other","came_wa","cond_y","cond_m","cond_n",
+  "tm_t1","tm_t2","tm_t3","tm_t4","g_g1","g_g2","g_g3","g_g4","cust_calc","wa_send","wa_share","qr_open"];
+function dayList(){
+  var t = today(), s = B.s > t ? t : B.s, out = [];
+  for (var d = s; d <= t && out.length < 400; d = addDays(d, 1)) out.push(d);
+  return out.slice(-14);
+}
+var V = {}; try{ V = JSON.parse(localStorage.getItem("ghorab_cache_" + NS) || "{}") || {}; }catch(e){ V = {}; }
+var fresh = {};
+function v(k){ return Number(V[k] || 0); }
+function cell(k){ return "<td class='n" + (fresh[k] ? "" : " old") + "'>" + (k in V ? v(k) : "؟") + "</td>"; }
+
+/* ===== العرض ===== */
+function draw(){
+  var days = dayList(), nd = days.length;
+  var calcs = v("c_ex") + v("c_old") + v("c_new");
+  var y = v("deal_y"), m = v("deal_m"), n = v("deal_n"), marked = y + m + n;
+  var rate = marked ? y / marked : NaN;
+  $("bCalc").textContent = calcs; $("bYes").textContent = y; $("bRate").textContent = pct(rate);
+
+  var a = toNum(B.a), b = toNum(B.b), baseRate = (a > 0 && b >= 0) ? b / a : NaN;
+  var goalDay = a > 0 ? Math.max(3, Math.round(a / 7 * 0.6)) : 5;
+  var perDay = nd ? calcs / nd : 0;
+  var markRate = calcs ? Math.min(1, marked / calcs) : NaN;
+  var r1 = perDay >= goalDay, r2 = markRate >= 0.8, r3 = isFinite(baseRate) ? rate >= baseRate + 0.10 : null;
+  var extra = isFinite(baseRate) && marked ? Math.round((rate - baseRate) * marked) : null;
+  var h = "";
+  function chk(ok, title, body){ h += "<div class='chk'><div class='ic " + (ok === null ? "" : ok ? "ok" : "no") + "'>" + (ok === null ? "؟" : ok ? "✓" : "✗") + "</div><div><b>" + title + "</b><span>" + body + "</span></div></div>"; }
+  chk(calcs ? r1 : null, "البياعين بيستخدموها", "الهدف " + goalDay + " حسبات في اليوم في المتوسط" + (a > 0 ? " (٦٠٪ من زباين الأسبوع اللي قبل التجربة)" : "") + ". دلوقتي " + (Math.round(perDay*10)/10) + " في اليوم على " + nd + " يوم.");
+  chk(calcs ? r2 : null, "البياعين بيعلّموا على الحسبات", "الهدف ٨٠٪ على الأقل عشان الأرقام تبقى حقيقية. دلوقتي " + pct(markRate) + " (" + marked + " من " + calcs + ").");
+  chk(marked ? r3 : null, "الصفقات زادت", isFinite(baseRate)
+    ? "قبل التجربة " + pct(baseRate) + " من الزباين كانوا بيشتروا. الهدف " + pct(baseRate + 0.10) + " أو أكتر. دلوقتي " + pct(rate) + (extra !== null && extra > 0 ? "، يعني حوالي " + extra + " صفقة زيادة في فترة التجربة." : ".")
+    : "اكتبوا أرقام الأسبوع اللي قبل التجربة تحت عشان نقارن.");
+  $("rules").innerHTML = h + "<p class='small' style='margin:8px 0 0'>والسؤال الأخير لصاحب المحل نفسه: لو الحاسبة اتشالت بكرة، هتفرق معاك؟</p>";
+
+  var vd;
+  if (!calcs) vd = "لسه مفيش حسبات من أجهزة المحل من يوم " + dayName(B.s) + ".";
+  else if (nd < 14) vd = "يوم " + nd + " من ١٤ في التجربة: " + calcs + " حسبة، و" + y + " صفقة تمت.";
+  else if (r1 && r2 && r3) vd = "التجربة نجحت: البياعين استخدموها، وعلّموا على الحسبات، والصفقات زادت.";
+  else if (r1 && r2 && r3 === null) vd = "الحاسبة اتستخدمت كويس، وناقص أرقام ما قبل التجربة عشان نعرف الصفقات زادت ولا لأ.";
+  else vd = "التجربة خلصت، وفيه هدف ما اتحققش. بصوا على العلامات الحمرا تحت.";
+  $("verdict").textContent = vd;
+
+  h = ""; days.slice().reverse().forEach(function(d){ var k = "d" + d.replace(/-/g,""); h += "<tr><td>" + dayName(d) + "</td>" + cell(k+"_c") + cell(k+"_y") + cell(k+"_n") + "</tr>"; });
+  $("days").innerHTML = h;
+
+  function rows(list, total){
+    return list.map(function(r){ var x = v(r[0]), w = total ? Math.round(x / total * 100) : 0; return "<tr><td>" + r[1] + "<div class='bar'><i style='width:" + w + "%'></i></div></td>" + cell(r[0]) + "</tr>"; }).join("");
+  }
+  $("outc").innerHTML = rows([["deal_y","تمت الصفقة"],["deal_m","هيفكر ويرجع"],["deal_n","ما تمتش"],["unmarked","ما اتعلّمش عليها"]], calcs || 1) +
+    "<tr><td colspan='2' class='small'>من اللي تمت: بدل " + v("deal_y_ex") + "، المحل اشترى دهب قديم بس " + v("deal_y_old") + "، شرا جديد بس " + v("deal_y_new") + ". وجم بحسبة من الواتساب أو موبايلهم: " + v("came_wa") + ".</td></tr>";
+  var wt = v("why_price")+v("why_ded")+v("why_shop")+v("why_model")+v("why_other");
+  $("why").innerHTML = rows([["why_price","السعر أو المصنعية"],["why_ded","خصم الدهب القديم"],["why_shop","بيقارن بمحلات تانية"],["why_model","ما لقاش الموديل"],["why_other","سبب تاني"]], wt || 1);
+  var ct = v("cond_y")+v("cond_m")+v("cond_n");
+  $("cond").innerHTML = rows([["cond_y","فيها خصم وتمت"],["cond_m","فيها خصم وهيفكر"],["cond_n","فيها خصم وما تمتش"]], ct || 1);
+  var tt = v("tm_t1")+v("tm_t2")+v("tm_t3")+v("tm_t4");
+  $("tm").innerHTML = rows([["tm_t1","أقل من ٣ دقايق"],["tm_t2","من ٣ لـ٧ دقايق"],["tm_t3","من ٧ لـ١٥ دقيقة"],["tm_t4","أكتر من ١٥ دقيقة"]], tt || 1);
+  var gt = v("g_g1")+v("g_g2")+v("g_g3")+v("g_g4");
+  $("gr").innerHTML = rows([["g_g1","أقل من ٥ جرام"],["g_g2","من ٥ لـ١٠ جرام"],["g_g3","من ١٠ لـ٢٠ جرام"],["g_g4","٢٠ جرام أو أكتر"]], gt || 1);
+  $("cust").innerHTML = "<tr><td>حسبات بدل من موبايلات الزباين</td>" + cell("cust_calc") + "</tr><tr><td>بعتوا الحسبة لواتساب المحل</td>" + cell("wa_send") + "</tr><tr><td>بعتوا الحسبة لحد تاني</td>" + cell("wa_share") + "</tr><tr><td>فتحوا الحاسبة من الكود اللي في المحل</td>" + cell("qr_open") + "</tr>";
+}
+
+/* ===== التحميل (العدّاد بيقبل حوالي ٣ طلبات في الثانية) ===== */
+function get(k, tries){
+  return fetch("https://abacus.jasoncameron.dev/get/" + NS + "/" + k, {cache:"no-store"}).then(function(r){
+    if (r.status === 404) return 0;
+    if (!r.ok) throw r.status;
+    return r.json().then(function(j){ return j.value || 0; });
+  }).catch(function(e){ if (tries > 0) return new Promise(function(ok){ setTimeout(ok, 3000); }).then(function(){ return get(k, tries - 1); }); throw e; });
+}
+var busy = false;
+function load(){
+  if (busy) return; busy = true;
+  var keys = TOT.slice(); dayList().forEach(function(d){ var k = "d" + d.replace(/-/g,""); keys.push(k+"_c", k+"_y", k+"_n"); });
+  var i = 0, done = 0, fail = 0;
+  (function next(){
+    var part = keys.slice(i, i + 3);
+    if (!part.length) {
+      busy = false;
+      try{ localStorage.setItem("ghorab_cache_" + NS, JSON.stringify(V)); }catch(e){}
+      $("prog").textContent = fail ? "فيه " + fail + " رقم ما اتحملش، اضغط «حدّث الأرقام»." : "";
+      draw(); return;
+    }
+    i += 3;
+    Promise.all(part.map(function(k){ return get(k, 1).then(function(x){ V[k] = x; fresh[k] = 1; done++; }, function(){ fail++; }); })).then(function(){
+      $("prog").textContent = "بنحمّل " + done + " من " + keys.length + "...";
+      draw(); setTimeout(next, 1100);
+    });
+  })();
+}
+$("re").onclick = load;
+draw(); load();
+})();
+</script>
+</body>
+</html>

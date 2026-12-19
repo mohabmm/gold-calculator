@@ -103,10 +103,29 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .toast{position:fixed;bottom:16px;right:12px;left:12px;max-width:520px;margin:0 auto;background:#f6d77a;color:#1b1408;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
+.off{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:#14110c;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+.off .box{max-width:420px}
+.off h1{color:#f6d77a;font-size:1.45rem;margin:14px 0 8px}
+.off p{color:#e8d7a8;font-size:1.05rem;margin:6px 0}
+.deal{margin-top:14px;border-top:2px dashed #6b5426;padding-top:10px}
+.deal .q{font-weight:800;margin:0 0 6px}
+.deal .q small{font-weight:600;color:#bfae8a}
+.dbtns{display:flex;gap:6px}
+.dbtns button{flex:1;min-width:0;border-radius:12px;padding:13px 4px;font-size:1rem;font-weight:800;font-family:inherit;cursor:pointer;border:1px solid #6b5426;background:#2b2214;color:#f5efe3}
+.dbtns .yes{background:#1fa855;border-color:#1fa855;color:#fff}
+.dbtns .no{color:#ffcfa8}
+.done{color:#9be3b4;font-weight:800;margin:8px 0 0}
 </style>
 </head>
 <body>
-<div class="demo"><b>نسخة تجريبية مقترحة لمحل غراب جيولري.</b> الأسعار والمصنعية والرقم هنا للتجربة، وصاحب المحل بيغيرها من «إعدادات المحل» تحت.</div>
+<div class="off hide" id="offScr"><div class="box">
+ <div class="brand"><span class="n1">غراب</span><span class="n2">جيولري</span></div>
+ <h1>الحاسبة مش شغالة دلوقتي</h1>
+ <p>اسأل حد في المحل وهو يحسبلك.</p>
+ <p class="small">لصاحب المحل: كلّم مهاب عشان ترجع تشتغل.</p>
+</div></div>
+<script>try{if(localStorage.getItem("ghorab_off")==="1")document.getElementById("offScr").classList.remove("hide")}catch(e){}</script>
+<div class="demo" id="demoBar"><b>نسخة تجريبية مقترحة لمحل غراب جيولري.</b> الأسعار والمصنعية والرقم هنا للتجربة، وصاحب المحل بيغيرها من «إعدادات المحل» تحت.</div>
 <div class="wrap">
  <header>
   <div class="brand"><span class="n1">غراب</span><span class="n2">جيولري</span></div>
@@ -147,6 +166,16 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <div class="row2">
     <button class="btn wa" id="exSend">ابعت الحسبة للمحل</button>
     <button class="btn alt" id="exShare">ابعتها لحد</button>
+   </div>
+   <div class="deal hide" id="deal">
+    <div id="dAsk"><p class="q">للمحل: الحسبة دي خلصت على إيه؟ <small>(بيتسجّل في أرقام المحل بس)</small></p>
+     <div class="dbtns"><button class="yes" data-o="y">تمت الصفقة</button><button data-o="m">هيفكر ويرجع</button><button class="no" data-o="n">ما تمتش</button></div>
+    </div>
+    <p class="done hide" id="dDone"></p>
+    <div id="dWhy" class="hide"><p class="q" style="margin-top:8px">ليه ما تمتش؟ <small>(لو تعرف)</small></p><div class="chips" style="margin-top:4px">
+     <button class="chip" data-w="price">السعر أو المصنعية</button><button class="chip" data-w="ded">خصم الدهب القديم</button><button class="chip" data-w="shop">بيقارن بمحلات تانية</button><button class="chip" data-w="model">ما لقاش الموديل</button><button class="chip" data-w="other">سبب تاني</button></div></div>
+    <div id="dCame" class="hide"><div class="chips" style="margin-top:4px"><button class="chip" data-c="1">الزبون جه بحسبة من الواتساب أو من موبايله</button></div></div>
+    <button class="btn alt" id="dNew">حسبة جديدة لزبون تاني</button>
    </div>
   </section>
  </div>
@@ -227,6 +256,8 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <label class="check"><input type="checkbox" id="vDed"><span>سعر الشرا وخصم المستعمل لكل قطعة قديمة</span></label>
    <label class="check"><input type="checkbox" id="vSpread"><span>فرق سعر البيع والشرا على الدهب القديم (هامش المحل)</span></label>
    <p class="small">خصم حالة القطعة وسببه بيظهر للزبون دايمًا، عشان يعرف القطعة اتحسبت على أساس إيه.</p>
+   <p style="font-weight:700;margin:12px 0 0">الجهاز ده</p>
+   <label class="check"><input type="checkbox" id="vShop"><span>ده جهاز في المحل: بعد كل حسبة يظهر «تمت الصفقة؟»، والأرقام تتسجّل لصاحب المحل</span></label>
    <div class="fld"><label for="sBrand">نوع السبايك اللي بتبيعها</label><input type="text" id="sBrand" maxlength="30" style="direction:rtl"></div>
    <p style="font-weight:700;margin:12px 0 0">السبايك: المصنعية والكاش باك لكل وزن (للجرام)</p>
    <table class="stbl"><thead><tr><th>متاح</th><th>الوزن</th><th>مصنعية</th><th>كاش باك</th></tr></thead><tbody id="sRows"></tbody></table>
@@ -248,6 +279,20 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
 var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return localStorage; }catch(e){ var m={}; return {getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}; } })();
+
+/* ===== مفتاح الإيقاف ===== */
+// مهاب بس بيقفل ويفتح الحاسبة من الملف status.json. آخر حالة بتتحفظ على الجهاز، فالجهاز المقفول يفضل مقفول لو النت قطع
+function applyOn(on){ $("offScr").classList.toggle("hide", on); document.documentElement.style.overflow = on ? "" : "hidden"; }
+applyOn(LS.getItem("ghorab_off") !== "1");
+function checkOn(){
+  if (!window.fetch) return;
+  fetch("/ghorab/status.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+    var on = !(j && j.on === false);
+    LS.setItem("ghorab_off", on ? "0" : "1"); applyOn(on);
+  }).catch(function(){});
+}
+checkOn(); setInterval(checkOn, 10*60*1000);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) checkOn(); });
 
 /* ===== القيم التجريبية ===== */
 var DEMO_WA = "01156039209"; // رقم تجريبي للعرض، مش رقم المحل
@@ -281,10 +326,27 @@ function cleanPhone(v){ return String(v||"").replace(/[٠-٩]/g,function(d){retu
 var params = new URLSearchParams(location.search);
 if (location.hash === "#test") LS.setItem("ghorab_me","1");
 var ME = LS.getItem("ghorab_me") === "1" || !/\.vercel\.app$/i.test(location.hostname);
-function bump(k){
+function hit(ns, k){
   if (ME || !window.fetch) return;
-  try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
+  try{ fetch("https://abacus.jasoncameron.dev/hit/"+ns+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
 }
+// ?tns=اسم بيحوّل أرقام التجربة على الجهاز ده لعدّاد تجريبي (للتجربة قبل التسليم)، و?tns=off يرجّعها
+var tns = (params.get("tns")||"").replace(/[^a-z0-9_]/gi,"").slice(0,40);
+if (tns === "off") LS.removeItem("ghorab_tns"); else if (tns) LS.setItem("ghorab_tns", "ghorab_tt_" + tns);
+var TNS = LS.getItem("ghorab_tns") || "";
+function bump(k){ if (!TNS) hit(NS, k); }
+// أرقام التجربة اللي صاحب المحل بيشوفها (صفحة natayeg-8q3.html)
+var NS2 = TNS || "ghorab_trial";
+function bumpT(k){ hit(NS2, k); }
+function onceT(k){ try{ if (sessionStorage.getItem("ghorab_t_"+k)) return; sessionStorage.setItem("ghorab_t_"+k,"1"); }catch(e){} bumpT(k); }
+function dayKey(){
+  try{ var s = new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}).replace(/\D/g,""); if (s.length === 8) return s; }catch(e){}
+  var d = new Date(); return "" + d.getFullYear() + ("0"+(d.getMonth()+1)).slice(-2) + ("0"+d.getDate()).slice(-2);
+}
+// جهاز المحل: بيظهر عليه «تمت الصفقة؟». بيتعلّم من الإعدادات أو من لينك فيه dev=shop
+if (params.get("dev") === "shop") LS.setItem("ghorab_shopdev","1");
+if (params.get("dev") === "no") LS.removeItem("ghorab_shopdev");
+var SHOP = LS.getItem("ghorab_shopdev") === "1";
 function once(k, store){ var key="ghorab_once_"+k; var s = store||sessionStorage; try{ if(s.getItem(key)) return; s.setItem(key,"1"); }catch(e){} bump(k); }
 (function(){
   bump("visit");
@@ -295,6 +357,7 @@ function once(k, store){ var key="ghorab_once_"+k; var s = store||sessionStorage
     src = /google\./.test(r) ? "google" : /facebook|fb\./.test(r) ? "fb" : /instagram/.test(r) ? "ig" : /tiktok/.test(r) ? "tiktok" : r ? "other" : "direct";
   }
   once("src_"+src);
+  if (src === "qr") onceT("qr_open");
 })();
 
 /* ===== الإعدادات ===== */
@@ -467,10 +530,73 @@ function exCalc(){
   nt += "الحسبة دي بسعر الساعة " + ((hh%12)||12) + ":" + mm + " " + (hh<12 ? "الصبح" : hh<17 ? "الضهر" : "بالليل") + "، ولو السعر اتحرك قبل البيع الأرقام بتتغير. الحسبة النهائية في المحل وقت البيع.";
   note.textContent = nt; note.classList.remove("hide");
   lastEx = {oW:oW, oT:oT, nW:nW, nT:nT, nMk:nMk, diff:diff, rows:rows};
-  if (!exCounted && oW > 0 && nW > 0) { exCounted = true; bump("calc_ex"); once("calc_ex_dev", LS); }
+  if (!exCounted && oW > 0 && nW > 0) { exCounted = true; bump("calc_ex"); once("calc_ex_dev", LS); if (!SHOP) bumpT("cust_calc"); }
+  if (SES) SES.fl = flow();
+  drawDeal();
 }
+
+/* ===== تمت الصفقة؟ (على أجهزة المحل بس) ===== */
+// كل زبون = حسبة: بتبدأ مع أول رقم يتكتب، وبتخلص بـ«حسبة جديدة» أو لو محدش لمسها ١٠ دقايق
+var SES = null;
+function flow(){ return !lastEx ? "" : (lastEx.oW > 0 && lastEx.nW > 0) ? "ex" : lastEx.oW > 0 ? "old" : "new"; }
+function touch(){
+  if (!SHOP) return;
+  var now = Date.now();
+  if (SES && now - SES.tl > 10*60*1000) endSes();
+  if (!SES) SES = {t0:now, tl:now, fl:"", st:"", why:"", came:0};
+  SES.tl = now;
+}
+function endSes(){
+  if (!SES) return;
+  var s = SES; SES = null;
+  if (s.fl) { bumpT("c_"+s.fl); bumpT("d"+dayKey()+"_c"); if (!s.st) bumpT("unmarked"); }
+}
+var DLBL = {y:"تمت الصفقة", m:"هيفكر ويرجع", n:"ما تمتش"};
+function drawDeal(){
+  var d = $("deal");
+  if (!SHOP || !lastEx) { d.classList.add("hide"); return; }
+  d.classList.remove("hide");
+  var st = SES ? SES.st : "";
+  $("dAsk").classList.toggle("hide", !!st);
+  $("dDone").classList.toggle("hide", !st);
+  $("dDone").textContent = st ? "اتسجّلت: " + DLBL[st] + " ✓" : "";
+  $("dWhy").classList.toggle("hide", st !== "n" || !!SES.why);
+  $("dCame").classList.toggle("hide", st !== "y" || !!SES.came);
+}
+$("dAsk").addEventListener("click", function(e){
+  var o = e.target.getAttribute("data-o");
+  if (!o || !lastEx) return;
+  touch();
+  if (SES.st) return;
+  SES.st = o; SES.fl = flow();
+  bumpT("deal_"+o); bumpT("deal_"+o+"_"+SES.fl);
+  if (o !== "m") bumpT("d"+dayKey()+"_"+o);
+  var mins = (Date.now() - SES.t0) / 60000;
+  bumpT("tm_" + (mins < 3 ? "t1" : mins < 7 ? "t2" : mins < 15 ? "t3" : "t4"));
+  if (o === "y") { var g = lastEx.nW > 0 ? lastEx.nW : lastEx.oW; bumpT("g_" + (g < 5 ? "g1" : g < 10 ? "g2" : g < 20 ? "g3" : "g4")); }
+  if (lastEx.rows.some(function(r){ return r.cd > 0; })) bumpT("cond_"+o);
+  drawDeal();
+});
+$("dWhy").addEventListener("click", function(e){
+  var w = e.target.getAttribute("data-w");
+  if (!w || !SES || SES.why) return;
+  SES.why = w; bumpT("why_"+w); drawDeal();
+});
+$("dCame").addEventListener("click", function(e){
+  if (!e.target.getAttribute("data-c") || !SES || SES.came) return;
+  SES.came = 1; bumpT("came_wa"); drawDeal();
+});
+$("dNew").addEventListener("click", function(){
+  endSes();
+  OLD = [{w:"",st:"",k:"21",cv:"",ct:"amt",cr:"خدش",cn:""}]; NEW = [{w:"",k:"21",mk:null}];
+  drawOld(); drawNew(); exCalc();
+  try{ $("t_ex").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){ window.scrollTo(0,0); }
+  toast("جاهزة للزبون اللي بعده");
+});
+window.addEventListener("pagehide", endSes);
 var condCounted = false;
 $("oldList").addEventListener("input", function(e){
+  touch();
   var c = e.target.classList, i = +e.target.getAttribute("data-i");
   if (c.contains("oW")) OLD[i].w = e.target.value;
   if (c.contains("oSt")) OLD[i].st = e.target.value;
@@ -479,6 +605,7 @@ $("oldList").addEventListener("input", function(e){
   exCalc();
 });
 $("oldList").addEventListener("change", function(e){
+  touch();
   var c = e.target.classList, i = +e.target.getAttribute("data-i");
   if (c.contains("oK")) OLD[i].k = e.target.value;
   else if (c.contains("oCt")) OLD[i].ct = e.target.value;
@@ -487,12 +614,14 @@ $("oldList").addEventListener("change", function(e){
   exCalc();
 });
 $("newList").addEventListener("input", function(e){
+  touch();
   var i = +e.target.getAttribute("data-i");
   if (e.target.classList.contains("nW")) NEW[i].w = e.target.value;
   if (e.target.classList.contains("nM")) NEW[i].mk = e.target.value;
   exCalc();
 });
 $("newList").addEventListener("change", function(e){
+  touch();
   if (!e.target.classList.contains("nK")) return;
   var i = +e.target.getAttribute("data-i"); NEW[i].k = e.target.value; NEW[i].mk = null; drawNew(); exCalc();
 });
@@ -512,12 +641,12 @@ function exText(){
 }
 $("exSend").addEventListener("click", function(){
   if (!lastEx) { toast("اكتب الأوزان الأول"); return; }
-  bump("send_ex");
+  bump("send_ex"); bumpT("wa_send");
   location.href = waTo("السلام عليكم، عملت حسبة بدل على حاسبة المحل بسعر دلوقتي:\n" + exText() + "حابب أعدّي عليكم أبدّل.");
 });
 $("exShare").addEventListener("click", function(){
   if (!lastEx) { toast("اكتب الأوزان الأول"); return; }
-  bump("share_ex");
+  bump("share_ex"); bumpT("wa_share");
   shareOut("حسبة بدل دهب من حاسبة غراب جيولري:\n" + exText() + "احسبها لنفسك: " + shareLink());
 });
 
@@ -633,7 +762,7 @@ $("rSend").addEventListener("click", function(){
 
 /* ===== واتساب والمشاركة ===== */
 function waTo(text){ return "https://wa.me/2" + S.wa + "?text=" + encodeURIComponent(text); }
-function waDemoNote(){ $("waDemo").classList.toggle("hide", !isDemoWa()); }
+function waDemoNote(){ $("waDemo").classList.toggle("hide", !isDemoWa()); $("demoBar").classList.toggle("hide", !isDemoWa()); }
 $("ask").addEventListener("click", function(){ bump("ask_wa"); location.href = waTo("السلام عليكم، عندي سؤال."); });
 function shareLink(){ var pc = params.get("c"); return SITE + "?src=wa" + (pc ? "&c=" + encodeURIComponent(pc) : ""); }
 function shareOut(t){
@@ -682,7 +811,7 @@ $("shImg").addEventListener("click", function(){
 function inp(cls, k, j, v){ return "<td><input type='text' inputmode='decimal' maxlength='6' class='"+cls+"' data-k='"+k+"' data-j='"+j+"' value='"+v+"'></td>"; }
 function fillSettings(){
   $("sWa").value = S.wa; $("sBrand").value = S.brand; $("sEx").value = S.ex;
-  $("vDed").checked = !!S.vis.ded; $("vSpread").checked = !!S.vis.spread;
+  $("vDed").checked = !!S.vis.ded; $("vSpread").checked = !!S.vis.spread; $("vShop").checked = SHOP;
   var h = "";
   KS.forEach(function(k){ h += "<tr><td>" + k + "</td>" + [0,1,2,3].map(function(j){ return inp("sKv", k, j, S.k[k][j]); }).join("") + "</tr>"; });
   $("sK").innerHTML = h;
@@ -708,6 +837,11 @@ $("sWa").addEventListener("input", function(){
   var p = cleanPhone(this.value), h = $("sWaHint");
   if (!this.value.trim()) { h.textContent = ""; return; }
   h.textContent = phoneOk(p) ? "✓ تمام" : "الرقم 11 رقم ويبدأ بـ 01"; h.className = "hint" + (phoneOk(p) ? "" : " err");
+});
+$("vShop").addEventListener("change", function(){
+  SHOP = this.checked;
+  if (SHOP) LS.setItem("ghorab_shopdev","1"); else LS.removeItem("ghorab_shopdev");
+  drawDeal(); toast(SHOP ? "الجهاز ده بقى جهاز المحل" : "الجهاز ده مش هيسجّل صفقات");
 });
 $("setBox").addEventListener("toggle", function(){ if ($("setBox").open) { fillSettings(); once("settings_open"); } });
 $("sSave").addEventListener("click", function(){
