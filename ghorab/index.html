@@ -497,7 +497,7 @@ function exCalc(){
   });
   var nT = nGold + nMk, diff = nT - oT;
   var big = $("exBig"), lines = $("exLines"), note = $("exNote");
-  if (!(oW > 0) && !(nW > 0)) { big.textContent = "اكتب وزن القديم والجديد وهتظهر الحسبة هنا."; lines.innerHTML = ""; note.classList.add("hide"); lastEx = null; return; }
+  if (!(oW > 0) && !(nW > 0)) { big.textContent = "اكتب وزن القديم والجديد وهتظهر الحسبة هنا."; lines.innerHTML = ""; note.classList.add("hide"); lastEx = null; if (SES) SES.fl = ""; drawDeal(); return; }
   var h = "";
   if (oW > 0) {
     h += "<tr class='h'><td>دهبك القديم (" + g2(oW) + " جرام)</td><td></td></tr>";
