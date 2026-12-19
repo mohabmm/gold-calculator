@@ -486,6 +486,10 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .hmchip{border:0;font:inherit;font-weight:800;font-size:14px;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;min-height:36px}.hmchip.lnk{cursor:pointer}
 .hmt{font-family:Lalezar,"Lilita One",var(--display);font-weight:400;font-size:54px;line-height:.95;margin:14px 0 4px;background:linear-gradient(180deg,#fff 30%,#FFD23F);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;letter-spacing:.5px}
 .hmteach{margin:0 0 14px;font-weight:700;color:#d9defa;font-size:15px}
+.hmtb{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:5px 14px 5px 5px;border-radius:999px;background:color-mix(in srgb,var(--tc) 35%,rgba(255,255,255,.08));border:1.5px solid var(--tc);color:#fff;font-size:15px}.hmtb b{font-weight:800}
+.tav{position:relative;width:50px;height:50px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#fff;font-weight:800;font-size:20px;box-shadow:0 0 0 3px rgba(255,255,255,.85);overflow:hidden}.tav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tav.sm{width:44px;height:44px;font-size:18px;box-shadow:0 0 0 2px #22C77F}
+.hmplat{margin:12px 0 0;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.3px}
 .hmplay{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;border:0;border-radius:22px;padding:16px;font:inherit;cursor:pointer;color:#141622;background:linear-gradient(180deg,#FFE27A,#FFB800);box-shadow:0 6px 0 #c47f00,0 14px 30px rgba(255,184,0,.35);animation:hmPulse 2.4s ease-in-out infinite}
 .hmplay b{font-family:Lalezar,"Lilita One",var(--display);font-weight:400;font-size:38px;line-height:1}.hmplay small{font-weight:700;font-size:13.5px;opacity:.8}
 .hmplay:active{transform:translateY(4px);box-shadow:0 2px 0 #c47f00}
@@ -591,7 +595,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12192033';
+const BUILD='12192034';
 {
 /* =========================================================
    Settings
@@ -2410,7 +2414,7 @@ function rMenu(){
   rScr(`<div class="hm">
    <div class="hmtop"><span class="hmchip">🪙 ${num(S.coins||0)}</span>${S.streak ? `<span class="hmchip">🔥 ${num(S.streak)}</span>` : ''}<button class="hmchip lnk" data-ract="lang">${ar?'EN':'ع'}</button><button class="hmchip lnk" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>
    <h1 class="hmt">${ar ? 'جري<br>الاستاتيكا' : 'Statics<br>Run'}</h1>
-   ${k.teacher ? `<p class="hmteach">🎓 ${escH(ar ? 'مع '+tName(k.teacher) : 'with '+tName(k.teacher))}</p>` : `<p class="hmteach">${ar ? 'تانية ثانوي · الترم الأول' : 'Year 2 secondary · Term 1'}</p>`}
+   ${k.teacher ? (()=>{ const tb = tBrand(k.teacher); return `<div class="hmtb" style="--tc:${tb.color}"><span class="tav">${escH(tb.ini)}${tb.photo ? `<img src="${tb.photo}" alt="" onerror="this.remove()">` : ''}</span><b>${escH(ar ? 'مع '+tName(k.teacher) : 'with '+tName(k.teacher))}</b></div>`; })() : `<p class="hmteach">${ar ? 'تانية ثانوي · الترم الأول' : 'Year 2 secondary · Term 1'}</p>`}
    <button class="hmplay" data-ract="play" data-i="${nx}"><b>▶ ${ar ? 'العب' : 'Play'}</b><small>${escH(g.cities[nx])} · ${ar ? 'درس' : 'Lesson'} ${M[nx].n}</small></button>
    ${S.dq ? `<button class="hmdq${S.dq.done?' done':''}" data-ract="${S.dq.done?'noop':'play'}" data-i="${S.dq.si}"><span>🎯 ${S.dq.done ? g.dqDone : g.dq(num(Math.min(S.dq.ok,DQ_N)), num(DQ_N), M[S.dq.si].n)}</span><i><b style="transform:scaleX(${Math.min(1,S.dq.ok/DQ_N).toFixed(2)})"></b></i></button>` : ''}
    <div class="hmrow">
@@ -2419,7 +2423,7 @@ function rMenu(){
     <button class="hmtile" data-ract="shop"><i>🛒</i><span>${ar?'المحل':'Shop'}</span></button>
     ${gift ? `<button class="hmtile hot" data-ract="gift"><i>🎁</i><span>${ar?'هدية':'Gift'}</span></button>` : ''}
     ${share ? `<button class="hmtile hot2" data-ract="story"><i>📸</i><span>${ar?'ستوري +٥٠':'Story +50'}</span></button>` : ''}
-   </div></div>`);
+   </div><p class="hmplat">${escH(PLATFORM[ar?'ar':'en'])}</p></div>`);
   const cd = document.querySelector('#rscr .rcard'); if(cd) cd.classList.add('glass'); document.getElementById('rscr').classList.add('home');
   if(share) setTimeout(storyPrep, 400); return; }
  document.getElementById('rscr').classList.remove('home');
@@ -2512,7 +2516,7 @@ function weatherStep(dt){ if(!R || R.phase!=='run') return; const s = R.si; R.wx
  if(R.wx.bolt > 0) R.wx.bolt -= dt; }
 // a text from the teacher with this city's mission (like a phone notification)
 function missionMsg(){ const el = document.getElementById('rphone'); if(!el || !R) return; const k = kitSt(), g = GT(), who = k.teacher ? tName(k.teacher) : (S.lang==='ar' ? 'الكابتن' : 'Coach');
- el.innerHTML = `<i>📱</i><div><b>${escH(who)} <small>· ${g.missionFrom}</small></b><p>${escH(g.mission(who, g.cities[R.si].split(' · ')[0], num(R.nG)))}</p></div>`;
+ const tb = k.teacher ? tBrand(k.teacher) : null; el.innerHTML = `${tb ? `<span class="tav sm" style="--tc:${tb.color}">${escH(tb.ini)}${tb.photo ? `<img src="${tb.photo}" alt="" onerror="this.remove()">` : ''}</span>` : '<i>📱</i>'}<div><b>${escH(who)} <small>· ${g.missionFrom}</small></b><p>${escH(g.mission(who, g.cities[R.si].split(' · ')[0], num(R.nG)))}</p></div>`;
  clearTimeout(missionMsg.t); el.hidden = false; el.classList.remove('out'); { const ms = document.getElementById('rmsn'); if(ms) ms.style.visibility = 'hidden'; } setTimeout(()=>{ tone([[880,.06,'sine'],[1320,.09,'sine']]); }, 500);
  missionMsg.t = setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; const ms = document.getElementById('rmsn'); if(ms) ms.style.visibility = ''; }, 400); }, 4600); }
 // big "mission passed" moment before the results card
@@ -2521,6 +2525,11 @@ function missionPassed(){ const el = document.getElementById('rmp'); if(!el || !
  el.innerHTML = `<b>${g.missionDone}</b><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><small>${g.rightPct(num(pc))} · ${g.msnAll} ${num(md)}/${num(3)} · +${num(R.earned||0)} 🪙</small>`; el.hidden = false; el.classList.remove('out');
  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; }, 450); }, 1700); }
 /* ===== settings Moe can change ===== */
+// each teacher's look on the first screen: photo file in /statics/teachers/ (leave '' to show the first letter of the name) and an accent colour
+const TEACHERS = { 'صلاح بهزاد': {photo:'salah.webp', color:'#2E5BFF'} };
+// the product's own name, always shown small at the bottom of the first screen
+const PLATFORM = {ar:'جري الاستاتيكا · مراجعة تانية ثانوي', en:'Statics Run · Year 2 revision'};
+function tBrand(t){ const k = String(t||'').replace(/^(مستر|ميس|مس|أستاذ|استاذ|أ\.|د\.|Mr\.?|Ms\.?|Mrs\.?|Miss|Dr\.?)\s*/i,'').trim(), b = TEACHERS[k] || {}; return {photo: /^[\w\-.]+\.(jpe?g|png|webp)$/i.test(b.photo||'') ? '/statics/teachers/'+b.photo : '', color: /^#[0-9a-f]{6}$/i.test(b.color||'') ? b.color : '#2E5BFF', ini: (k || '?').charAt(0)}; }
 const HELP_WA = '201123116565'; // teacher's WhatsApp for "need help" (country code, no + or 0)
 const BOOK = {ar:'كتاب تطبيقات الرياضيات · تانية ثانوي · الترم الأول', en:'Applied Mathematics book · Grade 11 · Term 1'};
 const BOOK_PAGES = {m1:'', m2:'', m3:'', m4:''}; // fill with the printed page numbers once checked in the ministry book
