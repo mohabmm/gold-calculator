@@ -517,6 +517,8 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .rmsn .ms{display:flex;align-items:center;gap:6px;padding:2px 0;font-weight:700}.rmsn .ms i{font-style:normal;width:18px;text-align:center}.rmsn .ms span{flex:1;line-height:1.3}.rmsn .ms em{font-style:normal;font-weight:800;color:#FFD23F;white-space:nowrap}
 .rform{margin:4px 0 8px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #f0d9a8}.rform summary{cursor:pointer;font-weight:800;color:#b45309}.rform p{margin:6px 0 0;font-size:13px;line-height:1.6}
 .rlearn{margin:10px 0 0;padding:10px 12px;border-radius:16px;background:#eef6ff;color:#12305a;text-align:start}.rlearn b{display:block;margin-bottom:4px}.rlearn p{margin:2px 0;font-size:13.5px;line-height:1.5}
+.bdl{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}.bd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#f4f5fa;text-align:start}.bd b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFD23F;color:#141622;flex:none}.bd span{flex:1;font-weight:700}.bd em{font-style:normal;font-weight:800;color:#15803d}.bd.me{background:#e8f0ff;outline:2px solid #2E5BFF}
+.exh{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:6px}.exh b{font-size:20px;color:#d9452b;font-variant-numeric:tabular-nums}.exbar{display:block;height:6px;border-radius:6px;background:#eef0f7;overflow:hidden;margin-bottom:10px}.exbar b{display:block;height:100%;background:#2E5BFF;transform-origin:inline-start}.rvb.sel{outline:3px solid #2E5BFF;background:#e8f0ff}.rrecap small{display:block;font-size:12px;color:#6b5a2a;margin-top:2px}
 .rrecap{margin:10px 0;padding:10px 12px;border-radius:16px;background:#fff7e6;color:#3b2a00;text-align:start}.rrecap>b{display:block;margin-bottom:6px}.rrecap div{padding:6px 0;border-top:1px dashed #f0d9a8}.rrecap p{margin:0;font-size:13px;line-height:1.5}.rrecap span{display:block;font-weight:800;color:#15803d;font-size:13px}.rrecap small{display:block;margin-top:6px;color:#8a6a1f}.rrecap .rbtn{margin-top:8px}
 .pwbar{display:block;height:8px;border-radius:8px;background:#eef0f7;overflow:hidden;margin:4px 0 10px}.pwbar b{display:block;height:100%;background:linear-gradient(90deg,#FFB800,#FF6B3D);transform-origin:inline-start}
 .pwl{display:flex;flex-direction:column;gap:8px;text-align:start;margin-bottom:12px}.pw{display:flex;gap:10px;align-items:center;padding:10px;border-radius:16px;background:#f4f5fa;animation:pwIn .45s cubic-bezier(.2,1.3,.4,1) both}.pw>i{font-style:normal;font-size:30px;width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:#fff;filter:grayscale(.85);opacity:.7}.pw.got>i{filter:none;opacity:1;background:#fff4d6;animation:pwBob 2.2s ease-in-out infinite}.pw b{display:block;font-size:15px}.pw b em{font-style:normal;color:#16a34a;font-size:13px}.pw b em.lk{color:#9aa0b4}.pw span{display:block;font-size:13px;font-weight:700;color:#b45309}.pw small{display:block;font-size:12px;color:#5b6078}
@@ -595,7 +597,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12192034';
+const BUILD='12192035';
 {
 /* =========================================================
    Settings
@@ -2412,7 +2414,7 @@ function rMenu(){
   let nx = QUESTS.findIndex((q,i)=>runOpen(i) && !runDone(i)); if(nx<0) nx = 3;
   const ar = S.lang==='ar', share = S.shareD!==today() && Object.keys(S.run||{}).length>0;
   rScr(`<div class="hm">
-   <div class="hmtop"><span class="hmchip">🪙 ${num(S.coins||0)}</span>${S.streak ? `<span class="hmchip">🔥 ${num(S.streak)}</span>` : ''}<button class="hmchip lnk" data-ract="lang">${ar?'EN':'ع'}</button><button class="hmchip lnk" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>
+   <div class="hmtop"><span class="hmchip">🪙 ${num(S.coins||0)}</span><span class="hmchip">🔥 ${num(liveStreak())}${(S.dayOk && S.dayOk.d===today() && S.dayOk.n>=DAY_N) ? ' ✓' : ` · ${num(Math.min(DAY_N, (S.dayOk && S.dayOk.d===today()) ? S.dayOk.n : 0))}/${num(DAY_N)}`}</span><button class="hmchip lnk" data-ract="lang">${ar?'EN':'ع'}</button><button class="hmchip lnk" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>
    <h1 class="hmt">${ar ? 'جري<br>الاستاتيكا' : 'Statics<br>Run'}</h1>
    ${k.teacher ? (()=>{ const tb = tBrand(k.teacher); return `<div class="hmtb" style="--tc:${tb.color}"><span class="tav">${escH(tb.ini)}${tb.photo ? `<img src="${tb.photo}" alt="" onerror="this.remove()">` : ''}</span><b>${escH(ar ? 'مع '+tName(k.teacher) : 'with '+tName(k.teacher))}</b></div>`; })() : `<p class="hmteach">${ar ? 'تانية ثانوي · الترم الأول' : 'Year 2 secondary · Term 1'}</p>`}
    <button class="hmplay" data-ract="play" data-i="${nx}"><b>▶ ${ar ? 'العب' : 'Play'}</b><small>${escH(g.cities[nx])} · ${ar ? 'درس' : 'Lesson'} ${M[nx].n}</small></button>
@@ -2420,6 +2422,8 @@ function rMenu(){
    <div class="hmrow">
     <button class="hmtile" data-ract="map"><i>🗺️</i><span>${ar?'المدن':'Cities'}</span></button>
     <button class="hmtile${powNew() ? ' hot' : ''}" data-ract="pow"><i>🚀</i><span>${ar?'الجوايز':'Rewards'}</span></button>
+    ${k.teacher ? `<button class="hmtile" data-ract="board"><i>🏆</i><span>${ar?'التحدي':'Challenge'}</span></button>` : ''}
+    <button class="hmtile${examOpen()?' hot':''}" data-ract="exam"><i>📝</i><span>${ar?'الامتحان':'Exam'}</span></button>
     <button class="hmtile" data-ract="shop"><i>🛒</i><span>${ar?'المحل':'Shop'}</span></button>
     ${gift ? `<button class="hmtile hot" data-ract="gift"><i>🎁</i><span>${ar?'هدية':'Gift'}</span></button>` : ''}
     ${share ? `<button class="hmtile hot2" data-ract="story"><i>📸</i><span>${ar?'ستوري +٥٠':'Story +50'}</span></button>` : ''}
@@ -2476,6 +2480,13 @@ function runClick(e){
   case 'story': shareStory(); break;
   case 'map': SFX.tap(); rMenu.view = 'map'; rMenu(); break;
   case 'pow': SFX.tap(); powPage(); break;
+  case 'board': SFX.tap(); boardPage(); break;
+  case 'bname': { const v = (document.getElementById('bnm')||{}).value; if(v && v.trim()){ const k = kitSt(); k.name = v.replace(/[<>&"'`\\]/g,'').trim().slice(0,30); try{ localStorage.setItem(KK, JSON.stringify(k)); }catch(e){} boardPage(); } } break;
+  case 'exam': SFX.tap(); exIntro(); break;
+  case 'exgo': SFX.tap(); exStart(); break;
+  case 'exans': exAns(i); break;
+  case 'exnx': SFX.tap(); exNext(); break;
+  case 'exend': exFinish(); break;
   case 'home': SFX.tap(); rMenu.view = ''; rMenu(); break;
   case 'gift': takeGift(); rMenu(); rFlash(GT().took, '#FFD23F'); break;
   case 'gname': { const inp = document.getElementById('gname'); const v = inp ? inp.value.replace(/[<>&"'`\\]/g,'').trim().slice(0,30) : ''; if(!v){ if(inp) inp.focus(); break; } const k = kitSt(); k.name = v; kitSave(k); SFX.tap(); rMenu(); rFlash(GT().hi(v), '#7CFFB2'); break; }
@@ -2801,7 +2812,7 @@ function rWin(){
  const stars = starsOf(), first = !(S.run||{})[id];
  S.run = S.run||{}; const old = S.run[id]||{}; S.run[id] = {best:Math.max(old.best||0, R.fol), stars:Math.max(old.stars||0, stars), ok:Math.max(old.ok||0,R.ok), at:Date.now()};
  if(!S.done[id]) S.done[id] = {at:Date.now(), ok:R.ok};
- bumpStreak(); save(); try{ addXP(R.fol); }catch(e){ S.xp = (S.xp||0)+R.fol; save(); }
+ save(); try{ addXP(R.fol); }catch(e){ S.xp = (S.xp||0)+R.fol; save(); }
  SFX.win(); confetti(40); if(V2) missionPassed();
  const allNow = QUESTS.every((q,i)=>runDone(i)), fresh = first && allNow;
  setTimeout(()=>{ if(!R || R.phase!=='won') return; document.getElementById('rq').hidden = true;
@@ -3855,7 +3866,9 @@ function dailyGift(){ // first open of each day: a gift that grows with the dail
  if(S.giftD===today()) return null; const n = S.giftD===yesterday() ? (S.giftN||0)+1 : 1; return {n, coins:Math.min(80, 10+n*10)}; }
 function takeGift(){ ev('gift_taken'); const g = dailyGift(); if(!g) return; S.giftD = today(); S.giftN = g.n; S.coins += g.coins; save(); SFX.win(); }
 function lessonLog(ok){ if(!R) return; gInit(); const x = S.ls[R.si] || (S.ls[R.si] = {ok:0,n:0}); x.n++; if(ok) x.ok++; }
-function dqRight(){ gInit(); lessonLog(true); if(S.dq.done || !R || R.si!==S.dq.si) return; S.dq.ok++; if(S.dq.ok>=DQ_N){ S.dq.done = true; S.coins += 60; setTimeout(()=>{ if(R) rFlash(GT().dqDone, '#7CFFB2'); }, 2600); } }
+function dayRight(){ if(!S.dayOk || S.dayOk.d!==today()) S.dayOk = {d:today(), n:0}; S.dayOk.n++; if(S.dayOk.n===DAY_N && bumpStreak()){ save(); setTimeout(()=>{ if(R && R.phase==='run') rFlash(S.lang==='ar' ? `🔥 يوم ${num(S.streak)} ورا بعض! كمّل بكرة` : `🔥 Day ${S.streak} in a row! Come back tomorrow`, '#FF9F1C'); }, 3000); } }
+const DAY_N = 5;
+function dqRight(){ gInit(); lessonLog(true); dayRight(); if(S.dq.done || !R || R.si!==S.dq.si) return; S.dq.ok++; if(S.dq.ok>=DQ_N){ S.dq.done = true; S.coins += 60; setTimeout(()=>{ if(R) rFlash(GT().dqDone, '#7CFFB2'); }, 2600); } }
 
 /* ---------- sounds: small synth effects + one looping sound per ride, all made in code (no files) ---------- */
 let NZ = null;
@@ -3997,6 +4010,45 @@ function powPage(){ gInit(); const ar = S.lang==='ar', L = ar ? 'ar' : 'en', sn 
   <p class="rp">${ar ? `فتحت ${num(got)} من ${num(POW.length)}. كل جايزة بتيجي من إجابة صح، فذاكر وانت بتلعب 😉` : `Unlocked ${got} of ${POW.length}. Every reward comes from right answers 😉`}</p><i class="pwbar"><b style="transform:scaleX(${(got/POW.length).toFixed(2)})"></b></i>
   <div class="pwl">${POW.map((p,i)=>`<div class="pw${sn[p[0]]?' got':''}" style="animation-delay:${i*60}ms"><i>${p[1]}</i><div><b>${p[2][L]} ${sn[p[0]] ? '<em>✓</em>' : '<em class="lk">🔒</em>'}</b><span>${ar?'ازاي:':'How:'} ${p[3][L]}</span><small>${p[4][L]}</small></div></div>`).join('')}</div>
   <button class="rbtn" data-ract="home">${ar ? '▶ يلا نلعب' : '▶ Let’s play'}</button>`); const rs = document.getElementById('rscr'); if(rs) rs.classList.remove('home'); }
+
+/* ---------- weekly class challenge: right answers this week, among this teacher's students only ---------- */
+async function boardPage(){ const ar = S.lang==='ar', k = kitSt(), back = `<div class="rback"><button class="rlink" data-ract="home">${ar?'→ رجوع':'← Back'}</button></div>`;
+ const rs = document.getElementById('rscr'); if(rs) rs.classList.remove('home');
+ if(!k.name){ rScr(`${back}<h3 class="rh">🏆 ${ar?'تحدي الأسبوع':"This week's challenge"}</h3><p class="rp">${ar?'اكتب اسمك الأول علشان يظهر في ترتيب طلبة '+escH(tName(k.teacher||'')):'Type your first name to show up in the class ranking'}</p><input id="bnm" class="rinp" maxlength="30" autocomplete="given-name" placeholder="${ar?'اسمك':'Your name'}"><button class="rbtn" data-ract="bname">${ar?'يلا':'Go'}</button>`); return; }
+ rScr(`${back}<h3 class="rh">🏆 ${ar?'تحدي الأسبوع':"This week's challenge"}</h3><p class="rp">…</p>`);
+ let w = null; try{ const r = await fetch('/api/sres', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'board', t:k.teacher, dev:S.dev}), cache:'no-store'}); const j = await r.json(); if(j && j.ok) w = j.week; }catch(e){}
+ if(!w && S.wk && Date.now()-S.wk.at < 864e5) w = S.wk.w;
+ const rows = w && w.top && w.top.length ? w.top.map(x=>`<div class="bd${x.me?' me':''}"><b>${num(x.i)}</b><span>${escH(x.n||'?')}${x.me?(ar?' (إنت)':' (you)'):''}</span><em>${num(x.r)} ${ar?'صح':'right'}</em></div>`).join('') : `<p class="rp">${ar?'لسه محدش لعب الأسبوع ده. ابدأ إنت وخد المركز الأول 👑':'Nobody has played this week yet. Be first 👑'}</p>`;
+ const mine = w && w.me && !w.top.some(x=>x.me) ? `<div class="bd me"><b>${num(w.me.i)}</b><span>${escH(k.name)}${ar?' (إنت)':' (you)'}</span><em>${num(w.me.r)} ${ar?'صح':'right'}</em></div>` : '';
+ rScr(`${back}<h3 class="rh">🏆 ${ar?'تحدي الأسبوع':"This week's challenge"}</h3><p class="rp">${ar?`ترتيب طلبة ${escH(tName(k.teacher||''))} بعدد الإجابات الصح من السبت. بيبدأ من جديد كل سبت.`:`Ranking of ${escH(tName(k.teacher||''))}'s students by right answers since Saturday. Resets every Saturday.`}</p><div class="bdl">${rows}${mine}</div><button class="rbtn" data-ract="home">${ar?'▶ العب وزوّد نقطك':'▶ Play and climb'}</button>`); }
+/* ---------- exam before the exam: 12 ministry-style questions, 20 minutes, no running ---------- */
+const EXAM_OPEN = '2027-01-02', EX_N = 12, EX_MIN = 20; // opens a week before the term exams (from Jan 9)
+const examOpen = () => S.test || /[?&#]exam\b/.test(location.search+location.hash) || today() >= EXAM_OPEN;
+let EX = null;
+function exIntro(){ const ar = S.lang==='ar', back = `<div class="rback"><button class="rlink" data-ract="home">${ar?'→ رجوع':'← Back'}</button></div>`; const rs = document.getElementById('rscr'); if(rs) rs.classList.remove('home');
+ if(!examOpen()){ rScr(`${back}<h3 class="rh">📝 ${ar?'امتحان قبل الامتحان':'Exam before the exam'}</h3><p class="rp">${ar?'هيتفتح يوم ٢ يناير، قبل امتحانات الترم بأسبوع. لحد ده الوقت، العب المدن وجمّع إتقانك في كل درس 💪':'Opens on 2 January, a week before the term exams. Until then, play the cities and build your mastery 💪'}</p>`); return; }
+ const best = S.exam && S.exam.best;
+ rScr(`${back}<h3 class="rh">📝 ${ar?'امتحان قبل الامتحان':'Exam before the exam'}</h3><p class="rp">${ar?`${num(EX_N)} سؤال من الأربع دروس زي ورقة الوزارة، في ${num(EX_MIN)} دقيقة. من غير جري ولا مساعدة. في الآخر هتعرف درجتك وأضعف درس عندك.`:`${EX_N} questions from all four lessons, like the ministry paper, in ${EX_MIN} minutes. No running, no help. At the end you get your score and weakest lesson.`}</p>${best!=null?`<p class="rp small">${ar?`أحسن درجة ليك: ${num(best)} من ${num(EX_N)}`:`Your best: ${best}/${EX_N}`}</p>`:''}<button class="rbtn" data-ract="exgo">${ar?'ابدأ الامتحان ⏱':'Start the exam ⏱'}</button>`); }
+function exStart(){ gInit(); const used = new Set(), qs = [];
+ ['m1','m2','m3','m4'].forEach((id,si)=>{ const pool = shuffle(QB[id].map((z,j)=>({z,j})).filter(x=>x.z.t==='mc')); const lvls = [2,3,1]; lvls.forEach(lv=>{ const x = pool.find(y=>y.z.lv===lv && !used.has(id+y.j)) || pool.find(y=>!used.has(id+y.j)); if(x){ used.add(id+x.j); const q = qNorm(x.z, id, x.j); q.si = si; qs.push(q); } }); });
+ EX = {qs:shuffle(qs).slice(0, EX_N), i:0, ans:[], t0:Date.now(), end:Date.now()+EX_MIN*60e3}; ev('exam_start');
+ window.clearInterval(exStart.tm); exStart.tm = window.setInterval(()=>{ if(!EX) return window.clearInterval(exStart.tm); const el = document.getElementById('extm'), left = Math.max(0, EX.end-Date.now()); if(el) el.textContent = exClock(left); if(left<=0) exFinish(); }, 1000); exQ(); }
+const exClock = ms => { const s = Math.ceil(ms/1000), m = Math.floor(s/60); return num(m)+':'+num(String(s%60).padStart(2,'0')); };
+function exQ(){ const q = EX.qs[EX.i], ar = S.lang==='ar'; if(!q) return exFinish(); const opts = shuffle(q.o.map((h,j)=>({h:bidi(h), j}))); EX.opts = opts; EX.pick = null;
+ rScr(`<div class="exh"><span>${ar?'سؤال':'Q'} ${num(EX.i+1)}/${num(EX.qs.length)}</span><b id="extm">${exClock(EX.end-Date.now())}</b></div><i class="exbar"><b style="transform:scaleX(${(EX.i/EX.qs.length).toFixed(2)})"></b></i><div class="rqt${q.l==='en'?' en':''}">${bidi(q.q)}</div><div class="rvo">${opts.map((o,k)=>`<button class="rvb" data-ract="exans" data-i="${k}">${o.h}</button>`).join('')}</div><button class="rbtn" data-ract="exnx" id="exnx" disabled>${EX.i+1<EX.qs.length ? (ar?'التالي ◀':'Next ▶') : (ar?'سلّم الامتحان ✓':'Hand in ✓')}</button><button class="rbtn ghost small" data-ract="exend">${ar?'سلّم دلوقتي':'Hand in now'}</button>`); }
+function exAns(k){ if(!EX || !EX.opts[k]) return; EX.pick = k; document.querySelectorAll('.rvb').forEach((b,i)=>b.classList.toggle('sel', i===k)); const nx = document.getElementById('exnx'); if(nx) nx.disabled = false; SFX.tap(); }
+function exNext(){ if(!EX || EX.pick==null) return; const q = EX.qs[EX.i]; EX.ans[EX.i] = EX.opts[EX.pick].j===0; EX.i++; if(EX.i>=EX.qs.length) return exFinish(); exQ(); }
+function exFinish(){ if(!EX || EX.done) return; EX.done = true; window.clearInterval(exStart.tm); const ar = S.lang==='ar', qs = EX.qs, ok = qs.filter((q,i)=>EX.ans[i]).length, sec = Math.round((Date.now()-EX.t0)/1000);
+ const les = [0,1,2,3].map(si=>{ const L = qs.map((q,i)=>({q,i})).filter(x=>x.q.si===si); return [L.filter(x=>EX.ans[x.i]).length, L.length]; });
+ qs.forEach((q,i)=>{ gInit(); const x = S.ls[q.si] || (S.ls[q.si] = {ok:0,n:0}); x.n++; if(EX.ans[i]){ x.ok++; missDrop(q); dayRight(); } else missAdd(q); });
+ S.exam = {ok, n:qs.length, at:Date.now(), best:Math.max(ok, (S.exam && S.exam.best) || 0)}; gAdd(ok*5); save(); ev('exam_done'); ev('exam_s'+Math.min(12,ok));
+ const k = kitSt(); if(k.teacher && window.fetch && !(S.test && !/[#&?]send\b/.test(location.search+location.hash))){ try{ fetch('/api/sres', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'put', t:k.teacher, dev:S.dev, name:k.name||'', run:{id:'ex'+Date.now().toString(36), si:0, ok, n:qs.length, exam:{ok, n:qs.length, les, sec}}, lang:S.lang, streak:liveStreak()})}).catch(()=>{}); }catch(e){} }
+ const M = MISSIONS_(), weak = les.map((x,si)=>({si, p:x[1]?x[0]/x[1]:1})).sort((a,b)=>a.p-b.p)[0], wrong = qs.map((q,i)=>({q,i})).filter(x=>!EX.ans[x.i]);
+ const pc = Math.round(100*ok/qs.length), msg = pc>=85 ? (ar?'ممتاز، إنت جاهز للامتحان 🏆':'Excellent, you are ready 🏆') : pc>=60 ? (ar?'كويس، راجع أضعف درس وهتقفل':'Good. Revise your weakest lesson') : (ar?'محتاج مراجعة، ابدأ بأضعف درس واعمل الامتحان تاني':'Needs revision. Start with your weakest lesson and retry');
+ rScr(`<h3 class="rh">📝 ${ar?`درجتك: ${num(ok)} من ${num(qs.length)}`:`Your score: ${ok}/${qs.length}`}</h3><p class="rp">${msg} · ${ar?'الوقت':'Time'} ${exClock(sec*1000)}</p>
+  <div class="rlearn">${les.map((x,si)=>`<p>${ar?'درس':'Lesson'} ${M[si].n} «${escH(M[si].topic)}»: <b>${num(x[0])}/${num(x[1])}</b></p>`).join('')}${weak && weak.p<1 ? `<p>${ar?'👈 أضعف درس: ':'👈 Weakest: '}${M[weak.si].n}</p>` : ''}</div>
+  ${wrong.length ? `<div class="rrecap"><b>${ar?'✍️ الأسئلة اللي غلطت فيها':'✍️ Questions you missed'}</b>${wrong.map(x=>`<div><p>${bidi(x.q.q)}</p><span>✓ ${bidi(x.q.o[0])}</span><small>${bidi(x.q.exp)}</small></div>`).join('')}</div>` : ''}
+  ${weak && weak.p<1 ? `<button class="rbtn" data-ract="play" data-i="${weak.si}">${ar?`▶ راجع درس ${M[weak.si].n} في اللعبة`:`▶ Practise lesson ${M[weak.si].n}`}</button>` : ''}<button class="rbtn ghost" data-ract="exgo">${ar?'امتحان تاني بأسئلة جديدة':'Another exam'}</button><button class="rbtn ghost" data-ract="home">${ar?'رجوع':'Back'}</button>`); EX = null; }
 /* ---------- revive by answering a question (free) or with coins ---------- */
 const REV_COST = [80, 160, 320];
 function reviveNow(){ R.revived = true; R.hearts = 1; R.phase = 'run'; R.inv = 2.5; R.chaseT = 2; R.objs.forEach(o=>{ const z = o.z-R.dist; if(z>-1 && z<34 && o.k!=='coin' && o.k!=='gate' && o.k!=='fin') o.gone = true; }); R.safeZ = Math.max(R.safeZ||0, R.dist+40);
@@ -4042,13 +4094,13 @@ function stuSend(won){
  if(!R || !window.fetch) return; const k = kitSt(); if(!k.teacher) return; if(S.test && !/[#&?]send\b/.test(location.search+location.hash)) return;
  const lg = R.log || {ok:0, n:0}; if(!lg.n && !won) return;
  R.rid = R.rid || (Date.now().toString(36)+Math.random().toString(36).slice(2,6));
- const body = {action:'put', t:k.teacher, dev:S.dev, name:k.name||'', run:{id:R.rid, si:R.si, ok:lg.ok, n:lg.n, won:!!won, coins:R.earned||0}, lang:S.lang};
- const me = R; try{ fetch('/api/sres', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}).then(r=>r.json()).then(j=>{ if(!j || !j.ok || !j.rank || j.of<2) return; me.rank = j; showRank(); }).catch(()=>{}); }catch(e){}
+ const body = {action:'put', t:k.teacher, dev:S.dev, name:k.name||'', run:{id:R.rid, si:R.si, ok:lg.ok, n:lg.n, won:!!won, coins:R.earned||0}, lang:S.lang, streak:liveStreak()};
+ const me = R; try{ fetch('/api/sres', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}).then(r=>r.json()).then(j=>{ if(!j || !j.ok) return; if(j.week) S.wk = {at:Date.now(), w:j.week}; if(!j.rank || j.of<2) return; me.rank = j; showRank(); }).catch(()=>{}); }catch(e){}
 }
 
 // your place among the same teacher's students, on the end card (only when the dashboard storage is on)
 function showRank(){ if(!R || !R.rank) return; const c = document.querySelector('#rscr .rstat'); if(!c || document.getElementById('rrank')) return; const k = kitSt();
- c.insertAdjacentHTML('afterend', `<p class="rrank" id="rrank">${GT().rank(num(R.rank.rank), num(R.rank.of), escH(k.teacher||''))}</p>`); }
+ const wk = R.rank.week, ar = S.lang==='ar'; c.insertAdjacentHTML('afterend', `<p class="rrank" id="rrank">${wk && wk.me && wk.of>1 ? (ar ? `🏆 ترتيبك في تحدي الأسبوع: ${num(wk.me.i)} من ${num(wk.of)}` : `🏆 This week's challenge: #${wk.me.i} of ${wk.of}`) : GT().rank(num(R.rank.rank), num(R.rank.of), escH(k.teacher||''))}</p>`); }
 /* ---------- test only (#test&auto): a bot plays every stage so the whole game can be checked on a real phone or a headless browser ---------- */
 const AUTO = () => S.test && /[#&?]auto\b/.test(location.search+location.hash);
 function autoStep(){

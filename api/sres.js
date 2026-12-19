@@ -16,6 +16,16 @@ const pinHash = (tk, pin) => crypto.createHash("sha256").update("pin|" + tk + "|
 const goodDev = d => typeof d === "string" && /^[a-z0-9]{6,40}$/i.test(d);
 const int = (v, max) => { const x = Math.floor(Number(v)); return isFinite(x) && x >= 0 ? Math.min(x, max) : 0; };
 
+// أسبوع التحدي بيبدأ السبت ١٢ بالليل بتوقيت القاهرة
+function weekStart(now) { const c = 2 * 3600e3, t = (now || Date.now()) + c, d = new Date(t), since = (d.getUTCDay() + 1) % 7;
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - since * 86400e3 - c; }
+const weekRight = (x, ws) => Object.values(x.runs || {}).reduce((a, r) => a + ((r[4] || 0) >= ws ? (r[1] || 0) : 0), 0) + ((x.exam && x.exam.at >= ws) ? (x.exam.ok || 0) : 0);
+const first = n => String(n || "").split(" ")[0].slice(0, 16);
+function board(all, ws, meDev) {
+  const rows = all.map(x => ({ n: first(x.name), r: weekRight(x, ws), me: x.dev === String(meDev || "").slice(0, 6) })).filter(x => x.r > 0).sort((a, b) => b.r - a.r);
+  const mi = rows.findIndex(x => x.me);
+  return { top: rows.slice(0, 5).map((x, i) => ({ i: i + 1, n: x.n, r: x.r, me: x.me })), me: mi >= 0 ? { i: mi + 1, r: rows[mi].r } : null, of: rows.length };
+}
 async function students(tk) {
   const arr = (await L.redis(["HGETALL", "sr:" + tk])) || [];
   const out = [];
@@ -45,14 +55,22 @@ module.exports = async (req, res) => {
       s.name = clean(b.name, 30) || s.name || "";
       s.first = s.first || now; s.last = now;
       s.runs = s.runs && typeof s.runs === "object" ? s.runs : {};
-      s.runs[String(r.id)] = [si, ok, n, r.won ? 1 : 0, now, int(r.coins, 5000)];
+      if (r.exam) { const ex = r.exam, les = Array.isArray(ex.les) ? ex.les.slice(0, 4).map(v => [int(v && v[0], 20), int(v && v[1], 20)]) : [];
+        const en = int(ex.n, 40), eo = Math.min(int(ex.ok, 40), en); s.exam = { ok: eo, n: en, les, at: now, sec: int(ex.sec, 7200), best: Math.max(eo, (s.exam && s.exam.best) || 0) }; }
+      else s.runs[String(r.id)] = [si, ok, n, r.won ? 1 : 0, now, int(r.coins, 5000)];
+      if (b.streak != null) s.streak = int(b.streak, 999);
       const ids = Object.keys(s.runs).sort((x, y) => s.runs[y][4] - s.runs[x][4]);
       ids.slice(60).forEach(k => delete s.runs[k]);
       await L.pipe([["HSET", "sr:" + tk, dev, JSON.stringify(s)], ["SADD", "srt", tk], ["HSETNX", "srn", tk, clean(b.t, 40)]]);
       // ترتيب الطالب بين طلبة نفس المدرس: بعدد الإجابات الصح كلها
       const all = await students(tk), score = x => Object.values(x.runs || {}).reduce((a, r) => a + (r[1] || 0), 0);
       const mine = score(s), rank = 1 + all.filter(x => score(x) > mine).length;
-      return L.send(res, 200, { ok: true, rank, of: all.length, right: mine });
+      const ws = weekStart(now), bd = board(all, ws, dev);
+      return L.send(res, 200, { ok: true, rank, of: all.length, right: mine, week: bd });
+    }
+    if (b.action === "board") { // تحدي الأسبوع: أسماء أولى بس، من غير أرقام ولا تفاصيل
+      if (await L.tooMany("sboard", req, 60)) return L.send(res, 429, { ok: false });
+      const all = await students(tk); return L.send(res, 200, { ok: true, week: board(all, weekStart(), b.dev) });
     }
     if (b.action === "claim") {
       const pin = String(b.pin || "").replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
