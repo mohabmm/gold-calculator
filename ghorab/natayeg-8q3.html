@@ -165,8 +165,8 @@ function draw(){
   var extra = isFinite(baseRate) && marked ? Math.round((rate - baseRate) * marked) : null;
   var h = "";
   function chk(ok, title, body){ h += "<div class='chk'><div class='ic " + (ok === null ? "" : ok ? "ok" : "no") + "'>" + (ok === null ? "؟" : ok ? "✓" : "✗") + "</div><div><b>" + title + "</b><span>" + body + "</span></div></div>"; }
-  chk(calcs ? r1 : null, "البياعين بيستخدموها", "الهدف " + goalDay + " حسبات في اليوم في المتوسط" + (a > 0 ? " (٦٠٪ من زباين الأسبوع اللي قبل التجربة)" : "") + ". دلوقتي " + (Math.round(perDay*10)/10) + " في اليوم على " + nd + " يوم.");
-  chk(calcs ? r2 : null, "البياعين بيعلّموا على الحسبات", "الهدف ٨٠٪ على الأقل عشان الأرقام تبقى حقيقية. دلوقتي " + pct(markRate) + " (" + marked + " من " + calcs + ").");
+  chk(calcs ? r1 : null, "البياعين بيستخدموها", "الهدف " + goalDay + " حسبات في اليوم في المتوسط" + (a > 0 ? " (60% من زباين الأسبوع اللي قبل التجربة)" : "") + ". دلوقتي " + (Math.round(perDay*10)/10) + " في اليوم على " + nd + " يوم.");
+  chk(calcs ? r2 : null, "البياعين بيعلّموا على الحسبات", "الهدف 80% على الأقل عشان الأرقام تبقى حقيقية. دلوقتي " + pct(markRate) + " (" + marked + " من " + calcs + ").");
   chk(marked ? r3 : null, "الصفقات زادت", isFinite(baseRate)
     ? "قبل التجربة " + pct(baseRate) + " من الزباين كانوا بيشتروا. الهدف " + pct(baseRate + 0.10) + " أو أكتر. دلوقتي " + pct(rate) + (extra !== null && extra > 0 ? "، يعني حوالي " + extra + " صفقة زيادة في فترة التجربة." : ".")
     : "اكتبوا أرقام الأسبوع اللي قبل التجربة تحت عشان نقارن.");
@@ -174,7 +174,7 @@ function draw(){
 
   var vd;
   if (!calcs) vd = "لسه مفيش حسبات من أجهزة المحل من يوم " + dayName(B.s) + ".";
-  else if (nd < 14) vd = "يوم " + nd + " من ١٤ في التجربة: " + calcs + " حسبة، و" + y + " صفقة تمت.";
+  else if (nd < 14) vd = "يوم " + nd + " من 14 في التجربة: " + calcs + " حسبة، و" + y + " صفقة تمت.";
   else if (r1 && r2 && r3) vd = "التجربة نجحت: البياعين استخدموها، وعلّموا على الحسبات، والصفقات زادت.";
   else if (r1 && r2 && r3 === null) vd = "الحاسبة اتستخدمت كويس، وناقص أرقام ما قبل التجربة عشان نعرف الصفقات زادت ولا لأ.";
   else vd = "التجربة خلصت، وفيه هدف ما اتحققش. بصوا على العلامات الحمرا تحت.";
@@ -193,19 +193,19 @@ function draw(){
   var ct = v("cond_y")+v("cond_m")+v("cond_n");
   $("cond").innerHTML = rows([["cond_y","فيها خصم وتمت"],["cond_m","فيها خصم وهيفكر"],["cond_n","فيها خصم وما تمتش"]], ct || 1);
   var tt = v("tm_t1")+v("tm_t2")+v("tm_t3")+v("tm_t4");
-  $("tm").innerHTML = rows([["tm_t1","أقل من ٣ دقايق"],["tm_t2","من ٣ لـ٧ دقايق"],["tm_t3","من ٧ لـ١٥ دقيقة"],["tm_t4","أكتر من ١٥ دقيقة"]], tt || 1);
+  $("tm").innerHTML = rows([["tm_t1","أقل من 3 دقايق"],["tm_t2","من 3 لـ7 دقايق"],["tm_t3","من 7 لـ15 دقيقة"],["tm_t4","أكتر من 15 دقيقة"]], tt || 1);
   var gt = v("g_g1")+v("g_g2")+v("g_g3")+v("g_g4");
-  $("gr").innerHTML = rows([["g_g1","أقل من ٥ جرام"],["g_g2","من ٥ لـ١٠ جرام"],["g_g3","من ١٠ لـ٢٠ جرام"],["g_g4","٢٠ جرام أو أكتر"]], gt || 1);
+  $("gr").innerHTML = rows([["g_g1","أقل من 5 جرام"],["g_g2","من 5 لـ10 جرام"],["g_g3","من 10 لـ20 جرام"],["g_g4","20 جرام أو أكتر"]], gt || 1);
   $("cust").innerHTML = "<tr><td>حسبات بدل من موبايلات الزباين</td>" + cell("cust_calc") + "</tr><tr><td>بعتوا الحسبة لواتساب المحل</td>" + cell("wa_send") + "</tr><tr><td>بعتوا الحسبة لحد تاني</td>" + cell("wa_share") + "</tr><tr><td>فتحوا الحاسبة من الكود اللي في المحل</td>" + cell("qr_open") + "</tr>";
 }
 
-/* ===== التحميل (العدّاد بيقبل حوالي ٣ طلبات في الثانية) ===== */
+/* ===== التحميل (العدّاد بيقبل ٣٠ طلب كل ١٠ ثواني، فبنمشي بالراحة) ===== */
 function get(k, tries){
   return fetch("https://abacus.jasoncameron.dev/get/" + NS + "/" + k, {cache:"no-store"}).then(function(r){
     if (r.status === 404) return 0;
     if (!r.ok) throw r.status;
     return r.json().then(function(j){ return j.value || 0; });
-  }).catch(function(e){ if (tries > 0) return new Promise(function(ok){ setTimeout(ok, 3000); }).then(function(){ return get(k, tries - 1); }); throw e; });
+  }).catch(function(e){ if (tries > 0) return new Promise(function(ok){ setTimeout(ok, 4500); }).then(function(){ return get(k, tries - 1); }); throw e; });
 }
 var busy = false;
 function load(){
@@ -217,13 +217,13 @@ function load(){
     if (!part.length) {
       busy = false;
       try{ localStorage.setItem("ghorab_cache_" + NS, JSON.stringify(V)); }catch(e){}
-      $("prog").textContent = fail ? "فيه " + fail + " رقم ما اتحملش، اضغط «حدّث الأرقام»." : "";
+      $("prog").textContent = fail ? "فيه أرقام ما اتحملتش (" + fail + ")، اضغط «حدّث الأرقام» كمان شوية." : "";
       draw(); return;
     }
     i += 3;
-    Promise.all(part.map(function(k){ return get(k, 1).then(function(x){ V[k] = x; fresh[k] = 1; done++; }, function(){ fail++; }); })).then(function(){
+    Promise.all(part.map(function(k){ return get(k, 2).then(function(x){ V[k] = x; fresh[k] = 1; done++; }, function(){ fail++; }); })).then(function(){
       $("prog").textContent = "بنحمّل " + done + " من " + keys.length + "...";
-      draw(); setTimeout(next, 1100);
+      draw(); setTimeout(next, 1700);
     });
   })();
 }
