@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#17140F"><title>Statics · Closing Circle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/statics/kit/core.css?b=12200100"><link rel="stylesheet" href="/statics/kit/play.css?b=12200100">
+<link rel="stylesheet" href="/statics/kit/core.css?b=12200200"><link rel="stylesheet" href="/statics/kit/play.css?b=12200200">
 <style>
 html,body{overflow:hidden;height:100%}
 body.home{overflow:auto}
@@ -45,9 +45,9 @@ body.home{overflow:auto}
 </style></head>
 <body class="home"><div id="app" class="app"></div>
 <div id="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div></div>
-<script src="/statics/kit/core.js?b=12200100"></script>
-<script src="/statics/kit/bank.js?b=12200100"></script>
-<script src="/statics/kit/play.js?b=12200100"></script>
+<script src="/statics/kit/core.js?b=12200200"></script>
+<script src="/statics/kit/bank.js?b=12200200"></script>
+<script src="/statics/kit/play.js?b=12200200"></script>
 <script>
 (function(){
 'use strict';
@@ -56,8 +56,8 @@ K.VNAME.zone = {ar:'الدايرة بتقفل', en:'Closing Circle'};
 const app = document.getElementById('app'), stage = document.getElementById('stage'), cv = document.getElementById('cv'), hud = document.getElementById('hud'), ctx = cv.getContext('2d', {alpha:false});
 const X = {
  ar:{title:'الدايرة بتقفل', sub:'١٠ لاعيبة، دايرة بتضيق، وصناديق جواها أسئلة', how:[['🌀','الدايرة بتقفل كل شوية. برّه الدايرة طاقتك بتخلص'],['📦','افتح الصناديق: الإجابة الصح بتديك طاقة أو درع'],['🏆','آخر واحد يفضل جوه هو اللي بيكسب']], play:'يلا بينا', back:'رجوع',
-  stick:'اسحب من أي حتة عشان تتحرك', closing:'الدايرة بتقفل! ادخل جوه', storm:'برّه الدايرة! ادخل بسرعة', left:n=>`باقي ${num(n)}`, out:n=>`${n} خرج من الدايرة`, crate:'صندوق! جاوب صح وخد المكافأة', got:{hp:'+٣٠ طاقة 💚', sh:'درع ١٠ ثواني 🛡️', mp:'بوصلة: شايف الدايرة الجاية 🧭'}, miss:'الصندوق اتقفل. المرة الجاية',
-  res:n=>`المركز ${num(n)} من ١٠`, win:'آخر واحد واقف 🏆', ok:'صح', time:'عشت', again:'جولة تاني', home:'الألعاب', send:'ابعت النتيجة للمستر', pause:'واقف', resume:'كمّل', quit:'اخرج', wind:'الريح بتزقك لبرّه: المحصلة الصفرا', you:'إنت'},
+  stick:'اسحب من أي حتة عشان تتحرك', closing:'الدايرة بتقفل! ادخل جوه', storm:'برّه الدايرة! ادخل بسرعة', left:n=>`باقي ${num(n)}`, out:n=>`${n} خرج من الدايرة`, crate:'صندوق! جاوب صح وخد المكافأة', got:{hp:'+٣٠ طاقة 💚', sh:'درع ١٠ ثواني 🛡️', mp:'بوصلة: شايف الدايرة الجاية 🧭'}, miss:'الصندوق اتقفل −١٠ طاقة',
+  res:n=>`المركز ${num(n)} من ١٠`, win:'آخر واحد واقف 🏆', ok:'صح', time:'صمدت', again:'جولة تاني', home:'الألعاب', send:'ابعت النتيجة للمستر', pause:'واقف', resume:'كمّل', quit:'اخرج', wind:'الريح بتزقك لبرّه: المحصلة الصفرا', you:'إنت'},
  en:{title:'Closing Circle', sub:'10 players, a shrinking circle, question crates inside', how:[['🌀','The circle keeps closing. Outside it your energy drains'],['📦','Open crates: a right answer gives energy or a shield'],['🏆','The last one inside wins']], play:"Let's go", back:'Back',
   stick:'Drag anywhere to move', closing:'Circle closing! Get inside', storm:'Outside the circle! Move in', left:n=>`${n} left`, out:n=>`${n} is out`, crate:'Crate! Answer right to open it', got:{hp:'+30 energy 💚', sh:'Shield 10 s 🛡️', mp:'Compass: next circle shown 🧭'}, miss:'Crate locked. Next time',
   res:n=>`Place ${n} of 10`, win:'Last one standing 🏆', ok:'Right', time:'Survived', again:'Play again', home:'Games', send:'Send the result to my teacher', pause:'Paused', resume:'Resume', quit:'Quit', wind:'The wind pushes you out: the yellow resultant', you:'You'}
@@ -97,7 +97,7 @@ function start(){
  last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
 }
 function pickNext(){ const p = PH[Math.min(Z.ph, PH.length-1)], a = Math.random()*Math.PI*2, d = Math.random()*Math.max(0, Z.r - p.r)*.8; Z.nx = Z.cx + Math.cos(a)*d; Z.ny = Z.cy + Math.sin(a)*d; Z.nr = p.r; Z.sx = Z.cx; Z.sy = Z.cy; Z.sr = Z.r; }
-function spawnCrate(){ const a = Math.random()*Math.PI*2, d = Math.sqrt(Math.random())*Math.min(Z.nr, Z.r)*.85; Z.crates.push({x:Z.nx + Math.cos(a)*d, y:Z.ny + Math.sin(a)*d, b:Math.random()*6, k:['hp','sh','mp'][Math.floor(Math.random()*3)]}); }
+function spawnCrate(){ let a, d, x, y, k = 0; do { a = Math.random()*Math.PI*2; d = Math.sqrt(Math.random())*Math.min(Z.nr, Z.r)*.85; x = Z.nx + Math.cos(a)*d; y = Z.ny + Math.sin(a)*d; } while(Z.me && Math.hypot(x - Z.me.x, y - Z.me.y) < 160 && ++k < 12); Z.crates.push({x, y, b:Math.random()*6, k:['hp','sh','mp'][Math.floor(Math.random()*3)]}); }
 
 /* ---------- input: drag anywhere (floating stick) ---------- */
 stage.addEventListener('pointerdown', e=>{ if(e.target.closest('.pausebtn') || !Z) return; Z.joy = {id:e.pointerId, x:e.clientX, y:e.clientY, dx:0, dy:0}; try{ stage.setPointerCapture(e.pointerId); }catch(_){} tip(''); });
@@ -139,10 +139,10 @@ function update(dt){
   if(b.hp <= 0){ b.alive = false; const left = z.all.filter(x=>x.alive).length; if(b.me){ z.place = left+1; return end(); } z.lastOut = z.t; feed(W().out(b.n)); burst(b.x, b.y, b.c); if(left === 1 && me.alive){ z.place = 1; return end(); } } });
  // keep the count dropping in a fair way: weakest bots fall as the circle closes
  const alive = z.all.filter(x=>x.alive && !x.me), want = [9,9,8,6,4,2,0][Math.min(6, z.ph + (z.shrinking?1:0))];
- if(alive.length > want && z.t - (z.lastOut||0) > 3){ const w = alive.sort((a,b)=>a.skill-b.skill)[0]; w.hp -= 40*dt; }
+ if(alive.length > want && z.t - (z.lastOut||0) > 3){ const far = alive.filter(b=>Math.hypot(b.x-me.x, b.y-me.y) > 650); const w = (far.length ? far : alive).sort((a,b)=>a.skill-b.skill)[0]; w.hp -= 40*dt; }
  if(me.alive && z.t > 6){ const out = Math.hypot(me.x-z.cx, me.y-z.cy) > z.r; if(out && !z.toldOut){ z.toldOut = 1; tip(W().storm); K.buzz(25); } if(!out) z.toldOut = 0; }
  // crates for me
- for(let i=z.crates.length-1;i>=0;i--){ const c = z.crates[i]; c.b += dt*3; if(Math.hypot(c.x-me.x, c.y-me.y) < 34){ z.crates.splice(i,1); openCrate(c); break; } }
+ for(let i=z.crates.length-1;i>=0;i--){ const c = z.crates[i]; c.b += dt*3; if(z.t > 2 && Math.hypot(c.x-me.x, c.y-me.y) < 34){ z.crates.splice(i,1); openCrate(c); break; } }
  z.fx.forEach(f=>{ f.l -= dt; if(f.vx){ f.x += f.vx*dt; f.y += f.vy*dt; } }); z.fx = z.fx.filter(f=>f.l > 0); if(z.fx.length > 160) z.fx.splice(0, z.fx.length-160);
  if(z.compass > 0) z.compass -= dt; if(z.shake > 0) z.shake -= dt;
  hudTick();
@@ -151,19 +151,19 @@ const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 function burst(x, y, c){ for(let i=0;i<18;i++){ const a = Math.random()*7, s = 60+Math.random()*140; Z.fx.push({x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, l:.7, s:5, c:hexA(c)}); } }
 const hexA = h => { const n = parseInt(h.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},`; };
 function openCrate(c){ const z = Z; z.frozen = true; z.joy = null; K.sfx.open(); K.buzz(20);
- const q = G.gen(P.nextLesson(), z.lv), li = G.IDS.indexOf(q.id);
+ const q = P.anyQ(z.lv), li = G.IDS.indexOf(q.id);
  P.ask(q, {tag:W().crate, onAnswer:ok=>{ z.n++; z.lsn[li]++; if(ok){ z.ok++; z.ls[li]++; z.lv = Math.min(3, z.lv+1); } else z.lv = Math.max(1, z.lv-1); },
   onClose:ok=>{ if(ok){ const k = c.k; if(k==='hp'){ z.me.hp = Math.min(100, z.me.hp+30); } else if(k==='sh'){ z.me.sh = 10; } else { z.compass = 14; } flash(W().got[k]); K.sfx.combo(); for(let i=0;i<24;i++){ const a = Math.random()*7, s = 80+Math.random()*160; z.fx.push({x:z.me.x, y:z.me.y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, l:.6, s:4, c:'rgba(245,179,1,'}); } }
-   else { flash(W().miss); } setTimeout(()=>{ if(Z===z && !z.done) spawnCrate(); }, 2500); z.frozen = false; last = 0; } });
+   else { z.me.hp = Math.max(1, z.me.hp - 10); z.shake = .3; flash(W().miss); } setTimeout(()=>{ if(Z===z && !z.done) spawnCrate(); }, 2500); z.frozen = false; last = 0; } });
 }
 
 /* ---------- draw ---------- */
 function draw(){
  const z = Z, me = z.me, sc = DPR*(Math.min(innerWidth, innerHeight) < 500 ? .9 : 1.1);
- let camX = me.x - W_/2/sc, camY = me.y - H_/2/sc; if(z.shake > 0){ camX += (Math.random()-.5)*10; camY += (Math.random()-.5)*10; }
+ let camX = me.x - W_/2/sc, camY = me.y - H_/2/sc; if(z.shake > 0 && !P.calm){ camX += (Math.random()-.5)*10; camY += (Math.random()-.5)*10; }
  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#C9A46A'; ctx.fillRect(0,0,W_,H_);
  ctx.setTransform(sc,0,0,sc,-camX*sc,-camY*sc);
- ctx.drawImage(GROUND, 0, 0, WS, WS);
+ { const gs = GROUND.width/WS, vx = Math.max(0, camX), vy = Math.max(0, camY), vw = Math.min(WS - vx, W_/sc), vh = Math.min(WS - vy, H_/sc); if(vw > 0 && vh > 0) ctx.drawImage(GROUND, vx*gs, vy*gs, vw*gs, vh*gs, vx, vy, vw, vh); }
  // the next circle (white ring)
  if(z.compass > 0 || z.shrinking || z.pt > PH[Math.min(z.ph,PH.length-1)].w - 5){ ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 4; ctx.setLineDash([16,12]); ctx.beginPath(); ctx.arc(z.nx, z.ny, z.nr, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
  // crates
@@ -176,7 +176,7 @@ function draw(){
  // players
  z.all.forEach(b=>{ if(!b.alive) return; avatar(b); });
  // the storm: everything outside the circle, purple and moving
- ctx.save(); ctx.beginPath(); ctx.rect(camX-50, camY-50, W_/sc+100, H_/sc+100); ctx.arc(z.cx, z.cy, Math.max(1, z.r), 0, Math.PI*2, true); ctx.fillStyle = 'rgba(92,45,160,.42)'; ctx.fill('evenodd');
+ ctx.save(); ctx.beginPath(); ctx.rect(camX-50, camY-50, W_/sc+100, H_/sc+100); ctx.moveTo(z.cx + Math.max(1, z.r), z.cy); ctx.arc(z.cx, z.cy, Math.max(1, z.r), 0, Math.PI*2, true); ctx.fillStyle = 'rgba(92,45,160,.42)'; ctx.fill('evenodd');
  ctx.strokeStyle = 'rgba(200,140,255,.95)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(z.cx, z.cy, Math.max(1, z.r), 0, 7); ctx.stroke();
  if(HIQ){ ctx.strokeStyle = 'rgba(230,200,255,.5)'; ctx.lineWidth = 2; for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(z.cx, z.cy, Math.max(1, z.r + 10 + i*12 + Math.sin(z.t*3+i)*5), 0, 7); ctx.stroke(); } }
  ctx.restore();
@@ -194,11 +194,12 @@ function draw(){
 }
 function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 function arrowW(x1,y1,x2,y2,c){ const a = Math.atan2(y2-y1,x2-x1), h = 10; ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-.45), y2-h*Math.sin(a-.45)); ctx.lineTo(x2-h*Math.cos(a+.45), y2-h*Math.sin(a+.45)); ctx.fill(); }
+const HEADS = {}; function head(c){ if(HEADS[c]) return HEADS[c]; const k = document.createElement('canvas'); k.width = k.height = 52; const g = k.getContext('2d'); const gr = g.createRadialGradient(18, 14, 3, 26, 24, 24); gr.addColorStop(0,'#fff'); gr.addColorStop(.35, c); gr.addColorStop(1, c); g.fillStyle = gr; g.strokeStyle = '#17140F'; g.lineWidth = 5; g.beginPath(); g.arc(26, 26, 21, 0, 7); g.fill(); g.stroke(); return HEADS[c] = k; }
 function avatar(b){ const z = Z, x = b.x, y = b.y, walk = Math.sin(z.t*14 + x*.01)*2;
  ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(x, y+16, 16, 6, 0, 0, 7); ctx.fill();
  if(b.sh > 0){ ctx.strokeStyle = 'rgba(43,217,254,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 26 + Math.sin(z.t*6)*2, 0, 7); ctx.stroke(); }
  ctx.strokeStyle = '#17140F'; ctx.lineWidth = 3; ctx.fillStyle = b.c; ctx.beginPath(); ctx.ellipse(x, y+4+walk*.3, 14, 12, 0, 0, 7); ctx.fill(); ctx.stroke();
- const g = ctx.createRadialGradient(x-4, y-12, 2, x, y-8, 13); g.addColorStop(0, '#fff'); g.addColorStop(.35, b.h); g.addColorStop(1, b.h); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y-8+walk*.2, 11, 0, 7); ctx.fill(); ctx.stroke();
+ ctx.drawImage(head(b.h), x-13, y-21+walk*.2, 26, 26);
  ctx.fillStyle = '#17140F'; ctx.fillRect(x-8, y-10+walk*.2, 16, 4);
  if(b.me){ ctx.fillStyle = '#F5B301'; ctx.beginPath(); ctx.moveTo(x, y-30); ctx.lineTo(x-7, y-40); ctx.lineTo(x+7, y-40); ctx.closePath(); ctx.fill(); ctx.stroke(); }
  else { ctx.font = '700 11px Readex Pro, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 3; ctx.strokeText(b.n, x, y-24); ctx.fillText(b.n, x, y-24); ctx.fillStyle = b.hp > 40 ? '#1FD67A' : '#E4412E'; ctx.fillRect(x-12, y-38, 24*Math.max(0,b.hp)/100, 3); }
@@ -242,7 +243,7 @@ function home(){ document.body.classList.add('home'); const s = K.st.zone || {};
   <button class="btn red" data-a="play" style="font-size:26px">${W().play}</button>`;
  heroArt(); }
 function heroArt(){ const c = document.getElementById('hc'); if(!c) return; const d = Math.min(2, devicePixelRatio||1), w = c.width = c.clientWidth*d, h = c.height = 170*d, g = c.getContext('2d');
- g.fillStyle = '#E7C98E'; g.fillRect(0,0,w,h); g.fillStyle = 'rgba(92,45,160,.55)'; g.beginPath(); g.rect(0,0,w,h); g.arc(w*.5, h*.62, h*.55, 0, 7, true); g.fill('evenodd');
+ g.fillStyle = '#E7C98E'; g.fillRect(0,0,w,h); g.fillStyle = 'rgba(92,45,160,.55)'; g.beginPath(); g.rect(0,0,w,h); g.moveTo(w*.5 + h*.55, h*.62); g.arc(w*.5, h*.62, h*.55, 0, Math.PI*2, true); g.fill('evenodd');
  g.strokeStyle = '#C88CFF'; g.lineWidth = 5*d; g.beginPath(); g.arc(w*.5, h*.62, h*.55, 0, 7); g.stroke();
  [[.45,.6,'#2747E8'],[.58,.7,'#E4412E'],[.52,.82,'#F5B301'],[.38,.75,'#0E7C72']].forEach(p=>{ g.fillStyle = p[2]; g.strokeStyle = '#17140F'; g.lineWidth = 3*d; g.beginPath(); g.arc(w*p[0], h*p[1], 11*d, 0, 7); g.fill(); g.stroke(); });
  g.fillStyle = '#C98B3C'; g.fillRect(w*.62, h*.48, 26*d, 22*d); g.strokeRect(w*.62, h*.48, 26*d, 22*d); }

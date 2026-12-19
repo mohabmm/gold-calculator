@@ -5,7 +5,7 @@
 'use strict';
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const ri = (a,b) => a+Math.floor(Math.random()*(b-a+1));
-const M = s => `<bdi dir="ltr" class="m">${s}</bdi>`; // math kept left to right inside Arabic
+const M = s => `<bdi dir="ltr" class="m">\u2066${s}\u2069</bdi>`; // math kept left to right inside Arabic
 const N = v => ({ar:M(v)+' نيوتن', en:M(v)+' N'});
 const KW = v => ({ar:M(v)+' ث كجم', en:M(v)+' kg.wt'});
 const DEG = v => ({ar:M(v+'°'), en:M(v+'°')});
@@ -19,7 +19,8 @@ const T = (ar, en) => ({ar, en});
 function opts(right, wrongs, unit){
  const u = unit || RAW, seen = new Set([right]), out = [right];
  for(const w of wrongs){ const s = String(w); if(out.length>=4) break; if(!seen.has(s) && s!=='NaN' && s!=='undefined'){ seen.add(s); out.push(s); } }
- let n = 1; while(out.length<4){ const v = String(Number.isFinite(+right) ? +right + n*(n%2?1:-1)*2 : right+' ×'+(n+1)); if(!seen.has(v) && !(+v<0)){ seen.add(v); out.push(v); } n++; }
+ let n = 1; const mm = /^(−?)(\d+)(√\d+)?$/.exec(right);
+ while(out.length<4 && n<40){ let v; if(Number.isFinite(+right)) v = String(+right + n*(n%2?1:-1)*2); else if(mm){ const k = +mm[2], f = [2, .5, 3, 4][(n-1)%4]*(n>4?2:1); v = mm[1] + (k*f%1 ? k+n : k*f) + (mm[3]||''); } else v = String(n*2); if(!seen.has(v) && !(+v<0)){ seen.add(v); out.push(v); } n++; }
  return {ar:out.map(x=>u(x).ar), en:out.map(x=>u(x).en)};
 }
 
@@ -50,14 +51,14 @@ function figIncline(th, wl, extra){
  s += `<path d="M${x0+34} ${y0}A34 34 0 0 0 ${(x0+34*Math.cos(a)).toFixed(1)} ${(y0-34*Math.sin(a)).toFixed(1)}" fill="none" stroke="#5C5345" stroke-width="1.6"/>` + lab(x0+50, y0-9, th+'°', '#5C5345');
  return `<svg viewBox="0 0 240 168" class="qfig" role="img">${s}</svg>`;
 }
-function figHang(a1, a2, wl, t1, t2){ // strings at a1 (left) and a2 (right) from the vertical
+function figHang(a1, a2, wl, t1, t2, pull){ // strings at a1 (left) and a2 (right) from the vertical
  const px = 120, py = 92, L = 78, r1 = a1*Math.PI/180, r2 = a2*Math.PI/180;
- const lx = px - L*Math.sin(r1), ly = py - L*Math.cos(r1), rx = px + L*Math.sin(r2), ry = py - L*Math.cos(r2), top = Math.min(ly, ry);
- let s = `<path d="M10 ${top-2}H230" stroke="#17140F" stroke-width="3"/><path d="M${lx.toFixed(1)} ${ly.toFixed(1)}L${px} ${py}L${rx.toFixed(1)} ${ry.toFixed(1)}" fill="none" stroke="#5C5345" stroke-width="2.2"/>`;
+ const lx = px - L*Math.sin(r1), ly = py - L*Math.cos(r1), rx = px + L*Math.sin(r2), ry = py - L*Math.cos(r2), top = pull ? ly : Math.min(ly, ry);
+ let s = `<path d="M10 ${top-2}H230" stroke="#17140F" stroke-width="3"/><path d="M${lx.toFixed(1)} ${ly.toFixed(1)}L${px} ${py}${pull?'':`L${rx.toFixed(1)} ${ry.toFixed(1)}`}" fill="none" stroke="#5C5345" stroke-width="2.2"/>`;
  if(Math.abs(ly-top)>1) s += `<path d="M${lx.toFixed(1)} ${ly.toFixed(1)}V${top}" stroke="#17140F" stroke-width="2"/>`;
- if(Math.abs(ry-top)>1) s += `<path d="M${rx.toFixed(1)} ${ry.toFixed(1)}V${top}" stroke="#17140F" stroke-width="2"/>`;
+ if(Math.abs(ry-top)>1 && !pull) s += `<path d="M${rx.toFixed(1)} ${ry.toFixed(1)}V${top}" stroke="#17140F" stroke-width="2"/>`;
  s += `<path d="M${px} ${py-40}V${py}" stroke="#cfc4ad" stroke-width="1.5" stroke-dasharray="4 4"/>`;
- s += lab(px-20, py-30, a1+'°', '#5C5345') + lab(px+20, py-30, a2+'°', '#5C5345');
+ s += lab(px-20, py-30, a1+'°', '#5C5345') + (pull ? '' : lab(px+20, py-30, a2+'°', '#5C5345'));
  s += arrow(px,py,px+(lx-px)*.55,py+(ly-py)*.55,'#2747E8') + lab(px+(lx-px)*.55-12, py+(ly-py)*.55+10, t1||'T₁', '#2747E8');
  s += arrow(px,py,px+(rx-px)*.55,py+(ry-py)*.55,'#0E7C72') + lab(px+(rx-px)*.55+12, py+(ry-py)*.55+10, t2||'T₂', '#0E7C72');
  s += `<rect x="${px-14}" y="${py+4}" width="28" height="24" rx="3" fill="#F5B301" stroke="#17140F" stroke-width="2.2"/>` + arrow(px, py+28, px, py+62, '#E4412E') + lab(px+20, py+58, wl, '#E4412E');
@@ -99,11 +100,11 @@ const L1 = [
  // which value cannot be a resultant
  lv=>{ const A = ri(3,9), B = A+ri(2,8), lo = B-A, hi = A+B, bad = pick([hi+ri(1,3), Math.max(0,lo-ri(1,lo))]);
   const inside = [lo, hi, ri(lo+1,hi-1), Math.round((lo+hi)/2)];
-  return {lv:1, t:'mc', q:T(`قوتان مقدارهما ${M(A)} ، ${M(B)} نيوتن تؤثران في نقطة مادية فإن مقدار محصلتهما لا يمكن أن يساوي ........ نيوتن`, `Two forces of ${A} N and ${B} N act at a particle. Their resultant can NOT be ........ N`),
+  return {lv:1, t:'mc', q:T(`قوتان مقدارهما ${M(A)} ، ${M(B)} نيوتن تؤثران في نقطة مادية فإن مقدار محصلتهما لا يمكن أن يساوي ........ نيوتن`, `Two forces of ${A} N and ${B} N act at a particle. Their resultant cannot be ........ N`),
    o:opts(String(bad), inside), exp:T(`المحصلة دايمًا بين ${M(B+' − '+A+' = '+lo)} و ${M(A+' + '+B+' = '+hi)}. أي رقم برّه الفترة دي مستحيل.`, `The resultant always lies between ${B} − ${A} = ${lo} and ${A} + ${B} = ${hi}. Anything outside is impossible.`)}; },
  // direction of the resultant of perpendicular forces
  lv=>{ const k = pick([2,3,4,5,6]), c = pick([[k, S(k,3), 60], [S(k,3), k, 30], [k, k, 45]]);
-  return {lv:2, t:'mc', q:T(`قوتان متعامدتان مقدارهما ${M(c[0])} ، ${M(c[1])} نيوتن تؤثران في نقطة مادية فإن قياس الزاوية التي تصنعها محصلتهما مع القوة الأولى = ........`, `Two perpendicular forces of ${c[0]} N and ${c[1]} N act at a particle. The angle between their resultant and the first force = ........`),
+  return {lv:2, t:'mc', q:T(`قوتان متعامدتان مقدارهما ${M(c[0])} ، ${M(c[1])} نيوتن تؤثران في نقطة مادية فإن قياس الزاوية التي تصنعها محصلتهما مع القوة التي مقدارها ${M(c[0])} نيوتن = ........`, `Two perpendicular forces of ${c[0]} N and ${c[1]} N act at a particle. The angle between their resultant and the ${c[0]} N force = ........`),
    o:opts(String(c[2]), [90-c[2]===c[2]?60:90-c[2], 90, 120, 15], DEG),
    exp:T(`${M(`tan α = F₂ / F₁ = ${c[1]} / ${c[0]}`)} إذن ${M(`α = ${c[2]}°`)}.`, `tan α = F₂ / F₁ = ${c[1]} / ${c[0]}, so α = ${c[2]}°.`),
    fig:figForces([{a:0,l:.8,t:c[0]+''},{a:90,l:.8,t:c[1]+''},{a:c[2],l:1,t:'R',c:'#17140F'}],[{a1:0,a2:c[2],t:'α',r:26}])}; },
@@ -159,16 +160,16 @@ const L2 = [
   return {lv:2, t:'mc', q:T(`قوة مقدارها ${M(F)} نيوتن تؤثر في اتجاه ${c[0].replace(/(\d+°)/, M('$1'))} فإن مركبتها في اتجاه ${c[3]} = ........ نيوتن`, `A force of ${F} N acts towards ${c[1]}. Its component towards the ${c[4]} = ........ N`),
    o:opts(right, [fsin(F,ang).replace('−',''), String(F), String(F/2), S(F,2)]),
    exp:T(`الزاوية بين القوة و${c[3]} ${M(ang+'°')}، يعني المركبة ${M(`${F} cos ${ang}° = ${right}`)} نيوتن.`, `The angle between the force and the ${c[4]} is ${ang}°, so the component is ${F} cos ${ang}° = ${right} N.`)}; },
- // resolve into two components at given angles with the force
- lv=>{ const F = pick([12,18,24,30]), c = pick([[60,60],[30,60],[45,45]]);
-  // F1 opposite angle c[1]: F1 = F sin β / sin(α+β)
-  const res = c[0]===60&&c[1]===60 ? [String(F), String(F)] : c[0]===45 ? [S(F/2,2), S(F/2,2)] : [S(F/2,3), String(F/2)];
-  return {lv:3, t:'mc', q:T(`إذا حُللت قوة مقدارها ${M(F)} نيوتن إلى مركبتين تصنعان معها زاويتين قياساهما ${M(c[0]+'°')} ، ${M(c[1]+'°')} في جهتين مختلفتين منها فإن مقداري المركبتين = ........ نيوتن`, `A force of ${F} N is resolved into two components making ${c[0]}° and ${c[1]}° with it, on opposite sides. The components = ........ N`),
-   o:opts(`${res[0]} , ${res[1]}`, [`${res[1]===res[0]?F/2:res[1]} , ${res[0]===res[1]?F/2:res[0]}`, `${F/2} , ${F/2}`, `${F} , ${F}`, `${S(F,3)} , ${F}`].filter(x=>x!==`${res[0]} , ${res[1]}`)),
-   exp:T(`${M(`F₁ = F sin β / sin(α + β)`)} و ${M(`F₂ = F sin α / sin(α + β)`)}. هنا ${M(`sin(${c[0]+c[1]}°)`)} في المقام.`, `F₁ = F sin β / sin(α + β) and F₂ = F sin α / sin(α + β), with sin(${c[0]+c[1]}°) underneath.`)}; },
+ // resolve into two components at given angles with the force (ask for one of them)
+ lv=>{ const F = pick([12,18,24,30]), c = pick([[60,60],[30,60],[45,45]]), one = c[0]===30 ? pick([30,60]) : c[0];
+  const val = c[0]===60 ? String(F) : c[0]===45 ? S(F/2,2) : (one===30 ? S(F/2,3) : String(F/2));
+  const other = c[0]===30 ? (one===30 ? String(F/2) : S(F/2,3)) : String(F/2);
+  return {lv:3, t:'mc', q:T(`إذا حُللت قوة مقدارها ${M(F)} نيوتن إلى مركبتين تصنعان معها زاويتين قياساهما ${M(c[0]+'°')} ، ${M(c[1]+'°')} في جهتين مختلفتين منها فإن مقدار المركبة التي تصنع مع القوة زاوية قياسها ${M(one+'°')} = ........ نيوتن`, `A force of ${F} N is resolved into two components making ${c[0]}° and ${c[1]}° with it, on opposite sides. The component making ${one}° with the force = ........ N`),
+   o:opts(val, [other, String(F), S(F,3), String(F/2), S(F,2)]),
+   exp:T(`${M(`F₁ = F sin β / sin(α + β)`)}: المركبة اللي بتعمل زاوية ${M(one+'°')} بتاخد جيب الزاوية التانية في البسط، وفي المقام ${M(`sin(${c[0]+c[1]}°)`)}.`, `F₁ = F sin β / sin(α + β): the component at ${one}° takes the sine of the other angle on top, and sin(${c[0]+c[1]}°) underneath.`)}; },
  lv=>{ const c = pick([
    [T('مركبة قوة في اتجاه عمودي عليها تساوي صفرًا','The component of a force in a direction perpendicular to it is zero'), true, T(`${M('F cos 90° = 0')}.`, 'F cos 90° = 0.')],
-   [T('يمكن أن تكون إحدى المركبتين المتعامدتين لقوة أكبر من القوة نفسها','One of the two perpendicular components of a force can be bigger than the force'), false, T(`كل مركبة ${M('F cos θ')} أو ${M('F sin θ')}، والاتنين عمرهم ما يزيدوا عن ${M('1')}.`, 'Each component is F cos θ or F sin θ, never more than F.')],
+   [T('يمكن أن تكون إحدى المركبتين المتعامدتين لقوة أكبر من القوة نفسها','One of the two perpendicular components of a force can be bigger than the force'), false, T(`كل مركبة ${M('F cos θ')} أو ${M('F sin θ')}، ولأن ${M('|cos θ| ≤ 1')} و ${M('|sin θ| ≤ 1')} فالمركبة عمرها ما تزيد عن ${M('F')}.`, 'Each component is F cos θ or F sin θ, never more than F.')],
    [T('القوة المؤثرة في اتجاه الغرب مركبتها في اتجاه محور السينات سالبة','A force acting due west has a negative x-component'), true, T(`الغرب ${M('180°')}: ${M('F cos 180° = −F')}.`, 'West is 180°: F cos 180° = −F.')]]);
   return {lv:1, t:'tf', a:c[1], q:c[0], exp:c[2]}; }
 ];
@@ -195,7 +196,7 @@ const L3 = [
    o:opts(String(r), [x+y, Math.abs(x-y), x*x+y*y, r+2]), exp:T(`${M(`R = √(ΣX² + ΣY²) = √(${x*x} + ${y*y}) = ${r}`)} نيوتن.`, `R = √(ΣX² + ΣY²) = √(${x*x} + ${y*y}) = ${r} N.`)}; },
  // the force that balances (equilibrant)
  lv=>{ const [x,y,r] = pick([[6,8,10],[3,4,5],[5,12,13],[9,12,15]]);
-  return {lv:2, t:'mc', q:T(`قوتان مقدارهما ${M(x)} نيوتن في اتجاه الشرق ، ${M(y)} نيوتن في اتجاه الشمال تؤثران في نقطة مادية فإن مقدار القوة الواحدة التي تتزن معهما = ........ نيوتن`, `Forces of ${x} N east and ${y} N north act at a particle. The single force that balances them = ........ N`),
+  return {lv:2, t:'mc', q:T(`قوتان مقدارهما ${M(x)} نيوتن في اتجاه الشرق ، ${M(y)} نيوتن في اتجاه الشمال تؤثران في نقطة مادية فإن مقدار القوة الواحدة التي تتزن معهما = ........ نيوتن`, `Forces of ${x} N east and ${y} N north act at a particle. The force that keeps them in equilibrium = ........ N`),
    o:opts(String(r), [x+y, Math.abs(y-x), 0, r*2]), exp:T(`القوة اللي بتتزن معاهم بتساوي المحصلة ${M(`√(${x}² + ${y}²) = ${r}`)} وعكسها في الاتجاه.`, `The balancing force equals the resultant √(${x}² + ${y}²) = ${r} N, in the opposite direction.`),
    fig:figForces([{a:0,l:.8,t:x+''},{a:90,l:.8,t:y+''},{a:180+Math.atan2(y,x)*180/Math.PI,l:.9,t:'?',c:'#E4412E'}],[],true)}; },
  // unknown P so the resultant is due north
@@ -205,7 +206,7 @@ const L3 = [
    exp:T(`مركبتا ${M(S(d,2))} الجنوب غربي: ${M(`${d}`)} غرب و ${M(`${d}`)} جنوب. المحصلة شمال فـ ${M(`ΣX = P − ${d} = 0`)} يعني ${M(`P = ${d}`)}، و ${M(`R = ΣY = ${up} − ${d} = ${up-d}`)}.`, `${S(d,2)} N south-west gives ${d} west and ${d} south. Due north means ΣX = P − ${d} = 0, so P = ${d}, and R = ΣY = ${up} − ${d} = ${up-d} N.`)}; },
  // three equal forces at 120°
  lv=>{ const F = pick([5,8,10,12]), extra = pick([0,1]);
-  return {lv:2, t:'mc', q:extra ? T(`ثلاث قوى مقاديرها ${M(F)} ، ${M(F)} ، ${M(2*F)} نيوتن تؤثر في نقطة والزاوية بين كل اتنين ${M('120°')} فإن مقدار محصلتها = ........ نيوتن`, `Forces of ${F}, ${F} and ${2*F} N act at a point with 120° between each pair. Their resultant = ........ N`) : T(`ثلاث قوى متساوية مقدار كل منها ${M(F)} نيوتن تؤثر في نقطة والزاوية بين كل اتنين ${M('120°')} فإن مقدار محصلتها = ........ نيوتن`, `Three equal forces of ${F} N act at a point with 120° between each pair. Their resultant = ........ N`),
+  return {lv:2, t:'mc', q:extra ? T(`ثلاث قوى مقاديرها ${M(F)} ، ${M(F)} ، ${M(2*F)} نيوتن تؤثر في نقطة وقياس الزاوية بين كل قوتين متتاليتين ${M('120°')} فإن مقدار محصلتها = ........ نيوتن`, `Forces of ${F}, ${F} and ${2*F} N act at a point with 120° between each two consecutive forces. Their resultant = ........ N`) : T(`ثلاث قوى متساوية مقدار كل منها ${M(F)} نيوتن تؤثر في نقطة وقياس الزاوية بين كل قوتين متتاليتين ${M('120°')} فإن مقدار محصلتها = ........ نيوتن`, `Three equal forces of ${F} N act at a point with 120° between each two consecutive forces. Their resultant = ........ N`),
    o:opts(extra ? String(F) : '0', extra ? ['0', 4*F, 2*F, S(F,3)] : [3*F, F, S(F,3)]),
    exp:extra ? T(`التلاتة المتساوية (${M(F)}) بيلغوا بعض، ويفضل ${M(F)} نيوتن زيادة في اتجاه القوة الكبيرة.`, `Three equal ${F} N forces cancel, leaving ${F} N extra along the big force.`) : T(`بالتماثل ${M('ΣX = 0')} و ${M('ΣY = 0')} يعني ${M('R = 0')}.`, 'By symmetry ΣX = 0 and ΣY = 0, so R = 0.'),
    fig:figForces([{a:90,l:extra?.95:.7,t:(extra?2*F:F)+''},{a:210,l:.7,t:F+''},{a:330,l:.7,t:F+''}],[],true)}; },
@@ -232,7 +233,7 @@ const L4 = [
   return {lv:2, t:'mc', q:T(`ثقل مقداره ${M(W)} نيوتن معلق في خيط، أثرت فيه قوة أفقية ${M('P')} فاتزن عندما كان الخيط يميل على الرأسي بزاوية قياسها ${M(th+'°')} فإن ${ask==='P'?M('P'):'الشد في الخيط'} = ........ نيوتن`, `A weight of ${W} N hangs from a string and a horizontal force P holds it with the string at ${th}° to the vertical. ${ask==='P'?'P':'The tension'} = ........ N`),
    o:opts(ask==='P'?P:Tn, ask==='P'?[Tn, String(W), String(W/2), S(W,2)]:[P, String(W), S(W,3), String(W/2)]),
    exp:T(`رأسيًا ${M(`T cos ${th}° = ${W}`)} وأفقيًا ${M(`T sin ${th}° = P`)}، يعني ${M(`P = W tan ${th}° = ${P}`)} و ${M(`T = ${Tn}`)}.`, `Vertically T cos ${th}° = ${W}, horizontally T sin ${th}° = P, so P = W tan ${th}° = ${P} N and T = ${Tn} N.`),
-   fig:figHang(th, 0, W+' N', 'T', 'P')}; },
+   fig:figHang(th, 90, W+' N', 'T', 'P', true)}; },
  // smooth plane held by a force along the plane
  lv=>{ const W = pick([10,20,30,40]), th = pick([30,60]), ask = pick(['F','R']);
   const F = fsin(W,th), R = fcos(W,th);
@@ -255,7 +256,7 @@ const L4 = [
  // sphere against a wall
  lv=>{ const th = pick([30,45,60]), W = th===30 ? pick([6,12,18]) : pick([10,12,20]), ask = pick(['T','R']);
   const Tn = th===45 ? S(W,2) : th===60 ? String(2*W) : S(2*W/3,3), R = th===45 ? String(W) : th===60 ? S(W,3) : S(W/3,3);
-  return {lv:3, t:'mc', q:T(`كرة ملساء وزنها ${M(W)} نيوتن معلقة بخيط مثبت في حائط رأسي أملس وتستند على الحائط، والخيط يميل على الحائط بزاوية ${M(th+'°')} فإن ${ask==='T'?'الشد في الخيط':'رد فعل الحائط'} = ........ نيوتن`, `A smooth sphere of weight ${W} N hangs by a string from a smooth vertical wall and rests on it; the string makes ${th}° with the wall. ${ask==='T'?'The tension':'The reaction of the wall'} = ........ N`),
+  return {lv:3, t:'mc', q:T(`كرة ملساء وزنها ${M(W)} نيوتن معلقة بخيط مثبت في حائط رأسي أملس وتستند على الحائط، والخيط يميل على الحائط بزاوية قياسها ${M(th+'°')} فإن ${ask==='T'?'الشد في الخيط':'رد فعل الحائط'} = ........ نيوتن`, `A smooth sphere of weight ${W} N hangs by a string from a smooth vertical wall and rests on it; the string makes ${th}° with the wall. ${ask==='T'?'The tension':'The reaction of the wall'} = ........ N`),
    o:opts(ask==='T'?Tn:R, ask==='T'?[R, String(W), String(W/2)]:[Tn, String(W), String(W/2)]),
    exp:T(`${M(`T cos ${th}° = W`)} و ${M(`R = T sin ${th}° = W tan ${th}°`)}، يعني ${M(`T = ${Tn}`)} و ${M(`R = ${R}`)}.`, `T cos ${th}° = W and R = T sin ${th}° = W tan ${th}°, so T = ${Tn} N and R = ${R} N.`)}; },
  lv=>{ const c = pick([
@@ -296,7 +297,7 @@ const STEPS = {
     {ok:T(M(`tan α = ${y} / ${x}`)+' والمحصلة في الربع الأول (شمال الشرق)', `tan α = ${y} / ${x}, in the first quadrant (north of east)`), bad:[T(M(`tan α = ${x} / ${y}`)+' في الربع الأول', `tan α = ${x} / ${y}, first quadrant`), T(M(`tan α = ${y} / ${x}`)+' في الربع التاني', `tan α = ${y} / ${x}, second quadrant`)]}],
    exp:T('في المقالي الاتجاه عليه درجة: ظا الزاوية وبعدين الربع.', 'In the written paper the direction earns marks too: tan α, then the quadrant.')}; },
  m4: ()=>{ const W = pick([20,40,60]);
-  return {lv:3, t:'steps', q:T(`ثقل ${M(W)} نيوتن معلق بخيطين يميلان على الرأسي بزاويتين ${M('30°')} ، ${M('60°')}. أوجد الشد في كل خيط.`, `A weight of ${W} N hangs from two strings at 30° and 60° to the vertical. Find the tension in each string.`),
+  return {lv:3, t:'steps', q:T(`ثقل مقداره ${M(W)} نيوتن معلق بخيطين يميلان على الرأسي بزاويتين ${M('30°')} ، ${M('60°')}. أوجد الشد في كل خيط.`, `A weight of ${W} N hangs from two strings at 30° and 60° to the vertical. Find the tension in each string.`),
    fig:figHang(30, 60, W+' N'),
    steps:[
     {ok:T(`الزوايا بين القوى: بين ${M('T₁')} و ${M('T₂')} ${M('90°')}، بين ${M('T₁')} والوزن ${M('150°')}، بين ${M('T₂')} والوزن ${M('120°')}`, 'Angles between the forces: T₁ and T₂ 90°, T₁ and W 150°, T₂ and W 120°'), bad:[T(`الزوايا: ${M('30°')} و ${M('60°')} و ${M('90°')}`, 'Angles: 30°, 60° and 90°'), T(`الزوايا: ${M('120°')} و ${M('120°')} و ${M('120°')}`, 'Angles: 120°, 120°, 120°')]},
@@ -306,6 +307,21 @@ const STEPS = {
    exp:T('لامي: كل قوة على جيب الزاوية اللي قصادها، يعني بين القوتين التانيين.', "Lami: each force over the sine of the angle opposite it, between the other two.")}; }
 };
 
+function arSym(t, o){ if(typeof t!=='string') return t; o = o || {};
+ t = t.replace(/F₁/g,'ق١').replace(/F₂/g,'ق٢').replace(/F₃/g,'ق٣').replace(/T₁/g,'ش١').replace(/T₂/g,'ش٢').replace(/ΣX/g,'س').replace(/ΣY/g,'ص');
+ t = t.replace(/θ/g, o.res ? 'ى' : 'هـ'); t = o.split ? t.replace(/α/g,'هـ١').replace(/β/g,'هـ٢') : t.replace(/α/g,'ى');
+ const one = {F:'ق', P:'ق', Q:'ك', W:'و', T:'ش', X:'س', Y:'ص', R: o.react ? 'ر' : 'ح', sin:'جا', cos:'جتا', tan:'ظا'};
+ t = t.replace(/[A-Za-z]+/g, w => one[w] || w);
+ return t.replace(/(\d)(ق|ك|ح|و|ش)/g,'$1 $2'); }
+// only the math inside <bdi> is converted; Arabic math reads right to left like the exam paper
+function arFix(h, id){ if(typeof h!=='string') return h; const o = {res:id==='m3', split:id==='m2', react:id==='m4'};
+ return h.replace(/<bdi dir="ltr" class="m">\u2066([\s\S]*?)\u2069<\/bdi>/g, (m, x) => { if(/[A-Za-zθαβΣ]/.test(x) && !/^\s*[A-F]{2,}\s*$/.test(x)){ const y = arSym(x, o).replace(/(−\d[\d√.]*)/g, '\u2066$1\u2069'); return `<bdi dir="rtl" class="m ar">\u2067${y}\u2069</bdi>`; } return m; }); }
+function localise(q){ const id = q.id, f = x => arFix(x, id);
+ if(q.q) q.q.ar = f(q.q.ar); if(q.exp) q.exp.ar = f(q.exp.ar); if(q.o) q.o.ar = q.o.ar.map(f);
+ if(q.steps) q.steps.forEach(s=>{ s.ok = {...s.ok, ar:f(s.ok.ar)}; s.bad = s.bad.map(b=>({...b, ar:f(b.ar)})); });
+ return q; }
+function figFor(q, lang){ if(!q || !q.fig) return ''; if(lang!=='ar') return q.fig; const o = {res:q.id==='m3', split:q.id==='m2', react:q.id==='m4'};
+ return q.fig.replace(/>([^<>]+)<\/text>/g, (m, x) => '>' + arSym(x.replace(/ kg\.wt/,' ث كجم').replace(/ N$/,' نيوتن'), o) + '</text>'); }
 const LESSONS = {m1:L1, m2:L2, m3:L3, m4:L4};
 const IDS = ['m1','m2','m3','m4'];
 const META = {
@@ -318,13 +334,14 @@ const META = {
 const lastT = {};
 function gen(id, lv, opt){
  opt = opt || {}; const L = LESSONS[id]; if(!L) return null;
- if(opt.steps) { const q = STEPS[id](); q.id = id; q.key = id+':s'; return q; }
+ if(opt.steps) { const q = STEPS[id](); q.id = id; q.key = id+':s'; return localise(q); }
+ if(opt.t!=null && L[opt.t]){ const q = L[opt.t](lv||2); q.id = id; q.key = id+':'+opt.t; q.twin = true; return localise(q); }
  for(let tries=0; tries<12; tries++){
   const i = Math.floor(Math.random()*L.length); if(L.length>1 && i===lastT[id]) continue;
   const q = L[i](lv||1); if(lv && Math.abs((q.lv||1)-lv)>1 && tries<8) continue;
-  lastT[id] = i; q.id = id; q.key = id+':'+i; return q;
+  lastT[id] = i; q.id = id; q.key = id+':'+i; return localise(q);
  }
- const i = Math.floor(Math.random()*L.length); const q = L[i](lv||1); q.id = id; q.key = id+':'+i; return q;
+ const i = Math.floor(Math.random()*L.length); const q = L[i](lv||1); q.id = id; q.key = id+':'+i; return localise(q);
 }
-window.QGEN = {gen, IDS, META, count:Object.fromEntries(IDS.map(k=>[k, LESSONS[k].length])), steps:k=>{ const q = STEPS[k](); q.id = k; q.key = k+':s'; return q; }, figForces, figIncline, figHang, M};
+window.QGEN = {gen, IDS, META, count:Object.fromEntries(IDS.map(k=>[k, LESSONS[k].length])), steps:k=>{ const q = STEPS[k](); q.id = k; q.key = k+':s'; return localise(q); }, figFor, figForces, figIncline, figHang, M};
 })();
