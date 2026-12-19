@@ -503,6 +503,10 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 @keyframes mpIn{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}@keyframes mpOut{to{transform:scale(.9);opacity:0}}
 .rref{margin:6px 0 0!important;font-weight:800;color:#1d2a6b!important;background:#EEF1FF;border-radius:10px;padding:6px 10px;font-size:14px}
 .rrev{margin:10px 0;padding:10px 12px;border-radius:14px;background:#FFF7E0;border:1px solid #F5D77A;text-align:start}.rrev b{display:block;margin-bottom:4px;color:#7a5300}.rrev span{display:block;font-weight:700;font-size:14px;color:#141622;padding:2px 0}
+.rmsn{position:absolute;z-index:3;top:calc(max(10px,env(safe-area-inset-top)) + 50px);inset-inline-start:10px;width:min(62%,240px);padding:7px 9px;border-radius:14px;background:rgba(14,18,46,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.14);pointer-events:none;font-size:12.5px}
+.rmsn[hidden]{display:none}.rmsn>b{display:block;font-size:11px;color:#FFD23F;letter-spacing:.5px;margin-bottom:2px}
+.rmsn .ms{display:flex;align-items:center;gap:6px;padding:2px 0;font-weight:700}.rmsn .ms i{font-style:normal;width:18px;text-align:center}.rmsn .ms span{flex:1;line-height:1.3}.rmsn .ms em{font-style:normal;font-weight:800;color:#FFD23F;white-space:nowrap}
+.rmsn .ms.ok{color:#7CFFB2}.rmsn .ms.ok em{color:#7CFFB2}.rmsn .ms.ok span{text-decoration:line-through;opacity:.8}.rmsn .ms.pop{animation:hpPop .5s ease-out}
 .mstk{font-weight:800;font-size:13px;background:#FFF1E6;color:#B54708;border-radius:999px;padding:6px 10px}
 .rmast{display:flex;align-items:center;gap:6px;margin-top:4px;position:relative}.rmast i{display:block;height:6px;border-radius:4px;background:#22C77F;max-width:60px;flex:none}.rmast b{font-size:11.5px;color:#159a5f}
 .mwal,.swal{display:inline-flex;align-items:center;gap:6px;background:#141622;color:#FFD23F;border-radius:999px;padding:8px 14px;font-weight:700}
@@ -575,7 +579,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191945';
+const BUILD='12191955';
 {
 /* =========================================================
    Settings
@@ -2251,7 +2255,7 @@ function runOpen(i){ return i===0 || allMode() || runDone(i-1) || !!S.done[QUEST
 function runInit(){
  if(document.getElementById('run')) return;
  const d = document.createElement('div'); d.id = 'run'; d.className = 'run'; d.hidden = true;
- d.innerHTML = `<canvas id="rc"></canvas><div id="rhud" class="rhud"></div><div id="rq" class="rq" hidden></div><div id="rspd" class="rspd"></div><div id="rmsg" class="rmsg"></div><div id="rphone" class="rphone" hidden></div><div id="rmp" class="rmp" hidden></div><div id="rfl" class="rflash"></div><div id="rtip" class="rtip" hidden></div><div id="rscr" class="rscr" hidden></div>`;
+ d.innerHTML = `<canvas id="rc"></canvas><div id="rhud" class="rhud"></div><div id="rq" class="rq" hidden></div><div id="rspd" class="rspd"></div><div id="rmsg" class="rmsg"></div><div id="rphone" class="rphone" hidden></div><div id="rmsn" class="rmsn" hidden></div><div id="rmp" class="rmp" hidden></div><div id="rfl" class="rflash"></div><div id="rtip" class="rtip" hidden></div><div id="rscr" class="rscr" hidden></div>`;
  document.body.appendChild(d);
  rcv = d.querySelector('#rc'); rcx = rcv.getContext ? rcv.getContext('2d') : null;
  d.addEventListener('click', runClick);
@@ -2311,7 +2315,7 @@ window.addEventListener('pageshow', e=>{ if(e.persisted) rVerCheck(); });
 function rScrHide(){ const s = document.getElementById('rscr'); s.hidden = true; s.innerHTML = ''; }
 function rMenu(){
  const t = RT(); document.getElementById('run').dir = S.lang==='ar' ? 'rtl' : 'ltr';
- document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true; document.getElementById('rhud').innerHTML = '';
+ document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true; document.getElementById('rhud').innerHTML = ''; { const ms = document.getElementById('rmsn'); if(ms) ms.hidden = true; }
  const M = MISSIONS_();
  // home: one big play button, everything else one tap away
  if(V2 && rMenu.view!=='map'){ gInit(); const g = GT(), k = kitSt(), gift = dailyGift();
@@ -2420,13 +2424,23 @@ function missionMsg(){ const el = document.getElementById('rphone'); if(!el || !
  clearTimeout(missionMsg.t); el.hidden = false; el.classList.remove('out'); setTimeout(()=>{ tone([[880,.06,'sine'],[1320,.09,'sine']]); }, 500);
  missionMsg.t = setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; }, 400); }, 4600); }
 // big "mission passed" moment before the results card
-function missionPassed(){ const el = document.getElementById('rmp'); if(!el || !R) return; const g = GT(), pc = Math.round(100*R.ok/Math.max(1,R.nG)), st = R.ok>=5 ? 3 : R.ok>=3 ? 2 : 1;
- el.innerHTML = `<b>${g.missionDone}</b><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><small>${g.rightPct(num(pc))} · +${num(R.earned||0)} 🪙</small>`; el.hidden = false; el.classList.remove('out');
+function missionPassed(){ const el = document.getElementById('rmp'); if(!el || !R) return; const md = (R.msn||[]).filter(m=>m.done).length; const g = GT(), pc = Math.round(100*R.ok/Math.max(1,R.nG)), st = R.ok>=5 ? 3 : R.ok>=3 ? 2 : 1;
+ el.innerHTML = `<b>${g.missionDone}</b><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><small>${g.rightPct(num(pc))} · ${g.msnAll} ${num(md)}/${num(3)} · +${num(R.earned||0)} 🪙</small>`; el.hidden = false; el.classList.remove('out');
  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; }, 450); }, 1700); }
 // where to study: the lesson of the question in the ministry book (unit 1, statics)
 function qRef(q){ const i = ['m1','m2','m3','m4'].indexOf(q && q.z); if(i<0) return ''; const M = MISSIONS_()[i]; return (S.lang==='ar' ? 'درس ' : 'Lesson ')+M.n+' · '+M.topic; }
 function reviewRefs(){ const seen = []; (R && R.missed || []).forEach(q=>{ const r = qRef(q); if(r && !seen.includes(r)) seen.push(r); }); return seen; }
 function reviewBox(){ const r = reviewRefs(); if(!r.length) return ''; return `<div class="rrev"><b>📖 ${GT().studyTitle}</b>${r.map(x=>`<span>${escH(x)}</span>`).join('')}</div>`; }
+/* ---------- 3 clear missions in every city, always on screen ---------- */
+const MSN = [[['streak',2,20],['coins',30,20],['dodge',5,20]], [['streak',3,25],['coins',40,25],['dodge',8,25]], [['streak',3,30],['coins',50,30],['dodge',10,30]], [['streak',4,40],['coins',60,40],['dodge',12,40]]];
+const MSN_IC = {streak:'🔥', coins:'🪙', dodge:'🚗'};
+function msnTxt(k, n){ const ar = S.lang==='ar'; return k==='streak' ? (ar ? `جاوب ${num(n)} صح ورا بعض` : `${n} right in a row`) : k==='coins' ? (ar ? `لمّ ${num(n)} عملة من الطريق` : `Grab ${n} road coins`) : (ar ? `اتفادى ${num(n)} عربيات` : `Dodge ${n} cars`); }
+function msnInit(){ if(!R) return; R.msn = (MSN[R.si]||MSN[0]).map(([k,n,rw])=>({k, n, rw, v:0, done:false})); R.mc = 0; R.md = 0; msnDraw(); }
+function msnDraw(){ const el = document.getElementById('rmsn'); if(!el || !R || !R.msn) return; el.hidden = false;
+ el.innerHTML = `<b>${S.lang==='ar' ? 'المهام' : 'Missions'}</b>` + R.msn.map((m,i)=>`<div class="ms${m.done?' ok':''}" id="ms${i}"><i>${m.done ? '✓' : MSN_IC[m.k]}</i><span>${msnTxt(m.k,m.n)}</span><em>${num(Math.min(m.v,m.n))}/${num(m.n)}</em></div>`).join(''); }
+function msnSet(k, v){ if(!R || !R.msn) return; R.msn.forEach((m,i)=>{ if(m.k!==k || m.done) return; const nv = Math.min(m.n, v); if(nv===m.v) return; m.v = nv;
+  const row = document.getElementById('ms'+i), em = row && row.querySelector('em'); if(em) em.textContent = num(nv)+'/'+num(m.n);
+  if(nv >= m.n){ m.done = true; gAdd(m.rw); ev('msn_'+k+'_c'+R.si); if(row){ row.classList.add('ok','pop'); row.querySelector('i').textContent = '✓'; } rFlash(GT().msnDone(num(m.rw)), '#7CFFB2'); tone([[660,.07,'triangle'],[880,.07,'triangle'],[1175,.14,'triangle']]); } }); }
 function rFlash(msg,col){ const m = document.getElementById('rmsg'); if(!m) return; m.textContent = msg; m.style.color = col||'#fff'; m.classList.remove('on'); requestAnimationFrame(()=>m.classList.add('on')); }
 function rPause(){ if(!R || R.phase!=='run') return; R.paused = true; SFX.tap(); const t = RT();
  if(RSND) rideSoundStop(); rScr(`<h3 class="rh">${t.pause}</h3><button class="rbtn" data-ract="resume">${t.resume}</button><button class="rbtn ghost" data-ract="snd">${S.sound?'🔊':'🔇'} ${GT().mute}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); }
@@ -2453,7 +2467,7 @@ function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) s
   [-1,0,1].forEach(l=>R.objs.push({k:'ban', z:110, lane:l, full:true, tut:1})); rSpawnCoins(118, 0, 4);
   R.spawnZ = 135; rSchedule(150);
  } else { rSchedule(40); for(let k=0;k<3;k++) rSpawnCoins(26+k*6, 0, 4); }
- R.intro = V2 && G3 && G3.on && !reduced ? 2.6 : 0; if(V2) missionMsg();
+ R.intro = V2 && G3 && G3.on && !reduced ? 2.6 : 0; if(V2){ msnInit(); missionMsg(); }
  rUpdHud(); setTimeout(()=>{ if(R && R.phase==='run') rFlash(RT().chaseIn(CH().name), '#FFD23F'); }, V2 ? 5200 : 300);
 }
 function rSchedule(fromZ){
@@ -2497,7 +2511,7 @@ const RIDE_LEN = {car:90, sand:90, surf:90, plane:80, scooter:90, skate:85, bike
 const RIDE_SEC = {plane:15, sand:16, surf:16, car:15, scooter:15, skate:15, bike:15, hover:15};
 const rideLen = k => V2 && R ? Math.round((RIDE_SEC[k]||15) * R.vBase * (k==='plane' ? 1.6 : 1.5)) : RIDE_LEN[k];
 function rideMakeRoom(){ const g = R.gate, rd = R.ride; if(!g || g.hit || !rd) return; const d = (rd.to + 40) - (g.at - g.lead); if(d <= 0) return; g.at += d; g.z += d; const o = R.objs.find(x=>x.k==='gate' && x.g===g); if(o) o.z += d; }
-const CITY_RIDES = [['plane','car','own'], ['plane','own','car'], ['surf','car','plane'], ['sand','plane','car']];
+const CITY_RIDES = [['car','own','plane'], ['own','car','plane'], ['surf','car','plane'], ['sand','car','plane']];
 const nextRide = () => { const l = CITY_RIDES[R ? R.si : 0] || ['own','plane']; const k = l[(R && R.rides||0) % l.length]; return k==='own' ? (S.ride||'scooter') : k; };
 // one ride prize per stretch between gates (sand board, then plane, alternating), plus the odd heart or magnet
 function rPrize(z){
@@ -2598,7 +2612,7 @@ function rGateHit(o){
  const ok = !!(pickd && pickd.ok), right = g.lanes.find(x=>x.ok), q = g.q;
  ev((ok?'ans_ok_c':'ans_no_c')+R.si); if(q.l==='en') ev('ans_in_en'); if(R.done===1) evOnce('first_answer');
  if(ok){
-  R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.shield = 1; R.boost = 2.2; sGateOk(); R.streakQ = (R.streakQ||0)+1; const cg = [15,25,40][g.lv-1] * (R.streakQ>=2 ? 2 : 1); if(R.streakQ>=2 && R.streakQ%2===0) setTimeout(()=>{ if(R && R.phase==='run'){ R.fire = 10; rFlash(GT().fireOn, '#FF9F1C'); screenFlash(false); tone([[392,.08,'sawtooth'],[523,.08,'sawtooth'],[659,.1,'sawtooth'],[784,.18,'sawtooth']]); } }, 2600); gAdd(cg); stuLog(true); dqRight(); save(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
+  R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.shield = 1; R.boost = 2.2; sGateOk(); R.streakQ = (R.streakQ||0)+1; msnSet('streak', R.streakQ); const cg = [15,25,40][g.lv-1] * (R.streakQ>=2 ? 2 : 1); if(R.streakQ>=2 && R.streakQ%2===0) setTimeout(()=>{ if(R && R.phase==='run'){ R.fire = 10; rFlash(GT().fireOn, '#FF9F1C'); screenFlash(false); tone([[392,.08,'sawtooth'],[523,.08,'sawtooth'],[659,.1,'sawtooth'],[784,.18,'sawtooth']]); } }, 2600); gAdd(cg); stuLog(true); dqRight(); save(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
   rFlash(t.ok+'  '+GT().runCoins(num(cg)), '#7CFFB2'); if(R.lv<3) R.lv++; R.lastOk = true; missDrop(q); r3Win();
   if(V2 && R.done<R.nG) setTimeout(()=>{ if(R && R.phase==='run') rFlash(GT().prize(GT().rides[nextRide()]), '#FFD23F'); }, 1700);
  } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.fire = 0; R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
@@ -2714,10 +2728,11 @@ function rStep(dt){
   const z = o.z - R.dist; if(o.gone || o.hit || z>1.2) continue;
   if(o.k==='gate'){ if(!o.g.hit && z<=0 && live) rGateHit(o); continue; }
   if(o.k==='fin'){ if(z<=0 && live) rWin(); o.gone = z<-2; continue; }
+  if(z < -1.2 && live && !o.dodged && (o.k==='car'||o.k==='taxi'||o.k==='tuk'||o.k==='micro'||o.k==='cart')){ o.dodged = 1; R.md = (R.md||0)+1; msnSet('dodge', R.md); }
   if(z < -1.2 || !live) continue;
   const same = Math.abs(R.x-o.lane) < .55;
   if(o.k.charCodeAt(0)===112 && o.k.charCodeAt(1)===119){ if(Math.abs(z)<1 && same && Math.abs(R.y+.9-o.h)<1.8) rTakePrize(o); continue; }
-  if(o.k==='coin'){ if(Math.abs(z)<.9 && same && Math.abs((R.y+.9)-o.h) < 1.1){ o.gone = true; R.fol += 5; R.combo++; R.cf = (R.cf||0)+(R.fire>0 ? 2 : 1); if(R.cf%5===0 || (R.fire>0 && R.cf%5===1)){ S.coins = (S.coins||0)+1; R.earned = (R.earned||0)+1; rUpdHudCoins(); } /* road coins: 1 per 5, so right answers stay the main way to earn */ if(R.t - (R.lastTone||0) > .09){ R.lastTone = R.t; tone([[880+Math.min(R.combo,12)*30,.035,'sine']]); } const p = rProj(o.lane*LW, 0, o.h); rBurst(p[0],p[1],5,['#FF5C8A','#FFD23F']); rUpdHudLite(); } continue; }
+  if(o.k==='coin'){ if(Math.abs(z)<.9 && same && Math.abs((R.y+.9)-o.h) < 1.1){ o.gone = true; R.fol += 5; R.combo++; R.cf = (R.cf||0)+(R.fire>0 ? 2 : 1); R.mc = (R.mc||0)+1; msnSet('coins', R.mc); if(R.cf%5===0 || (R.fire>0 && R.cf%5===1)){ S.coins = (S.coins||0)+1; R.earned = (R.earned||0)+1; rUpdHudCoins(); } /* road coins: 1 per 5, so right answers stay the main way to earn */ if(R.t - (R.lastTone||0) > .09){ R.lastTone = R.t; tone([[880+Math.min(R.combo,12)*30,.035,'sine']]); } const p = rProj(o.lane*LW, 0, o.h); rBurst(p[0],p[1],5,['#FF5C8A','#FFD23F']); rUpdHudLite(); } continue; }
   if(Math.abs(z)>(o.k==='bar'?.5:.7) || !same) continue;
   if(o.k==='wall'){ o.hit = true; R.v *= .6; continue; }
   if(o.k==='bar'){ if(R.y < .55) rHit(o); }
@@ -3617,7 +3632,7 @@ const GTX = {
   looks:{blue:'هودي أزرق', red:'هودي أحمر', green:'هودي أخضر', black:'هودي أسود', pink:'هودي بينك', gold:'هودي دهبي'},
   boosts:{shield:'درع من أول الجري', heart:'قلب رابع', magnet:'مغناطيس من البداية'}, boostDesc:'بيشتغل في الجري الجاي بس.', ready:n=>`جاهز للجري الجاي (${n})`,
   qOk:n=>`+${n} 🪙 علشان الإجابة الصح`, combo:n=>`سلسلة صح ×${n} 🔥 +١٠`, learnBonus:'+٢ 🪙 علشان قريت الشرح',
-  hint:'شيل إجابة غلط', hintCost:20, studyFrom:'ذاكر من:', studyTitle:'راجع في الكتاب قبل الجرية الجاية', boxOpen:'🎁 صندوق مفاجأة! 🚗 سوق واتفادى العربيات', carCrash:'💥 خبطت! العربية رجعت، كمّل جري', fireOn:'🔥 وضع النار! سرعة وعملات دبل', mission:(t,c,n)=>`المهمة: عدّي ${n} بوابات في ${c} وجاوب صح. يلا يا بطل 💪`, missionFrom:'رسالة جديدة', missionDone:'المهمة خلصت', rightPct:n=>`${n}٪ صح`, storm:['⛈️ شتا القاهرة! الطريق بيزحلق','⛈️ مطرة على طنطا! ركّز','⛈️ نوّة إسكندرية! خلّي بالك'], shareStory:'شارك اللعبة على الستوري واكسب', shareGot:'تسلم! ❤️ قلب زيادة في الجرية الجاية + ٥٠ 🪙', sendGot:'✓ اتبعتت للمدرس · +٣٠ 🪙', shareDone:'شاركت النهاردة ✓ استنى بكرة لهدية جديدة', calc:'آلة حاسبة', again2:'سؤال راجعلك تاني', noCoins:'عملاتك مش مكفية',
+  hint:'شيل إجابة غلط', hintCost:20, msnDone:n=>`✓ مهمة خلصت! +${n} 🪙`, msnAll:'المهام', studyFrom:'ذاكر من:', studyTitle:'راجع في الكتاب قبل الجرية الجاية', boxOpen:'🎁 صندوق مفاجأة! 🚗 سوق واتفادى العربيات', carCrash:'💥 خبطت! العربية رجعت، كمّل جري', fireOn:'🔥 وضع النار! سرعة وعملات دبل', mission:(t,c,n)=>`مهمتك في ${c}: عدّي ${n} بوابات وخلّص المهام التلاتة اللي فوق. يلا يا بطل 💪`, missionFrom:'رسالة جديدة', missionDone:'المهمة خلصت', rightPct:n=>`${n}٪ صح`, storm:['⛈️ شتا القاهرة! الطريق بيزحلق','⛈️ مطرة على طنطا! ركّز','⛈️ نوّة إسكندرية! خلّي بالك'], shareStory:'شارك اللعبة على الستوري واكسب', shareGot:'تسلم! ❤️ قلب زيادة في الجرية الجاية + ٥٠ 🪙', sendGot:'✓ اتبعتت للمدرس · +٣٠ 🪙', shareDone:'شاركت النهاردة ✓ استنى بكرة لهدية جديدة', calc:'آلة حاسبة', again2:'سؤال راجعلك تاني', noCoins:'عملاتك مش مكفية',
   overH:'وقعت 😵', overP:'عندك طريقتين ترجع بيهم:', revQ:'📘 جاوب صح وكمّل (ببلاش)', revQh:'جاوب السؤال ده صح وترجع بقلب', revC:n=>`🪙 ارجع بـ ${n}`, revNo:'الإجابة مش دي. اقرا الحل وجرّب تاني من الأول، أو ارجع بالعملات.', revOk:'رجعت! ❤️',
   gift:(n,d)=>`🎁 هدية النهارده: +${n} 🪙${d>1?` · ${d} أيام ورا بعض 🔥`:''}`, take:'خد الهدية', took:'اتضافت ✓',
   dq:(a,b,l)=>`تحدي النهارده: ${b} إجابات صح في درس ${l} (${a}/${b})`, dqDone:'تحدي النهارده خلص ✓ +٦٠ 🪙',
@@ -3632,7 +3647,7 @@ const GTX = {
   looks:{blue:'Blue hoodie', red:'Red hoodie', green:'Green hoodie', black:'Black hoodie', pink:'Pink hoodie', gold:'Gold hoodie'},
   boosts:{shield:'Shield from the start', heart:'A 4th heart', magnet:'Magnet from the start'}, boostDesc:'Works on your next run only.', ready:n=>`Ready for next run (${n})`,
   qOk:n=>`+${n} 🪙 for the right answer`, combo:n=>`Answer streak ×${n} 🔥 +10`, learnBonus:'+2 🪙 for reading the solution',
-  hint:'Remove a wrong answer', hintCost:20, studyFrom:'Study:', studyTitle:'Revise in the book before your next run', boxOpen:'🎁 Mystery box! 🚗 Drive and dodge the traffic', carCrash:'💥 Crash! Back on foot, keep running', fireOn:'🔥 FIRE MODE! Speed and double coins', mission:(t,c,n)=>`Mission: clear ${n} gates in ${c} with right answers. Go, champ 💪`, missionFrom:'New message', missionDone:'MISSION PASSED', rightPct:n=>`${n}% right`, storm:['⛈️ Cairo storm! Slippery road','⛈️ Rain over Tanta! Focus','⛈️ Alexandria winter storm! Watch out'], shareStory:'Share the game on your story and get', shareGot:'Thanks! ❤️ An extra heart next run + 50 🪙', sendGot:'✓ Sent to your teacher · +30 🪙', shareDone:'Shared today ✓ Come back tomorrow for another gift', calc:'Calculator', again2:'Back again', noCoins:'Not enough coins',
+  hint:'Remove a wrong answer', hintCost:20, msnDone:n=>`✓ Mission done! +${n} 🪙`, msnAll:'Missions', studyFrom:'Study:', studyTitle:'Revise in the book before your next run', boxOpen:'🎁 Mystery box! 🚗 Drive and dodge the traffic', carCrash:'💥 Crash! Back on foot, keep running', fireOn:'🔥 FIRE MODE! Speed and double coins', mission:(t,c,n)=>`Your mission in ${c}: clear ${n} gates and finish the 3 missions up top. Go, champ 💪`, missionFrom:'New message', missionDone:'MISSION PASSED', rightPct:n=>`${n}% right`, storm:['⛈️ Cairo storm! Slippery road','⛈️ Rain over Tanta! Focus','⛈️ Alexandria winter storm! Watch out'], shareStory:'Share the game on your story and get', shareGot:'Thanks! ❤️ An extra heart next run + 50 🪙', sendGot:'✓ Sent to your teacher · +30 🪙', shareDone:'Shared today ✓ Come back tomorrow for another gift', calc:'Calculator', again2:'Back again', noCoins:'Not enough coins',
   overH:'You fell 😵', overP:'Two ways back in:', revQ:'📘 Answer right to continue (free)', revQh:'Get this one right and you are back with a heart', revC:n=>`🪙 Continue for ${n}`, revNo:'Not that one. Read the solution, then run again or use coins.', revOk:'Back in! ❤️',
   gift:(n,d)=>`🎁 Today's gift: +${n} 🪙${d>1?` · ${d} days in a row 🔥`:''}`, take:'Take it', took:'Added ✓',
   dq:(a,b,l)=>`Today's challenge: ${b} right in lesson ${l} (${a}/${b})`, dqDone:"Today's challenge done ✓ +60 🪙",
