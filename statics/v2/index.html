@@ -591,7 +591,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12192030';
+const BUILD='12192031';
 {
 /* =========================================================
    Settings
@@ -2251,7 +2251,7 @@ const RST = [
  {v:14, gap:13, sw:.3, sky:['#7cc8ff','#cdeeff','#ffe9c7'], sun:'#fff3b0', nile:true,  night:false, tint:null},
  {v:15.5, gap:12.5, sw:.35, sky:['#5db8ff','#bfe6ff','#fff6de'], sun:'#fffbe0', nile:false, night:false, tint:null},
  {v:17.5, gap:11, sw:.45, sea:true, sky:['#3a3f8f','#ff7a59','#ffc46b'], sun:'#ffd27a', nile:false, night:false, tint:'rgba(255,120,60,.10)'},
- {v:19.5, gap:10, sw:.55, nubian:true, sky:['#070b22','#18215a','#3a2f6e'], sun:'#f4f1ff', nile:true,  night:true,  tint:'rgba(20,30,90,.18)'}
+ {v:18.3, gap:11.2, sw:.38, nubian:true, sky:['#070b22','#18215a','#3a2f6e'], sun:'#f4f1ff', nile:true,  night:true,  tint:'rgba(20,30,90,.18)'}
 ];
 const LW = 2.2, XB = 6.4, CB = 5.6, FAR = 95, BL = 11;
 let R = null, rcv = null, rcx = null, rW = 400, rH = 800, rRAF = 0, rLast = 0, rTouch = null;
@@ -2484,7 +2484,7 @@ function learnBox(){ if(!R) return ''; const ar = S.lang==='ar', M = MISSIONS_()
  return `<div class="rlearn"><b>${ar ? '📚 الجولة دي' : '📚 This round'}</b><p>${ar ? `${num(ok)} صح من ${num(n)} في درس ${M.n} «${escH(M.topic)}»` : `${ok} right of ${n} in lesson ${M.n} (${escH(M.topic)})`}</p>${ms!=null ? `<p>${ar ? `إتقانك للدرس: ${num(ms)}٪` : `Lesson mastery: ${ms}%`}</p>` : ''}<p>${miss ? (ar ? 'راجع غلطاتك تحت قبل الجولة الجاية 👇' : 'Review your mistakes below before the next round 👇') : (ar ? 'ولا غلطة 👏 جرّب الأصعب أو المدينة الجاية' : 'No mistakes 👏 try harder or the next city')}</p></div>`; }
 function reviewBox(){ const lb = learnBox(), rc = recapBox(), r = reviewRefs(); if(!r.length) return lb + rc; return lb + `<div class="rrev"><b>📖 ${GT().studyTitle}</b><small>${escH(BOOK[S.lang==='ar'?'ar':'en'])}</small>${r.map(x=>`<span>${escH(x)}</span>`).join('')}${helpBtn((R.missed||[])[R.missed.length-1], null)}</div>` + rc; }
 /* ---------- 3 clear missions in every city, always on screen ---------- */
-const MSN = [[['streak',2,20],['coins',60,20],['dodge',10,20]], [['streak',3,25],['coins',80,25],['dodge',12,25]], [['streak',3,30],['coins',100,30],['dodge',15,30]], [['streak',4,40],['coins',120,40],['dodge',18,40]]];
+const MSN = [[['streak',2,20],['coins',60,20],['dodge',10,20]], [['streak',3,25],['coins',80,25],['dodge',12,25]], [['streak',3,30],['coins',100,30],['dodge',15,30]], [['streak',3,40],['coins',110,40],['dodge',16,40]]];
 const MSN_IC = {streak:'🔥', coins:'🪙', dodge:'🚗'};
 function msnTxt(k, n){ const ar = S.lang==='ar'; return k==='streak' ? (ar ? `جاوب ${num(n)} صح ورا بعض` : `${n} right in a row`) : k==='coins' ? (ar ? `لمّ ${num(n)} عملة من الطريق` : `Grab ${n} road coins`) : (ar ? `اتفادى ${num(n)} ${n>10 ? 'عربية' : 'عربيات'}` : `Dodge ${n} cars`); }
 function msnInit(){ if(!R) return; R.msn = (MSN[R.si]||MSN[0]).map(([k,n,rw])=>({k, n, rw, v:0, b:0, done:false})); R.msn2 = false; R.mc = 0; R.md = 0; msnDraw(); }
@@ -2558,7 +2558,7 @@ function rSpawn(){
  const r = Math.random(), lanes = [-1,0,1].sort(()=>Math.random()-.5);
  const veh = () => pick(s===0 ? ['car','taxi','tuk'] : ['car','taxi','tuk','micro','cart']);
  if(Math.random()<.55){ const pl = R.lane; lanes.sort((a,b)=>(a===pl?-1:0)-(b===pl?-1:0)); }
- if(r < .32 - R.done*.035 - s*.05){ // one thing in one lane, coins in another
+ if(r < .32 - R.done*.035 - Math.min(s,2)*.05){ // one thing in one lane, coins in another
   const kind = Math.random()<(s===0?.7:.55) ? veh() : pick(['bar','ban']);
   R.objs.push({k:kind, z, lane:lanes[0], sw: ['car','taxi','tuk','micro','cart'].includes(kind) && Math.random() < (st.sw||0)}); rSpawnCoins(z-4, lanes[1], 4, false);
  } else if(r<.75){ // two vehicles, one free lane
@@ -3607,7 +3607,7 @@ function r3Stage(st){
  const night = st.night, T = G3.T;
  G3.sky.material.uniforms.top.value.set(st.sky[0]); G3.sky.material.uniforms.mid.value.set(st.sky[1]); G3.sky.material.uniforms.bot.value.set(st.sky[2]);
  G3.skyBase = st.sky.map(c=>new T.Color(c)); G3.skyRain = -1;
- G3.scene.fog.color.set(night ? '#1a1f4a' : st.sky[2]); G3.scene.fog.near = night ? 28 : 40; G3.scene.fog.far = night ? 105 : 125;
+ G3.scene.fog.color.set(night ? '#1a1f4a' : st.sky[2]); G3.scene.fog.near = night ? 34 : 40; G3.scene.fog.far = night ? 122 : 125;
  G3.hemi.intensity = G3.hemiBase = night ? (st.nubian ? .95 : .55) : 1.1; G3.hemi.color.set(night ? '#8fa2ff' : '#dff1ff'); G3.hemi.groundColor.set(night ? '#2a2440' : '#8a7458');
  G3.sun.intensity = night ? (st.nubian ? .95 : .5) : st.tint ? 1.5 : 1.9; G3.sun.color.set(night ? '#b8c4ff' : st.tint ? '#ffb27a' : '#fff1d6');
  G3.sunDisc.material.color.set(st.sun); if(G3.sunGlow){ G3.sunGlow.material.color.set(night ? '#9fb4ff' : st.sun); G3.sunGlow.material.opacity = night ? .35 : .8; }
