@@ -20,6 +20,8 @@ body.home{overflow:auto}
 .pill small{font-family:var(--body);font-size:11px;font-weight:700;opacity:.85}
 .pos{font-size:34px;padding:2px 12px}
 .pos sup{font-size:15px}
+.pos.pop{animation:ppop .35s ease-out}@keyframes ppop{40%{transform:scale(1.25)}}
+.flash.on{animation:fpop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes fpop{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}
 .prog{position:absolute;top:max(64px,calc(env(safe-area-inset-top) + 56px));left:50%;transform:translateX(-50%);width:min(70vw,360px);height:10px;border:2.5px solid #fff;border-radius:8px;background:rgba(23,20,15,.6);overflow:hidden}
 .prog b{position:absolute;inset:0;background:linear-gradient(90deg,#F5B301,#E4412E);transform-origin:left center;transform:scaleX(0)}
 [dir=rtl] .prog b{transform-origin:right center}
@@ -97,6 +99,7 @@ body.home{overflow:auto}
 <div id="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div></div>
 <script src="/statics/kit/core.js?b=12200100"></script>
 <script src="/statics/kit/bank.js?b=12200100"></script>
+<script src="/statics/kit/play.js?b=12200100"></script>
 <script>
 (function(){
 'use strict';
@@ -152,24 +155,36 @@ const SP = {};
 function mk(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
 function rrect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
 const INK = '#17140F';
+function shade(hex, f){ const n = parseInt(hex.slice(1),16); let r=(n>>16)&255, g=(n>>8)&255, b=n&255; const m = v => Math.max(0,Math.min(255,Math.round(f<0 ? v*(1+f) : v+(255-v)*f))); return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join(''); }
 function bikeSprite(col, helm, jacket){ return mk(120, 150, (g,w,h)=>{
-  g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = INK;
-  // rear tyre
-  rrect(g, 46, 104, 28, 44, 12); g.fillStyle = '#222'; g.fill(); g.stroke();
-  // exhausts
-  g.fillStyle = '#B9B2A6'; rrect(g, 22, 100, 18, 12, 5); g.fill(); g.stroke(); rrect(g, 80, 100, 18, 12, 5); g.fill(); g.stroke();
-  // body / tail
-  g.beginPath(); g.moveTo(30, 96); g.lineTo(90, 96); g.lineTo(84, 118); g.lineTo(36, 118); g.closePath(); g.fillStyle = col; g.fill(); g.stroke();
-  g.fillStyle = '#FF3B30'; rrect(g, 48, 102, 24, 8, 3); g.fill(); g.lineWidth = 3; g.stroke(); g.lineWidth = 5;
-  // rider back + legs
-  g.beginPath(); g.moveTo(32, 92); g.lineTo(26, 60); g.quadraticCurveTo(60, 38, 94, 60); g.lineTo(88, 92); g.closePath(); g.fillStyle = jacket||'#17140F'; g.fill(); g.stroke();
-  g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.moveTo(40, 58); g.lineTo(80, 58); g.stroke(); g.strokeStyle = INK; g.lineWidth = 5;
-  // arms
-  g.beginPath(); g.moveTo(28, 66); g.lineTo(12, 80); g.moveTo(92, 66); g.lineTo(108, 80); g.stroke();
-  g.fillStyle = '#333'; g.beginPath(); g.arc(12, 82, 6, 0, 7); g.fill(); g.beginPath(); g.arc(108, 82, 6, 0, 7); g.fill();
-  // helmet
-  g.beginPath(); g.arc(60, 32, 24, 0, 7); g.fillStyle = helm; g.fill(); g.stroke();
-  g.fillStyle = col; g.fillRect(40, 26, 40, 7); g.strokeRect(40, 26, 40, 7);
+  g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 4.5;
+  // ground shadow
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(60, 146, 34, 5, 0, 0, 7); g.fill();
+  // rear tyre with tread shine
+  let gr = g.createLinearGradient(46,0,74,0); gr.addColorStop(0,'#0d0d0d'); gr.addColorStop(.5,'#3a3a3a'); gr.addColorStop(1,'#0d0d0d');
+  rrect(g, 46, 104, 28, 42, 12); g.fillStyle = gr; g.fill(); g.stroke();
+  // exhausts, chrome
+  gr = g.createLinearGradient(0,98,0,114); gr.addColorStop(0,'#F4F1EA'); gr.addColorStop(1,'#8C857A');
+  g.fillStyle = gr; rrect(g, 20, 99, 20, 13, 6); g.fill(); g.stroke(); rrect(g, 80, 99, 20, 13, 6); g.fill(); g.stroke();
+  // tail body
+  gr = g.createLinearGradient(0,94,0,120); gr.addColorStop(0, shade(col,.25)); gr.addColorStop(1, shade(col,-.35));
+  g.beginPath(); g.moveTo(28, 95); g.lineTo(92, 95); g.lineTo(85, 119); g.lineTo(35, 119); g.closePath(); g.fillStyle = gr; g.fill(); g.stroke();
+  // tail light with glow
+  const lg = g.createRadialGradient(60,106,2,60,106,26); lg.addColorStop(0,'rgba(255,70,50,.9)'); lg.addColorStop(1,'rgba(255,70,50,0)'); g.fillStyle = lg; g.fillRect(30, 90, 60, 34);
+  g.fillStyle = '#FF3B30'; rrect(g, 46, 101, 28, 9, 4); g.fill(); g.lineWidth = 2.5; g.stroke(); g.fillStyle = '#FFD0C8'; g.fillRect(50, 103, 10, 3); g.lineWidth = 4.5;
+  // rider: jacket with stripe and highlight
+  gr = g.createLinearGradient(0,40,0,96); gr.addColorStop(0, shade(jacket||'#17140F',.25)); gr.addColorStop(1, jacket||'#17140F');
+  g.beginPath(); g.moveTo(31, 93); g.lineTo(24, 61); g.quadraticCurveTo(60, 36, 96, 61); g.lineTo(89, 93); g.closePath(); g.fillStyle = gr; g.fill(); g.stroke();
+  g.strokeStyle = col; g.lineWidth = 7; g.beginPath(); g.moveTo(40, 60); g.lineTo(80, 60); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(34, 66); g.quadraticCurveTo(60, 50, 86, 66); g.stroke();
+  g.strokeStyle = INK; g.lineWidth = 5;
+  // arms and gloves
+  g.beginPath(); g.moveTo(27, 67); g.lineTo(11, 82); g.moveTo(93, 67); g.lineTo(109, 82); g.stroke();
+  g.fillStyle = '#2a2a2a'; g.beginPath(); g.arc(11, 84, 7, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.arc(109, 84, 7, 0, 7); g.fill(); g.stroke();
+  // helmet with shine
+  gr = g.createRadialGradient(52, 22, 3, 60, 32, 26); gr.addColorStop(0, shade(helm,.55)); gr.addColorStop(1, shade(helm,-.15));
+  g.beginPath(); g.arc(60, 32, 24, 0, 7); g.fillStyle = gr; g.fill(); g.lineWidth = 4.5; g.stroke();
+  g.fillStyle = col; g.fillRect(38, 27, 44, 8); g.strokeRect(38, 27, 44, 8);
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(50, 18, 8, 4, -.5, 0, 7); g.fill();
  }); }
 function trafficSprites(){
  SP.bus = mk(150, 130, (g)=>{ g.lineJoin='round'; g.lineWidth = 5; g.strokeStyle = INK; rrect(g, 8, 10, 134, 104, 12); g.fillStyle = '#F4F1EA'; g.fill(); g.stroke(); g.fillStyle = '#2B6CB0'; g.fillRect(10, 70, 130, 12);
@@ -279,7 +294,7 @@ function resize(){ const dpr = Math.min(window.devicePixelRatio||1, 1.6); q = Ma
 addEventListener('resize', ()=>{ if(R) { resize(); if(R.frozen) render(); } });
 
 function startRace(ti, opts){
- opts = opts || {}; const tr = TRACKS[ti];
+ opts = opts || {}; const tr = TRACKS[ti]; window.P && P.playedMode('moto');
  const seed = opts.seed || (Math.random()*1e9|0); RNG = mulberry(seed);
  SIDE = sideSprites(tr); SKY = skyLayers(tr); buildTrack(tr);
  const skin = SKINS[MS.skin] || SKINS[0];
@@ -319,13 +334,14 @@ function loop(now){
  if(!lastT){ lastT = now; return; }
  let dt = Math.min(.1, (now-lastT)/1000); lastT = now;
  // adapt quality on slow phones
- frames++; fpsT += dt; if(fpsT > 2){ const fps = frames/fpsT; if(fps < 40 && (q > .6 || drawDist > 90)){ if(drawDist > 90) drawDist -= 30; else { q = Math.max(.6, q-.15); resize(); } } else if(fps > 57 && drawDist < 150) drawDist += 10; frames = 0; fpsT = 0; }
+ frames++; fpsT += dt; if(fpsT > 2){ const fps = frames/fpsT; if(fps < 40 && (q > .6 || drawDist > 90 || HIQ)){ if(HIQ){ HIQ = false; } else if(drawDist > 90) drawDist -= 30; else { q = Math.max(.6, q-.15); resize(); } } else if(fps > 57 && drawDist < 150) drawDist += 10; frames = 0; fpsT = 0; }
  if(R.frozen){ return; }
  acc += dt; while(acc >= STEP){ update(STEP); acc -= STEP; if(R.frozen || R.done) { acc = 0; break; } }
  render(); hudTick();
 }
+const pick2 = a => a[Math.floor(Math.random()*a.length)];
 function update(dt){
- const r = R;
+ const r = R; if(r.hitStop > 0){ r.hitStop -= dt; return; }
  if(r.start > 0){ r.start -= dt; if(r.start <= 0){ flash(W().go); K.sfx.whoosh(); } return; }
  r.t += dt;
  const seg = findSeg(r.pos + CAMH*CAMD), sp = r.speed/MAXS, top = MAXS*.86*(r.nitroOn>0?1.32:1);
@@ -340,24 +356,24 @@ function update(dt){
  if(r.speed < top) r.speed += MAXS*.32*dt*(1-sp*.55); else r.speed -= MAXS*.6*dt;
  r.speed -= along*MAXS*.55*dt;           // uphill slows, downhill helps
  r.speed += wz*MAXS*.006*dt;            // tail / head wind
- if(Math.abs(r.x) > 1.05) r.speed -= MAXS*.9*dt*(r.speed > MAXS*.35 ? 1 : 0);
+ if(Math.abs(r.x) > 1.02) r.speed -= MAXS*.9*dt*(r.speed > MAXS*.4 ? 1 : 0);
  r.speed = Math.max(0, Math.min(r.speed, MAXS*1.35));
  if(r.nitroOn > 0){ r.nitroOn -= dt; }
  // steering, centrifugal push, wind push
  const dx = dt*2.1*Math.max(.25, sp);
- r.x += dx*r.steer; r.x -= dx*sp*seg.curve*.32; r.x += wx*.05*dt*Math.max(.3, sp);
- r.x = Math.max(-2.2, Math.min(2.2, r.x));
+ r.x += dx*r.steer; r.x -= dx*sp*seg.curve*.24; r.x += wx*.05*dt*Math.max(.3, sp);
+ r.x = Math.max(-1.3, Math.min(1.3, r.x));
  // balance (track 4): sideways forces near zero
  if(r.tr.id==='m4'){ const net = Math.abs(wx*.05*sp + r.steer*2.1*sp); if(net < .25 && r.speed > MAXS*.5){ r.bal += dt; r.nitro = Math.min(1, r.nitro + dt*.05); } else r.bal = 0; }
  r.pos += r.speed*dt;
  // traffic
  cars.forEach(c=>{ c.z += c.speed*dt; });
  const pz = r.pos + CAMH*CAMD;
- for(const c of cars){ const d = c.z - pz; if(d > 0 && d < SEG*1.2 && Math.abs(c.x - r.x) < (c.w+.12)){ if(r.shield>0){ r.shield = 0; } else { r.speed *= .35; r.shake = .5; r.crashes++; K.sfx.hit(); K.buzz(60); flash(ar()?'خبطة! 😵':'CRASH! 😵'); } c.z = pz + SEG*2.5; c.x = c.x > 0 ? c.x-.66 : c.x+.66; } }
+ for(const c of cars){ const d = c.z - pz; if(d > 0 && d < SEG*1.2 && Math.abs(c.x - r.x) < (c.w+.12)){ if(r.shield>0){ r.shield = 0; } else { r.speed *= .35; r.shake = .5; r.crashes++; r.hitStop = .09; K.sfx.hit(); K.buzz([40,30,60]); flash(pick2(ar()?['خبطة! 😵','ميكروباص يا معلم 😭','حاسب يا كبير!']:['CRASH! 😵','Watch out!'])); for(let i=0;i<26;i++) PART.push({x:W_/2+(Math.random()-.5)*60, y:H_*HZ+FF*.8, vx:(Math.random()-.5)*600, vy:-200-Math.random()*300, g:900, l:.6, c:'rgba(255,200,80,', s:3}); } c.z = pz + SEG*2.5; c.x = c.x > 0 ? c.x-.66 : c.x+.66; } }
  // cans
  for(let k=0;k<3;k++){ const s2 = findSeg(pz + k*SEG); s2.sprites.forEach(s=>{ if(s.can && !s.got && Math.abs(s.x - r.x) < .22 && k<2){ s.got = true; r.nitro = Math.min(1, r.nitro+.34); K.sfx.coin(); } }); }
  // auto nitro when the bar is full
- if(r.nitro >= 1 && r.nitroOn <= 0){ r.nitro = 0; r.nitroOn = 3; flash(ar()?'نيترو! ⚡':'NITRO! ⚡'); K.sfx.combo(); }
+ if(r.nitro >= 1 && r.nitroOn <= 0){ r.nitro = 0; r.nitroOn = 3; flash(ar()?'نيترو! ⚡':'NITRO! ⚡'); K.sfx.combo(); K.buzz(30); }
  // rivals: a steady pace, a little wobble, and a soft rubber band so the race stays close
  r.riders.forEach(v=>{ if(v.done) return; const gap = (v.z - pz)/SEG; let band = gap > 60 ? .93 : gap < -60 ? 1.06 : 1; v.ph += dt;
   v.sp = MAXS*.9*v.pace*band*(1+.03*Math.sin(v.ph*1.3)); const vs = findSeg(v.z); v.sp -= Math.sin(Math.atan2(vs.p2.world.y-vs.p1.world.y, SEG))*MAXS*.5; v.z += v.sp*dt;
@@ -379,8 +395,10 @@ function update(dt){
 function project(p, cx, cy, cz){ p.camera.x = -cx; p.camera.y = (p.world.y||0) - cy; p.camera.z = (p.world.z||0) - cz; const s = p.screen.scale = CAMD/p.camera.z;
  p.screen.x = Math.round(W_/2 + s*p.camera.x*FF); p.screen.y = Math.round(H_*HZ - s*p.camera.y*FF); p.screen.w = Math.round(s*ROADW*FF); }
 function poly(x1,y1,x2,y2,x3,y3,x4,y4,c){ ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4); ctx.closePath(); ctx.fill(); }
+let FF0 = 200; const PART = []; let HIQ = true;
 function render(){
- const r = R, tr = r.tr, pos = r.pos, base = findSeg(pos), bp = (pos % SEG)/SEG;
+ const r = R; r.zoom = (r.zoom||1) + (((r.nitroOn>0)?.86:1) - (r.zoom||1))*.08; FF0 = Math.min(W_/2, H_*.75); FF = FF0*r.zoom;
+ const tr = r.tr, pos = r.pos, base = findSeg(pos), bp = (pos % SEG)/SEG;
  const pseg = findSeg(pos + CAMH*CAMD), pp = ((pos + CAMH*CAMD) % SEG)/SEG, py = pseg.p1.world.y + (pseg.p2.world.y - pseg.p1.world.y)*pp;
  let maxy = H_, x = 0, dx = -(base.curve*bp);
  // sky and far layer (moves with curves)
@@ -388,6 +406,8 @@ function render(){
  const fh = H_*.26; ctx.drawImage(SKY.sky, 0, 0, W_, H_*HZ+fh*.3);
  const fw = SKY.far.width*(fh/SKY.far.height), off = ((r.sky%1)+1)%1*fw, fy = H_*HZ - fh + 4;
  for(let k=-1;k<Math.ceil(W_/fw)+1;k++) ctx.drawImage(SKY.far, k*fw - off, fy, fw, fh);
+ // sun / moon glow near the horizon
+ const sx0 = W_*.72 - (((r.sky%1)+1)%1)*W_*.6, sgl = ctx.createRadialGradient(sx0, H_*HZ - fh*.55, 4, sx0, H_*HZ - fh*.55, fh*1.2); sgl.addColorStop(0, tr.id==='m1'||tr.id==='m4' ? 'rgba(255,230,200,.85)' : 'rgba(255,250,220,.95)'); sgl.addColorStop(.12, 'rgba(255,220,160,.35)'); sgl.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = sgl; ctx.fillRect(0, 0, W_, H_*HZ);
  ctx.fillStyle = tr.grass[0]; ctx.fillRect(0, H_*HZ, W_, H_*(1-HZ));
  const shx = r.shake > 0 ? (Math.random()-.5)*14 : 0;
  const n0 = base.i;
@@ -404,6 +424,7 @@ function render(){
   poly(a.x+a.w+r1, a.y, a.x+a.w, a.y, b.x+b.w, b.y, b.x+b.w+r2, b.y, tr.rumble[c]);
   poly(a.x-a.w, a.y, a.x+a.w, a.y, b.x+b.w, b.y, b.x-b.w, b.y, tr.road[c]);
   if(c===0){ const l1 = a.w/40, l2 = b.w/40; for(let ln=1;ln<LANES;ln++){ const lx1 = a.x - a.w + a.w*2/LANES*ln, lx2 = b.x - b.w + b.w*2/LANES*ln; poly(lx1-l1/2, a.y, lx1+l1/2, a.y, lx2+l2/2, b.y, lx2-l2/2, b.y, tr.lane); } }
+  if(HIQ && n > drawDist*.35){ ctx.globalAlpha = Math.min(.85, (n - drawDist*.35)/(drawDist*.65)); ctx.fillStyle = tr.sky[2]; ctx.fillRect(0, b.y, W_, a.y - b.y + 1); ctx.globalAlpha = 1; }
   maxy = a.y;
  }
  // sprites, cars and riders from far to near
@@ -419,8 +440,12 @@ function render(){
  }
  // the player
  const bh = .8*FF, bw = bh*.8, bx = W_/2 - bw/2 + shx, by = H_*HZ + FF - bh + (py - (pseg.p1.world.y + (pseg.p2.world.y-pseg.p1.world.y)*pp))*0 + (r.speed > 0 ? Math.sin(r.t*30)*1.2 : 0);
- if(r.nitroOn > 0){ ctx.fillStyle = 'rgba(43,217,254,.55)'; ctx.beginPath(); ctx.moveTo(bx+bw*.3, by+bh*.82); ctx.lineTo(bx+bw*.5, by+bh*(1.05+Math.random()*.15)); ctx.lineTo(bx+bw*.7, by+bh*.82); ctx.fill(); }
+ if(r.nitroOn > 0){ for(const ex of [.25,.75]){ const fl = ctx.createLinearGradient(0, by+bh*.7, 0, by+bh*(1+Math.random()*.25)); fl.addColorStop(0,'rgba(255,255,255,.95)'); fl.addColorStop(.35,'rgba(43,217,254,.9)'); fl.addColorStop(1,'rgba(39,71,232,0)'); ctx.fillStyle = fl; ctx.beginPath(); ctx.moveTo(bx+bw*(ex-.07), by+bh*.72); ctx.lineTo(bx+bw*ex, by+bh*(1.02+Math.random()*.22)); ctx.lineTo(bx+bw*(ex+.07), by+bh*.72); ctx.fill(); } }
  ctx.save(); ctx.translate(bx+bw/2, by+bh); ctx.rotate(r.steer*.16 + (r.x>1.05||r.x<-1.05 ? Math.sin(r.t*40)*.03 : 0)); ctx.drawImage(SP.me, -bw/2, -bh, bw, bh); ctx.restore();
+ // particles: dust behind the wheel, sparks on a crash
+ const sp0 = r.speed/MAXS; if(HIQ && sp0 > .3 && !r.frozen && Math.random() < sp0){ PART.push({x:bx+bw*.5+(Math.random()-.5)*bw*.3, y:by+bh*.97, vx:(Math.random()-.5)*60, vy:20+Math.random()*40, l:.5, c: Math.abs(r.x)>1.02 ? 'rgba(200,170,120,' : 'rgba(255,255,255,', s:2+Math.random()*3}); }
+ for(let i=PART.length-1;i>=0;i--){ const p = PART[i]; p.l -= 1/60; if(p.l <= 0){ PART.splice(i,1); continue; } p.x += p.vx/60; p.y += p.vy/60; p.vy += (p.g||0)/60; ctx.fillStyle = p.c + (p.l*1.2).toFixed(2) + ')'; ctx.fillRect(p.x, p.y, p.s, p.s); }
+ if(PART.length > 140) PART.splice(0, PART.length-140);
  // speed lines while on nitro
  if(r.nitroOn > 0){ ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2; ctx.beginPath(); for(let i=0;i<10;i++){ const a = Math.random()*Math.PI*2, r0 = H_*.3, r1 = H_*.5; ctx.moveTo(W_/2+Math.cos(a)*r0, H_*.45+Math.sin(a)*r0*.6); ctx.lineTo(W_/2+Math.cos(a)*r1, H_*.45+Math.sin(a)*r1*.6); } ctx.stroke(); }
  forceGauge();
@@ -429,10 +454,10 @@ function drawSprite(img, x, y, w, h, clip){ if(w < 1 || x > W_ || x + w < 0) ret
  ctx.drawImage(img, 0, 0, img.width, img.height - img.height*cut/h, x, y, w, h - cut); }
 function drawThing(img, ox, hw, s, pct, who){ const a = s.p1.screen, b = s.p2.screen, sc = a.scale + (b.scale - a.scale)*pct, x = a.x + (b.x - a.x)*pct + sc*ox*ROADW*FF, y = a.y + (b.y - a.y)*pct;
  const h = sc*hw*FF, w = h*img.width/img.height; drawSprite(img, x - w/2, y - h, w, h, s.clip);
- if(who && h > 26 && y - h < s.clip){ ctx.font = `700 ${Math.max(10, Math.min(15, h*.16))}px Readex Pro, sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = who.ghost ? '#2BD9FE' : '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 3; const tx = (ar()?who.n.ar:who.n.en) + (who.ghost?' 👻':''); ctx.strokeText(tx, x, y - h - 4); ctx.fillText(tx, x, y - h - 4); } }
+ if(who && h > 44 && y - h < s.clip){ ctx.font = `700 ${Math.max(10, Math.min(15, h*.16))}px Readex Pro, sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = who.ghost ? '#2BD9FE' : '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 3; const tx = (ar()?who.n.ar:who.n.en) + (who.ghost?' 👻':''); ctx.strokeText(tx, x, y - h - 4); ctx.fillText(tx, x, y - h - 4); } }
 // the live force picture in the corner: the lesson, on the bike
 function forceGauge(){
- const r = R, s = Math.min(W_, H_)*.17, cx = s*.75 + 8, cy = H_*.5, sc = s/12; const arrows = [];
+ const r = R, s = Math.min(W_, H_)*.12, cx = s + 10, cy = H_*.2 + s, sc = s/12; const arrows = [];
  if(r.tr.id==='m2'){ const th = r.slope||0; arrows.push({a:90, f:5, c:'#FFFBF1'}); if(Math.abs(th) > .02) arrows.push({a:th>0?-90:90, f:Math.min(11, 14*Math.abs(Math.sin(th))), c:'#E4412E'}); }
  else { arrows.push({a:90, f:5, c:'#FFFBF1'}); (r.winds||[]).forEach(w=>arrows.push({a:90 - w.a, f:w.f, c:'#2BD9FE'})); }
  let rx = 0, ry = 0; arrows.forEach(a=>{ rx += a.f*Math.cos(a.a*Math.PI/180); ry += a.f*Math.sin(a.a*Math.PI/180); });
@@ -461,7 +486,7 @@ function buildHud(){
 function place(){ const pz = R.pos + CAMH*CAMD; let p = 1; R.riders.forEach(v=>{ if(v.z > pz) p++; }); return p; }
 let lastPos = 0;
 function hudTick(){ const r = R; if(!hudEls.pos) return; const p = place();
- if(p !== lastPos){ hudEls.pos.innerHTML = `${num(p)}<sup>/${num(6)}</sup>`; if(lastPos && p < lastPos && r.start <= 0) K.sfx.tap(); lastPos = p; }
+ if(p !== lastPos){ hudEls.pos.innerHTML = `${num(p)}<sup>/${num(6)}</sup>`; hudEls.pos.classList.remove('pop'); void hudEls.pos.offsetWidth; hudEls.pos.classList.add('pop'); if(lastPos && p < lastPos && r.start <= 0){ K.sfx.coin(); line(pick2(ar()?['عديت واحد 🔥','باي باي 👋','مين ده؟ 😎']:['Overtake 🔥','Bye bye 👋'])); K.buzz(15); } lastPos = p; }
  hudEls.prog.style.transform = `scaleX(${Math.min(1, (r.pos+CAMH*CAMD)/finishZ).toFixed(3)})`;
  hudEls.nit.style.transform = `scaleX(${(r.nitroOn > 0 ? r.nitroOn/3 : r.nitro).toFixed(3)})`;
  hudEls.spd.textContent = num(Math.round(r.speed/MAXS*180));
@@ -511,7 +536,7 @@ function ask(g){
  });
 }
 function resume(){ if(!R) return; R.frozen = false; lastT = 0; engine(true); if(R.nitroOn > 0) flash(W().right); }
-function logL(id, ok){ const x = MS.ls[id] || (MS.ls[id] = {ok:0, n:0}); x.n++; if(ok) x.ok++; save(); }
+function logL(id, ok){ const x = MS.ls[id] || (MS.ls[id] = {ok:0, n:0}); x.n++; if(ok) x.ok++; window.P && P.log(id, ok); save(); }
 
 /* ---------- pit stop: build the written solution, line by line ---------- */
 function pitStop(){
@@ -525,7 +550,7 @@ function pitStop(){
    r.riders.forEach(v=>{ v.z += v.sp*lost*.6; }); r.n++; r.ls[1]++; const ok = wrongs === 0; if(ok){ r.ok++; r.ls[0]++; r.nitroOn = 3.4; } logL(id, ok);
    if(!ok) r.miss.push({q:P.q[K.L()], a:P.steps.map(s=>s.ok[K.L()]).join('<br>'), e:P.exp[K.L()]});
    ch.innerHTML = ''; ov.querySelector('#pEnd').innerHTML = `<div class="fb ${ok?'good':'bad'}"><b>${W().done}</b>${P.exp[K.L()]}</div><button class="btn ${ok?'blue':''}" data-a="go" style="margin-top:10px">${W().cont}</button>`;
-   ok ? K.sfx.win() : K.sfx.tap(); return; }
+   ok ? K.sfx.win() : K.sfx.tap(); window.P && P.quest('steps', 1); return; }
   const s = P.steps[i], o = K.shuffle([{h:s.ok[K.L()], ok:true}, ...s.bad.map(b=>({h:b[K.L()], ok:false}))]);
   ch.innerHTML = o.map((x,k)=>`<button class="opt" data-k="${k}"><span>${x.h}</span></button>`).join(''); ch._o = o;
  }
@@ -545,7 +570,8 @@ function finish(){
  const p = place(), t = r.t, stars = p===1 ? 3 : p<=3 ? 2 : 1, id = r.tr.id;
  const old = MS.best[id], newBest = !old || t < old.t; if(newBest) MS.best[id] = {t, p};
  const prevS = MS.stars[id]||0; MS.stars[id] = Math.max(prevS, stars); MS.races++; if(r.daily && MS.daily !== today()){ MS.daily = today(); MS.bonus = (MS.bonus||0) + stars; } save();
- if(p===1) K.confetti(120);
+ if(p===1){ K.confetti(120); window.P && P.quest('win', 1); }
+ setTimeout(()=>{ if(window.P && P.breakDue()) P.breakCard(); }, 1500);
  const tm = fmtT(t), lw = r.miss.slice(0,4);
  let chLine = ''; if(r.ch){ chLine = t < r.ch.t ? `<p class="disp" style="font-size:22px;color:var(--ok);text-align:center;margin:6px 0">${esc(W().beat(r.ch.n))}</p>` : `<p class="disp" style="font-size:20px;color:var(--no);text-align:center;margin:6px 0">${esc(W().lost(r.ch.n))}</p>`; }
  const ov = overlay(`<div class="card res"><div class="medal">${W().res[p-1]}<small>${esc(K.t(r.tr.name))}</small></div>${chLine}
@@ -582,7 +608,7 @@ function home(){
   <p class="sec">${W().tracks}</p><div class="tracks">${TRACKS.map((tr,i)=>{ const b = MS.best[tr.id], s = MS.stars[tr.id]||0, x = MS.ls[tr.id];
    return `<button class="trk" data-a="race" data-i="${i}"><img class="th" alt="" src="${thumb(tr)}"><span><b>${esc(K.t(tr.name))}</b><small>${W().lessonL} ${esc(K.t(G.META[tr.id].n))} · ${esc(K.t(G.META[tr.id].topic))}</small>${x&&x.n?`<small>${ar()?'إتقانك':'Mastery'} ${num(Math.round(100*x.ok/x.n))}٪</small>`:''}</span><span class="st"><span>${'⭐'.repeat(s)||'☆'}</span><span>${b?num(fmtT(b.t)):W().none}</span></span></button>`; }).join('')}</div>
   <p class="sec">${W().garage} · ${W().starsN(tot)}</p><div class="garage">${SKINS.map((s,i)=>`<button class="sk ${MS.skin===i?'on':''} ${tot<s.need?'lock':''}" data-a="skin" data-i="${i}"><canvas data-sk="${i}" width="120" height="150"></canvas>${tot<s.need?W().unlock(s.need):(MS.skin===i?'✓':'')}</button>`).join('')}</div>
-  <div class="stack"><a class="btn ghost" href="/statics/v2/${location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,'')}" style="text-decoration:none">${W().street}</a></div>`;
+  <div class="stack"><a class="btn ghost" href="/statics/play/${location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,'')}" style="text-decoration:none">${ar()?'كل الألعاب 🎮':'All games 🎮'}</a></div>`;
  app.querySelectorAll('canvas[data-sk]').forEach(c=>{ const s = SKINS[+c.dataset.sk]; c.getContext('2d').drawImage(bikeSprite(s.c, s.h), 0, 0); });
  heroArt();
 }
@@ -590,14 +616,14 @@ function heroArt(){ const c = document.getElementById('heroC'); if(!c) return; c
  const gr = g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#1B0F3B'); gr.addColorStop(.6,'#6A2C7A'); gr.addColorStop(1,'#F2794B'); g.fillStyle = gr; g.fillRect(0,0,w,h);
  g.fillStyle = '#2A1E48'; for(let x=0;x<w;){ const bw = 20+((x*7)%40), bh = 20+((x*13)%70); g.fillRect(x, h*.75-bh, bw, bh); x += bw+3; }
  g.fillStyle = '#3A3646'; g.beginPath(); g.moveTo(w*.42, h*.75); g.lineTo(w*.58, h*.75); g.lineTo(w, h); g.lineTo(0, h); g.fill(); g.fillStyle = '#FF4FA3'; g.fillRect(0, h*.75, w, 3);
- const b = bikeSprite(SKINS[MS.skin].c, SKINS[MS.skin].h); const bh2 = h*.62; g.drawImage(b, w*.72 - bh2*.4, h - bh2, bh2*.8, bh2); }
+ const b = bikeSprite(SKINS[MS.skin].c, SKINS[MS.skin].h); const bh2 = h*.62; g.drawImage(b, (ar() ? w*.2 : w*.8) - bh2*.4, h - bh2, bh2*.8, bh2); }
 app.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a; K.sfx.tap();
  if(a==='race') go(+b.dataset.i, {});
  else if(a==='daily') go(weakest(), {daily:true});
  else if(a==='ch' && CH) go(CH.tr, {seed:CH.s, ghost:{t:CH.t, n:CH.n||'?'}, ch:CH});
  else if(a==='skin'){ const i = +b.dataset.i; if(totalStars() >= SKINS[i].need){ MS.skin = i; save(); home(); } else K.toast(W().unlock(SKINS[i].need)); }
 });
-app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')) location.href = '/statics/v2/' + location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,''); }, true);
+app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = '/statics/play/' + location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,''); } }, true);
 function go(i, o){ const f = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('34px Lalezar'), document.fonts.load('700 16px "Readex Pro"')]), new Promise(r=>setTimeout(r, 1200))]) : Promise.resolve(); f.then(()=>{ trafficSprites(); startRace(i, o); }); }
 home();
 })();

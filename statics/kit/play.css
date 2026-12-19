@@ -1,0 +1,35 @@
+/* Shared look for the arcade modes (zone, dice, hub). Built on core.css. */
+.ov2{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(23,20,15,0) 0%,rgba(23,20,15,.55) 40%);padding:0 10px max(10px,env(safe-area-inset-bottom));overflow:auto}
+.ov2.mid{justify-content:center;background:rgba(23,20,15,.55)}
+.ov2 .card{max-width:560px;width:100%;margin:0 auto;max-height:88vh;overflow:auto;animation:pup .25s ease-out}
+@keyframes pup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.qfig{display:block;width:100%;max-width:300px;height:auto;max-height:150px;margin:0 auto 6px;background:#FFFBF1;border:2px solid var(--ink);border-radius:12px}
+.gtag{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:20px;margin-bottom:6px}
+.gtag .b{background:var(--blue);color:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:2px 8px;font-size:15px}
+.ctx{font-size:13px;font-weight:700;color:var(--ink2);margin:0 0 8px}
+.qcard .qtext{font-size:17px;line-height:1.75}
+.qcard .opts{grid-template-columns:1fr 1fr;margin-top:10px}
+.qcard .opt{min-height:52px;font-size:16px;justify-content:center;text-align:center}
+.fb{border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.7;font-weight:600;margin-top:10px}
+.fb.good{background:#DDF5E7}.fb.bad{background:#FDE2DE}
+.fb b{display:block;font-family:var(--disp);font-weight:400;font-size:19px}
+.stack{display:grid;gap:10px;margin-top:12px}
+.sec{font-family:var(--disp);font-size:20px;margin:16px 0 8px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:3px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:3px 3px 0 var(--ink);padding:10px;text-align:start;min-height:118px;text-decoration:none;color:inherit}
+.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mode .ic{font-size:30px;line-height:1}
+.mode b{font-family:var(--disp);font-weight:400;font-size:19px;line-height:1.15}
+.mode small{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.4}
+.mode .tag{position:absolute;top:8px;inset-inline-end:8px;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:999px;font-size:11px;font-weight:800;padding:1px 8px}
+.feat{display:flex;gap:12px;align-items:center;border:3px solid var(--ink);border-radius:18px;background:var(--yel);box-shadow:5px 5px 0 var(--ink);padding:14px;text-decoration:none;color:inherit;margin-bottom:12px}
+.feat .ic{font-size:46px}
+.feat b{font-family:var(--disp);font-weight:400;font-size:24px;display:block;line-height:1.1}
+.feat small{font-size:13px;font-weight:700}
+.quests{display:grid;gap:8px}
+.qst{display:flex;align-items:center;gap:10px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:8px 10px;font-weight:700;font-size:14px}
+.qst i{font-style:normal;margin-inline-start:auto;font-family:var(--disp);font-size:16px}
+.qst.done{background:#DDF5E7}
+.strk{display:flex;gap:10px;align-items:center;border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:10px 12px;box-shadow:3px 3px 0 var(--ink);margin-bottom:12px}
+.strk .fire{font-family:var(--disp);font-size:34px;line-height:1}
+.strk small{display:block;font-size:12px;font-weight:700;color:var(--ink2)}

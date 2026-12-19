@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script>(function(){try{if(!/\.vercel\.app$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();</script>
+<script>(function(){var h=location.hostname;if(/github\.io$/i.test(h)){location.replace("https://qureo-practice-zeyo.vercel.app"+location.pathname.replace(/^\/qureo-practice/,"")+location.search+location.hash);return}if(!/\.vercel\.app$/i.test(h)||!window.fetch)return;fetch("/api/access?g=statics",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.ok===false)location.replace("/gate/?g=statics"+location.hash)}).catch(function(){})})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2E8D5"><title>Statics · Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/statics/kit/core.css?b=12200100"><link rel="stylesheet" href="/statics/kit/play.css?b=12200100">
+<style>
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-weight:800;font-size:13px}
+.bar i{display:block;height:12px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;position:relative}
+.bar i b{position:absolute;inset:0;background:linear-gradient(90deg,var(--teal),#1FD67A);transform-origin:left center}
+[dir=rtl] .bar i b{transform-origin:right center}
+.soon{opacity:.6}
+.mode .ic{filter:drop-shadow(2px 2px 0 rgba(0,0,0,.25))}
+.feat .go{margin-inline-start:auto;font-family:var(--disp);font-size:20px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:4px 10px}
+</style></head>
+<body><div id="app" class="app"></div>
+<script src="/statics/kit/core.js?b=12200100"></script>
+<script src="/statics/kit/bank.js?b=12200100"></script>
+<script src="/statics/kit/play.js?b=12200100"></script>
+<script>
+(function(){
+'use strict';
+const K = window.K, G = window.QGEN, P = window.P, esc = K.esc, num = K.num, ar = () => K.L()==='ar', t = K.t;
+const app = document.getElementById('app');
+const qs = location.search;
+function render(){
+ const f = P.featured(), s = P.streak(), qd = P.quests(), fz = P.PL.freeze||0;
+ const soon = [{ic:'🎲', t:{ar:'سلالم القوى',en:'Force Ladders'}, s:{ar:'زهر وسلالم ضد صحابك',en:'Dice and ladders vs friends'}}, {ic:'🃏', t:{ar:'كوتشينة القوى',en:'Force Cards'}, s:{ar:'كوّن المحصلة بالكروت',en:'Build the resultant with cards'}}];
+ app.innerHTML = K.topBar({back:true, title:ar()?'الألعاب':'Arcade'}) + `
+  <div class="strk"><span class="fire">🔥 ${num(s)}</span><span><b>${ar() ? (s ? `${num(s)} يوم ورا بعض` : 'ابدأ السلسلة النهارده') : (s ? `${s}-day streak` : 'Start your streak today')}</b><small>${ar() ? `عندك ${num(fz)} يوم راحة: لو غبت يوم، السلسلة مش بتضيع` : `${fz} rest day${fz===1?'':'s'}: miss a day and the streak stays`}</small></span></div>
+  <a class="feat" href="${f.href}${qs}"><span class="ic">${f.ic}</span><span><small>${ar()?'طور النهارده ✨':"Today's mode ✨"}</small><b>${esc(t(f.t))}</b><small>${esc(t(f.s))}</small></span><span class="go">${ar()?'العب':'Play'}</span></a>
+  <p class="sec">${ar()?'مهام النهارده':"Today's quests"}</p>
+  <div class="quests">${qd.map(q=>`<div class="qst ${q.have>=q.n?'done':''}">${q.have>=q.n?'✅':'⬜'} ${esc(t(q.t))}<i>${num(q.have)}/${num(q.n)}</i></div>`).join('')}</div>
+  <p class="sec">${ar()?'كل الألعاب':'All modes'}</p>
+  <div class="modes">${P.MODES.map(m=>`<a class="mode" href="${m.href}${qs}">${m.id===f.id?`<span class="tag">${ar()?'النهارده':'Today'}</span>`:''}<span class="ic">${m.ic}</span><b>${esc(t(m.t))}</b><small>${esc(t(m.s))}</small></a>`).join('')}
+   ${soon.map(m=>`<div class="mode soon"><span class="tag" style="background:var(--ink2)">${ar()?'قريب':'Soon'}</span><span class="ic">${m.ic}</span><b>${esc(t(m.t))}</b><small>${esc(t(m.s))}</small></div>`).join('')}</div>
+  <p class="sec">${ar()?'مستواك في كل درس':'Your level per lesson'}</p>
+  <div class="bars">${G.IDS.map(id=>{ const m = P.mastery(id); return `<div class="bar"><span>${esc(t(G.META[id].n))}</span><i><b style="transform:scaleX(${m==null?0:(m/100).toFixed(2)})"></b></i><span>${m==null?(ar()?'لسه':'—'):num(m)+'٪'}</span></div>`; }).join('')}</div>
+  <p class="muted" style="font-size:12.5px;line-height:1.7;margin-top:14px">${ar()?'كل لعبة بتجيبلك أسئلة أكتر من الدرس اللي محتاجه، والأرقام بتتغير كل مرة. ربع ساعة كل يوم أحسن من ٣ ساعات ليلة الامتحان.':'Every mode asks more from the lesson you need, with new numbers each time. 15 minutes a day beats 3 hours the night before.'}</p>`;
+}
+app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = '/statics/v2/' + qs; } }, true);
+render();
+})();
+</script></body></html>
