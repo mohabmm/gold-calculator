@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>أرقام لعبة الاستاتيكا</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,Tahoma,sans-serif;background:#10142a;color:#eef1ff;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:14px 14px 40px}
+h1{color:#FFD23F;font-size:1.3rem;margin:6px 0}
+h2{color:#FFD23F;font-size:1.05rem;margin:20px 0 6px}
+.v{background:#1b2148;border:1px solid #2f3870;border-radius:14px;padding:12px;font-size:1.02rem}
+table{width:100%;border-collapse:collapse}
+td,th{padding:7px 4px;border-top:1px solid #2a3166;text-align:start;font-weight:400}
+th{color:#9aa3d0;font-size:.85rem}
+td.n{text-align:left;font-weight:800;font-size:1.1rem;direction:ltr;white-space:nowrap}
+td.p{color:#7CFFB2;font-size:.85rem;direction:ltr;text-align:left;width:60px}
+.grid td{text-align:center;font-weight:700;direction:ltr}.grid td:first-child{text-align:start;font-weight:400;direction:rtl}
+.hot{background:rgba(255,106,75,.25)}
+small{color:#9aa3d0}
+button{margin-top:14px;width:100%;padding:12px;border-radius:12px;border:0;background:#FFD23F;font-weight:800;font-family:inherit;font-size:1rem;color:#141622}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>أرقام لعبة الاستاتيكا</h1>
+<p class="v" id="v">بنحمّل الأرقام...</p>
+<div id="box"></div>
+<button id="re">حدّث الأرقام</button>
+<p><small>العدّ بدأ 19 ديسمبر 2026. أي جهاز فتح اللعبة برابط فيه #test (زي جهازك) ما بيتعدّش. "جهاز" يعني موبايل أو كمبيوتر، مش اسم طالب. الأرقام كلها عدّادات من غير أي بيانات شخصية.</small></p>
+</div>
+<script>
+(function(){
+var NS="statics_v2_mm_2026", C=["القاهرة","طنطا","إسكندرية","أسوان"];
+var cache={}; try{cache=JSON.parse(localStorage.getItem("st2_stats")||"{}")}catch(e){}
+var G=[
+ ["الدخول",[["visit","فتحوا اللعبة (مرات)"],["visitor","أجهزة جديدة"],["day_dev","أجهزة لعبت في يوم (مجموع الأيام)"],["return_dev","أجهزة رجعت تاني يوم تاني"],["with_teacher","زيارات برابط المدرس"],["no_teacher","زيارات من غير رابط مدرس"]]],
+ ["قعدوا قد إيه (زيارات وصلت لـ)",[["time_1m","دقيقة"],["time_3m","٣ دقايق"],["time_5m","٥ دقايق"],["time_10m","١٠ دقايق"],["time_20m","٢٠ دقيقة"],["time_30m","٣٠ دقيقة"]],"visit"],
+ ["الرحلة: كام جهاز وصل لفين",[["visitor","فتح اللعبة"],["start_dev_c0","بدأ القاهرة"],["first_answer","جاوب أول سؤال (زيارات)"],["win_dev_c0","خلّص القاهرة"],["start_dev_c1","بدأ طنطا"],["win_dev_c1","خلّص طنطا"],["start_dev_c2","بدأ إسكندرية"],["win_dev_c2","خلّص إسكندرية"],["start_dev_c3","بدأ أسوان"],["win_dev_c3","خلّص أسوان"]],"visitor"],
+ ["الجري (مرات)",[["start_c0","جريات القاهرة"],["win_c0","كسب القاهرة"],["start_c1","جريات طنطا"],["win_c1","كسب طنطا"],["start_c2","جريات إسكندرية"],["win_c2","كسب إسكندرية"],["start_c3","جريات أسوان"],["win_c3","كسب أسوان"]]],
+ ["المشاركة",[["send_open","فتحوا ابعت النتيجة للمدرس"],["send_done","بعتوها فعلًا"],["send_wa","فتحوا واتساب"],["tap_gname","كتبوا اسمهم"]]],
+ ["استخدموا إيه",[["tap_qlang","حوّلوا السؤال إنجليزي/عربي"],["ans_in_en","إجابات بالإنجليزي"],["tap_calc","فتحوا الآلة الحاسبة"],["tap_hint","شيلوا إجابة غلط"],["tap_shop","فتحوا المحل"],["shop_buy_ride","اشتروا ركوبة"],["shop_buy_look","اشتروا لبس"],["shop_buy_boost","اشتروا مساعدة"],["gift_taken","أخدوا هدية اليوم"],["revive_q","رجعوا بسؤال"],["revive_coins","رجعوا بعملات"],["tap_harder","اختاروا أصعب في نفس المدينة"],["tap_next","راحوا للمدينة اللي بعدها"],["tap_pause","وقفوا مؤقت"],["tap_lang","غيّروا لغة اللعبة"]]],
+ ["الركوبات اللي كسبوها",[["ride_plane","طيارة"],["ride_surf","لوح موج"],["ride_sand","لوح رمل"],["ride_scooter","سكوتر"],["ride_skate","سكيت"],["ride_bike","عجلة"],["ride_hover","هوفربورد"]]]
+];
+var keys=[]; G.forEach(function(g){ g[1].forEach(function(k){ if(keys.indexOf(k[0])<0) keys.push(k[0]); }); });
+for(var c=0;c<4;c++){ keys.push("ans_ok_c"+c,"ans_no_c"+c,"left_over_c"+c,"left_won_c"+c); for(var g=0;g<8;g++){ keys.push("left_run_c"+c+"_g"+g,"over_c"+c+"_g"+g); } }
+keys.push("left_home","left_menu","left_shop");
+function val(k){ return k in cache ? cache[k] : null; }
+function fmt(n){ return n==null ? "؟" : String(n); }
+function pct(a,b){ return (a==null||!b) ? "" : Math.round(100*a/b)+"%"; }
+function draw(){
+ var h="";
+ G.forEach(function(g){ h+="<h2>"+g[0]+"</h2><table>"; g[1].forEach(function(k){ var base = g[2] ? val(g[2]) : null; h+="<tr><td>"+k[1]+"</td><td class='n'>"+fmt(val(k[0]))+"</td><td class='p'>"+(g[2]?pct(val(k[0]),base):"")+"</td></tr>"; }); h+="</table>"; });
+ h+="<h2>الإجابات الصح في كل مدينة</h2><table><tr><th>المدينة</th><th>صح</th><th>غلط</th><th>النسبة</th></tr>";
+ for(var c=0;c<4;c++){ var o=val("ans_ok_c"+c), n=val("ans_no_c"+c); h+="<tr><td>"+C[c]+"</td><td class='n'>"+fmt(o)+"</td><td class='n'>"+fmt(n)+"</td><td class='p'>"+pct(o,(o||0)+(n||0))+"</td></tr>"; }
+ h+="</table>";
+ h+="<h2>قفلوا اللعبة وهما فين</h2><table><tr><td>الصفحة الأولى</td><td class='n'>"+fmt(val("left_home"))+"</td></tr><tr><td>الخريطة</td><td class='n'>"+fmt(val("left_menu"))+"</td></tr><tr><td>المحل</td><td class='n'>"+fmt(val("left_shop"))+"</td></tr>";
+ for(var c=0;c<4;c++) h+="<tr><td>بعد ما خسر في "+C[c]+"</td><td class='n'>"+fmt(val("left_over_c"+c))+"</td></tr><tr><td>بعد ما كسب "+C[c]+"</td><td class='n'>"+fmt(val("left_won_c"+c))+"</td></tr>";
+ h+="</table>";
+ ["left_run","over"].forEach(function(kind){
+  h+="<h2>"+(kind==="over"?"اتمسكوا (خسروا) عند أنهي سؤال":"قفلوا في نص الجري عند أنهي سؤال")+"</h2><table class='grid'><tr><th></th>";
+  for(var g=0;g<8;g++) h+="<th>"+(g===0?"قبل ١":g)+"</th>"; h+="</tr>";
+  for(var c=0;c<4;c++){ h+="<tr><td>"+C[c]+"</td>"; var mx=0; for(var g=0;g<8;g++) mx=Math.max(mx,val(kind+"_c"+c+"_g"+g)||0); for(var g=0;g<8;g++){ var x=val(kind+"_c"+c+"_g"+g); h+="<td"+(x&&x===mx?" class='hot'":"")+">"+fmt(x)+"</td>"; } h+="</tr>"; }
+  h+="</table>"; });
+ document.getElementById("box").innerHTML=h;
+ var v=val("visitor"), w=val("win_dev_c0"), t5=val("time_5m"), vi=val("visit");
+ document.getElementById("v").textContent = v==null ? "بنحمّل..." : (v+" جهاز فتح اللعبة، "+(w||0)+" منهم خلّص أول مدينة ("+pct(w,v)+"). "+(t5||0)+" زيارة عدّت ٥ دقايق ("+pct(t5,vi)+").");
+}
+function get(k){ return fetch("https://abacus.jasoncameron.dev/get/"+NS+"/"+k,{cache:"no-store"}).then(function(r){ if(r.status===404) return 0; if(!r.ok) throw 0; return r.json().then(function(j){ return j.value||0; }); }); }
+function load(){ var q=keys.slice(), live=0; draw();
+ function next(){ if(!q.length){ if(!live){ try{ localStorage.setItem("st2_stats",JSON.stringify(cache)); }catch(e){} draw(); } return; } var k=q.shift(); live++;
+  get(k).then(function(n){ cache[k]=n; }).catch(function(){}).then(function(){ live--; if(q.length%12===0) draw(); next(); }); }
+ for(var i=0;i<6;i++) next(); }
+document.getElementById("re").onclick=load; load();
+})();
+</script>
+</body>
+</html>
