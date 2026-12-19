@@ -33,6 +33,7 @@ app.innerHTML = K.topBar({title: ar?'تقرير طالب':'Student report'}) + `
  <div class="big"><span class="grade">${num(r.s)}<span style="font-size:34px">/${num(r.of)}</span></span><span class="pct">${num(pct)}٪</span></div>
  <div class="bars">${ls.map(x=>`<div class="bar ${x.ok/x.n<.6?'weak':''}"><span>${esc(t(BANK.lessons[x.i].n))}</span><i><b style="transform:scaleX(${(x.ok/x.n).toFixed(2)})"></b></i><span>${num(x.ok)}/${num(x.n)}</span></div>`).join('')}</div>
  <div class="tip"><b>${ar?'يحتاج منك إيه؟':'What they need from you'}</b>${weak.length ? (ar?'ضعيف في: ':'Weak in: ')+weak.map(x=>esc(t(BANK.lessons[x.i].n))+' '+esc(t(BANK.lessons[x.i].topic))).join('، ') + (ar?'. ابدأ معاه بالدرس ده في الحصة الجاية.':'. Start there next class.') : (ar?'كويس في كل الدروس اللي جاوب فيها. زوّده تمارين المستوى الأصعب.':'Solid on every lesson answered. Push harder level questions.')}</div>
+ ${Array.isArray(r.w) && r.w.length ? `<div class="tip"><b>${ar?'يذاكر من الكتاب':'Study from the book'}</b>${r.w.slice(0,4).map(x=>esc(String(x).replace(/[<>&"'`\\]/g,'').slice(0,80))).join('<br>')}</div>` : ''} ${typeof r.stop==='number' && r.stop>0 ? `<p class="muted">${ar?'وقف عند البوابة '+num(r.stop+1)+' من '+num(r.of):'Stopped at gate '+(r.stop+1)+' of '+r.of}</p>` : ''}
 </div>`;
 })();
 </script>
