@@ -282,7 +282,10 @@ var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorag
 
 /* ===== مفتاح الإيقاف ===== */
 // مهاب بس بيقفل ويفتح الحاسبة من الملف status.json. آخر حالة بتتحفظ على الجهاز، فالجهاز المقفول يفضل مقفول لو النت قطع
-function applyOn(on){ $("offScr").classList.toggle("hide", on); document.documentElement.style.overflow = on ? "" : "hidden"; }
+function applyOn(on){
+  $("offScr").classList.toggle("hide", on); document.documentElement.style.overflow = on ? "" : "hidden";
+  Array.prototype.forEach.call(document.querySelectorAll(".wrap,.demo"), function(e){ e.inert = !on; if (on) e.removeAttribute("aria-hidden"); else e.setAttribute("aria-hidden","true"); });
+}
 applyOn(LS.getItem("ghorab_off") !== "1");
 function checkOn(){
   if (!window.fetch) return;
