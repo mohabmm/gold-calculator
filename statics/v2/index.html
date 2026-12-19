@@ -418,9 +418,9 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .rbar{height:6px;border-radius:9px;background:#eceef6;margin-top:10px;overflow:hidden}.rbar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;will-change:transform;background:linear-gradient(90deg,#22C77F,#FFD23F,#FF6A4B);border-radius:9px}
 .run[dir=rtl] .rbar i{transform-origin:right center}
 .rfb{margin-top:10px;font-size:15px;line-height:1.65}.rfb .rbtn{margin-top:10px}.rfb b{display:block;margin-bottom:2px}.rq.good .rfb b{color:#159a5f}.rq.bad .rfb b{color:#d9452b}.rfb p{margin:0;color:#3b3f55}
-.rmsg{will-change:opacity,transform;position:absolute;left:0;right:0;top:44%;z-index:4;text-align:center;font-family:var(--display);font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;padding:0 16px}
+.rmsg{will-change:opacity,transform;position:absolute;left:0;right:0;top:27%;z-index:4;text-align:center;font-family:var(--display);font-size:22px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;padding:0 16px}
 .run[dir=rtl] .rmsg{font-family:Lalezar,var(--display)}
-.rmsg.on{animation:rmsg 1.8s ease-out}
+.rmsg.on{animation:rmsg 1.5s ease-out}
 @keyframes rmsg{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.08)}22%{transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
 .rscr{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(180deg,rgba(8,10,30,.35),rgba(8,10,30,.7))}
 .rscr[hidden]{display:none}
@@ -471,6 +471,7 @@ bdi.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 #run{color-scheme:light}
 .rq.v2{top:auto;bottom:max(14px,env(safe-area-inset-bottom));max-height:calc(100% - 64px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .rq.v2 .ro{min-height:64px}
+.rq.v2.mini{top:calc(max(10px,env(safe-area-inset-top)) + 158px);z-index:5;bottom:auto;max-height:none;overflow:hidden;padding:8px 12px;pointer-events:none;border-radius:16px;animation:rqIn .2s ease-out both}.rq.mini .rfb{margin:0;font-size:15px}.rq.mini .rfb b{margin:0}.rq.mini .rfb small{display:block;font-size:12px;color:#6b7085}
 bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .rspd{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;will-change:opacity,transform;
  background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,0) 0deg 5deg,rgba(255,255,255,.55) 5.4deg 5.8deg,rgba(255,255,255,0) 6.2deg 11deg);
@@ -588,7 +589,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12192026';
+const BUILD='12192027';
 {
 /* =========================================================
    Settings
@@ -2674,10 +2675,11 @@ function rGateHit(o){
   rFlash(t.ok+'  '+GT().runCoins(num(cg)), '#7CFFB2'); if(R.lv < (R.first && R.done<4 ? 2 : 3)) R.lv++; R.lastOk = true; missDrop(q); r3Win();
   if(V2 && R.done<R.nG) setTimeout(()=>{ if(R && R.phase==='run') rFlash(GT().prize(GT().rides[nextRide()]), '#FFD23F'); }, 1700);
   if(V2 && R.streakQ%2===1 && !gift1 && R.done<R.nG) setTimeout(()=>{ if(R && R.phase==='run' && R.streakQ%2===1) rFlash(S.lang==='ar' ? '🔥 صح كمان واحدة ورا بعض = وضع النار + 🚀 جت باك' : '🔥 One more right in a row = fire mode + 🚀 jetpack', '#FF9F1C'); }, 3600);
- } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.fire = 0; R.nmC = 0; if(V2 && R.hearts>1){ R.hearts--; R.hurt = true; R.shield = 0; R.chaseT = 3.5; R.shake = .45; screenFlash(true); setTimeout(rUpdHud, 50); } R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
+ } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.fire = 0; R.nmC = 0; if(V2 && R.hearts>1){ R.hearts--; R.hurt = true; R.shield = 0; R.chaseT = 3.5; R.shake = .45; screenFlash(true); setTimeout(rUpdHud, 50); } R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; if(!V2) rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
  el.className = 'rq '+(V2?'v2 ':'')+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
  (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>${ok ? '' : `<p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}`}${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
- R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true;
+ if(V2){ el.innerHTML = `<div class="rfb"><b>${ok ? '✓ '+t.ok : '✗ '+(S.lang==='ar' ? 'الإجابة الصح: ' : 'Right answer: ')+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b>${ok ? '' : `<small>${S.lang==='ar' ? 'الشرح هيستناك في آخر الجولة ✍️' : 'The explanation waits for you at the end ✍️'}</small>`}</div>`; el.classList.add('mini'); R.fbT = ok ? .9 : 2.6; }
+ else { R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true; }
  if(R.done>=R.nG){ R.gate = null; R.objs.push({k:'fin', z:o.z+R.vBase*5.5}); }
  else rSchedule(o.z);
  rUpdHud();
