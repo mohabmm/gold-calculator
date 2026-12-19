@@ -502,6 +502,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 .rmp span{font-size:44px;color:#FFD23F;letter-spacing:4px;text-shadow:0 4px 0 rgba(0,0,0,.25)}.rmp small{font-weight:800;font-size:18px;color:#fff}
 @keyframes mpIn{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}@keyframes mpOut{to{transform:scale(.9);opacity:0}}
 .rref{margin:6px 0 0!important;font-weight:800;color:#1d2a6b!important;background:#EEF1FF;border-radius:10px;padding:6px 10px;font-size:14px}
+.rhelp{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:44px;border-radius:12px;background:#25D366;color:#fff!important;font-weight:800;text-decoration:none;font-size:14.5px}.rrev small{display:block;color:#7a5300;font-weight:700;margin-bottom:4px}
 .rrev{margin:10px 0;padding:10px 12px;border-radius:14px;background:#FFF7E0;border:1px solid #F5D77A;text-align:start}.rrev b{display:block;margin-bottom:4px;color:#7a5300}.rrev span{display:block;font-weight:700;font-size:14px;color:#141622;padding:2px 0}
 .rmsn{position:absolute;z-index:3;top:calc(max(10px,env(safe-area-inset-top)) + 50px);inset-inline-start:10px;width:min(62%,240px);padding:7px 9px;border-radius:14px;background:rgba(14,18,46,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.14);pointer-events:none;font-size:12.5px}
 .rmsn[hidden]{display:none}.rmsn>b{display:block;font-size:11px;color:#FFD23F;letter-spacing:.5px;margin-bottom:2px}
@@ -579,7 +580,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12191955';
+const BUILD='12192015';
 {
 /* =========================================================
    Settings
@@ -2236,7 +2237,7 @@ const RTX = {
 };
 const RT = () => RTX[S.lang];
 const RST = [
- {v:13.5, gap:15, sw:0, sky:['#7cc8ff','#cdeeff','#ffe9c7'], sun:'#fff3b0', nile:true,  night:false, tint:null},
+ {v:13.5, gap:14, sw:.2, sky:['#7cc8ff','#cdeeff','#ffe9c7'], sun:'#fff3b0', nile:true,  night:false, tint:null},
  {v:15.5, gap:12.5, sw:.35, sky:['#5db8ff','#bfe6ff','#fff6de'], sun:'#fffbe0', nile:false, night:false, tint:null},
  {v:17.5, gap:11, sw:.45, sea:true, sky:['#3a3f8f','#ff7a59','#ffc46b'], sun:'#ffd27a', nile:false, night:false, tint:'rgba(255,120,60,.10)'},
  {v:19.5, gap:10, sw:.55, nubian:true, sky:['#070b22','#18215a','#3a2f6e'], sun:'#f4f1ff', nile:true,  night:true,  tint:'rgba(20,30,90,.18)'}
@@ -2361,7 +2362,7 @@ function evDay(k){ evOnce(k+'_'+dkey(new Date()).replace(/-/g,''), true); }
  let left = false; const bye = () => { if(left) return; left = true; ev('left_'+where()); };
  window.addEventListener('pagehide', bye); document.addEventListener('visibilitychange', ()=>{ if(document.hidden) bye(); });
 })();
-const EV_CLICK = {shop:1, gift:1, harder:1, next:1, menu:1, hint:1, qlang:1, calc:1, v2send:1, lang:1, learnok:1, gname:1, resume:1, pause:1};
+const EV_CLICK = {help:1, shop:1, gift:1, harder:1, next:1, menu:1, hint:1, qlang:1, calc:1, v2send:1, lang:1, learnok:1, gname:1, resume:1, pause:1};
 function runClick(e){
  const b = e.target.closest('[data-ract]'); if(!b) return; const a = b.dataset.ract, i = +b.dataset.i;
  if(EV_CLICK[a]) ev('tap_'+a);
@@ -2427,10 +2428,20 @@ function missionMsg(){ const el = document.getElementById('rphone'); if(!el || !
 function missionPassed(){ const el = document.getElementById('rmp'); if(!el || !R) return; const md = (R.msn||[]).filter(m=>m.done).length; const g = GT(), pc = Math.round(100*R.ok/Math.max(1,R.nG)), st = R.ok>=5 ? 3 : R.ok>=3 ? 2 : 1;
  el.innerHTML = `<b>${g.missionDone}</b><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><small>${g.rightPct(num(pc))} · ${g.msnAll} ${num(md)}/${num(3)} · +${num(R.earned||0)} 🪙</small>`; el.hidden = false; el.classList.remove('out');
  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; }, 450); }, 1700); }
+/* ===== settings Moe can change ===== */
+const HELP_WA = '201123116565'; // teacher's WhatsApp for "need help" (country code, no + or 0)
+const BOOK = {ar:'كتاب تطبيقات الرياضيات · تانية ثانوي · الترم الأول', en:'Applied Mathematics book · Grade 11 · Term 1'};
+const BOOK_PAGES = {m1:'', m2:'', m3:'', m4:''}; // fill with the printed page numbers once checked in the ministry book
+/* ===================================== */
 // where to study: the lesson of the question in the ministry book (unit 1, statics)
-function qRef(q){ const i = ['m1','m2','m3','m4'].indexOf(q && q.z); if(i<0) return ''; const M = MISSIONS_()[i]; return (S.lang==='ar' ? 'درس ' : 'Lesson ')+M.n+' · '+M.topic; }
+function qRef(q){ const i = ['m1','m2','m3','m4'].indexOf(q && q.id); if(i<0) return ''; const M = MISSIONS_()[i], ar = S.lang==='ar', pg = BOOK_PAGES[q.id]; return (ar ? 'درس ' : 'Lesson ')+M.n+' · '+M.topic+(pg ? (ar ? ' · صفحة '+pg : ' · page '+pg) : ''); }
+// WhatsApp to the teacher with the question already written
+function helpUrl(q, picked){ const ar = S.lang==='ar', k = kitSt(); const lines = [ar ? 'محتاج مساعدة في سؤال من لعبة الاستاتيكا 🙏' : 'I need help with a question from the Statics game 🙏'];
+ if(k.name) lines.push((ar ? 'اسمي: ' : 'Name: ')+k.name); if(q){ lines.push((ar ? 'الدرس: ' : 'Lesson: ')+qRef(q)); lines.push((ar ? 'السؤال: ' : 'Question: ')+stripM(q.q)); if(picked!=null) lines.push((ar ? 'إجابتي: ' : 'My answer: ')+stripM(String(picked))); }
+ return 'https://wa.me/'+HELP_WA+'?text='+encodeURIComponent(lines.join('\n')); }
+function helpBtn(q, picked){ return `<a class="rhelp" href="${escH(helpUrl(q, picked))}" target="_blank" rel="noopener" data-ract="help">💬 ${GT().helpBtn}</a>`; }
 function reviewRefs(){ const seen = []; (R && R.missed || []).forEach(q=>{ const r = qRef(q); if(r && !seen.includes(r)) seen.push(r); }); return seen; }
-function reviewBox(){ const r = reviewRefs(); if(!r.length) return ''; return `<div class="rrev"><b>📖 ${GT().studyTitle}</b>${r.map(x=>`<span>${escH(x)}</span>`).join('')}</div>`; }
+function reviewBox(){ const r = reviewRefs(); if(!r.length) return ''; return `<div class="rrev"><b>📖 ${GT().studyTitle}</b><small>${escH(BOOK[S.lang==='ar'?'ar':'en'])}</small>${r.map(x=>`<span>${escH(x)}</span>`).join('')}${helpBtn((R.missed||[])[R.missed.length-1], null)}</div>`; }
 /* ---------- 3 clear missions in every city, always on screen ---------- */
 const MSN = [[['streak',2,20],['coins',30,20],['dodge',5,20]], [['streak',3,25],['coins',40,25],['dodge',8,25]], [['streak',3,30],['coins',50,30],['dodge',10,30]], [['streak',4,40],['coins',60,40],['dodge',12,40]]];
 const MSN_IC = {streak:'🔥', coins:'🪙', dodge:'🚗'};
@@ -2455,7 +2466,7 @@ function rPick(id,lv){
 }
 function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) sp.classList.remove('on'); }
  rScrHide(); streakTick(); ev('start_c'+si); evOnce('start_dev_c'+si, true); const st = RST[si]; if(G3){ G3.fpsN = 0; G3.fpsT = 0; }
- R = {lv0:lv0||1, si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v*(lv0>1 ? 1.12 : 1), t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
+ R = {lv0:lv0||(si>=2 ? 2 : 1), hard:lv0>1, si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v*(lv0>1 ? 1.12 : 1), t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
   fol:0, ok:0, done:0, nG:7, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null, earned:0, missed:[], log:{ok:0,n:0}, streakQ:0};
  R.lv = R.lv0; gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; { const ks = [S.ride||'scooter','plane','sand','surf'].filter(k=>!RBUF[k]), idle = window.requestIdleCallback || (f=>setTimeout(f,300)); const one = () => { const k = ks.shift(); if(!k) return; try{ if(acx()) rideBuf(k); }catch(e){} idle(one, {timeout:2000}); }; setTimeout(()=>idle(one, {timeout:2000}), 600); }
  { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|surf|car|plane)\b/); if(tr){ R.ride = {kind:tr[1], from:22, to:22+rideLen(tr[1]), on:false}; R.tut = null; } } // test only: start with a ride
@@ -2490,11 +2501,11 @@ function rSpawn(){
  if(rCalm(z)){ const ln = pick([-1,0,1]); if(inRide(z)){ if(R.ride.kind==='car'){ if(z > R.ride.from+30 && z < R.ride.to-25){ const ls = [-1,0,1].sort(()=>Math.random()-.5); R.objs.push({k:pick(['car','taxi','tuk','micro']), z, lane:ls[0], onc:true}); if(Math.random()<.35+R.si*.1) R.objs.push({k:pick(['car','taxi']), z:z+rnd(4,8), lane:ls[1], onc:true}); rSpawnCoins(z+2, ls[2], 4); } R.spawnZ += 15; return; }
   if(R.ride.kind==='plane'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:(G3 && G3.on ? 9.2 : 5.2)+Math.sin((z+k*2.2)*.3)*.9}); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 6, Math.random()<.5); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 4); R.spawnZ += 14; return; }
  if(V2 && !R.tut && rPrize(z)) return;
- const gap = Math.max(s>=2 ? 8 : 9, st.gap - R.t*.03 - R.done*.35) * (R.lv0>1 ? .9 : 1);
+ const gap = Math.max(s>=2 ? 7.5 : 8.5, st.gap - R.t*.04 - R.done*.5) * (R.hard ? .9 : 1);
  const r = Math.random(), lanes = [-1,0,1].sort(()=>Math.random()-.5);
  const veh = () => pick(s===0 ? ['car','taxi','tuk'] : ['car','taxi','tuk','micro','cart']);
  if(Math.random()<.55){ const pl = R.lane; lanes.sort((a,b)=>(a===pl?-1:0)-(b===pl?-1:0)); }
- if(s===0 && R.done<2 || r < .45 - R.done*.03 - s*.04){ // one thing in one lane, coins in another
+ if(s===0 && R.done<1 || r < .38 - R.done*.04 - s*.05){ // one thing in one lane, coins in another
   const kind = Math.random()<(s===0?.7:.55) ? veh() : pick(['bar','ban']);
   R.objs.push({k:kind, z, lane:lanes[0], sw: ['car','taxi','tuk','micro','cart'].includes(kind) && Math.random() < (st.sw||0)}); rSpawnCoins(z-4, lanes[1], 4, false);
  } else if(r<.75){ // two vehicles, one free lane
@@ -2518,7 +2529,7 @@ function rPrize(z){
  const g = R.gate; if(!g || z < (R.prizeZ||0)) return false; const room = g.at - g.lead - z;
  const l = pick([-1,0,1]), put = t => { R.pwN = (R.pwN||0)+1; R.objs.push({k:'pw'+t, t, z, lane:l, h:1.1}); rSpawnCoins(z-12, l, 4); R.prizeZ = z + 40; R.spawnZ += 16; return true; };
  if(!g.tok && !R.ride && !R.tut && (R.done===0 ? !R.rides : R.lastOk)){ const kind = nextRide(); if(room > 30){ g.tok = 1; R.rides = (R.rides||0)+1; return put(kind); } }
- if(Math.random() < .14){ if(R.hearts<3) return put('heart'); if(!R.mag) return put('magnet'); }
+ if(Math.random() < .08){ if(R.hearts<3) return put('heart'); if(!R.mag) return put('magnet'); }
  return false;
 }
 function rTakePrize(o){
@@ -2617,7 +2628,7 @@ function rGateHit(o){
   if(V2 && R.done<R.nG) setTimeout(()=>{ if(R && R.phase==='run') rFlash(GT().prize(GT().rides[nextRide()]), '#FFD23F'); }, 1700);
  } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.fire = 0; R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
  el.className = 'rq '+(V2?'v2 ':'')+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
- (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>${ok ? '' : `<p class="rref">📖 ${GT().studyFrom} ${escH(qRef(q))}</p>`}${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
+ (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>${ok ? '' : `<p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}`}${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
  R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true;
  if(R.done>=R.nG){ R.gate = null; R.objs.push({k:'fin', z:o.z+R.vBase*5.5}); }
  else rSchedule(o.z);
@@ -2677,7 +2688,7 @@ function rStep(dt){
  weatherStep(dt);
  R.t += dt;
  // speed
- const g = R.gate; let tgt = R.vBase*Math.min(1.4, (1+R.t*.005)*(1+R.done*.03));
+ const g = R.gate; let tgt = R.vBase*Math.min(1.55, (1+R.t*.007)*(1+R.done*.045));
  if(g && R.dist > g.at && R.dist < g.z) tgt = g.vs;
  const rd = R.ride, nowRide = live && rd && R.dist > rd.from && R.dist < rd.to ? rd.kind : null;
  if(nowRide && !R.riding){ rd.on = true; if(nowRide!=='plane') R.y = 0; R.vy = 0; R.slide = 0; rFlash(GT().rideOn[nowRide]||RT().rideS, '#7CFFB2'); SFX.combo(); rideSound(nowRide); }
@@ -3100,13 +3111,20 @@ function r3Build(){
  // far skyline
  { const im = new T.InstancedMesh(new T.BoxGeometry(1,1,1), r3mat('#b4bcd6', {fog:false}), 40), M = new T.Matrix4(); for(let k=0;k<40;k++){ const w = 6+hsh(k)*10, h = 8+hsh(k*3)*26; M.makeScale(w,h,6); M.setPosition(-120+k*6.2, h/2-1, -175-hsh(k*7)*20); im.setMatrixAt(k, M); } G3.skyline = im; sc.add(im); }
  // ground textures
- const road = r3canvas(256,256,(g,W,H)=>{ g.fillStyle = '#4a4d57'; g.fillRect(0,0,W,H); for(let k=0;k<900;k++){ g.fillStyle = `rgba(${hsh(k)>.5?255:0},${hsh(k)>.5?255:0},${hsh(k)>.5?255:0},${.04+hsh(k*3)*.05})`; g.fillRect(hsh(k*5)*W, hsh(k*7)*H, 2, 2); }
-  g.fillStyle = '#f4f4f4'; [W/3, 2*W/3].forEach(x=>g.fillRect(x-3, 0, 6, H*.45)); });
+ // smooth modern asphalt: soft lane wear, crisp glowing lane marks, yellow edge lines
+ const road = r3canvas(512,512,(g,W,H)=>{ const bg = g.createLinearGradient(0,0,W,0); bg.addColorStop(0,'#33374a'); bg.addColorStop(.5,'#3d4257'); bg.addColorStop(1,'#33374a'); g.fillStyle = bg; g.fillRect(0,0,W,H);
+  [1,3,5].forEach(k=>{ const cx = k*W/6, wr = g.createLinearGradient(cx-W/12,0,cx+W/12,0); wr.addColorStop(0,'rgba(0,0,0,0)'); wr.addColorStop(.3,'rgba(0,0,0,.10)'); wr.addColorStop(.5,'rgba(255,255,255,.03)'); wr.addColorStop(.7,'rgba(0,0,0,.10)'); wr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle = wr; g.fillRect(cx-W/12,0,W/6,H); });
+  for(let k=0;k<2200;k++){ const v = hsh(k)>.5 ? 255 : 0; g.fillStyle = `rgba(${v},${v},${v},${.03+hsh(k*3)*.05})`; g.fillRect(hsh(k*5)*W, hsh(k*7)*H, 2, 2); }
+  g.shadowColor = 'rgba(255,255,255,.8)'; g.shadowBlur = 10; g.fillStyle = '#ffffff'; [W/3, 2*W/3].forEach(x=>{ g.fillRect(x-5, H*.06, 10, H*.4); });
+  g.shadowColor = 'rgba(255,210,63,.7)'; g.fillStyle = '#FFD23F'; [10, W-18].forEach(x=>g.fillRect(x, 0, 8, H)); g.shadowBlur = 0; });
  road.wrapS = road.wrapT = T.RepeatWrapping; road.repeat.set(1, 260/8); G3.roadTex = road;
- G3.road = new T.Mesh(new T.PlaneGeometry(LW*3, 260), new T.MeshLambertMaterial({map:road})); G3.road.rotation.x = -Math.PI/2; G3.road.position.set(0,0,-110); G3.road.receiveShadow = true; sc.add(G3.road);
- const walk = r3canvas(128,128,(g,W,H)=>{ g.fillStyle = '#d9ccb3'; g.fillRect(0,0,W,H); g.strokeStyle = 'rgba(120,100,80,.35)'; g.lineWidth = 2; for(let k=0;k<=4;k++){ g.beginPath(); g.moveTo(0,k*H/4); g.lineTo(W,k*H/4); g.stroke(); g.beginPath(); g.moveTo(k*W/4,0); g.lineTo(k*W/4,H); g.stroke(); } });
+ G3.road = new T.Mesh(new T.PlaneGeometry(LW*3, 260), new T.MeshPhongMaterial({map:road, shininess:28, specular:0x30384a})); G3.road.rotation.x = -Math.PI/2; G3.road.position.set(0,0,-110); G3.road.receiveShadow = true; sc.add(G3.road);
+ // clean two-tone pavers
+ const walk = r3canvas(128,128,(g,W,H)=>{ const n = 4, s2 = W/n; for(let y=0;y<n;y++) for(let x=0;x<n;x++){ g.fillStyle = (x+y)%2 ? '#efe6d6' : '#e2d6c0'; g.fillRect(x*s2, y*s2, s2, s2); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x*s2+2, y*s2+2, s2-4, 3); } g.strokeStyle = 'rgba(110,95,75,.25)'; g.lineWidth = 2; for(let k=0;k<=n;k++){ g.beginPath(); g.moveTo(0,k*s2); g.lineTo(W,k*s2); g.stroke(); g.beginPath(); g.moveTo(k*s2,0); g.lineTo(k*s2,H); g.stroke(); } });
  walk.wrapS = walk.wrapT = T.RepeatWrapping; walk.repeat.set(2, 260/2.5); G3.walkTex = walk;
  G3.walks = [-1,1].map(sd=>{ const m = new T.Mesh(new T.PlaneGeometry(XB-LW*1.5-.3, 260), new T.MeshLambertMaterial({map:walk})); m.rotation.x = -Math.PI/2; m.position.set(sd*(LW*1.5+.3+(XB-LW*1.5-.3)/2), .12, -110); m.receiveShadow = true; sc.add(m); return m; });
+ { const ao = r3canvas(64,8,(g,W,H)=>{ const gr = g.createLinearGradient(0,0,W,0); gr.addColorStop(0,'rgba(0,0,0,.45)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0,0,W,H); });
+  G3.aos = [-1,1].map(sd=>{ const m = new T.Mesh(new T.PlaneGeometry(2.2, 260), new T.MeshBasicMaterial({map:ao, transparent:true, depthWrite:false})); m.rotation.x = -Math.PI/2; if(sd<0) m.rotation.z = Math.PI; m.position.set(sd*(XB-1.1), .13, -110); sc.add(m); return m; }); }
  const curb = r3canvas(64,128,(g,W,H)=>{ g.fillStyle = '#f2f2f2'; g.fillRect(0,0,W,H/2); g.fillStyle = '#1d1d1d'; g.fillRect(0,H/2,W,H/2); });
  curb.wrapS = curb.wrapT = T.RepeatWrapping; curb.repeat.set(1, 260/3.2); G3.curbTex = curb;
  G3.curbs = [-1,1].map(sd=>{ const m = new T.Mesh(new T.BoxGeometry(.3,.16,260), new T.MeshLambertMaterial({map:curb})); m.position.set(sd*(LW*1.5+.15), .08, -110); sc.add(m); return m; });
@@ -3539,7 +3557,7 @@ function r3Draw(now){
  if(G3.sandRoad.material.map !== (surf ? G3.surfTex : G3.sandTex)){ G3.sandRoad.material.map = surf ? G3.surfTex : G3.sandTex; G3.sandRoad.material.needsUpdate = true; }
  // scrolling ground
  G3.roadTex.offset.y = (dist/8) % 1; G3.walkTex.offset.y = (dist/2.5) % 1; G3.curbTex.offset.y = (dist/3.2) % 1;
- G3.road.visible = !sand; G3.walks.forEach(w=>w.visible = !sand); G3.curbs.forEach(c=>c.visible = !sand); G3.sandRoad.visible = sand; G3.dunes.visible = sand && !surf;
+ G3.road.visible = !sand; G3.walks.forEach(w=>w.visible = !sand); G3.aos[0].visible = !sand && !st.nile; G3.aos[1].visible = !sand && !st.sea; G3.curbs.forEach(c=>c.visible = !sand); G3.sandRoad.visible = sand; G3.dunes.visible = sand && !surf;
  if(sand){ G3.dunes.children.forEach((d,k)=>{ let zz = (k*14 - dist) % 224; if(zz<0) zz += 224; d.position.z = -zz + 10; }); }
  if(sand){ const tx = surf ? G3.surfTex : G3.sandTex; tx.offset.y = (dist/7.5) % 1; if((G3.fno&1)===0 && R) r3Burst(D.x*LW + rnd(-.4,.4), .2, .9, surf ? 3 : 2, surf ? '#e8f7ff' : '#f0d49a'); }
  const fly = ride==='plane' || D.y > 2;
@@ -3607,6 +3625,7 @@ function r3Draw(now){
   G3.bolt.visible = !!(wx && wx.bolt > .25); if(G3.bolt.visible && !G3.bolt.placed){ G3.bolt.placed = 1; G3.bolt.position.set(cam.position.x + rnd(-25,25), 0, -95); } if(!G3.bolt.visible) G3.bolt.placed = 0;
   if(G3.rain.visible){ G3.rain.material.opacity = Math.min(.85, rain*.85); G3.rain.geometry.setDrawRange(0, G3.low ? 1400 : 2800); G3.rain.position.set(cam.position.x, cam.position.y - 3 - ((now/1000*22) % 14), 0); }
   if(G3.skyBase && Math.abs(rain - G3.skyRain) > .02){ G3.skyRain = rain; const U = G3.sky.material.uniforms, grey = G3.greyC || (G3.greyC = new G3.T.Color('#4a5266')); ['top','mid','bot'].forEach((k,j)=>U[k].value.copy(G3.skyBase[j]).lerp(grey, rain*.7)); G3.sunDisc.visible = rain < .5; }
+  { const sh = 28 + rain*90; if(Math.abs(G3.road.material.shininess - sh) > 2){ G3.road.material.shininess = sh; G3.road.material.specular.setScalar(.19 + rain*.35); } }
   const hb = (G3.hemiBase||1)*(1 - rain*.35) + (wx && wx.bolt > 0 ? wx.bolt*3 : 0); if(Math.abs(G3.hemi.intensity - hb) > .01) G3.hemi.intensity = hb; }
  G3.ren.render(G3.scene, cam);
  // adapt quality if the phone struggles: measure, then step down without recompiling anything
@@ -3632,7 +3651,7 @@ const GTX = {
   looks:{blue:'هودي أزرق', red:'هودي أحمر', green:'هودي أخضر', black:'هودي أسود', pink:'هودي بينك', gold:'هودي دهبي'},
   boosts:{shield:'درع من أول الجري', heart:'قلب رابع', magnet:'مغناطيس من البداية'}, boostDesc:'بيشتغل في الجري الجاي بس.', ready:n=>`جاهز للجري الجاي (${n})`,
   qOk:n=>`+${n} 🪙 علشان الإجابة الصح`, combo:n=>`سلسلة صح ×${n} 🔥 +١٠`, learnBonus:'+٢ 🪙 علشان قريت الشرح',
-  hint:'شيل إجابة غلط', hintCost:20, msnDone:n=>`✓ مهمة خلصت! +${n} 🪙`, msnAll:'المهام', studyFrom:'ذاكر من:', studyTitle:'راجع في الكتاب قبل الجرية الجاية', boxOpen:'🎁 صندوق مفاجأة! 🚗 سوق واتفادى العربيات', carCrash:'💥 خبطت! العربية رجعت، كمّل جري', fireOn:'🔥 وضع النار! سرعة وعملات دبل', mission:(t,c,n)=>`مهمتك في ${c}: عدّي ${n} بوابات وخلّص المهام التلاتة اللي فوق. يلا يا بطل 💪`, missionFrom:'رسالة جديدة', missionDone:'المهمة خلصت', rightPct:n=>`${n}٪ صح`, storm:['⛈️ شتا القاهرة! الطريق بيزحلق','⛈️ مطرة على طنطا! ركّز','⛈️ نوّة إسكندرية! خلّي بالك'], shareStory:'شارك اللعبة على الستوري واكسب', shareGot:'تسلم! ❤️ قلب زيادة في الجرية الجاية + ٥٠ 🪙', sendGot:'✓ اتبعتت للمدرس · +٣٠ 🪙', shareDone:'شاركت النهاردة ✓ استنى بكرة لهدية جديدة', calc:'آلة حاسبة', again2:'سؤال راجعلك تاني', noCoins:'عملاتك مش مكفية',
+  hint:'شيل إجابة غلط', hintCost:20, helpBtn:'محتاج مساعدة؟ ابعت للمستر', msnDone:n=>`✓ مهمة خلصت! +${n} 🪙`, msnAll:'المهام', studyFrom:'ذاكر من:', studyTitle:'راجع في الكتاب قبل الجرية الجاية', boxOpen:'🎁 صندوق مفاجأة! 🚗 سوق واتفادى العربيات', carCrash:'💥 خبطت! العربية رجعت، كمّل جري', fireOn:'🔥 وضع النار! سرعة وعملات دبل', mission:(t,c,n)=>`مهمتك في ${c}: عدّي ${n} بوابات وخلّص المهام التلاتة اللي فوق. يلا يا بطل 💪`, missionFrom:'رسالة جديدة', missionDone:'المهمة خلصت', rightPct:n=>`${n}٪ صح`, storm:['⛈️ شتا القاهرة! الطريق بيزحلق','⛈️ مطرة على طنطا! ركّز','⛈️ نوّة إسكندرية! خلّي بالك'], shareStory:'شارك اللعبة على الستوري واكسب', shareGot:'تسلم! ❤️ قلب زيادة في الجرية الجاية + ٥٠ 🪙', sendGot:'✓ اتبعتت للمدرس · +٣٠ 🪙', shareDone:'شاركت النهاردة ✓ استنى بكرة لهدية جديدة', calc:'آلة حاسبة', again2:'سؤال راجعلك تاني', noCoins:'عملاتك مش مكفية',
   overH:'وقعت 😵', overP:'عندك طريقتين ترجع بيهم:', revQ:'📘 جاوب صح وكمّل (ببلاش)', revQh:'جاوب السؤال ده صح وترجع بقلب', revC:n=>`🪙 ارجع بـ ${n}`, revNo:'الإجابة مش دي. اقرا الحل وجرّب تاني من الأول، أو ارجع بالعملات.', revOk:'رجعت! ❤️',
   gift:(n,d)=>`🎁 هدية النهارده: +${n} 🪙${d>1?` · ${d} أيام ورا بعض 🔥`:''}`, take:'خد الهدية', took:'اتضافت ✓',
   dq:(a,b,l)=>`تحدي النهارده: ${b} إجابات صح في درس ${l} (${a}/${b})`, dqDone:'تحدي النهارده خلص ✓ +٦٠ 🪙',
@@ -3647,7 +3666,7 @@ const GTX = {
   looks:{blue:'Blue hoodie', red:'Red hoodie', green:'Green hoodie', black:'Black hoodie', pink:'Pink hoodie', gold:'Gold hoodie'},
   boosts:{shield:'Shield from the start', heart:'A 4th heart', magnet:'Magnet from the start'}, boostDesc:'Works on your next run only.', ready:n=>`Ready for next run (${n})`,
   qOk:n=>`+${n} 🪙 for the right answer`, combo:n=>`Answer streak ×${n} 🔥 +10`, learnBonus:'+2 🪙 for reading the solution',
-  hint:'Remove a wrong answer', hintCost:20, msnDone:n=>`✓ Mission done! +${n} 🪙`, msnAll:'Missions', studyFrom:'Study:', studyTitle:'Revise in the book before your next run', boxOpen:'🎁 Mystery box! 🚗 Drive and dodge the traffic', carCrash:'💥 Crash! Back on foot, keep running', fireOn:'🔥 FIRE MODE! Speed and double coins', mission:(t,c,n)=>`Your mission in ${c}: clear ${n} gates and finish the 3 missions up top. Go, champ 💪`, missionFrom:'New message', missionDone:'MISSION PASSED', rightPct:n=>`${n}% right`, storm:['⛈️ Cairo storm! Slippery road','⛈️ Rain over Tanta! Focus','⛈️ Alexandria winter storm! Watch out'], shareStory:'Share the game on your story and get', shareGot:'Thanks! ❤️ An extra heart next run + 50 🪙', sendGot:'✓ Sent to your teacher · +30 🪙', shareDone:'Shared today ✓ Come back tomorrow for another gift', calc:'Calculator', again2:'Back again', noCoins:'Not enough coins',
+  hint:'Remove a wrong answer', hintCost:20, helpBtn:'Need help? Message your teacher', msnDone:n=>`✓ Mission done! +${n} 🪙`, msnAll:'Missions', studyFrom:'Study:', studyTitle:'Revise in the book before your next run', boxOpen:'🎁 Mystery box! 🚗 Drive and dodge the traffic', carCrash:'💥 Crash! Back on foot, keep running', fireOn:'🔥 FIRE MODE! Speed and double coins', mission:(t,c,n)=>`Your mission in ${c}: clear ${n} gates and finish the 3 missions up top. Go, champ 💪`, missionFrom:'New message', missionDone:'MISSION PASSED', rightPct:n=>`${n}% right`, storm:['⛈️ Cairo storm! Slippery road','⛈️ Rain over Tanta! Focus','⛈️ Alexandria winter storm! Watch out'], shareStory:'Share the game on your story and get', shareGot:'Thanks! ❤️ An extra heart next run + 50 🪙', sendGot:'✓ Sent to your teacher · +30 🪙', shareDone:'Shared today ✓ Come back tomorrow for another gift', calc:'Calculator', again2:'Back again', noCoins:'Not enough coins',
   overH:'You fell 😵', overP:'Two ways back in:', revQ:'📘 Answer right to continue (free)', revQh:'Get this one right and you are back with a heart', revC:n=>`🪙 Continue for ${n}`, revNo:'Not that one. Read the solution, then run again or use coins.', revOk:'Back in! ❤️',
   gift:(n,d)=>`🎁 Today's gift: +${n} 🪙${d>1?` · ${d} days in a row 🔥`:''}`, take:'Take it', took:'Added ✓',
   dq:(a,b,l)=>`Today's challenge: ${b} right in lesson ${l} (${a}/${b})`, dqDone:"Today's challenge done ✓ +60 🪙",
