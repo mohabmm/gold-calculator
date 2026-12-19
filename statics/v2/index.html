@@ -494,7 +494,8 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .hmplay b{font-family:Lalezar,"Lilita One",var(--display);font-weight:400;font-size:38px;line-height:1}.hmplay small{font-weight:700;font-size:13.5px;opacity:.8}
 .hmplay:active{transform:translateY(4px);box-shadow:0 2px 0 #c47f00}
 @keyframes hmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-.hmrow{display:flex;gap:8px;margin-top:14px}
+.hmrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.lpick{display:flex;flex-direction:column;gap:12px;margin-top:6px}.hmplay.en{background:linear-gradient(180deg,#9EC1FF,#2E5BFF);color:#fff;box-shadow:0 6px 0 #1a3bb5,0 14px 30px rgba(46,91,255,.35)}.hmt small{display:block;font-size:26px;margin-top:6px}
 .hmdq{display:block;width:100%;margin-top:12px;border:0;border-radius:16px;padding:10px 12px;font:inherit;font-weight:800;font-size:13px;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;text-align:start}.hmdq i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}.hmdq i b{display:block;height:100%;background:#7CFFB2;transform-origin:inline-start}.hmdq.done{color:#7CFFB2}
 .hmtile{flex:1;border:0;border-radius:16px;padding:10px 4px;font:inherit;font-weight:800;font-size:13px;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;position:relative}
 .hmtile i{font-style:normal;font-size:24px}.hmtile.hot::after,.hmtile.hot2::after{content:'';position:absolute;top:8px;inset-inline-end:10px;width:9px;height:9px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 3px rgba(255,59,92,.3)}
@@ -583,7 +584,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .rcity.here{background:#fff7d6;box-shadow:0 4px 0 #f0d070,0 0 0 3px #FFD23F;animation:wrunP 2.2s ease-in-out infinite}
 .rpin{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:19px;color:#fff;background:#2E5BFF;box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .rcity.c1 .rpin{background:#A855F7}.rcity.c2 .rpin{background:#FF7A1A}.rcity.c3 .rpin{background:#141622;color:#FFD23F}.rcity.lock .rpin{background:#c9cede}.rcity.did .rpin{background:#22C77F;color:#fff}
-.rsx em.go{color:#b45309;display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsx em.go{display:block;align-self:flex-start;max-width:100%;white-space:nowrap;padding:2px 8px;margin-top:3px;border-radius:999px;background:#FFD23F;color:#141622;font-size:12px;border:0;box-shadow:none;width:auto;height:auto}
 .rroad{display:block;width:4px;height:18px;margin:2px auto;border-radius:4px;background:repeating-linear-gradient(180deg,#c9cede 0 5px,transparent 5px 9px)}
 .rsoon{margin-top:10px;text-align:center;font-size:12.5px;color:#6b7089;background:#f6f7fc;border-radius:12px;padding:8px}
 .radapt{background:#ecfbf3;border-radius:16px;padding:12px;margin:8px 0;text-align:center}.radapt b{font-family:Lalezar,var(--display);font-weight:400;font-size:21px}.radapt p{margin:4px 0 0;color:#3b3f55}
@@ -597,7 +598,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12192035';
+const BUILD='12192036';
 {
 /* =========================================================
    Settings
@@ -2412,6 +2413,7 @@ function rMenu(){
  // home: one big play button, everything else one tap away
  if(V2 && rMenu.view!=='map'){ gInit(); const g = GT(), k = kitSt(), gift = dailyGift();
   let nx = QUESTS.findIndex((q,i)=>runOpen(i) && !runDone(i)); if(nx<0) nx = 3;
+  if(!S.langPicked){ rScr(`<div class="hm"><h1 class="hmt">جري الاستاتيكا<br><small>Statics Run</small></h1><p class="hmteach">اختار لغة اللعبة · Choose your language</p><div class="lpick"><button class="hmplay" data-ract="pickl" data-v="ar"><b>العربي</b><small>عربي · مدارس حكومي وتجريبي</small></button><button class="hmplay en" data-ract="pickl" data-v="en" dir="ltr"><b>English</b><small>Language schools</small></button></div><p class="hmplat">تقدر تغيرها بعدين من زرار EN / ع · You can change it later</p></div>`); const cd = document.querySelector('#rscr .rcard'); if(cd) cd.classList.add('glass'); document.getElementById('rscr').classList.add('home'); return; }
   const ar = S.lang==='ar', share = S.shareD!==today() && Object.keys(S.run||{}).length>0;
   rScr(`<div class="hm">
    <div class="hmtop"><span class="hmchip">🪙 ${num(S.coins||0)}</span><span class="hmchip">🔥 ${num(liveStreak())}${(S.dayOk && S.dayOk.d===today() && S.dayOk.n>=DAY_N) ? ' ✓' : ` · ${num(Math.min(DAY_N, (S.dayOk && S.dayOk.d===today()) ? S.dayOk.n : 0))}/${num(DAY_N)}`}</span><button class="hmchip lnk" data-ract="lang">${ar?'EN':'ع'}</button><button class="hmchip lnk" data-ract="snd">${S.sound?'🔊':'🔇'}</button></div>
@@ -2479,6 +2481,7 @@ function runClick(e){
   case 'buy': case 'equip': shopAct(a, b.dataset.k, b.dataset.id); break;
   case 'story': shareStory(); break;
   case 'map': SFX.tap(); rMenu.view = 'map'; rMenu(); break;
+  case 'pickl': SFX.tap(); S.lang = b.dataset.v==='en' ? 'en' : 'ar'; S.langPicked = true; save(); ev('lang_'+S.lang); applyLang(); try{ buildStatic(); refreshHud(); }catch(err){} rMenu(); break;
   case 'pow': SFX.tap(); powPage(); break;
   case 'board': SFX.tap(); boardPage(); break;
   case 'bname': { const v = (document.getElementById('bnm')||{}).value; if(v && v.trim()){ const k = kitSt(); k.name = v.replace(/[<>&"'`\\]/g,'').trim().slice(0,30); try{ localStorage.setItem(KK, JSON.stringify(k)); }catch(e){} boardPage(); } } break;
@@ -3213,7 +3216,7 @@ function rLoop(now){
  if(G3 && G3.on && G3.q){ try{ r3Draw(now); }catch(e){ r3Init.err = 'draw: '+(e && e.message); G3.q = 0; } } // a 3D error never freezes the game: it falls back to the flat view
  else { if(G3 && G3.on && !G3.q){ G3.on = false; G3.cv.style.display = 'none'; document.getElementById('rc').style.display = ''; } rDraw(now); }
 }
-window.__r = {openRun, closeRun, rStart, get R(){return R}, rStep, rMove, rJump, rSlide, rUpdHud, rMenu, calcEval, missionPassed, jetStart, get S(){return S}, powPage, fixStart, overScreen, qNorm, QB};
+window.__r = {openRun, closeRun, rStart, get R(){return R}, rStep, rMove, rJump, rSlide, rUpdHud, rMenu, calcEval, missionPassed, jetStart, get S(){return S}, powPage, fixStart, overScreen, qNorm, QB, rMenuView:v=>{ rMenu.view = v; rMenu(); }};
 
 /* ---------- Street Run in real 3D (three.js from a CDN). Falls back to the 2D renderer if WebGL or the CDN is not there. Original low-poly art. ---------- */
 let G3 = null;
@@ -4046,7 +4049,7 @@ function exFinish(){ if(!EX || EX.done) return; EX.done = true; window.clearInte
  const M = MISSIONS_(), weak = les.map((x,si)=>({si, p:x[1]?x[0]/x[1]:1})).sort((a,b)=>a.p-b.p)[0], wrong = qs.map((q,i)=>({q,i})).filter(x=>!EX.ans[x.i]);
  const pc = Math.round(100*ok/qs.length), msg = pc>=85 ? (ar?'ممتاز، إنت جاهز للامتحان 🏆':'Excellent, you are ready 🏆') : pc>=60 ? (ar?'كويس، راجع أضعف درس وهتقفل':'Good. Revise your weakest lesson') : (ar?'محتاج مراجعة، ابدأ بأضعف درس واعمل الامتحان تاني':'Needs revision. Start with your weakest lesson and retry');
  rScr(`<h3 class="rh">📝 ${ar?`درجتك: ${num(ok)} من ${num(qs.length)}`:`Your score: ${ok}/${qs.length}`}</h3><p class="rp">${msg} · ${ar?'الوقت':'Time'} ${exClock(sec*1000)}</p>
-  <div class="rlearn">${les.map((x,si)=>`<p>${ar?'درس':'Lesson'} ${M[si].n} «${escH(M[si].topic)}»: <b>${num(x[0])}/${num(x[1])}</b></p>`).join('')}${weak && weak.p<1 ? `<p>${ar?'👈 أضعف درس: ':'👈 Weakest: '}${M[weak.si].n}</p>` : ''}</div>
+  <div class="rlearn">${les.map((x,si)=>`<p>${ar ? `درس ${M[si].n} «${escH(M[si].topic)}»` : `Lesson ${M[si].n} (${escH(M[si].topic)})`}: <b>${num(x[0])}/${num(x[1])}</b></p>`).join('')}${weak && weak.p<1 ? `<p>${ar?'👈 أضعف درس: ':'👈 Weakest: '}${M[weak.si].n}</p>` : ''}</div>
   ${wrong.length ? `<div class="rrecap"><b>${ar?'✍️ الأسئلة اللي غلطت فيها':'✍️ Questions you missed'}</b>${wrong.map(x=>`<div><p>${bidi(x.q.q)}</p><span>✓ ${bidi(x.q.o[0])}</span><small>${bidi(x.q.exp)}</small></div>`).join('')}</div>` : ''}
   ${weak && weak.p<1 ? `<button class="rbtn" data-ract="play" data-i="${weak.si}">${ar?`▶ راجع درس ${M[weak.si].n} في اللعبة`:`▶ Practise lesson ${M[weak.si].n}`}</button>` : ''}<button class="rbtn ghost" data-ract="exgo">${ar?'امتحان تاني بأسئلة جديدة':'Another exam'}</button><button class="rbtn ghost" data-ract="home">${ar?'رجوع':'Back'}</button>`); EX = null; }
 /* ---------- revive by answering a question (free) or with coins ---------- */
@@ -4174,7 +4177,7 @@ function boot(){
  if(!S.dev) S.dev = Math.random().toString(36).slice(2,10)+Date.now().toString(36);
  S.test = /[#&?]test\b/.test(location.hash+location.search); /* only for this visit, never sticky */
  const want = (location.search+location.hash).match(/\blang=(ar|en)\b|#(ar|en)\b/);
- if(want) S.lang = want[1]||want[2];
+ if(want){ S.lang = want[1]||want[2]; S.langPicked = true; }
  if(S.lang!=='ar' && S.lang!=='en') S.lang = 'ar';
  Object.assign(T.en,{title:WTX.en.title}); Object.assign(T.ar,{title:WTX.ar.title});
  if(S.px && S.py && walkable(S.px,S.py)){ P.x = S.px; P.y = S.py; }
