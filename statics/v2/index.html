@@ -598,7 +598,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12192036';
+const BUILD='12200100';
 {
 /* =========================================================
    Settings
@@ -2427,6 +2427,7 @@ function rMenu(){
     ${k.teacher ? `<button class="hmtile" data-ract="board"><i>🏆</i><span>${ar?'التحدي':'Challenge'}</span></button>` : ''}
     <button class="hmtile${examOpen()?' hot':''}" data-ract="exam"><i>📝</i><span>${ar?'الامتحان':'Exam'}</span></button>
     <button class="hmtile" data-ract="shop"><i>🛒</i><span>${ar?'المحل':'Shop'}</span></button>
+    <button class="hmtile hot" data-ract="arcade"><i>🎮</i><span>${ar?'ألعاب تانية':'More games'}</span></button>
     ${gift ? `<button class="hmtile hot" data-ract="gift"><i>🎁</i><span>${ar?'هدية':'Gift'}</span></button>` : ''}
     ${share ? `<button class="hmtile hot2" data-ract="story"><i>📸</i><span>${ar?'ستوري +٥٠':'Story +50'}</span></button>` : ''}
    </div><p class="hmplat">${escH(PLATFORM[ar?'ar':'en'])}</p></div>`);
@@ -2477,6 +2478,7 @@ function runClick(e){
   if(R && R.phase==='run' && !R.paused && !R.learn){ const l = +b.dataset.l; if(l!==R.lane){ R.lane = l; tone([[480,.04,'triangle']]); } rMarkLane(); } break;
   case 'learnok': SFX.tap(); if(R){ R.learn = false; R.inv = Math.max(R.inv, 1); R.fbT = .01; gAdd(2, GT().learnBonus); save(); } break;
   case 'shop': SFX.tap(); rShop('rides'); break;
+  case 'arcade': { SFX.tap(); const u = new URLSearchParams(location.search), o = new URLSearchParams(); if(u.get('t')) o.set('t', u.get('t')); o.set('lang', S.lang==='en'?'en':'ar'); location.href = '/statics/play/?' + o.toString(); break; }
   case 'stab': SFX.tap(); rShop(b.dataset.k); break;
   case 'buy': case 'equip': shopAct(a, b.dataset.k, b.dataset.id); break;
   case 'story': shareStory(); break;
