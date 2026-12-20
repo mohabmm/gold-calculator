@@ -599,7 +599,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <main class="wrap" id="app" aria-live="polite"></main>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script>
-const BUILD='12201130';
+const BUILD='12201300';
 {
 /* =========================================================
    Settings
@@ -2345,7 +2345,12 @@ const V2 = /\/v2\/?/.test(location.pathname);
 const stripM = s => String(s).replace(/\$([^$]+)\$/g,'\u2066$1\u2069');
 function CH(){ const c = (typeof WEEK!=='undefined' && WEEK && WEEK.chaser) || null; return {kind:c?c.kind:'blob', color:c&&c.color||'#7C5CFF', name:c&&c.name&&c.name[S.lang] || RT().defCh}; }
 function runDone(i){ return !!(S.run && S.run[QUESTS[i].id]); }
-function runOpen(i){ return i===0 || allMode() || runDone(i-1) || !!S.done[QUESTS[i-1].id]; }
+function runOpen(i){ return true; } // every lesson is open from the start: someone revising before the exam goes straight to the weak lesson
+function lessonStars(i){ const b = (S.run||{})[QUESTS[i].id]; return b ? (b.stars||0) : 0; }
+// the suggested next lesson (locks nothing): the first one not finished yet, then the one with the fewest stars
+function nextLesson(){ let k = QUESTS.findIndex((q,i)=>!runDone(i)); if(k>=0) return k; let best = 0; QUESTS.forEach((q,i)=>{ if(lessonStars(i) < lessonStars(best)) best = i; }); return lessonStars(best) >= 3 ? -1 : best; }
+// stars for a lesson: 60% right = 1, 80% = 2, all right = 3 (of 7 questions: 5, 6, 7)
+const STAR_AT = n => [Math.ceil(n*.6 - 1e-9), Math.ceil(n*.8 - 1e-9), n];
 
 /* ---------- overlay ---------- */
 function runInit(){
@@ -2415,7 +2420,7 @@ function rMenu(){
  const M = MISSIONS_();
  // home: one big play button, everything else one tap away
  if(V2 && rMenu.view!=='map'){ gInit(); const g = GT(), k = kitSt(), gift = dailyGift();
-  let nx = QUESTS.findIndex((q,i)=>runOpen(i) && !runDone(i)); if(nx<0) nx = 3;
+  let nx = nextLesson(); if(nx<0) nx = 3;
   if(!S.langPicked){ rScr(`<div class="hm"><h1 class="hmt">جري الاستاتيكا<br><small>Statics Run</small></h1><p class="hmteach">اختار لغة اللعبة · Choose your language</p><div class="lpick"><button class="hmplay" data-ract="pickl" data-v="ar"><b>العربي</b><small>عربي · مدارس حكومي وتجريبي</small></button><button class="hmplay en" data-ract="pickl" data-v="en" dir="ltr"><b>English</b><small>Language schools</small></button></div><p class="hmplat">تقدر تغيرها بعدين من زرار EN / ع · You can change it later</p></div>`); const cd = document.querySelector('#rscr .rcard'); if(cd) cd.classList.add('glass'); document.getElementById('rscr').classList.add('home'); return; }
   const ar = S.lang==='ar', share = S.shareD!==today() && Object.keys(S.run||{}).length>0;
   rScr(`<div class="hm">
@@ -2428,7 +2433,7 @@ function rMenu(){
     <button class="hmtile" data-ract="map"><i>🗺️</i><span>${ar?'المدن':'Cities'}</span></button>
     <button class="hmtile${powNew() ? ' hot' : ''}" data-ract="pow"><i>🚀</i><span>${ar?'الجوايز':'Rewards'}</span></button>
     ${k.teacher ? `<button class="hmtile" data-ract="board"><i>🏆</i><span>${ar?'التحدي':'Challenge'}</span></button>` : ''}
-    <button class="hmtile${examOpen()?' hot':''}" data-ract="exam"><i>📝</i><span>${ar?'الامتحان':'Exam'}</span></button>
+    <button class="hmtile${examOpen() && !examNeed().length?' hot':''}" data-ract="exam"><i>📝</i><span>${ar?'الامتحان':'Exam'}</span></button>
     <button class="hmtile" data-ract="shop"><i>🛒</i><span>${ar?'المحل':'Shop'}</span></button>
     <button class="hmtile hot" data-ract="arcade"><i>🎮</i><span>${ar?'ألعاب تانية':'More games'}</span></button>
     ${gift ? `<button class="hmtile hot" data-ract="gift"><i>🎁</i><span>${ar?'هدية':'Gift'}</span></button>` : ''}
@@ -2437,9 +2442,9 @@ function rMenu(){
   const cd = document.querySelector('#rscr .rcard'); if(cd) cd.classList.add('glass'); document.getElementById('rscr').classList.add('home');
   if(share) setTimeout(storyPrep, 400); return; }
  document.getElementById('rscr').classList.remove('home');
- const cards = `<div class="rback"><button class="rlink" data-ract="home">${S.lang==='ar'?'→ رجوع':'← Back'}</button></div><div class="rmap">` + QUESTS.map((q,i)=>{ const open = runOpen(i), b = (S.run||{})[q.id], here = open && !b && (i===0 || runDone(i-1) || allMode());
+ const cards = `<div class="rback"><button class="rlink" data-ract="home">${S.lang==='ar'?'→ رجوع':'← Back'}</button></div><div class="rmap">` + QUESTS.map((q,i)=>{ const open = runOpen(i), b = (S.run||{})[q.id], here = i===nextLesson(), st = lessonStars(i);
   return `<button class="rcity c${i}${open?'':' lock'}${b?' did':''}${here?' here':''}" data-ract="${open?'play':'lock'}" data-i="${i}">
-   <span class="rpin">${open ? (b ? '★' : num(i+1)) : '🔒'}</span><span class="rsx"><b>${GT().cities[i]}</b><small>${t.lessonT(M[i].n)} · ${M[i].topic}</small>${b?`<em>${'★'.repeat(b.stars||1)}${'☆'.repeat(3-(b.stars||1))}</em>`:here?`<em class="go">${GT().startHere}</em>`:''}${mastOf(i)!=null?`<span class="rmast"><i style="width:${Math.max(4,mastOf(i)*.6)}px"></i><b>${GT().mast(num(mastOf(i)))}</b></span>`:''}</span></button>`; }).join('<i class="rroad"></i>') + `<div class="rsoon">🔜 ${GT().soon}</div></div>`;
+   <span class="rpin">${open ? (b ? '★' : num(i+1)) : '🔒'}</span><span class="rsx"><b>${GT().cities[i]}</b><small>${t.lessonT(M[i].n)} · ${M[i].topic}</small><em>${'★'.repeat(st)}${'☆'.repeat(3-st)}</em>${here?`<em class="go">${S.lang==='ar' ? '👈 المقترح دلوقتي' : '👈 Suggested next'}</em>`:''}${mastOf(i)!=null?`<span class="rmast"><i style="width:${Math.max(4,mastOf(i)*.6)}px"></i><b>${GT().mast(num(mastOf(i)))}</b></span>`:''}</span></button>`; }).join('<i class="rroad"></i>') + `<div class="rsoon">🔜 ${GT().soon}</div></div>`;
  rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p>${V2?v2Teacher():''}</div></div>
   ${V2 ? menuExtras(true) : menuExtras()}${cards}
   <div class="rrow">${V2?'':`<button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>`}${WEEK && !V2?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
@@ -2539,7 +2544,7 @@ function missionMsg(){ const el = document.getElementById('rphone'); if(!el || !
  clearTimeout(missionMsg.t); el.hidden = false; el.classList.remove('out'); { const ms = document.getElementById('rmsn'); if(ms) ms.style.visibility = 'hidden'; } setTimeout(()=>{ tone([[880,.06,'sine'],[1320,.09,'sine']]); }, 500);
  missionMsg.t = setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; const ms = document.getElementById('rmsn'); if(ms) ms.style.visibility = ''; }, 400); }, 4600); }
 // big "mission passed" moment before the results card
-function starsOf(){ return (R.ok>=R.nG || (R.ok>=R.nG-1 && !R.hurt)) ? 3 : R.ok>=4 ? 2 : 1; }
+function starsOf(){ const a = STAR_AT(R.nG); return R.ok>=a[2] ? 3 : R.ok>=a[1] ? 2 : R.ok>=a[0] ? 1 : 0; }
 function missionPassed(){ const el = document.getElementById('rmp'); if(!el || !R) return; const md = (R.msn||[]).filter(m=>m.done).length; const g = GT(), pc = Math.round(100*R.ok/Math.max(1,R.nG)), st = starsOf();
  el.innerHTML = `<b>${g.missionDone}</b><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><small>${g.rightPct(num(pc))} · ${g.msnAll} ${num(md)}/${num(3)} · +${num(R.earned||0)} 🪙</small>`; el.hidden = false; el.classList.remove('out');
  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; }, 450); }, 1700); }
@@ -2831,6 +2836,7 @@ function rWin(){
  setTimeout(()=>{ if(!R || R.phase!=='won') return; document.getElementById('rq').hidden = true;
   rScr(`<h3 class="rh">${t.doneH}</h3><div class="rstars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div>
    <div class="rstat"><b>${t.gates(num(R.ok),num(R.nG))}</b><span>🪙 +${num(R.earned||0)}</span></div>
+   ${stars<3 ? `<p class="rp small">${S.lang==='ar' ? `النجمة الجاية عند ${num(STAR_AT(R.nG)[stars])} صح من ${num(R.nG)}` : `Next star at ${STAR_AT(R.nG)[stars]} right of ${R.nG}`}</p>` : ''}
    ${adaptBox(si, fresh)}
    ${V2 ? reviewBox() : ''}${v2SendBtn()}${!V2 && !fresh && !S.contact ? `<button class="rbtn soft" data-ract="final">${t.signSoft}</button>` : ''}<button class="rbtn ghost" data-ract="retry" data-i="${si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); showRank(); }, V2 ? 2100 : 1100);
 }
@@ -2915,7 +2921,10 @@ function rStep(dt){
   if(o.k==='bar'){ if(R.y < .55) rHit(o); }
   else if(o.k==='ban'){ if(R.slide<=0) rHit(o); }
   else if(R.riding==='car'){ o.hit = true; R.ride.to = R.dist + 2; R.shake = .7; screenFlash(true); sHit(); rFlash(GT().carCrash, '#FFB4A8'); if(navigator.vibrate) try{ navigator.vibrate(150); }catch(e){} }
-  else rHit(o);
+  else if((o.k==='car' || o.k==='taxi' || o.k==='cart') && R.y > .85 && !R.riding){ // jumped a low car: bounce off its roof
+   if(!o.hop){ o.hop = 1; R.y = Math.max(R.y, 1.5); R.vy = Math.max(R.vy, 3.6); R.hops = (R.hops||0)+1; S.coins = (S.coins||0)+1; R.earned = (R.earned||0)+1; rUpdHudCoins(); tone([[520,.05,'triangle'],[780,.07,'triangle']]); if(R.hops<=2) rFlash(S.lang==='ar' ? '🦘 نطّة فوق العربية! +١ 🪙' : '🦘 Over the car! +1 🪙', '#7CFFB2'); } }
+  else { const h0 = R.hearts, tall = o.k==='tuk' || o.k==='micro', up = R.y > .3; rHit(o);
+   if(R.hearts < h0 && R.phase==='run' && (R.vehTip||0) < 2){ R.vehTip = (R.vehTip||0)+1; setTimeout(()=>{ if(R && R.phase==='run') rFlash(tall ? (S.lang==='ar' ? 'التوكتوك والميكروباص عاليين: عدّي من جنبهم ↔' : 'Tuk-tuks and microbuses are tall: go around ↔') : (S.lang==='ar' ? (up ? 'نُط بدري شوية علشان تعدّي فوق العربية ⬆' : 'العربية الواطية ينفع تنط فوقها ⬆') : (up ? 'Jump a little earlier to clear the car ⬆' : 'You can jump over low cars ⬆')), '#FFD23F'); }, 900); } }
  }
  if((R.fc = (R.fc||0)+1) % 30 === 0) R.objs = R.objs.filter(o=> o.z-R.dist >= -CB-8 || (o.k==='gate' && !o.g.hit));
  // particles
@@ -4040,9 +4049,11 @@ async function boardPage(){ const ar = S.lang==='ar', k = kitSt(), back = `<div 
 /* ---------- exam before the exam: 12 ministry-style questions, 20 minutes, no running ---------- */
 const EXAM_OPEN = '2027-01-02', EX_N = 12, EX_MIN = 20; // opens a week before the term exams (from Jan 9)
 const examOpen = () => S.test || /[?&#]exam\b/.test(location.search+location.hash) || today() >= EXAM_OPEN;
+const examNeed = () => allMode() ? [] : QUESTS.map((q,i)=>i).filter(i=>lessonStars(i) < 1); // lessons still without a star
 let EX = null;
 function exIntro(){ const ar = S.lang==='ar', back = `<div class="rback"><button class="rlink" data-ract="home">${ar?'→ رجوع':'← Back'}</button></div>`; const rs = document.getElementById('rscr'); if(rs) rs.classList.remove('home');
- if(!examOpen()){ rScr(`${back}<h3 class="rh">📝 ${ar?'امتحان قبل الامتحان':'Exam before the exam'}</h3><p class="rp">${ar?'هيتفتح يوم ٢ يناير، قبل امتحانات الترم بأسبوع. لحد ده الوقت، العب المدن وجمّع إتقانك في كل درس 💪':'Opens on 2 January, a week before the term exams. Until then, play the cities and build your mastery 💪'}</p>`); return; }
+ if(!examOpen()){ rScr(`${back}<h3 class="rh">📝 ${ar?'امتحان قبل الامتحان':'Exam before the exam'}</h3><p class="rp">${ar?'هيتفتح يوم ٢ يناير، قبل امتحانات الترم بأسبوع. وهتحتاج نجمة واحدة على الأقل في كل درس، فالعب المدن وجمّع نجومك 💪':'Opens on 2 January, a week before the term exams. You will need at least one star in every lesson, so play the cities and collect your stars 💪'}</p>`); return; }
+ { const need = examNeed(); if(need.length){ const M = MISSIONS_(); rScr(`${back}<h3 class="rh">📝 ${ar?'امتحان قبل الامتحان':'Exam before the exam'}</h3><p class="rp">${ar?'الامتحان بيفتح لما تجيب نجمة واحدة على الأقل في كل درس. لسه ناقصك:':'The exam opens once you have at least one star in every lesson. Still missing:'}</p><div class="rvo">${need.map(i=>`<button class="rvb" data-ract="play" data-i="${i}">☆ ${ar?'درس':'Lesson'} ${M[i].n} · ${escH(M[i].topic)}</button>`).join('')}</div><p class="rp small">${ar?`النجمة = ${num(STAR_AT(7)[0])} صح من ${num(7)} في الدرس`:`A star = ${STAR_AT(7)[0]} right of 7 in the lesson`}</p>`); return; } }
  const best = S.exam && S.exam.best;
  rScr(`${back}<h3 class="rh">📝 ${ar?'امتحان قبل الامتحان':'Exam before the exam'}</h3><p class="rp">${ar?`${num(EX_N)} سؤال من الأربع دروس زي ورقة الوزارة، في ${num(EX_MIN)} دقيقة. من غير جري ولا مساعدة. في الآخر هتعرف درجتك وأضعف درس عندك.`:`${EX_N} questions from all four lessons, like the ministry paper, in ${EX_MIN} minutes. No running, no help. At the end you get your score and weakest lesson.`}</p>${best!=null?`<p class="rp small">${ar?`أحسن درجة ليك: ${num(best)} من ${num(EX_N)}`:`Your best: ${best}/${EX_N}`}</p>`:''}<button class="rbtn" data-ract="exgo">${ar?'ابدأ الامتحان ⏱':'Start the exam ⏱'}</button>`); }
 function exStart(){ gInit(); const used = new Set(), qs = [];
@@ -4138,6 +4149,27 @@ function autoStep(){
  if(!here) for(const o of R.objs){ if(o.gone || !o.t) continue; const z = o.z-R.dist; if(z>2 && z<14 && o.lane!==R.lane && !look(o.lane)){ rMove(o.lane>R.lane?1:-1); return; } }
  if(here){ if(here.k==='bar' && here.z<4.5) return rJump(); if(here.k==='ban' && here.z<4) return rSlide(); if(here.k==='wall' || (!here.full && here.k!=='bar' && here.k!=='ban')){ const c = [R.lane-1, R.lane+1].filter(l=>l>=-1 && l<=1).sort((a,b)=>{ const A = look(a), B = look(b); return (A?A.z:99) > (B?B.z:99) ? -1 : 1; }); if(c.length){ const d = c[0]-R.lane; rMove(d>0?1:-1); } } }
 }
+
+/* ---------- phone / browser Back stays inside the game: it pauses a run, closes a screen, or returns to the game's home. It never leaves the site. ---------- */
+function gameBack(){ try{
+ const run = document.getElementById('run'), scr = document.getElementById('rscr'), calc = document.getElementById('calc');
+ if(calc && !calc.hidden){ calc.hidden = true; return 'calc'; }
+ if(!run || run.hidden){ if(sheetOpen){ closeSheet(); return 'sheet'; } openRun(); return 'open'; }
+ if(R && R.phase==='run'){ if(R.learn) return 'stay'; if(R.paused){ const b = scr && scr.querySelector('[data-ract="resume"]'); if(b) b.click(); else { rScrHide(); R.paused = false; } return 'resume'; } rPause(); return 'pause'; }
+ if(scr && !scr.hidden){ const b = scr.querySelector('[data-lk="cancelph"]') || scr.querySelector('.rback [data-ract], .rback [data-lk]'); if(b){ b.click(); return 'screen'; } }
+ if(R && (R.phase==='over' || R.phase==='won')){ rideSoundStop(); R = null; rMenu(); return 'menu'; }
+ if(!R && scr && !scr.hidden && !scr.querySelector('.hmrow') && !scr.querySelector('.lpick')){ // any other screen (shop, ...): back to the game's home; a timed exam in progress is left alone
+  if(scr.querySelector('[data-ract="exans"], [data-ract="exend"], [data-ract="exnx"]')) return 'stay';
+  const b = scr.querySelector('[data-ract="home"], [data-ract="menu"], [data-ract="fixm"]'); if(b) b.click(); else rMenu(); return 'screen'; }
+ return 'home';
+}catch(e){ return 'err'; } }
+(function(){ if(!window.history || !history.pushState) return; let armed = false, bounce = 0;
+ // the extra history step is added on the first touch (browsers ignore steps added before the player touches the page)
+ const arm = () => { if(armed) return; armed = true; try{ history.replaceState({stb:'base'}, ''); history.pushState({stb:'top'}, ''); }catch(e){ armed = false; } };
+ ['pointerup','touchend','click','keydown'].forEach(n=>window.addEventListener(n, arm, {capture:true, passive:true}));
+ window.addEventListener('popstate', e=>{ if(!armed) return; const st = e.state; if(st && st.stb==='top'){ bounce = 0; return; } if(bounce && Date.now()-bounce < 400) return;
+  window.__back = gameBack(); bounce = Date.now(); try{ history.forward(); }catch(_){ } }); // step forward again, so the next Back is caught too
+})();
 
 /* ---------- Taps on buttons ---------- */
 app.addEventListener('click', e=>{
