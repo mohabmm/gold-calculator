@@ -781,7 +781,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(sl
   var btn = slot.querySelector(".a2b");
   btn.addEventListener("click", function(){
     bump("a2hs_tap"); once("a2hs_tap_dev", LS);
-    if (deferredPrompt) {
+    if (deferredPrompt && !(ME && params.get("ua"))) {
       var dp = deferredPrompt; deferredPrompt = null; dp.prompt();
       (dp.userChoice || Promise.resolve({})).then(function(c){ if (c && c.outcome === "accepted") { once("a2hs_ok", LS); LS.setItem("gold_a2hs","1"); btn.textContent = "تمام، الحاسبة بقت على شاشتك"; btn.disabled = true; } });
       return;
