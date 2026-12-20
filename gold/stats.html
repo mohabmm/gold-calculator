@@ -25,6 +25,9 @@ button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;backg
 <div class="wrap">
 <h1>أرقام حاسبة الدهب</h1>
 <p class="verdict" id="verdict">بنحمّل الأرقام...</p>
+<h2>الحملة في سطور</h2>
+<table id="camp"></table>
+<p style="margin:8px 0 0"><small>صرفت كام على الإعلان لحد دلوقتي؟</small> <input id="spend" inputmode="numeric" maxlength="7" style="width:90px;padding:6px;border-radius:8px;border:0;font-family:inherit;font-size:1rem"> <small>جنيه</small></p>
 <div id="box"></div>
 <button id="re">حدّث الأرقام</button>
 <p><small>العدّ بدأ يوم 19 ديسمبر 2026. الأجهزة اللي فتحت اللينك بـ #test في آخره ما بتتعدّش. الأرقام الرمادي من آخر مرة اتحملت.</small></p>
@@ -34,6 +37,8 @@ button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;backg
 var NS="gold_mm_2026";
 var GROUPS=[
  ["الأساسي",[["visit","فتح الصفحة (مرات)"],["visitor","أجهزة جديدة"],["calc","مرات الحساب"],["calc_dev","أجهزة حسبت مرة على الأقل"]]],
+ ["عايز تشتري؟ (بدأ 20 ديسمبر)",[["buy_tap","ضغطوا «عايز تشتري؟» (مرات)"],["buy_tap_dev","أجهزة ضغطت الزرار"],["buy_send","سابوا منطقتهم"],["buy_send_phone","سابوا رقمهم كمان"],["buy_mail_ok","الإيميل وصل"],["buy_mail_fail","الإيميل فشل"]]],
+ ["الرجوع (بدأ 20 ديسمبر)",[["return","زيارات راجعة في يوم تاني"],["return_dev","أجهزة رجعت تاني"]]],
  ["المشاركة والتنبيه",[["share_wa","شير واتساب"],["share_img","صورة النتيجة"],["share_any","شير في أي حتة"],["alert","سجلوا رقمهم للتنبيه"],["alert_mail_ok","إيميل التنبيه وصل"],["alert_mail_fail","إيميل التنبيه فشل"]]],
  ["جاي منين",[["src_gads","إعلان جوجل (src=gads)"],["src_x","إكس"],["src_fb","فيسبوك"],["src_wa","واتساب"],["src_tiktok","تيك توك"],["src_ig","انستجرام"],["src_google","بحث جوجل"],["src_other","مواقع تانية"],["src_direct","من غير مصدر"]]],
  ["تفاصيل",[["cert","فتحوا مقارنة الشهادات الإسلامية"],["table","فتحوا جدول الأسعار"],["price_live","زيارات جالها السعر الحي"],["price_old","زيارات ما جالهاش السعر الحي"]]]
@@ -52,11 +57,21 @@ function get(k,tries){
 function fresh(k){
  return fetch("https://abacus.jasoncameron.dev/create/"+NS+"/"+k+"?initializer=0",{cache:"no-store"}).then(function(r){ if(r.ok) return 0; throw 0; });
 }
+function num(k){ return Number(cache[k]||0); }
+function pc(a,b){ return b>0 ? (Math.round(a*1000/b)/10)+"%" : "-"; }
+function camp(){
+ var vis=num("visitor"), cd=num("calc_dev"), sh=num("share_wa")+num("share_img")+num("share_any"), bt=num("buy_tap_dev"), bs=num("buy_send"), bp=num("buy_send_phone");
+ var sp=Number(document.getElementById("spend").value)||0;
+ var rows=[["أجهزة فتحت الصفحة",vis],["منهم حسبوا",cd+" ("+pc(cd,vis)+")"],["ضغطوا «عايز تشتري؟»",bt+" ("+pc(bt,cd)+" من اللي حسبوا)"],["سابوا منطقتهم",bs+" ("+pc(bs,cd)+" من اللي حسبوا)"],["سابوا رقم",bp],["شير (كله)",sh],["أجهزة رجعت تاني",num("return_dev")],["جايين من إعلان جوجل",num("src_gads")]];
+ if(sp>0){ rows.push(["تكلفة الجهاز اللي حسب", cd? Math.round(sp/cd)+" ج":"-"]); rows.push(["تكلفة اللي ساب منطقته", bs? Math.round(sp/bs)+" ج":"-"]); }
+ document.getElementById("camp").innerHTML=rows.map(function(r){ return "<tr><td>"+r[0]+"</td><td style='text-align:left;font-weight:800'>"+r[1]+"</td></tr>"; }).join("");
+}
+var spEl=document.getElementById("spend"); spEl.value=localStorage.getItem("gold_spend")||""; spEl.oninput=function(){ localStorage.setItem("gold_spend",spEl.value.replace(/\D/g,"")); camp(); };
 function verdict(){
  var c=cache.calc, v=cache.visitor;
  var t = c==null ? "بنحمّل..." : "اتحسبت "+c+" مرة من "+(v||0)+" جهاز. ";
  if (c!=null) t += c>=30 ? "عدّى هدف التجربة (30 حساب في يومين): كمّل." : c<10 ? "لسه أقل من 10 حسابات." : "بين 10 و30 حساب: استنى لحد آخر اليومين.";
- document.getElementById("verdict").textContent=t;
+ document.getElementById("verdict").textContent=t; camp();
 }
 function load(){
  var i=0;

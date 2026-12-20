@@ -73,6 +73,10 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .ratein input{max-width:110px;font-size:1.15rem;padding:8px}
 .check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.95rem}
 .check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.buy{margin-top:14px;border-top:1px dashed #6b5426;padding-top:12px}
+.btn.buy1{background:#163021;color:#bff0cc;border:1px solid #2f7a4a;margin-top:0}
+.buy form input[type=text]{direction:rtl;font-size:1.15rem}
+.buy form input[type=tel]{font-size:1.15rem;margin-top:8px}
 .toast{position:fixed;bottom:16px;right:12px;left:12px;max-width:520px;margin:0 auto;background:#f6d77a;color:#1b1408;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
@@ -120,6 +124,18 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <button class="btn alt" id="shImg">صورة النتيجة</button>
   </div>
   <button class="btn alt" id="shAny">شير في أي حتة</button>
+  <div class="buy" id="buyBox">
+   <button class="btn buy1" id="buyGo">عايز تشتري؟ اعرف محل قريب منك</button>
+   <form id="buyForm" class="hide" novalidate>
+    <p class="small" style="margin:0 0 6px">قولنا انت فين، ونعرّفك على محل دهب قريب منك.</p>
+    <input type="text" id="bArea" maxlength="40" autocomplete="address-level2" placeholder="منطقتك، مثلا مدينة نصر" aria-label="المنطقة">
+    <input type="tel" id="bPhone" inputmode="tel" maxlength="14" placeholder="رقم الواتساب (لو حابب)" aria-label="رقم الواتساب">
+    <p class="hint" id="bHint"></p>
+    <p class="small" style="margin:0">رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نبعتلك اسم المحل على الواتساب. إحنا مش بنبيع دهب ولا بنحجز سعر.</p>
+    <button class="btn" type="submit" id="bSend">ابعت</button>
+   </form>
+   <p class="note good hide" id="bDone"></p>
+  </div>
  </section>
 
  <section class="card hide" id="cert">
@@ -185,7 +201,9 @@ var SITE = "https://qureo-practice-zeyo.vercel.app/gold/";
 /* ===== العدّاد ===== */
 var params = new URLSearchParams(location.search);
 if (location.hash === "#test") LS.setItem("gold_me","1");
-var ME = LS.getItem("gold_me") === "1" || !/\.vercel\.app$/i.test(location.hostname);
+// ?probe=1 بيبعت الطلب للجدول والإيميل كتجربة من غير ما يتعدّ في الأرقام
+var PROBE = params.get("probe") === "1";
+var ME = PROBE || LS.getItem("gold_me") === "1" || !/\.vercel\.app$/i.test(location.hostname);
 function bump(k){
   if (ME || !window.fetch) return;
   try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
@@ -194,6 +212,10 @@ function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; 
 (function(){
   bump("visit");
   if (!LS.getItem("gold_seen")) { LS.setItem("gold_seen","1"); bump("visitor"); }
+  // زيارة راجعة = الجهاز ده جه قبل كده في يوم تاني (العدّ ده بدأ 20 ديسمبر)
+  var today = new Date().toISOString().slice(0,10), lastDay = LS.getItem("gold_day");
+  if (lastDay && lastDay !== today) { bump("return"); once("return_dev", LS); }
+  LS.setItem("gold_day", today);
   var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
   if (!src) {
     var r = ""; try{ r = document.referrer ? new URL(document.referrer).hostname : ""; }catch(e){}
@@ -272,10 +294,10 @@ function calc(amount, quiet){
     $("rBig").innerHTML = "الفلوس دي ما تكفيش أصغر سبيكة (1 جرام).";
     $("rCombo").textContent = "ناقصك حوالي " + fmt(need) + " جنيه، سبيكة الجرام النهارده بـ " + fmt(s + BARS[0][1]) + " جنيه بالمصنعية.";
     $("rLines").innerHTML = ""; $("rLossNote").classList.add("hide"); $("rTip").classList.add("hide"); $("certOut").textContent = "";
-    $("cert").classList.add("hide"); $("shImg").classList.add("hide");
+    $("cert").classList.add("hide"); $("shImg").classList.add("hide"); $("buyBox").classList.add("hide");
     last = {amount:amount, none:true}; return;
   }
-  $("shImg").classList.remove("hide");
+  $("shImg").classList.remove("hide"); $("buyBox").classList.remove("hide");
   var g=0, mk=0, cb=0, parts=[];
   b.cnt.forEach(function(n,i){ if(!n) return; var w=BARS[i][0]; g+=n*w; mk+=n*w*BARS[i][1]; cb+=n*w*BARS[i][2]; parts.push((n>1? n+" × ":"") + "سبيكة " + g1(w) + " جرام"); });
   var cost = b.cost, resale = buy*g + cb, loss = cost - resale, left = amount - cost;
@@ -430,6 +452,43 @@ $("alertForm").addEventListener("submit", function(e){
   LS.setItem("gold_alert","1");
 });
 if (LS.getItem("gold_alert")) { $("alertForm").classList.add("hide"); $("aDone").classList.remove("hide"); }
+
+/* ===== عايز تشتري؟ ===== */
+var buySent = false;
+var bSrc = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20) || "-";
+$("buyGo").addEventListener("click", function(){
+  bump("buy_tap"); once("buy_tap_dev", LS);
+  $("buyGo").classList.add("hide"); $("buyForm").classList.remove("hide");
+  try{ $("bArea").focus(); }catch(e){}
+});
+$("buyForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var area = $("bArea").value.replace(/[<>=+@]/g,"").replace(/\s+/g," ").trim().slice(0,40), h = $("bHint");
+  var raw = $("bPhone").value.trim(), p = cleanPhone(raw);
+  if (area.length < 2) { h.textContent = "اكتب منطقتك الأول"; h.className = "hint err"; try{$("bArea").focus()}catch(e2){} return; }
+  if (raw && !phoneOk(p)) { h.textContent = "الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي"; h.className = "hint err"; try{$("bPhone").focus()}catch(e2){} return; }
+  if (!raw) p = "";
+  if (!buySent) bump("buy_send"); if (p) bump("buy_send_phone"); buySent = true;
+  var a = last && !last.none ? last : null;
+  var what = a ? ("حسب " + fmt(a.amount) + " جنيه = " + g1(a.g) + " جرام") : "-";
+  var tag = (PROBE ? "تجربة · " : "");
+  if (SHEET && window.fetch && (!ME || PROBE)) {
+    fetch(SHEET, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({kind:"lead", stage:"حاسبة الدهب - عايز يشتري", name: tag + "عايز يشتري: " + area, role:"طالب", phone:p, parent:"", gov:"", email:"", score:null, src:"حاسبة الدهب", vid:"goldbuyintent", consent:true,
+        flag: tag + "المنطقة: " + area + " · " + what + " · جاي من: " + bSrc + (p ? "" : " · من غير رقم")})}).catch(function(){});
+  }
+  if (MAIL && window.fetch && (!ME || PROBE)) {
+    fetch("https://formsubmit.co/ajax/" + MAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+      body: JSON.stringify({_subject: tag + "حاسبة الدهب - عايز يشتري: " + area, "المنطقة":area, "الموبايل":p || "ما سابش رقم", "الحساب":what, "جاي منين":bSrc, _template:"table", _captcha:"false"})})
+      .then(function(r){ return r.json().then(function(j){ bump(r.ok && String(j.success)==="true" ? "buy_mail_ok" : "buy_mail_fail"); }); }, function(){ bump("buy_mail_fail"); });
+  }
+  $("buyForm").classList.add("hide");
+  var d = $("bDone"); d.classList.remove("hide");
+  d.textContent = p ? "تمام، وصلنا طلبك. هنبعتلك على الواتساب اسم محل قريب من " + area + "."
+    : "تمام، وصلنا إنك في " + area + ". لو عايز نبعتلك اسم محل قريب منك، اضغط تاني وسيب رقمك.";
+  if (!p) { $("buyGo").textContent = "سيب رقمك ونبعتلك اسم المحل"; $("buyGo").classList.remove("hide"); }
+  LS.setItem("gold_buy","1");
+});
 
 // لينك فيه مبلغ (?m=50000) بيحسب على طول
 var m0 = toNum(params.get("m"));
