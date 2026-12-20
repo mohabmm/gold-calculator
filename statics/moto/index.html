@@ -101,6 +101,7 @@ body.home{overflow:auto}
 </style></head>
 <body class="home"><div id="app" class="app"></div>
 <div id="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div></div>
+<script src="/statics/kit/back.js?b=12201100"></script>
 <script src="/statics/kit/core.js?b=12200615"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
@@ -544,7 +545,7 @@ function hint(on){ if(hudEls.hint){ hudEls.hint.style.opacity = on ? '.85' : '0'
 
 /* ---------- pause ---------- */
 function pause(){ if(!R || R.frozen) return; R.frozen = true; engine(false);
- const ov = overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:30px;margin:0 0 12px">${W().pause}</p><div class="stack"><button class="btn" data-a="res">${W().resume}</button><button class="btn ghost" data-a="quit">${W().quit}</button></div></div>`);
+ const ov = overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:30px;margin:0 0 12px">${W().pause}</p><div class="stack"><button class="btn" data-a="res">${W().resume}</button><button class="btn ghost" data-a="quit">${W().quit}</button></div></div>`); ov.classList.add('pz');
  ov.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(!b) return; ov.remove(); if(b.dataset.a==='res'){ R.frozen = false; engine(true); lastT = 0; } else quit(); }); }
 function overlay(html){ const ov = document.createElement('div'); ov.className = 'ov2'; ov.innerHTML = html; document.body.appendChild(ov); return ov; }
 function quit(){ cancelAnimationFrame(raf); engine(false); stage.classList.remove('on'); document.querySelectorAll('.ov2').forEach(x=>x.remove()); R = null; home(); }
@@ -667,7 +668,10 @@ app.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(!b
  else if(a==='ch' && CH) go(CH.tr, {seed:CH.s, ghost:{t:CH.t, n:CH.n||'?'}, ch:CH});
  else if(a==='skin'){ const i = +b.dataset.i; if(totalStars() >= SKINS[i].need){ MS.skin = i; save(); home(); } else K.toast(W().unlock(SKINS[i].need)); }
 });
-app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = '/statics/play/' + location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,''); } }, true);
+const toHub = () => { location.href = '/statics/play/' + location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,''); };
+app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); toHub(); } }, true);
+// phone/browser back: race -> pause, pause or results -> track list, track list -> games page; a question stays open
+window.KBack && KBack.set(()=>{ if(!R) return toHub(); const pz = document.querySelector('.ov2.pz'); if(pz){ pz.remove(); return quit(); } if(R.done) return quit(); if(!R.frozen) return pause(); });
 function go(i, o){ const f = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('34px Lalezar'), document.fonts.load('700 16px "Readex Pro"')]), new Promise(r=>setTimeout(r, 1200))]) : Promise.resolve(); f.then(()=>{ trafficSprites(); startRace(i, o); }); }
 home();
 })();

@@ -18,6 +18,7 @@
 .feat .go{margin-inline-start:auto;font-family:var(--disp);font-size:20px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:4px 10px}
 </style></head>
 <body><div id="app" class="app"></div>
+<script src="/statics/kit/back.js?b=12201100"></script>
 <script src="/statics/kit/core.js?b=12200615"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
@@ -44,6 +45,8 @@ function render(){
   <p class="muted" style="font-size:12.5px;line-height:1.7;margin-top:14px">${ar()?'كل لعبة بتجيبلك أسئلة أكتر من الدرس اللي محتاجه، والأرقام بتتغير كل مرة. ربع ساعة كل يوم أحسن من ٣ ساعات ليلة الامتحان.':'Every mode asks more from the lesson you need, with new numbers each time. 15 minutes a day beats 3 hours the night before.'}</p>`;
 }
 app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = '/statics/v2/' + qs; } }, true);
+// phone/browser back from the games page goes to the running game, never out of the site
+window.KBack && KBack.set(()=>{ location.href = '/statics/v2/' + qs; });
 render();
 })();
 </script></body></html>

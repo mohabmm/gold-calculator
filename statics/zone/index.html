@@ -45,6 +45,7 @@ body.home{overflow:auto}
 </style></head>
 <body class="home"><div id="app" class="app"></div>
 <div id="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div></div>
+<script src="/statics/kit/back.js?b=12201100"></script>
 <script src="/statics/kit/core.js?b=12200615"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
@@ -228,7 +229,7 @@ function hudTick(){ const z = Z, n = z.all.filter(x=>x.alive).length; if(H._n !=
 function feed(t){ const d = document.createElement('div'); d.textContent = t; H.feed.prepend(d); setTimeout(()=>d.remove(), 3500); while(H.feed.children.length > 3) H.feed.lastChild.remove(); }
 let tipTO = 0; function tip(t){ if(!H.tip) return; H.tip.textContent = t; clearTimeout(tipTO); if(t) tipTO = setTimeout(()=>{ if(H.tip) H.tip.textContent = ''; }, 3800); }
 function flash(t){ H.fl.textContent = t; H.fl.classList.remove('on'); void H.fl.offsetWidth; H.fl.classList.add('on'); clearTimeout(H._f); H._f = setTimeout(()=>H.fl.classList.remove('on'), 1200); }
-function pause(){ if(!Z || Z.frozen) return; Z.frozen = true; const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:30px;margin:0 0 12px">${W().pause}</p><div class="stack"><button class="btn" data-a="r">${W().resume}</button><button class="btn ghost" data-a="q">${W().quit}</button></div></div>`, true);
+function pause(){ if(!Z || Z.frozen) return; Z.frozen = true; const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:30px;margin:0 0 12px">${W().pause}</p><div class="stack"><button class="btn" data-a="r">${W().resume}</button><button class="btn ghost" data-a="q">${W().quit}</button></div></div>`, true); ov.classList.add('pz');
  ov.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(!b) return; ov.remove(); if(b.dataset.a==='r'){ Z.frozen = false; last = 0; } else quit(); }); }
 function quit(){ cancelAnimationFrame(raf); stage.classList.remove('on'); document.querySelectorAll('.ov2').forEach(x=>x.remove()); Z = null; home(); }
 
@@ -259,6 +260,8 @@ function heroArt(){ const c = document.getElementById('hc'); if(!c) return; cons
  g.fillStyle = '#C98B3C'; g.fillRect(w*.62, h*.48, 26*d, 22*d); g.strokeRect(w*.62, h*.48, 26*d, 22*d); }
 app.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(b && b.dataset.a==='play'){ K.sfx.tap(); start(); } });
 app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = '/statics/play/' + location.search; } }, true);
+// phone/browser back: game -> pause, pause or results -> this game's start, start -> games page; a question stays open
+window.KBack && KBack.set(()=>{ if(!Z) return void (location.href = '/statics/play/' + location.search); const pz = document.querySelector('.ov2.pz'); if(pz){ pz.remove(); return quit(); } if(Z.done) return quit(); if(!Z.frozen) return pause(); });
 home();
 })();
 </script></body></html>

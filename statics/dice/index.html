@@ -34,6 +34,7 @@
 .log{min-height:24px;font-weight:700;font-size:14px;text-align:center;margin-top:4px}
 </style></head>
 <body><div id="app" class="app"></div>
+<script src="/statics/kit/back.js?b=12201100"></script>
 <script src="/statics/kit/core.js?b=12200615"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
@@ -76,8 +77,11 @@ function home(){
   <button class="btn red" data-a="go" style="margin-top:14px;font-size:24px">${W().start}</button>`;
 }
 app.addEventListener('input', e=>{ const i = e.target.dataset && e.target.dataset.i; if(i!=null) setup.names[+i] = e.target.value.replace(/[<>&"'`\\]/g,'').slice(0,16); });
+// back (top button or phone/browser back): a game in progress -> this game's start screen; start screen -> games page
+function goBack(){ if(S){ location.replace(location.pathname + location.search); return; } location.href = '/statics/play/' + location.search; }
+window.KBack && KBack.set(()=>{ if(document.querySelector('.ov2 .qcard')) return; goBack(); });
 app.addEventListener('click', e=>{
- if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = '/statics/play/' + location.search; return; }
+ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); goBack(); return; }
  const m = e.target.closest('[data-m]'); if(m){ setup.mode = m.dataset.m; K.sfx.tap(); home(); return; }
  const n = e.target.closest('[data-n]'); if(n){ setup.n = +n.dataset.n; K.sfx.tap(); home(); return; }
  const a = e.target.closest('[data-a]'); if(!a) return; const act = a.dataset.a;
