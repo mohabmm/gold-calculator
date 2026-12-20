@@ -390,10 +390,22 @@ const META = {
 };
 // gen(id, lv): a fresh question; avoids repeating the same template back to back
 const lastT = {};
+// theory questions come from kit/theory.js (window.STX); the runner reads the same list
+const thList = id => (window.STX && window.STX[id]) || [];
+const thUsed = {};
+function theoryQ(id, j, lv){ const list = thList(id); if(!list.length) return null;
+ if(j == null){ const u = thUsed[id] || (thUsed[id] = []); let pool = list.map((z,i)=>i).filter(i=>!u.includes(i) && (!lv || Math.abs((list[i].lv||1)-lv) <= 1)); if(!pool.length){ u.length = 0; pool = list.map((z,i)=>i); } j = pool[Math.floor(Math.random()*pool.length)]; u.push(j); }
+ const z = list[j]; if(!z) return null;
+ const q = {lv:z.lv||1, t:z.t, q:{...z.q}, exp:{...z.exp}, th:true, id, key:id+':th'+j};
+ if(z.t === 'tf') q.a = z.a; else q.o = {ar:z.o.ar.slice(), en:z.o.en.slice(), why:z.o.ar.map(()=>null)};
+ return q; }
 function gen(id, lv, opt){
  opt = opt || {}; const L = LESSONS[id]; if(!L) return null;
  if(opt.steps) { const q = STEPS[id](); q.id = id; q.key = id+':s'; return localise(q); }
+ if(typeof opt.t === 'string' && /^th\d+$/.test(opt.t)){ const q = theoryQ(id, +opt.t.slice(2)); if(q){ q.again = true; return q; } }
  if(opt.t!=null && L[opt.t]){ const q = L[opt.t](lv||2); q.id = id; q.key = id+':'+opt.t; q.twin = true; return localise(q); }
+ // the theory half of the exam: about 4 in 10 questions are definitions, rules, reasons and true/false
+ if(!opt.calc && thList(id).length && Math.random() < .4){ const q = theoryQ(id, null, lv); if(q) return q; }
  for(let tries=0; tries<12; tries++){
   const i = Math.floor(Math.random()*L.length); if(L.length>1 && i===lastT[id]) continue;
   const q = L[i](lv||1); if(lv && Math.abs((q.lv||1)-lv)>1 && tries<8) continue;
@@ -401,5 +413,5 @@ function gen(id, lv, opt){
  }
  const i = Math.floor(Math.random()*L.length); const q = L[i](lv||1); q.id = id; q.key = id+':'+i; return localise(q);
 }
-window.QGEN = {gen, WHY, localise, IDS, META, count:Object.fromEntries(IDS.map(k=>[k, LESSONS[k].length])), steps:k=>{ const q = STEPS[k](); q.id = k; q.key = k+':s'; return localise(q); }, figFor, figForces, figIncline, figHang, M};
+window.QGEN = {gen, WHY, localise, theoryQ, thList, IDS, META, count:Object.fromEntries(IDS.map(k=>[k, LESSONS[k].length])), steps:k=>{ const q = STEPS[k](); q.id = k; q.key = k+':s'; return localise(q); }, figFor, figForces, figIncline, figHang, M};
 })();

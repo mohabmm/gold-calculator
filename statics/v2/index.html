@@ -597,8 +597,9 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
+<script src="/statics/kit/theory.js?b=12200700"></script>
 <script>
-const BUILD='12200630';
+const BUILD='12200700';
 {
 /* =========================================================
    Settings
@@ -1310,6 +1311,8 @@ const QB_MORE = {
  ]
 };
 for(const k in QB_MORE) QB[k].push(...QB_MORE[k]);
+// theory half of the exam (definitions, rules, reasons, true/false), shared with the other modes: statics/kit/theory.js
+if(window.STX) for(const k in window.STX) if(QB[k]) QB[k].push(...window.STX[k]);
 {
 // ministry-exam wording: a condition, then "... = ........ unit", choices are numbers only (choice 0 is the right one)
 const D = '........';

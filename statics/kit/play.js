@@ -22,7 +22,7 @@ function log(id, ok, key){ const x = PL.ls[id] || (PL.ls[id] = {ok:0, n:0, last:
  // the streak counts learning, not opening the game: 5 right answers a day
  const t = day(); if(!PL.today || PL.today.d !== t) PL.today = {d:t, ok:0}; if(ok){ PL.today.ok++; if(PL.today.ok === 5) markPlayed(); }
  // a miss comes back soon as a twin: same idea, new numbers
- if(!ok && key && !/:s$/.test(key)){ const [lid, ti] = key.split(':'); PL.retry = {id:lid, t:+ti, n:2}; } else if(ok && PL.retry && key === PL.retry.id+':'+PL.retry.t) PL.retry = null;
+ if(!ok && key && !/:s$/.test(key)){ const [lid, ti] = key.split(':'); PL.retry = {id:lid, t:/^th\d+$/.test(ti) ? ti : +ti, n:2}; } else if(ok && PL.retry && key === PL.retry.id+':'+PL.retry.t) PL.retry = null;
  save(); }
 // next question for a lesson: the twin of a recent miss first, then a fresh one
 function qFor(id, lv){ const r = PL.retry; if(r && r.id === id){ if(--r.n <= 0){ PL.retry = null; save(); return G.gen(id, lv, {t:r.t}); } save(); } return G.gen(id, lv); }
@@ -80,7 +80,7 @@ function ask(q, o){
  const opts = isTF ? [{h:ar()?'صح':'True', ok:q.a===true},{h:ar()?'غلط':'False', ok:q.a===false}] : K.shuffle(q.o[L].map((h,j)=>({h, ok:j===0, why:q.o.why && q.o.why[j]})));
  const M = G.META[q.id];
  const ov = overlay(`<div class="card qcard"><div class="gtag"><span class="b">${esc(K.t(M.n))}</span>${o.tag||esc(K.t(M.topic))}</div>${o.ctx?`<p class="ctx">${esc(o.ctx)}</p>`:''}
-  ${G.figFor(q, L)}${q.twin ? `<p class="ctx" style="color:var(--blue)">${ar()?'🔁 نفس فكرة السؤال اللي فات، بأرقام جديدة':'🔁 Same idea as before, new numbers'}</p>` : ''}<div class="qtext">${q.q[L]}</div><div class="opts ${isTF?'tf':''}">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${isTF?'':`<span class="k">${keys[k]}</span>`}<span>${x.h}</span></button>`).join('')}</div><div class="fbs"></div></div>`);
+  ${G.figFor(q, L)}${q.twin ? `<p class="ctx" style="color:var(--blue)">${ar()?'🔁 نفس فكرة السؤال اللي فات، بأرقام جديدة':'🔁 Same idea as before, new numbers'}</p>` : ''}${q.th ? `<p class="ctx" style="color:var(--teal,#0E7C72);font-weight:800">${q.again ? (ar()?'📖 نظري · سؤال رجعلك تاني علشان يثبت':'📖 Theory · back again so it sticks') : (ar()?'📖 نظري: نص الامتحان':'📖 Theory: half the exam')}</p>` : ''}<div class="qtext">${q.q[L]}</div><div class="opts ${isTF?'tf':''}">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${isTF?'':`<span class="k">${keys[k]}</span>`}<span>${x.h}</span></button>`).join('')}</div><div class="fbs"></div></div>`);
  let done = false, okv = false;
  ov.addEventListener('click', e=>{
   if(e.target.closest('[data-a="go"]')){ ov.remove(); o.onClose && o.onClose(okv); return; }
