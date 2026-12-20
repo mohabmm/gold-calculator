@@ -553,6 +553,12 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .rvo{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .rvb{border:0;border-radius:14px;padding:13px;font:inherit;font-weight:700;font-size:16px;background:#eef2ff;color:#141622;cursor:pointer;box-shadow:0 3px 0 #d5dcf5}
 .rvb.ok{background:#22C77F;color:#fff}.rvb.no{background:#FFB4A8}.rvb:disabled{cursor:default}
+.rtf{position:absolute;left:10px;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 100px);z-index:5;pointer-events:none;background:rgba(20,22,34,.92);color:#fff;border-radius:18px;padding:10px 14px 12px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:rqIn .2s ease-out both}
+.rtf[hidden]{display:none}.rtf small{display:block;font-size:12.5px;font-weight:700;color:#FFD23F;margin-bottom:3px}.rtf b{display:block;font-size:16.5px;line-height:1.55;font-weight:700}
+.rtf .rtfk{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-weight:800;font-size:15px}.rtf .rtfk span{flex:1;border-radius:12px;padding:5px 6px}.rtf .rtfk .t{background:#22C77F}.rtf .rtfk .f{background:#FF4D6D}
+.rtf.good{background:rgba(22,140,90,.95)}.rtf.bad{background:rgba(150,40,40,.95)}
+.solp{background:#fffdf3;border:2px dashed #e6d9a8;border-radius:14px;padding:8px 12px;margin-top:10px;min-height:44px;text-align:start}.solp p{margin:4px 0;font-weight:700;font-size:15.5px;line-height:1.6}.solp p i{font-style:normal;color:#8a7a3a;margin-inline-end:6px}.solp .solz{color:#a89a66;font-weight:600;text-align:center}
+.solh{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#5b6078}.rcard a.rbtn{display:block;text-decoration:none;text-align:center;box-sizing:border-box}
 .rcard .rqt{font-size:17px}.rcard .rfb{margin-top:12px}.rcard .rfb.bad b{color:#d9452b}
 .rhb{display:block;margin:8px auto 0;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:13px;background:#141622;color:#FFD23F;cursor:pointer}
 .ro.cut{opacity:.25!important;filter:grayscale(1)}
@@ -598,8 +604,10 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script src="/statics/kit/theory.js?b=12200700"></script>
+<script src="/statics/kit/bank.js?b=12202200" defer></script>
+<script src="/statics/kit/day.js?b=12202200" defer></script>
 <script>
-const BUILD='12201300';
+const BUILD='12202200';
 {
 /* =========================================================
    Settings
@@ -1312,6 +1320,7 @@ const QB_MORE = {
 };
 for(const k in QB_MORE) QB[k].push(...QB_MORE[k]);
 // theory half of the exam (definitions, rules, reasons, true/false), shared with the other modes: statics/kit/theory.js
+const QB0 = {}; for(const k in QB) QB0[k] = QB[k].length; // items from here on are theory (statics/kit/theory.js)
 if(window.STX) for(const k in window.STX) if(QB[k]) QB[k].push(...window.STX[k]);
 {
 // ministry-exam wording: a condition, then "... = ........ unit", choices are numbers only (choice 0 is the right one)
@@ -2356,7 +2365,7 @@ const STAR_AT = n => [Math.ceil(n*.6 - 1e-9), Math.ceil(n*.8 - 1e-9), n];
 function runInit(){
  if(document.getElementById('run')) return;
  const d = document.createElement('div'); d.id = 'run'; d.className = 'run'; d.hidden = true;
- d.innerHTML = `<canvas id="rc"></canvas><div id="rhud" class="rhud"></div><div id="rq" class="rq" hidden></div><div id="rspd" class="rspd"></div><div id="rmsg" class="rmsg"></div><div id="rphone" class="rphone" hidden></div><div id="rmsn" class="rmsn" hidden></div><div id="rmp" class="rmp" hidden></div><div id="rfl" class="rflash"></div><div id="rtip" class="rtip" hidden></div><div id="rscr" class="rscr" hidden></div>`;
+ d.innerHTML = `<canvas id="rc"></canvas><div id="rhud" class="rhud"></div><div id="rq" class="rq" hidden></div><div id="rspd" class="rspd"></div><div id="rmsg" class="rmsg"></div><div id="rphone" class="rphone" hidden></div><div id="rmsn" class="rmsn" hidden></div><div id="rmp" class="rmp" hidden></div><div id="rfl" class="rflash"></div><div id="rtip" class="rtip" hidden></div><div id="rtf" class="rtf" hidden></div><div id="rscr" class="rscr" hidden></div>`;
  document.body.appendChild(d);
  rcv = d.querySelector('#rc'); rcx = rcv.getContext ? rcv.getContext('2d') : null;
  d.addEventListener('click', runClick);
@@ -2404,7 +2413,7 @@ function v2Send(){ if(!R) return; const k = kitSt();
 }
 function rDbg(){ const on = G3 && G3.on && G3.q, f = on && G3.fpsT ? Math.round(G3.fpsN*1000/G3.fpsT) : 0;
  return `<p class="rdbg">${on ? '3D' : '2D'}${f ? ' · '+f+' fps' : ''}${on ? ' · '+G3.pr : ''} · ${typeof BUILD!=='undefined'?BUILD:''}</p>`; }
-function rScr(html){ const s = document.getElementById('rscr'); if(S.test && /[?&#]debug\b|auto/.test(location.search+location.hash) && (!R || R.phase==='won' || R.phase==='over')) html += rDbg(); s.innerHTML = `<div class="rcard">${html}</div>`; s.hidden = false; }
+function rScr(html){ const s = document.getElementById('rscr'); if(!R || R.phase!=='run'){ const tf = document.getElementById('rtf'); if(tf) tf.hidden = true; } if(S.test && /[?&#]debug\b|auto/.test(location.search+location.hash) && (!R || R.phase==='won' || R.phase==='over')) html += rDbg(); s.innerHTML = `<div class="rcard">${html}</div>`; s.hidden = false; }
 // phones keep old tabs open: if a newer build is live, reload once (never in the middle of a run)
 function rVerCheck(){ if(!window.fetch || typeof BUILD==='undefined' || (R && R.phase==='run')) return;
  fetch('/statics/version.txt?'+Date.now(), {cache:'no-store'}).then(r=>r.ok ? r.text() : '').then(v=>{ v = (v||'').trim();
@@ -2484,7 +2493,9 @@ function runClick(e){
   case 'pause': rPause(); break;
   case 'lane': if(V2 && R && R.frozen){ const l = +b.dataset.l; R.lane = l; R.pick = l; R.frozen = false; { const cc = document.getElementById('calc'); if(cc) cc.hidden = true; } R.v = Math.max(R.v, 4); tone([[520,.05,'triangle'],[780,.08,'triangle']]); rMarkLane(); document.querySelectorAll('#rq .ro[data-l]').forEach(x=>x.disabled = true); break; }
   if(R && R.phase==='run' && !R.paused && !R.learn){ const l = +b.dataset.l; if(l!==R.lane){ R.lane = l; tone([[480,.04,'triangle']]); } rMarkLane(); } break;
-  case 'learnok': SFX.tap(); if(R){ R.learn = false; R.inv = Math.max(R.inv, 1); R.fbT = .01; gAdd(2, GT().learnBonus); save(); } break;
+  case 'solpick': solPick(i); break;
+  case 'solok': SFX.tap(); solEnd(); break;
+  case 'learnok': SFX.tap(); if(R){ R.learn = false; R.ansT = R.t; R.inv = Math.max(R.inv, 1); R.fbT = .01; gAdd(2, GT().learnBonus); save(); } break;
   case 'shop': SFX.tap(); rShop('rides'); break;
   case 'arcade': { SFX.tap(); const u = new URLSearchParams(location.search), o = new URLSearchParams(); if(u.get('t')) o.set('t', u.get('t')); o.set('lang', S.lang==='en'?'en':'ar'); location.href = '/statics/play/?' + o.toString() + (/#(.*[&])?test\b/.test(location.hash) ? '#test' : ''); break; }
   case 'stab': SFX.tap(); rShop(b.dataset.k); break;
@@ -2615,7 +2626,7 @@ function jetStart(){ if(!R || R.phase!=='run') return; R.jetQ = true; if(R.ride 
 function live_(){ return R && R.phase==='run' && !R.paused; }
 function seenMark(k){ S.seen = S.seen || {}; if(!S.seen[k]){ S.seen[k] = Date.now(); save(); } }
 function rFlash(msg,col){ const m = document.getElementById('rmsg'); if(!m) return; m.textContent = msg; m.style.color = col||'#fff'; m.classList.remove('on'); requestAnimationFrame(()=>m.classList.add('on')); }
-function rPause(){ if(!R || R.phase!=='run') return; R.paused = true; SFX.tap(); const t = RT();
+function rPause(){ if(!R || R.phase!=='run' || R.sol) return; R.paused = true; SFX.tap(); const t = RT();
  if(RSND) rideSoundStop(); rScr(`<h3 class="rh">${t.pause}</h3><button class="rbtn" data-ract="resume">${t.resume}</button><button class="rbtn ghost" data-ract="snd">${S.sound?'🔊':'🔇'} ${GT().mute}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); }
 
 /* ---------- a run ---------- */
@@ -2719,6 +2730,10 @@ function rPrepGate(){
  g.lanes = lanes; if(q.t==='tf') g.wall = true;
  if(typeof r3PrepGate==='function') setTimeout(()=>{ if(R && R.gate===g) r3PrepGate(g); }, R.done ? 700 : 0);
 }
+function dayLog(q, ok){ try{ if(!window.KDay || !q || q.j==null) return; const right = q.t==='tf' ? (q.l==='en' ? (q.a ? 'True' : 'False') : (q.a ? 'صح' : 'غلط')) : (q.o ? q.o[0] : '');
+ window.KDay.log({id:q.id, ok:!!ok, key:'v2:'+q.id+':'+q.j, text:bidi(q.q), ans:bidi(String(right)), mode:'v2', th:q.j >= (QB0[q.id]||1e9)}); }catch(e){} }
+function dayLink(){ if(!window.KDay) return ''; const u = new URLSearchParams(location.search), o = new URLSearchParams(); if(u.get('t')) o.set('t', u.get('t')); o.set('lang', S.lang==='en'?'en':'ar');
+ return `<a class="rbtn ghost" href="/statics/day/?${o.toString()}${/#(.*[&])?test\b/.test(location.hash) ? '#test' : ''}">📋 ${S.lang==='ar' ? 'ملخص مذاكرة النهارده' : 'Today’s study summary'}</a>`; }
 function tfTxt(q, lane){ return q.l==='en' ? (lane<0 ? 'True' : 'False') : (lane<0 ? 'صح' : 'غلط'); }
 function rShowQ(){
  const g = R.gate, q = g.q, t = RT(), el = document.getElementById('rq'); g.shown = true; const en = q.l==='en';
@@ -2786,7 +2801,7 @@ function rGateHit(o){
  const g = o.g, ln = Math.round(R.x), pickd = g.lanes.find(x=>x.lane===ln), t = RT(), el = document.getElementById('rq');
  g.passed = ln; g.hit = true; R.done++; { const hb = document.querySelector('#rq .rqtools'); if(hb) hb.remove(); const cc = document.getElementById('calc'); if(cc) cc.remove(); }
  const ok = !!(pickd && pickd.ok), right = g.lanes.find(x=>x.ok), q = g.q;
- ev((ok?'ans_ok_c':'ans_no_c')+R.si); if(q.l==='en') ev('ans_in_en'); if(R.done===1) evOnce('first_answer');
+ ev((ok?'ans_ok_c':'ans_no_c')+R.si); if(q.l==='en') ev('ans_in_en'); if(R.done===1) evOnce('first_answer'); dayLog(q, ok); R.ansT = R.t;
  if(ok){
   R.ok++; R.combo++; const f = [40,70,110][g.lv-1]; R.fol += f; R.boost = 2.2; sGateOk(); R.streakQ = (R.streakQ||0)+1; msnSet('streak', R.streakQ); const cg = [8,12,20][g.lv-1] * (R.streakQ>=2 ? 2 : 1); const gift1 = !(S.seen||{}).jet && R.done>=1 && R.streakQ===1 && !R.jetGift; if(gift1) R.jetGift = true; if(gift1 || (R.streakQ>=2 && R.streakQ%2===0)) setTimeout(()=>{ if(R && R.phase==='run'){ R.fire = 10; seenMark('fire'); rFlash(gift1 ? (S.lang==='ar' ? '🎁 أول جت باك ليك هدية! بعد كده: ٢ صح ورا بعض' : '🎁 Your first jetpack is free! Next: 2 right in a row') : GT().fireOn, '#FF9F1C'); setTimeout(jetStart, 1800); screenFlash(false); tone([[392,.08,'sawtooth'],[523,.08,'sawtooth'],[659,.1,'sawtooth'],[784,.18,'sawtooth']]); } }, 2600); gAdd(cg); stuLog(true); dqRight(); save(); rBurst(rW/2, rH*.55, 26, ['#22C77F','#FFD23F','#fff']);
   rFlash(t.ok+'  '+GT().runCoins(num(cg)), '#7CFFB2'); if(R.lv < (R.first && R.done<4 ? 2 : 3)) R.lv++; R.lastOk = true; missDrop(q); r3Win();
@@ -2796,17 +2811,63 @@ function rGateHit(o){
  } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.fire = 0; R.nmC = 0; if(V2 && R.hearts>1){ R.hearts--; R.hurt = true; R.shield = 0; R.chaseT = 3.5; R.shake = .45; screenFlash(true); setTimeout(rUpdHud, 50); } R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; if(!V2) rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
  el.className = 'rq '+(V2?'v2 ':'')+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
  (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>${ok ? '' : `<p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}`}${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
- if(V2){ el.innerHTML = `<div class="rfb"><b>${ok ? '✓ '+t.ok : '✗ '+(S.lang==='ar' ? 'الإجابة الصح: ' : 'Right answer: ')+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b>${ok ? '' : `<p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>`}</div>`; el.classList.add('mini'); R.fbT = ok ? .9 : 4.2; }
+ if(V2 && ok){ el.innerHTML = `<div class="rfb"><b>✓ ${t.ok}</b></div>`; el.classList.add('mini'); R.fbT = .9; }
+ else if(V2){ // wrong: stop, show why, and wait for «فهمت» (a right answer keeps flowing)
+  el.innerHTML = `<div class="rfb"><b>✗ ${(S.lang==='ar' ? 'الإجابة الصح: ' : 'Right answer: ')+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p><p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}<button class="rbtn" data-ract="learnok">${t.learnOk}</button></div>`; R.fbT = 99; R.learn = true; }
  else { R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true; }
  if(R.done>=R.nG){ R.gate = null; R.objs.push({k:'fin', z:o.z+R.vBase*5.5}); }
  else rSchedule(o.z);
  rUpdHud();
 }
+/* ---------- quick true/false walls between the gates (time does not stop): left side = true, right side = false.
+   Right = coins. Wrong or running through the middle costs no heart: the correction shows for a moment and the statement comes back later.
+   They stay out of the 7 gate questions, so the star rule does not change. ---------- */
+function tfMaybe(){
+ if(!V2 || !R || R.phase!=='run' || R.tfw || R.sol || R.learn || R.frozen || R.tut || R.riding || R.ride || R.fire>0 || R.fbT>0 || R.tfT>0) return;
+ const g = R.gate; if(!g || g.shown || g.hit || R.done<1 || R.done>=R.nG || R.tfGap===R.done) return;
+ if(!R.solDone && R.done>=3 && window.QGEN) return;
+ if(R.t - (R.ansT||0) < 3) return; // a breath after the gate, and by then a reward ride has shown itself
+ const z = Math.max(R.spawnZ + 6, R.dist + 70);
+ { const d = (z + 22) - (g.at - g.lead); if(d > 0){ g.at += d; g.z += d; const go = R.objs.find(x=>x.k==='gate' && x.g===g); if(go) go.z += d; } } // the next question waits until the wall is behind (same way a ride makes room)
+ const all = QB[R.id].map((x,j)=>({x,j})).filter(o=>o.x.t==='tf' && !R.used.has(o.j)); R.tfGap = R.done; if(!all.length) return;
+ const miss = (S.miss && S.miss[R.id]) || [], again = all.filter(o=>miss.includes(o.j)), p = pick(again.length ? again : all); R.used.add(p.j); R.tfDrops = R.tfGapN===R.done ? R.tfDrops : 0; R.tfGapN = R.done;
+ const w = R.tfw = {q:qNorm(p.x, R.id, p.j), z, hit:false};
+ R.objs = R.objs.filter(o=> o.k==='coin' || o.k==='gate' || o.k==='fin' || o.k.slice(0,2)==='pw' || o.z < z-38 || o.z > z+26); // a calm stretch before the wall to read, and after it to take in the answer
+ R.objs.push({k:'tft', z, lane:-1, w}); R.objs.push({k:'tff', z, lane:1, w}); R.spawnZ = Math.max(R.spawnZ, z+30);
+ tfBanner(); tone([[660,.05,'triangle'],[880,.06,'triangle']]);
+}
+function tfBanner(){ const w = R && R.tfw, el = document.getElementById('rtf'), ar = S.lang==='ar'; if(!w || !el) return; el.className = 'rtf'; el.innerHTML = `<small>${ar ? 'صح ولا غلط؟ اجري ناحية إجابتك' : 'True or false? Run to your answer'}</small><b${w.q.l==='en'?' dir="ltr"':''}>${bidi(w.q.q)}</b><div class="rtfk" dir="ltr"><span class="t">⬅ ${w.q.l==='en'?'True':'صح'} ✓</span><span class="f">✗ ${w.q.l==='en'?'False':'غلط'} ➡</span></div>`; el.hidden = false; }
+function tfHit(w){
+ w.hit = true; R.tfw = null; const q = w.q, ln = Math.round(R.x), picked = ln<0 ? true : ln>0 ? false : null, ok = picked!==null && picked===q.a, ar = S.lang==='ar', el = document.getElementById('rtf');
+ R.tfN = (R.tfN||0)+1;
+ if(picked===null) missAdd(q);
+ else { dayLog(q, ok); if(ok){ R.tfOk = (R.tfOk||0)+1; missDrop(q); dqRight(); gAdd(3); sGateOk(); } else { lessonLog(false); missAdd(q); SFX.bad(); } save(); }
+ if(el){ el.className = 'rtf '+(ok ? 'good' : 'bad'); el.innerHTML = ok ? `<b>✓ ${ar ? 'صح عليك' : 'Correct'}  +${num(3)} 🪙</b>` : `<small>${picked===null ? (ar ? 'عدّيت من النص من غير ما تختار.' : 'You ran through the middle without choosing.') : (ar ? '✗ مش كده.' : '✗ Not quite.')} ${ar ? (q.a ? 'العبارة صح ✓' : 'العبارة غلط ✗') : (q.a ? 'The statement is true ✓' : 'The statement is false ✗')}</small><b${q.l==='en'?' dir="ltr"':''}>${bidi(q.exp)}</b>`; el.hidden = false; }
+ R.tfT = ok ? 1.2 : 4.5;
+}
+function tfDrop(){ const w = R && R.tfw; if(!w) return; R.tfw = null; R.used.delete(w.q.j); R.tfDrops = (R.tfDrops||0)+1; if(R.tfDrops < 3) R.tfGap = null; /* try again after the ride */ R.objs.forEach(o=>{ if(o.w===w) o.gone = true; }); const el = document.getElementById('rtf'); if(el) el.hidden = true; }
+function tfTick(dt){ if(!R) return; if(R.tfw && (R.riding || R.dist > R.tfw.z + 4 || !R.objs.some(o=>o.w===R.tfw && !o.gone))) tfDrop(); if(R.tfw && R.phase==='run'){ const el = document.getElementById('rtf'); if(el && el.hidden) tfBanner(); } /* back after a fall: the statement shows again */ if(R.tfT>0){ R.tfT -= dt; if(R.tfT<=0 && !R.tfw){ const el = document.getElementById('rtf'); if(el) el.hidden = true; } } tfMaybe(); solMaybe(); }
+/* ---------- once per run: build a written solution line by line, the way it is written on the exam paper (statics/kit/bank.js) ---------- */
+function solMaybe(){ if(!V2 || !R || R.solDone || R.phase!=='run' || R.done<3 || R.done>=R.nG || R.learn || R.frozen || R.fbT>0 || R.tfT>0 || R.tfw || R.riding || R.ride || R.fire>0 || R.t - (R.ansT||0) < 3.5 || R.y>.01 || (R.gate && R.gate.shown) || !window.QGEN) return;
+ let q = null; try{ q = window.QGEN.steps(R.id); }catch(e){} R.solDone = 1; if(!q || !q.steps || !q.steps.length) return;
+ R.paused = true; R.sol = {q, i:0, wrong:0}; rideSoundStop(); SFX.tap(); solShow(); }
+function solShow(){ const s = R && R.sol; if(!s) return; const L = S.lang==='ar' ? 'ar' : 'en', ar = L==='ar', q = s.q, n = q.steps.length, done = s.i >= n;
+ const lines = q.steps.slice(0, s.i).map((st,k)=>`<p><i>${num(k+1)}.</i>${st.ok[L]}</p>`).join(''); let body;
+ if(done){ const clean = s.wrong===0; body = `<div class="rfb${clean?'':' bad'}"><b>${clean ? (ar ? '✓ حل كامل من غير ولا غلطة' : '✓ A full solution with no mistakes') : (ar ? '✓ الحل اكتمل، راجع السطور اللي غلطت فيها' : '✓ Solution complete. Look again at the lines you missed')}  +${num(clean?10:5)} 🪙</b>${q.exp ? `<p>${q.exp[L]}</p>` : ''}</div><button class="rbtn" data-ract="solok">${ar ? 'كمّل جري ▶' : 'Keep running ▶'}</button>`; }
+ else { const st = q.steps[s.i]; if(!s.opts) s.opts = shuffle([{h:st.ok[L], ok:true}, ...st.bad.map(b=>({h:b[L], ok:false}))]);
+  body = `<p class="solh">${s.hint ? (ar ? 'السطر ده فيه غلطة. دوّر على اللي ماشي مع القانون 👀' : 'That line has a mistake. Find the one that follows the law 👀') : (ar ? `اختار السطر ${num(s.i+1)} من ${num(n)}` : `Pick line ${s.i+1} of ${n}`)}</p><div class="rvo">${s.opts.map((o,k)=>`<button class="rvb${o.no?' no':''}" data-ract="solpick" data-i="${k}"${o.no?' disabled':''}>${o.h}</button>`).join('')}</div>`; }
+ rScr(`<h3 class="rh">✍️ ${ar ? 'اكتب الحل زي ورقة الامتحان' : 'Write the solution like the exam paper'}</h3><div class="rqt">${q.q[L]}</div><div class="solp">${lines || `<p class="solz">${ar ? 'ورقة الإجابة' : 'Your answer sheet'}</p>`}</div>${body}`); }
+function solPick(k){ const s = R && R.sol; if(!s || !s.opts || !s.opts[k] || s.opts[k].no) return; const o = s.opts[k], L = S.lang==='ar' ? 'ar' : 'en';
+ if(!o.ok){ o.no = true; s.wrong++; s.hint = 1; SFX.bad(); solShow(); return; }
+ s.i++; s.opts = null; s.hint = 0; tone([[520,.05,'triangle'],[780,.07,'triangle']]);
+ if(s.i >= s.q.steps.length){ const clean = s.wrong===0; gAdd(clean ? 10 : 5); if(clean) dqRight(); else lessonLog(false); try{ if(window.KDay) window.KDay.log({id:R.id, ok:clean, key:R.id+':s', text:s.q.q[L], ans:'', mode:'v2', th:false}); }catch(e){} save(); if(clean) SFX.win(); }
+ solShow(); }
+function solEnd(){ if(!R || !R.sol) return; R.sol = null; R.paused = false; R.inv = Math.max(R.inv||0, 1.5); rScrHide(); if(R.riding) rideSound(R.riding); }
 function rMove(d){ if(R && R.frozen) return; if(!R || R.phase!=='run' || R.paused || R.learn) return; const n = Math.max(-1, Math.min(1, R.lane+d)); if(n!==R.lane){ R.lane = n; const rd = R.riding; if(rd==='skate'||rd==='surf'||rd==='sand'||rd==='hover') sweep(rd==='surf' ? 900 : 1400, rd==='surf' ? 300 : 500, .22, 'sawtooth', .025); else tone([[440+d*40,.04,'triangle']]); rMarkLane(); } }
 function rJump(){ if(!R || R.phase!=='run' || R.paused || R.riding || R.learn) return; if(R.y<=0.01){ R.vy = 9.2; R.slide = 0; sJump(); } }
 function rSlide(){ if(!R || R.phase!=='run' || R.paused || R.riding || R.learn) return; R.slide = .75; if(R.y>0) R.vy = -14; sSlide(); }
 function rHit(o){
- if(R.inv>0 || R.t < (R.safeT||0)) return;
+ if(R.inv>0 || R.t < (R.safeT||0) || R.learn) return; // nothing hits while the explanation is up
  if(o.tut){ o.hit = true; R.v *= .5; SFX.bad(); return; }
  if(R.shield>0){ R.shield = 0; R.inv = 1; rBurst(rW/2, rH*.7, 22, ['#7FD6FF','#fff']); rFlash(RT().shieldUsed, '#9BE3FF'); SFX.tap(); o.hit = true; return; }
  R.hearts--; R.hurt = true; R.nmC = 0; R.chaseT = 3; R.inv = 1.6; R.shake = .6; screenFlash(true); if(navigator.vibrate) try{ navigator.vibrate(120); }catch(e){} R.flash = .35; R.v *= .55; R.combo = 0; sHit(); rFlash(RT().ouch, '#FFB4A8'); o.hit = true;
@@ -2838,7 +2899,7 @@ function rWin(){
    <div class="rstat"><b>${t.gates(num(R.ok),num(R.nG))}</b><span>🪙 +${num(R.earned||0)}</span></div>
    ${stars<3 ? `<p class="rp small">${S.lang==='ar' ? `النجمة الجاية عند ${num(STAR_AT(R.nG)[stars])} صح من ${num(R.nG)}` : `Next star at ${STAR_AT(R.nG)[stars]} right of ${R.nG}`}</p>` : ''}
    ${adaptBox(si, fresh)}
-   ${V2 ? reviewBox() : ''}${v2SendBtn()}${!V2 && !fresh && !S.contact ? `<button class="rbtn soft" data-ract="final">${t.signSoft}</button>` : ''}<button class="rbtn ghost" data-ract="retry" data-i="${si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); showRank(); }, V2 ? 2100 : 1100);
+   ${V2 ? reviewBox() : ''}${v2SendBtn()}${V2 ? dayLink() : ''}${!V2 && !fresh && !S.contact ? `<button class="rbtn soft" data-ract="final">${t.signSoft}</button>` : ''}<button class="rbtn ghost" data-ract="retry" data-i="${si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); showRank(); }, V2 ? 2100 : 1100);
 }
 // after a stage: strong students choose to stay with harder questions or move to the next lesson; weak ones are offered the same lesson again, easier
 function adaptBox(si, fresh){ const t = RT(), g = GT(), nx = si<3 ? g.cities[si+1] : '';
@@ -2894,6 +2955,7 @@ function rStep(dt){
  R.chaseT -= dt; { const ct = R.phase==='over' ? .4 : (g && g.shown && !g.hit) ? 14 : R.chaseT>0 ? 2.6 : [0,3.4,6.5,10.5,14][Math.max(0,Math.min(4,R.hearts))]; R.chase += (ct-R.chase)*Math.min(1,dt*1.4); }
  R.inv = Math.max(0, R.inv-dt); R.shake = Math.max(0, R.shake-dt); R.flash = Math.max(0, R.flash-dt);
  if(R.fbT>0){ R.fbT -= dt; if(R.fbT<=0){ const el = document.getElementById('rq'); if(el && !(R.gate && R.gate.shown)) el.hidden = true; } }
+ if(V2) tfTick(dt);
  // question card
  if(live && g && g.q && !g.cued && !g.shown && R.dist >= g.at-g.lead+4){ g.cued = true; rFlash(RT().qSoon, '#FFD23F'); tone([[660,.07,'sine'],[990,.12,'sine']]); }
  if(live && g && g.q && !g.shown && R.dist >= g.at){ for(const o of R.objs) if(!o.tut && o.z > R.dist-1 && o.z < g.z && !['coin','gate','fin','wall'].includes(o.k)) o.gone = true; rShowQ(); }
@@ -2916,6 +2978,7 @@ function rStep(dt){
   const same = Math.abs(R.x-o.lane) < .62;
   if(o.k.charCodeAt(0)===112 && o.k.charCodeAt(1)===119){ if(Math.abs(z)<1 && same && Math.abs(R.y+.9-o.h)<1.8) rTakePrize(o); continue; }
   if(o.k==='coin'){ if(Math.abs(z)<.9 && same && Math.abs((R.y+.9)-o.h) < 1.1){ o.gone = true; R.fol += 5; R.combo++; R.cf = (R.cf||0)+(R.fire>0 ? 2 : 1); R.mc = (R.mc||0)+1; msnSet('coins', R.mc); if(R.cf%5===0 || (R.fire>0 && R.cf%5===1)){ S.coins = (S.coins||0)+1; R.earned = (R.earned||0)+1; rUpdHudCoins(); } /* road coins: 1 per 5, so right answers stay the main way to earn */ if(R.t - (R.lastTone||0) > .09){ R.lastTone = R.t; tone([[880+Math.min(R.combo,12)*30,.035,'sine']]); } const p = rProj(o.lane*LW, 0, o.h); rBurst(p[0],p[1],5,['#FF5C8A','#FFD23F']); rUpdHudLite(); } continue; }
+  if(o.k==='tft' || o.k==='tff'){ if(z<=0 && !o.w.hit) tfHit(o.w); continue; }
   if(Math.abs(z)>(o.k==='bar'?.5:.7) || !same) continue;
   if(o.k==='wall'){ o.hit = true; R.v *= .6; continue; }
   if(o.k==='bar'){ if(R.y < .55) rHit(o); }
@@ -3102,6 +3165,8 @@ function rObj(c,o,z,st,now){
   const bh = k*.34, by = r[1]; c.fillStyle = '#fff'; c.fillRect(l[0], by, r[0]-l[0], bh);
   c.save(); c.beginPath(); c.rect(l[0], by, r[0]-l[0], bh); c.clip(); c.fillStyle = '#ef4444'; for(let s=-2;s<10;s++){ const xx = l[0]+s*(r[0]-l[0])/7; c.beginPath(); c.moveTo(xx,by+bh); c.lineTo(xx+bh,by); c.lineTo(xx+bh+(r[0]-l[0])/14,by); c.lineTo(xx+(r[0]-l[0])/14,by+bh); c.fill(); } c.restore();
   if(st.night){ c.fillStyle = '#ff6b6b'; c.beginPath(); c.arc(l[0]+k*.06, by-k*.08, k*.08,0,7); c.arc(r[0]-k*.06, by-k*.08, k*.08,0,7); c.fill(); } return; }
+ if(o.k==='tft' || o.k==='tff'){ const yes = o.k==='tft', a = rProj(x-.95,z,2.3), b = rProj(x+.95,z,.85); c.globalAlpha = .9; c.fillStyle = yes ? '#22C77F' : '#FF4D6D'; c.fillRect(a[0], a[1], b[0]-a[0], b[1]-a[1]); c.globalAlpha = 1;
+  c.fillStyle = '#fff'; c.font = `700 ${Math.max(10, Math.round(k*.55))}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(yes ? '✓' : '✗', (a[0]+b[0])/2, (a[1]+b[1])/2); return; }
  if(o.k==='ban'){ const l0 = rProj(x-1.05,z,0), tp = rProj(x+1.05,z,2.9), lo = rProj(x,z,1.25);
   c.fillStyle = '#4b5563'; c.fillRect(l0[0], tp[1], k*.1, l0[1]-tp[1]); c.fillRect(tp[0]-k*.1, tp[1], k*.1, l0[1]-tp[1]);
   const by = tp[1]+k*.1, bh = lo[1]-by; c.fillStyle = '#FFD23F'; c.fillRect(l0[0], by, tp[0]-l0[0], bh); c.fillStyle = '#141622'; c.fillRect(l0[0], by+bh-k*.1, tp[0]-l0[0], k*.1);
@@ -3658,6 +3723,10 @@ function r3Make(o){
   [-1,1].forEach(s=>box(.1,2.9,.1,'#4b5563',s*1.02,1.45,0));
   const key = 'ban'+S.lang; const tx = G3.tex[key] || (G3.tex[key] = r3text(S.lang==='ar'?'⬇ وطّي':'⬇ DUCK', 512, 180, '#FFD23F', '#141622', 110, '#141622'));
   const m = new T.Mesh(new T.PlaneGeometry(2.0,.8), new T.MeshBasicMaterial({map:tx, side:T.DoubleSide})); m.position.y = 1.75; g.add(m);
+ } else if(k==='tft' || k==='tff'){ const yes = k==='tft', key = k+S.lang;
+  [-1,1].forEach(s=>box(.08,2.4,.08,'#374151',s*.98,1.2,0));
+  const tx = G3.tex[key] || (G3.tex[key] = r3text(yes ? (S.lang==='ar' ? '✓ صح' : '✓ TRUE') : (S.lang==='ar' ? '✗ غلط' : '✗ FALSE'), 512, 384, yes ? '#22C77F' : '#FF4D6D', '#ffffff', 150, '#ffffff'));
+  const m = new T.Mesh(new T.PlaneGeometry(1.9,1.42), new T.MeshBasicMaterial({map:tx, side:T.DoubleSide, transparent:true, opacity:.9})); m.position.y = 1.6; g.add(m);
  } else if(k==='wall'){
   const st = r3canvas(64,128,(gg,W,H)=>{ gg.fillStyle = '#f97316'; gg.fillRect(0,0,W,H); gg.fillStyle = '#fff'; for(let j=0;j<4;j++) gg.fillRect(0, j*H/4+H/10, W, H/12); });
   const m = new T.Mesh(new T.BoxGeometry(2,2.6,.5), new T.MeshLambertMaterial({map:st})); m.position.y = 1.3; m.castShadow = true; g.add(m);
@@ -4067,7 +4136,7 @@ function exAns(k){ if(!EX || !EX.opts[k]) return; EX.pick = k; document.querySel
 function exNext(){ if(!EX || EX.pick==null) return; const q = EX.qs[EX.i]; EX.ans[EX.i] = EX.opts[EX.pick].j===0; EX.i++; if(EX.i>=EX.qs.length) return exFinish(); exQ(); }
 function exFinish(){ if(!EX || EX.done) return; EX.done = true; window.clearInterval(exStart.tm); const ar = S.lang==='ar', qs = EX.qs, ok = qs.filter((q,i)=>EX.ans[i]).length, sec = Math.round((Date.now()-EX.t0)/1000);
  const les = [0,1,2,3].map(si=>{ const L = qs.map((q,i)=>({q,i})).filter(x=>x.q.si===si); return [L.filter(x=>EX.ans[x.i]).length, L.length]; });
- qs.forEach((q,i)=>{ gInit(); const x = S.ls[q.si] || (S.ls[q.si] = {ok:0,n:0}); x.n++; if(EX.ans[i]){ x.ok++; missDrop(q); dayRight(); } else missAdd(q); });
+ qs.forEach((q,i)=>{ dayLog(q, EX.ans[i]); gInit(); const x = S.ls[q.si] || (S.ls[q.si] = {ok:0,n:0}); x.n++; if(EX.ans[i]){ x.ok++; missDrop(q); dayRight(); } else missAdd(q); });
  S.exam = {ok, n:qs.length, at:Date.now(), best:Math.max(ok, (S.exam && S.exam.best) || 0)}; gAdd(ok*5); save(); ev('exam_done'); ev('exam_s'+Math.min(12,ok));
  const k = kitSt(); if(k.teacher && window.fetch && !(S.test && !/[#&?]send\b/.test(location.search+location.hash))){ try{ fetch('/api/sres', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'put', t:k.teacher, dev:S.dev, name:k.name||'', run:{id:'ex'+Date.now().toString(36), si:0, ok, n:qs.length, exam:{ok, n:qs.length, les, sec}}, lang:S.lang, streak:liveStreak()})}).catch(()=>{}); }catch(e){} }
  const M = MISSIONS_(), weak = les.map((x,si)=>({si, p:x[1]?x[0]/x[1]:1})).sort((a,b)=>a.p-b.p)[0], wrong = qs.map((q,i)=>({q,i})).filter(x=>!EX.ans[x.i]);
@@ -4085,7 +4154,7 @@ function overScreen(){
  rScr(`<h3 class="rh">${g.overH}</h3><div class="rstat"><b>${t.gates(num(R.ok),num(R.nG))}</b><span>🪙 ${num(R.earned||0)}</span></div><p class="rp">${g.overP}</p>
   ${R.lrev ? '' : `<button class="rbtn" data-ract="revq">${g.revQ}</button>`}
   <button class="rbtn coin${S.coins<cost?' poor':''}" data-ract="revc">${g.revC(num(cost))}</button><p class="rp small">${g.have(num(S.coins))} 🪙</p>
-  ${reviewBox()}${v2SendBtn()}<button class="rbtn ghost" data-ract="retry" data-i="${R.si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`);
+  ${reviewBox()}${v2SendBtn()}${dayLink()}<button class="rbtn ghost" data-ract="retry" data-i="${R.si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`);
 }
 function reviveQ(){
  R.lrev = true; const g = GT(), last = R.missed && R.missed[R.missed.length-1], lv = last ? last.lv : Math.max(1, R.lv-1), all = QB[R.id].map((z,j)=>({z,j})).filter(x=>!R.used.has(x.j));
@@ -4097,7 +4166,7 @@ function reviveQ(){
 }
 function reviveAns(k){
  const o = R.revOpts && R.revOpts[k]; if(!o) return; const q = R.revQ, g = GT();
- document.querySelectorAll('.rvb').forEach((b,i)=>{ b.disabled = true; if(R.revOpts[i].ok) b.classList.add('ok'); else if(i===k) b.classList.add('no'); });
+ document.querySelectorAll('.rvb').forEach((b,i)=>{ b.disabled = true; if(R.revOpts[i].ok) b.classList.add('ok'); else if(i===k) b.classList.add('no'); }); dayLog(q, o.ok);
  if(o.ok){ sGateOk(); stuLog(true); dqRight(); missDrop(q); setTimeout(()=>{ if(R && R.phase==='over') reviveNow(); }, 900); return; }
  SFX.bad(); stuLog(false); lessonLog(false); missAdd(q);
  document.querySelector('.rvo').insertAdjacentHTML('afterend', `<div class="rfb bad"><b>${g.revNo}</b><p>${bidi(q.exp)}</p></div>
@@ -4137,13 +4206,15 @@ function autoStep(){
  if(R.phase==='won' && !scr.hidden){ const b = scr.querySelector('[data-ract="next"]'); autoStep.done = autoStep.done || []; if(!autoStep.logged){ autoStep.logged = 1; autoStep.done.push(`S${R.si+1}: ${R.ok}/${R.nG} · ${G3&&G3.fpsT?Math.round(G3.fpsN*1000/G3.fpsT):'-'}fps · 🪙${R.earned||0}`); }
   if(b){ autoStep.t = now+900; autoStep.logged = 0; b.click(); } else { const box = document.createElement('p'); box.className = 'rdbg'; box.id = 'autores'; box.textContent = 'AUTO DONE · '+autoStep.done.join(' | '); if(!document.getElementById('autores')) scr.querySelector('.rcard').appendChild(box); } return; }
  if(R.learn){ const b = document.querySelector('[data-ract="learnok"]'); if(b){ autoStep.t = now+600; b.click(); } return; }
+ if(R.sol){ const b = document.querySelector('[data-ract="solok"]') || [...document.querySelectorAll('[data-ract="solpick"]')].find((x,k)=>R.sol.opts && R.sol.opts[k] && R.sol.opts[k].ok); if(b){ autoStep.t = now+500; b.click(); } return; }
  if(R.frozen && R.gate && R.gate.shown){ const g = R.gate, wrongOn = (R.done===1 || R.done===3), want = wrongOn ? g.lanes.find(x=>!x.ok) : g.lanes.find(x=>x.ok);
   if(g.q.t!=='tf' && !g.hinted && R.done===2 && S.coins>=15){ useHint(); autoStep.t = now+400; return; }
   const b = document.querySelector(`#rq .ro[data-l="${want.lane}"]:not(:disabled)`) || document.querySelector('#rq .ro[data-l]:not(:disabled)'); if(b){ autoStep.t = now+500; b.click(); } return; }
  if(R.phase!=='run' || R.paused) return; autoStep.t = now + 60;
+ if(R.tfw && !R.tfw.hit && R.tfw.z - R.dist < 34){ const want = R.tfw.q.a ? -1 : 1; if(R.lane!==want) rMove(want>R.lane ? 1 : -1); return; }
  if(R.si===1 && !R.lrev){ R.shield = 0; return; } // stage 2: crash on purpose once, to test the revive question
  // dodge: look ahead in each lane
- const look = l => { let worst = null; for(const o of R.objs){ if(o.gone || o.hit) continue; const z = o.z-R.dist; if(z<0 || z>9) continue; if(['coin','gate','fin'].includes(o.k) || o.k.slice(0,2)==='pw') continue; if(Math.abs(o.lane-l)<.5 || o.full) if(!worst || z<worst.z) worst = {k:o.k, z, full:o.full}; } return worst; };
+ const look = l => { let worst = null; for(const o of R.objs){ if(o.gone || o.hit) continue; const z = o.z-R.dist; if(z<0 || z>9) continue; if(['coin','gate','fin','tft','tff'].includes(o.k) || o.k.slice(0,2)==='pw') continue; if(Math.abs(o.lane-l)<.5 || o.full) if(!worst || z<worst.z) worst = {k:o.k, z, full:o.full}; } return worst; };
  const here = look(R.lane);
  // go for prizes (hearts, magnet, rides) when the lane is safe
  if(!here) for(const o of R.objs){ if(o.gone || !o.t) continue; const z = o.z-R.dist; if(z>2 && z<14 && o.lane!==R.lane && !look(o.lane)){ rMove(o.lane>R.lane?1:-1); return; } }
@@ -4155,7 +4226,7 @@ function gameBack(){ try{
  const run = document.getElementById('run'), scr = document.getElementById('rscr'), calc = document.getElementById('calc');
  if(calc && !calc.hidden){ calc.hidden = true; return 'calc'; }
  if(!run || run.hidden){ if(sheetOpen){ closeSheet(); return 'sheet'; } openRun(); return 'open'; }
- if(R && R.phase==='run'){ if(R.learn) return 'stay'; if(R.paused){ const b = scr && scr.querySelector('[data-ract="resume"]'); if(b) b.click(); else { rScrHide(); R.paused = false; } return 'resume'; } rPause(); return 'pause'; }
+ if(R && R.phase==='run'){ if(R.learn || R.sol) return 'stay'; if(R.paused){ const b = scr && scr.querySelector('[data-ract="resume"]'); if(b) b.click(); else { rScrHide(); R.paused = false; } return 'resume'; } rPause(); return 'pause'; }
  if(scr && !scr.hidden){ const b = scr.querySelector('[data-lk="cancelph"]') || scr.querySelector('.rback [data-ract], .rback [data-lk]'); if(b){ b.click(); return 'screen'; } }
  if(R && (R.phase==='over' || R.phase==='won')){ rideSoundStop(); R = null; rMenu(); return 'menu'; }
  if(!R && scr && !scr.hidden && !scr.querySelector('.hmrow') && !scr.querySelector('.lpick')){ // any other screen (shop, ...): back to the game's home; a timed exam in progress is left alone
