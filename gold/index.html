@@ -73,8 +73,8 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .ratein input{max-width:110px;font-size:1.15rem;padding:8px}
 .check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.95rem}
 .check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
-.buy{margin-top:14px;border-top:1px dashed #6b5426;padding-top:12px}
-.btn.buy1{background:#163021;color:#bff0cc;border:1px solid #2f7a4a;margin-top:0}
+.buy{margin-top:12px}
+.btn.buy1{background:#fffaf0;color:#1b1408;border:2px solid #f6d77a;margin-top:0;font-size:1.2rem}
 .buy form input[type=text]{direction:rtl;font-size:1.15rem}
 .buy form input[type=tel]{font-size:1.15rem;margin-top:8px}
 .toast{position:fixed;bottom:16px;right:12px;left:12px;max-width:520px;margin:0 auto;background:#f6d77a;color:#1b1408;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
@@ -119,11 +119,6 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   <table class="lines"><tbody id="rLines"></tbody></table>
   <div class="note" id="rLossNote"></div>
   <div class="note good hide" id="rTip"></div>
-  <div class="row2">
-   <button class="btn wa" id="shWa">ابعتها واتساب</button>
-   <button class="btn alt" id="shImg">صورة النتيجة</button>
-  </div>
-  <button class="btn alt" id="shAny">شير في أي حتة</button>
   <div class="buy" id="buyBox">
    <button class="btn buy1" id="buyGo">عايز تشتري؟ اعرف محل قريب منك</button>
    <form id="buyForm" class="hide" novalidate>
@@ -136,6 +131,11 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    </form>
    <p class="note good hide" id="bDone"></p>
   </div>
+  <div class="row2">
+   <button class="btn wa" id="shWa">ابعتها واتساب</button>
+   <button class="btn alt" id="shImg">صورة النتيجة</button>
+  </div>
+  <button class="btn alt" id="shAny">شير في أي حتة</button>
  </section>
 
  <section class="card hide" id="cert">
