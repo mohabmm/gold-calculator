@@ -294,12 +294,27 @@ var TODAY = dayKey(), SRC = "-";
 var STANDALONE = false; try{ STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }catch(e){}
 function getJ(k){ try{ return JSON.parse(LS.getItem(k)||"null"); }catch(e){ return null; } }
 function setJ(k,v){ try{ LS.setItem(k, JSON.stringify(v)); }catch(e){} }
+function hit(k){
+  try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
+}
+// كل رقم مهم بيتعد كمان حسب أول مصدر الجهاز جه منه (جروبات فيسبوك / إعلان جوجل / فيسبوك / غيره). العدّ ده بدأ 20 ديسمبر بالليل
+var DSRC = "", SPLIT = {visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
 function bump(k){
   if (ME || !window.fetch) return;
-  try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
+  hit(k);
+  if (DSRC && SPLIT[k]) hit((SPLIT[k] === 1 ? k : SPLIT[k]) + "__" + DSRC);
 }
 function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; try{ if(s.getItem(key)) return; s.setItem(key,"1"); }catch(e){} bump(k); }
 (function(){
+  var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
+  if (!src && (params.get("gclid") || params.get("gbraid") || params.get("wbraid"))) src = "gads";
+  if (!src) {
+    var r = ""; try{ r = document.referrer ? new URL(document.referrer).hostname : ""; }catch(e){}
+    src = /google\./.test(r) ? "google" : /facebook|fb\./.test(r) ? "fb" : /(^|\.)t\.co$|twitter|x\.com/.test(r) ? "x" : /tiktok/.test(r) ? "tiktok" : /instagram/.test(r) ? "ig" : r ? "other" : "direct";
+  }
+  var first = LS.getItem("gold_src1"); if (!first) { first = src; try{ LS.setItem("gold_src1", src); }catch(e){} }
+  DSRC = first === "fbgroups" ? "fbg" : first === "gads" ? "gads" : first === "fb" ? "fb" : "oth";
+  once("dev_" + DSRC, LS);
   bump("visit");
   if (!LS.getItem("gold_seen")) { LS.setItem("gold_seen","1"); bump("visitor"); }
   // زيارة راجعة = الجهاز ده جه قبل كده في يوم تاني (العدّ ده بدأ 20 ديسمبر)
@@ -307,12 +322,6 @@ function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; 
   if (lastDay && lastDay !== TODAY) { bump("return"); once("return_dev", LS); }
   LS.setItem("gold_day", TODAY);
   if (STANDALONE) { once("home_open"); }
-  var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
-  if (!src && (params.get("gclid") || params.get("gbraid") || params.get("wbraid"))) src = "gads";
-  if (!src) {
-    var r = ""; try{ r = document.referrer ? new URL(document.referrer).hostname : ""; }catch(e){}
-    src = /google\./.test(r) ? "google" : /facebook|fb\./.test(r) ? "fb" : /(^|\.)t\.co$|twitter|x\.com/.test(r) ? "x" : /tiktok/.test(r) ? "tiktok" : /instagram/.test(r) ? "ig" : r ? "other" : "direct";
-  }
   SRC = src; once("src_"+src);
 })();
 
