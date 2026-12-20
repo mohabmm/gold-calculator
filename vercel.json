@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.eldahab.org" }], "destination": "https://eldahab.org/:path*", "permanent": true },
+    { "source": "/fb", "has": [{ "type": "host", "value": "eldahab.org" }], "destination": "/?src=fbgroups", "permanent": false },
+    { "source": "/g", "has": [{ "type": "host", "value": "eldahab.org" }], "destination": "/?src=gads", "permanent": false },
+    { "source": "/stats", "has": [{ "type": "host", "value": "eldahab.org" }], "destination": "/gold/stats.html", "permanent": false }
+  ]
+}

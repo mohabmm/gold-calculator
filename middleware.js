@@ -1,5 +1,15 @@
 // بوابة ألعاب المناهج على Vercel: من غير كود شغال على الجهاز ده، اللعبة بتحوّل لصفحة الكود
-export const config = { matcher: ["/game", "/game/", "/game/index.html", "/statics", "/statics/", "/statics/index.html"] };
+export const config = { matcher: ["/", "/game", "/game/", "/game/index.html", "/statics", "/statics/", "/statics/index.html"] };
+
+// eldahab.org: الصفحة الرئيسية للدومين هي حاسبة الدهب، وباقي العناوين زي ما هي
+function goldHome(request) {
+  const u = new URL(request.url);
+  if (u.pathname !== "/") return null;
+  const h = u.hostname.toLowerCase();
+  if (h !== "eldahab.org" && h !== "www.eldahab.org") return undefined;
+  u.pathname = "/gold/index.html";
+  return new Response(null, { headers: { "x-middleware-rewrite": u.toString() } });
+}
 
 const enc = new TextEncoder();
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -13,6 +23,8 @@ function cookie(req, name) {
 }
 
 export default async function middleware(request) {
+  const home = goldHome(request);
+  if (home !== null) return home; // "/" على أي دومين: يا الحاسبة يا الصفحة العادية، من غير بوابة الألعاب
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
   const admin = process.env.ADMIN_KEY || "";
