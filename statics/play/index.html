@@ -29,7 +29,7 @@ const app = document.getElementById('app');
 const qs = location.search;
 function render(){
  const f = P.featured(), s = P.streak(), qd = P.quests(), fz = P.PL.freeze||0;
- const soon = [{ic:'🃏', t:{ar:'كوتشينة القوى',en:'Force Cards'}, s:{ar:'كوّن المحصلة بالكروت',en:'Build the resultant with cards'}}];
+ const soon = [];
  app.innerHTML = K.topBar({back:true, title:ar()?'الألعاب':'Arcade'}) + `
   <div class="strk"><span class="fire">🔥 ${num(s)}</span><span><b>${ar() ? (s ? `ستريك ${num(s)} يوم 🔥` : 'ابدأ الستريك النهارده 🔥') : (s ? `${s}-day streak` : 'Start your streak today')}</b><small>${fz ? (ar() ? `معاك ${num(fz)} فريز 🧊: لو غبت يوم الستريك مش هيضيع` : `${fz} rest day${fz===1?'':'s'}: miss a day and the streak stays`) : (ar() ? '٥ إجابات صح في اليوم بتعدّي اليوم. وكل ٧ أيام تكسب فريز 🧊' : 'Every 7 days in a row earns a rest day')}</small></span></div>
   <a class="feat" href="${f.href}${qs}"><span class="ic">${f.ic}</span><span><small>${ar()?'تحدي النهارده ✨':"Today's challenge ✨"}</small><b>${esc(t(f.t))}</b><small>${esc(t(f.s))}</small></span><span class="go">${ar()?'العب':'Play'}</span></a>

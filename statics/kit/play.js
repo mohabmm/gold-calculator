@@ -58,6 +58,7 @@ const MODES = [
  {id:'moto', href:'/statics/moto/', ic:'🏍️', t:{ar:'سباق القوى', en:'Force Rally'}, s:{ar:'موتوسيكلات، والإجابة الصح نيترو', en:'Bikes. A right answer is nitro'}},
  {id:'zone', href:'/statics/zone/', ic:'🌀', t:{ar:'الدايرة بتقفل', en:'Closing Circle'}, s:{ar:'افضل جوه الدايرة لآخر واحد', en:'Stay inside till you are the last one'}},
  {id:'dice', href:'/statics/dice/', ic:'🎲', t:{ar:'سلالم القوى', en:'Force Ladders'}, s:{ar:'زهر وسلالم، لحد ٤ صحاب على موبايل واحد', en:'Dice and ladders, up to 4 friends on one phone'}},
+ {id:'cards', href:'/statics/cards/', ic:'🃏', t:{ar:'كوتشينة القوى', en:'Force Cards'}, s:{ar:'كوّن المحصلة بالكروت وقرّب من الهدف', en:'Build the resultant with cards'}},
  {id:'run', href:'/statics/v2/', ic:'🏃', t:{ar:'الجري في الشارع', en:'Street Run'}, s:{ar:'اجري والوقت يقف عند كل سؤال', en:'Run, time stops at each question'}}
 ];
 function featured(){ const d = new Date(), n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))/864e5); return MODES[n % MODES.length]; }
