@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script>(function(){try{if(!/\.vercel\.app$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();</script>
+<script>(function(){var h=location.hostname;if(/github\.io$/i.test(h)){location.replace("https://qureo-practice-zeyo.vercel.app"+location.pathname.replace(/^\/qureo-practice/,"")+location.search+location.hash);return}if(!/\.vercel\.app$/i.test(h)||!window.fetch)return;fetch("/api/access?g=statics",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.ok===false)location.replace("/gate/?g=statics"+location.hash)}).catch(function(){})})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F2E8D5"><title>Statics · Force Ladders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/statics/kit/core.css?b=12200200"><link rel="stylesheet" href="/statics/kit/play.css?b=12200200">
+<style>
+.boardw{position:relative;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;background:#FFFBF1}
+#bd{display:block;width:100%;height:auto;touch-action:manipulation}
+.turn{display:flex;align-items:center;gap:10px;margin:12px 0}
+.turn .who{flex:1;display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:22px}
+.turn .dot{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--ink)}
+.dice{width:76px;height:76px;flex:none;border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;padding:0}
+.dice:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.dice.roll{animation:dr .5s cubic-bezier(.3,1.6,.5,1)}@keyframes dr{0%{transform:rotate(0) scale(.8)}60%{transform:rotate(380deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+.dice.go{animation:dg 1s ease-in-out infinite alternate}@keyframes dg{to{box-shadow:0 0 0 6px rgba(245,179,1,.6),4px 4px 0 var(--ink)}}
+.dice:disabled{opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:8px}
+.legend span{display:flex;align-items:center;gap:4px}
+.players{display:grid;gap:8px;margin:10px 0}
+.pl{display:flex;gap:8px;align-items:center}
+.pl .dot{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink);flex:none}
+.pl .inp{flex:1}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:46px;border:2.5px solid var(--ink);border-radius:12px;background:var(--card);font-weight:800;font-size:15px}
+.seg button.on{background:var(--yel)}
+.hero4{background:#0E7C72;color:#fff;border-radius:18px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero4 h1{margin:0;font-family:var(--disp);font-weight:400;font-size:38px;line-height:1;text-shadow:3px 3px 0 #17140F}
+.hero4 p{margin:6px 0 0;font-weight:700;font-size:13.5px}
+.hero4 .big{position:absolute;inset-inline-end:10px;top:6px;font-size:64px;opacity:.9}
+.log{min-height:24px;font-weight:700;font-size:14px;text-align:center;margin-top:4px}
+</style></head>
+<body><div id="app" class="app"></div>
+<script src="/statics/kit/core.js?b=12200200"></script>
+<script src="/statics/kit/bank.js?b=12200200"></script>
+<script src="/statics/kit/play.js?b=12200200"></script>
+<script>
+(function(){
+'use strict';
+const K = window.K, G = window.QGEN, P = window.P, esc = K.esc, num = K.num, ar = () => K.L()==='ar';
+K.VNAME.dice = {ar:'سلالم القوى', en:'Force Ladders'};
+const app = document.getElementById('app');
+const X = {
+ ar:{title:'سلالم القوى', sub:'زهر وسلالم بالقوى. العب مع صحابك على نفس الموبايل أو ضد الكمبيوتر', who:'مين هيلعب؟', solo:'أنا لوحدي ضد الكمبيوتر', friends:'صحاب على نفس الموبايل', nPl:'كام واحد؟', name:n=>`اسم اللاعب ${num(n)}`, start:'يلا نرمي الزهر 🎲',
+  roll:'ارمي', your:n=>`دور ${n}`, bot:'(كمبيوتر)', ladder:'سلّم! جاوب صح واطلع 🪜', slide:'زحليقة! جاوب صح وماتنزلش 🛝', star:'نجمة! جاوب صح وخد خطوتين زيادة ⭐', pit:'مسألة مقالي: اكتب الحل وخد ٣ خطوات 📝',
+  up:n=>`طلع ${num(n)} خانة 🪜`, down:n=>`نزل ${num(n)} خانة 🛝`, saved:'اتحمى من الزحليقة 🛡️', bonus:n=>`+${num(n)} خطوات ⭐`, won:n=>`${n} كسب! 🏆`, again:'دور تاني', home:'الألعاب', send:'ابعت النتيجة للمستر', pass:n=>`ادي الموبايل لـ ${n} 📱`, ok:'تمام',
+  lg:['🪜 سلّم','🛝 زحليقة','⭐ نجمة','📝 مقالي'], botAns:(n,ok)=>ok?`${n} جاوب صح`:`${n} غلط`},
+ en:{title:'Force Ladders', sub:'Dice and ladders with forces. Play friends on one phone or the computer', who:"Who's playing?", solo:'Me vs the computer', friends:'Friends on one phone', nPl:'How many?', name:n=>`Player ${n} name`, start:'Roll the dice 🎲',
+  roll:'Roll', your:n=>`${n}'s turn`, bot:'(bot)', ladder:'Ladder! Answer right to climb 🪜', slide:'Slide! Answer right to stay up 🛝', star:'Star! Answer right for 2 extra steps ⭐', pit:'Written problem: build the solution for 3 steps 📝',
+  up:n=>`Climbed ${n} squares 🪜`, down:n=>`Slid down ${n} squares 🛝`, saved:'Saved from the slide 🛡️', bonus:n=>`+${n} steps ⭐`, won:n=>`${n} wins! 🏆`, again:'Play again', home:'Games', send:'Send the result to my teacher', pass:n=>`Pass the phone to ${n} 📱`, ok:'OK',
+  lg:['🪜 Ladder','🛝 Slide','⭐ Star','📝 Written'], botAns:(n,ok)=>ok?`${n} got it right`:`${n} missed`}
+};
+const W = () => X[K.L()];
+const COLS = ['#2747E8','#E4412E','#F5B301','#0E7C72'];
+const BOTN = {ar:['زيزو','بسمة','حمو'], en:['Zizo','Basma','Hamo']};
+const N = 36, COLSN = 6; // 6x6 board
+// special squares (0-based index of the square you land on)
+const LAD = {3:13, 8:20, 15:26, 22:31};
+const SLD = {17:6, 24:12, 29:19, 34:23};
+const STAR = [5, 11, 19, 27];
+const PIT = [14, 30];
+let S = null, bd = null, g = null, SZ = 600, anim = null;
+
+/* ---------- setup ---------- */
+let setup = {mode:'solo', n:2, names:[]};
+function home(){
+ app.innerHTML = K.topBar({back:true, title:W().title}) + `<div class="hero4"><span class="big">🎲</span><h1>${W().title}</h1><p>${W().sub}</p></div>
+  <p class="sec">${W().who}</p><div class="seg"><button data-m="solo" class="${setup.mode==='solo'?'on':''}">${W().solo}</button><button data-m="friends" class="${setup.mode==='friends'?'on':''}">${W().friends}</button></div>
+  ${setup.mode==='friends' ? `<p class="sec">${W().nPl}</p><div class="seg">${[2,3,4].map(n=>`<button data-n="${n}" class="${setup.n===n?'on':''}">${num(n)}</button>`).join('')}</div>
+   <div class="players">${Array.from({length:setup.n},(_,i)=>`<div class="pl"><span class="dot" style="background:${COLS[i]}"></span><input class="inp" maxlength="16" data-i="${i}" placeholder="${W().name(i+1)}" value="${esc(setup.names[i]||(i===0?(K.st.name||''):''))}"></div>`).join('')}</div>` : ''}
+  <div class="legend">${W().lg.map(x=>`<span>${x}</span>`).join('')}</div>
+  <button class="btn red" data-a="go" style="margin-top:14px;font-size:24px">${W().start}</button>`;
+}
+app.addEventListener('input', e=>{ const i = e.target.dataset && e.target.dataset.i; if(i!=null) setup.names[+i] = e.target.value.replace(/[<>&"'`\\]/g,'').slice(0,16); });
+app.addEventListener('click', e=>{
+ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = '/statics/play/' + location.search; return; }
+ const m = e.target.closest('[data-m]'); if(m){ setup.mode = m.dataset.m; K.sfx.tap(); home(); return; }
+ const n = e.target.closest('[data-n]'); if(n){ setup.n = +n.dataset.n; K.sfx.tap(); home(); return; }
+ const a = e.target.closest('[data-a]'); if(!a) return; const act = a.dataset.a;
+ if(act==='go'){ K.sfx.tap(); start(); }
+ else if(act==='roll') roll();
+ else if(act==='again'){ start(); } else if(act==='home'){ location.href = '/statics/play/' + location.search; }
+}, true);
+
+function start(){
+ P.playedMode('dice');
+ const pl = setup.mode==='solo' ? [{n:K.st.name || (ar()?'إنت':'You'), human:true}, ...BOTN[K.L()].map(b=>({n:b, human:false}))]
+  : Array.from({length:setup.n}, (_,i)=>({n:(setup.names[i]||'').trim() || (ar()?`لاعب ${num(i+1)}`:`Player ${i+1}`), human:true}));
+ S = {pl:pl.map((p,i)=>({...p, c:COLS[i], at:0, draw:0, ok:0, qn:0, ls:[0,0,0,0], lsn:[0,0,0,0]})), turn:0, busy:false, lv:{}, done:false, last:''};
+ S.pl.forEach(p=>p.draw = 0);
+ render(); passIfNeeded();
+}
+
+/* ---------- board drawing ---------- */
+function cellXY(i){ const r = Math.floor(i/COLSN), c = i%COLSN, col = r%2===0 ? c : COLSN-1-c; const cs = SZ/COLSN; return {x:col*cs + cs/2, y:SZ - (r*cs + cs/2), cs}; }
+let BOARD = null;
+function drawBoardBase(){ const c = document.createElement('canvas'); c.width = c.height = SZ; const x = c.getContext('2d'); const cs = SZ/COLSN;
+ for(let i=0;i<N;i++){ const p = cellXY(i); const pal = ['#FFF4DC','#FFE9B8','#E6F4EE','#E9EEFF'];
+  x.fillStyle = pal[(Math.floor(i/COLSN)+i)%4]; x.fillRect(p.x-cs/2, p.y-cs/2, cs, cs); x.strokeStyle = 'rgba(23,20,15,.15)'; x.lineWidth = 2; x.strokeRect(p.x-cs/2, p.y-cs/2, cs, cs);
+  let ic = ''; if(STAR.includes(i)) ic = '⭐'; else if(PIT.includes(i)) ic = '📝'; if(i===N-1) ic = '🏁';
+  x.fillStyle = 'rgba(23,20,15,.45)'; x.font = `700 ${cs*.2}px Readex Pro, sans-serif`; x.textAlign = 'left'; x.textBaseline = 'top'; x.fillText(String(i+1), p.x-cs/2+5, p.y-cs/2+4);
+  if(ic){ x.font = `${cs*.42}px sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ic, p.x, p.y+cs*.05); } }
+ // ladders: two rails and rungs
+ for(const k in LAD){ const a = cellXY(+k), b = cellXY(LAD[k]); const dx = b.x-a.x, dy = b.y-a.y, L = Math.hypot(dx,dy), nx = -dy/L*cs*.16, ny = dx/L*cs*.16;
+  x.lineCap = 'round'; x.strokeStyle = '#8B5E3C'; x.lineWidth = cs*.09; for(const s of [-1,1]){ x.beginPath(); x.moveTo(a.x+nx*s, a.y+ny*s); x.lineTo(b.x+nx*s, b.y+ny*s); x.stroke(); }
+  x.lineWidth = cs*.06; for(let t=.08;t<1;t+=.14){ x.beginPath(); x.moveTo(a.x+dx*t+nx, a.y+dy*t+ny); x.lineTo(a.x+dx*t-nx, a.y+dy*t-ny); x.stroke(); }
+  x.strokeStyle = '#17140F'; x.lineWidth = 2; for(const s of [-1,1]){ x.beginPath(); x.moveTo(a.x+nx*s*1.35, a.y+ny*s*1.35); x.lineTo(b.x+nx*s*1.35, b.y+ny*s*1.35); x.globalAlpha = .25; x.stroke(); x.globalAlpha = 1; } }
+ // slides: a curved, coloured chute
+ for(const k in SLD){ const a = cellXY(+k), b = cellXY(SLD[k]); const mx = (a.x+b.x)/2 + (a.y-b.y)*.25, my = (a.y+b.y)/2;
+  x.lineCap = 'round'; x.strokeStyle = '#17140F'; x.lineWidth = cs*.3; x.beginPath(); x.moveTo(a.x, a.y); x.quadraticCurveTo(mx, my, b.x, b.y); x.stroke();
+  x.strokeStyle = '#EE7FA6'; x.lineWidth = cs*.22; x.stroke(); x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = cs*.05; x.stroke(); }
+ // start label
+ const s0 = cellXY(0); x.font = `${cs*.42}px sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('🚀', s0.x, s0.y+cs*.05);
+ BOARD = c; }
+function paint(){ if(!g) return; g.clearRect(0,0,SZ,SZ); g.drawImage(BOARD, 0, 0); const cs = SZ/COLSN;
+ S.pl.forEach((p,i)=>{ const v = p.draw, i0 = Math.floor(v), f = v - i0, a = cellXY(Math.min(N-1, i0)), b = cellXY(Math.min(N-1, i0+1));
+  let x = a.x + (b.x-a.x)*f, y = a.y + (b.y-a.y)*f - Math.sin(f*Math.PI)*cs*.35; if(p.fly){ x = p.fly.x; y = p.fly.y; }
+  const ox = [-1,1,-1,1][i]*cs*.17, oy = [-1,-1,1,1][i]*cs*.15;
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(x+ox, y+oy+cs*.16, cs*.13, cs*.05, 0, 0, 7); g.fill();
+  g.fillStyle = p.c; g.strokeStyle = '#17140F'; g.lineWidth = 3; g.beginPath(); g.arc(x+ox, y+oy, cs*.14, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(x+ox-cs*.04, y+oy-cs*.05, cs*.045, 0, 7); g.fill();
+  if(i===S.turn && !S.done){ g.strokeStyle = '#F5B301'; g.lineWidth = 4; g.beginPath(); g.arc(x+ox, y+oy, cs*.2 + Math.sin(performance.now()/180)*2, 0, 7); g.stroke(); } }); }
+let raf = 0; function tick(){ paint(); raf = requestAnimationFrame(tick); }
+
+function render(){
+ const cur = S.pl[S.turn];
+ app.innerHTML = K.topBar({back:true, title:W().title}) + `<div class="boardw"><canvas id="bd"></canvas></div>
+  <div class="turn"><div class="who"><span class="dot" style="background:${cur.c}"></span>${esc(W().your(cur.n))} ${cur.human?'':W().bot}</div>
+  <button class="dice ${cur.human && !S.busy ? 'go' : ''}" data-a="roll" ${cur.human && !S.busy ? '' : 'disabled'} aria-label="${W().roll}">${dieSvg(S.lastRoll||6)}</button></div>
+  <p class="log" id="lg">${esc(S.last)}</p><div class="legend">${W().lg.map(x=>`<span>${x}</span>`).join('')}</div>`;
+ bd = document.getElementById('bd'); const d = Math.min(2, devicePixelRatio||1); SZ = Math.round(Math.min(560, app.clientWidth-6)*d); bd.width = bd.height = SZ; g = bd.getContext('2d'); drawBoardBase();
+ cancelAnimationFrame(raf); tick();
+}
+function dieSvg(n){ const P2 = {1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]}[n];
+ return `<svg width="54" height="54" viewBox="0 0 100 100">${P2.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#17140F"/>`).join('')}</svg>`; }
+function setLog(t){ S.last = t; const l = document.getElementById('lg'); if(l) l.textContent = t; }
+
+/* ---------- a turn ---------- */
+function roll(){ if(!S || S.busy || S.done) return; const cur = S.pl[S.turn]; S.busy = true;
+ const dice = app.querySelector('.dice'); dice.classList.remove('go'); dice.disabled = true; dice.classList.add('roll'); K.sfx.whoosh(); K.buzz(20);
+ let k = 0; const spin = setInterval(()=>{ dice.innerHTML = dieSvg(1+Math.floor(Math.random()*6)); if(++k > 7){ clearInterval(spin); const v = 1+Math.floor(Math.random()*6); S.lastRoll = v; dice.innerHTML = dieSvg(v); K.sfx.tap(); move(cur, v, ()=>land(cur)); } }, 60);
+}
+function move(p, steps, cb){ const target = Math.min(N-1, p.at + steps); const from = p.at; p.at = target; const t0 = performance.now(), dur = 260*(target-from);
+ if(target === from){ cb(); return; }
+ const step = now => { const k = Math.min(1, (now-t0)/dur); p.draw = from + (target-from)*k; if(Math.floor(p.draw) !== p._lastHop){ p._lastHop = Math.floor(p.draw); K.sfx.tap(); } if(k < 1) requestAnimationFrame(step); else { p.draw = target; cb(); } }; requestAnimationFrame(step); }
+function fly(p, to, cb){ const a = cellXY(p.at), b = cellXY(to), t0 = performance.now(), dur = 700; p.at = to;
+ const step = now => { const k = Math.min(1, (now-t0)/dur), e = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2; p.fly = {x:a.x+(b.x-a.x)*e, y:a.y+(b.y-a.y)*e - Math.sin(k*Math.PI)*30}; if(k < 1) requestAnimationFrame(step); else { p.fly = null; p.draw = to; cb(); } }; requestAnimationFrame(step); }
+function land(p){
+ const i = p.at;
+ if(i >= N-1) return win(p);
+ if(LAD[i] != null) return challenge(p, W().ladder, ok=>{ if(ok){ const up = LAD[i]-i; K.sfx.combo(); fly(p, LAD[i], ()=>{ setLog(`${p.n}: ${W().up(up)}`); next(); }); } else next(); });
+ if(SLD[i] != null) return challenge(p, W().slide, ok=>{ if(ok){ setLog(`${p.n}: ${W().saved}`); next(); } else { const dn = i-SLD[i]; K.sfx.hit(); K.buzz([30,40,30]); fly(p, SLD[i], ()=>{ setLog(`${p.n}: ${W().down(dn)}`); next(); }); } });
+ if(STAR.includes(i)) return challenge(p, W().star, ok=>{ if(ok){ setLog(`${p.n}: ${W().bonus(2)}`); move(p, 2, ()=>{ if(p.at >= N-1) win(p); else next(); }); } else next(); });
+ if(PIT.includes(i)) return writtenQ(p, ok=>{ if(ok){ setLog(`${p.n}: ${W().bonus(3)}`); move(p, 3, ()=>{ if(p.at >= N-1) win(p); else next(); }); } else next(); });
+ setLog(''); next();
+}
+function challenge(p, tag, cb){
+ if(!p.human){ const ok = Math.random() < .62; setTimeout(()=>{ setLog(W().botAns(p.n, ok)); cb(ok); }, 500); return; }
+ const lv = Math.min(3, 1 + Math.floor(p.at/12)), q = P.anyQ(lv), li = G.IDS.indexOf(q.id);
+ P.ask(q, {tag, onAnswer:ok=>{ p.qn++; p.lsn[li]++; if(ok){ p.ok++; p.ls[li]++; } }, onClose:ok=>cb(ok)});
+}
+// the written half: pick each next line of the solution
+function writtenQ(p, cb){
+ if(!p.human){ const ok = Math.random() < .5; setTimeout(()=>{ setLog(W().botAns(p.n, ok)); cb(ok); }, 500); return; }
+ const id = P.nextLesson(), PS = G.steps(id), L = K.L(); let i = 0, wrong = 0;
+ const ov = P.overlay(`<div class="card"><div class="gtag"><span class="b" style="background:var(--red)">📝</span>${W().pit}</div>${G.figFor(PS, L)}<div class="qtext" style="font-size:16px">${PS.q[L]}</div>
+  <div id="nt" style="background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:60px;margin:8px 0;background-image:repeating-linear-gradient(180deg,transparent 0 33px,#c8d6f5 33px 34px)"></div><p class="ctx" id="hn" style="min-height:18px"></p><div id="ch" style="display:grid;gap:8px"></div><div id="end"></div></div>`);
+ const nt = ov.querySelector('#nt'), ch = ov.querySelector('#ch'), hn = ov.querySelector('#hn');
+ const show = () => { if(i >= PS.steps.length){ const ok = wrong <= 1; P.quest('steps', 1); P.log(id, ok, PS.key); p.qn++; p.lsn[G.IDS.indexOf(id)]++; if(ok){ p.ok++; p.ls[G.IDS.indexOf(id)]++; K.sfx.win(); } ch.innerHTML = ''; ov.querySelector('#end').innerHTML = `<div class="fb ${ok?'good':'bad'}"><b>${ok ? P.SL.right[L][0] : (ar()?'خلصت الحل، راجع الخطوات':'Solution done, review the steps')}</b>${PS.exp[L]}</div><button class="btn ${ok?'blue':''}" data-x="1" style="margin-top:10px">${P.SL.cont[L]}</button>`; ov._ok = ok; return; }
+  const s = PS.steps[i]; const o = K.shuffle([{h:s.ok[L], ok:true}, ...s.bad.map(b=>({h:b[L], ok:false}))]); ch._o = o; ch.innerHTML = o.map((x,k)=>`<button class="opt" data-k="${k}" style="min-height:50px;font-size:15px"><span>${x.h}</span></button>`).join(''); };
+ ov.addEventListener('click', e=>{ if(e.target.closest('[data-x]')){ ov.remove(); cb(ov._ok); return; }
+  const b = e.target.closest('#ch .opt'); if(!b || b.disabled) return; const x = ch._o[+b.dataset.k];
+  if(!x.ok){ wrong++; K.sfx.bad(); b.classList.add('no','shake'); b.disabled = true; hn.textContent = ar() ? 'السطر ده فيه غلطة، دوّر على الصح 👀' : 'That line has a mistake, find the right one 👀'; return; }
+  hn.textContent = ''; const pp = document.createElement('p'); pp.style.cssText = 'margin:0;line-height:34px;font-weight:700'; pp.innerHTML = `<b style="color:var(--blue)">${num(i+1)}.</b> ${PS.steps[i].ok[L]}`; nt.appendChild(pp); K.sfx.coin(); i++; show(); });
+ show();
+}
+function next(){ if(S.done) return; S.turn = (S.turn + 1) % S.pl.length; S.busy = false; const keep = S.last; render(); setLog(keep); passIfNeeded(); }
+function passIfNeeded(){ const cur = S.pl[S.turn];
+ if(!cur.human){ S.busy = true; render(); setTimeout(()=>{ S.busy = false; rollBot(); }, 700); return; }
+ if(setup.mode==='friends'){ const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:28px;margin:0 0 6px"><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:${cur.c};border:2.5px solid #17140F;vertical-align:middle"></span> ${esc(W().pass(cur.n))}</p><button class="btn" data-x="1">${W().ok}</button></div>`, true); ov.addEventListener('click', e=>{ if(e.target.closest('[data-x]')) ov.remove(); }); }
+}
+function rollBot(){ const cur = S.pl[S.turn]; S.busy = true; const v = 1+Math.floor(Math.random()*6); S.lastRoll = v; const dice = app.querySelector('.dice'); if(dice){ dice.innerHTML = dieSvg(v); dice.classList.add('roll'); } K.sfx.tap(); move(cur, v, ()=>land(cur)); }
+function win(p){ S.done = true; K.sfx.win(); K.confetti(130); K.buzz([40,40,80]); if(p.human) P.quest('win', 1);
+ const me = S.pl.find(x=>x.human) || S.pl[0];
+ setTimeout(()=>{ const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:52px;margin:0">🏆</p><p class="disp" style="font-size:28px;margin:0 0 8px">${esc(W().won(p.n))}</p>
+  <div style="display:grid;gap:6px;text-align:start">${S.pl.map(x=>`<div style="display:flex;gap:8px;align-items:center;font-weight:800"><span style="width:18px;height:18px;border-radius:50%;background:${x.c};border:2px solid #17140F"></span>${esc(x.n)}<span style="margin-inline-start:auto">${x.human?`${num(x.ok)}/${num(x.qn||0)} ✓`:''}</span></div>`).join('')}</div>
+  <div class="stack"><button class="btn" data-x="again">${W().again}</button>${setup.mode==='solo'?`<button class="btn teal" data-x="send">${W().send}</button>`:''}<button class="btn ghost" data-x="home">${W().home}</button></div></div>`, true);
+  ov.addEventListener('click', e=>{ const b = e.target.closest('[data-x]'); if(!b) return; const a = b.dataset.x;
+   if(a==='again'){ ov.remove(); start(); } else if(a==='home') location.href = '/statics/play/' + location.search;
+   else if(a==='send'){ const ls = [0,1,2,3].map(i=>[i, me.ls[i], me.lsn[i]]); K.askName(()=>K.sendReport({v:'dice', score:me.ok, of:Math.max(1, me.qn), ls})); } });
+  if(P.breakDue()) P.breakCard(); }, 900); }
+home();
+})();
+</script></body></html>
