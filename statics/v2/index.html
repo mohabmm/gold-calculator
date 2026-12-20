@@ -604,10 +604,10 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script src="/statics/kit/theory.js?b=12200700"></script>
-<script src="/statics/kit/bank.js?b=12202200" defer></script>
-<script src="/statics/kit/day.js?b=12202200" defer></script>
+<script src="/statics/kit/bank.js?b=12202201" defer></script>
+<script src="/statics/kit/day.js?b=12202201" defer></script>
 <script>
-const BUILD='12202200';
+const BUILD='12202201';
 {
 /* =========================================================
    Settings
@@ -2954,7 +2954,7 @@ function rStep(dt){
  if(R.slide>0) R.slide -= dt;
  R.chaseT -= dt; { const ct = R.phase==='over' ? .4 : (g && g.shown && !g.hit) ? 14 : R.chaseT>0 ? 2.6 : [0,3.4,6.5,10.5,14][Math.max(0,Math.min(4,R.hearts))]; R.chase += (ct-R.chase)*Math.min(1,dt*1.4); }
  R.inv = Math.max(0, R.inv-dt); R.shake = Math.max(0, R.shake-dt); R.flash = Math.max(0, R.flash-dt);
- if(R.fbT>0){ R.fbT -= dt; if(R.fbT<=0){ const el = document.getElementById('rq'); if(el && !(R.gate && R.gate.shown)) el.hidden = true; } }
+ if(R.fbT>0 && !R.learn){ R.fbT -= dt; if(R.fbT<=0){ const el = document.getElementById('rq'); if(el && !(R.gate && R.gate.shown)) el.hidden = true; } }
  if(V2) tfTick(dt);
  // question card
  if(live && g && g.q && !g.cued && !g.shown && R.dist >= g.at-g.lead+4){ g.cued = true; rFlash(RT().qSoon, '#FFD23F'); tone([[660,.07,'sine'],[990,.12,'sine']]); }
