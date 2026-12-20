@@ -19,7 +19,7 @@
 </style></head>
 <body><div id="app" class="app"></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12200615"></script>
+<script src="/statics/kit/core.js?b=12201130"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
 <script src="/statics/kit/play.js?b=12200700"></script>
@@ -28,7 +28,7 @@
 'use strict';
 const K = window.K, G = window.QGEN, P = window.P, esc = K.esc, num = K.num, ar = () => K.L()==='ar', t = K.t;
 const app = document.getElementById('app');
-const qs = location.search;
+const qs = location.search + K.th; // keeps the owner's #test on every link
 function render(){
  const f = P.featured(), s = P.streak(), qd = P.quests(), fz = P.PL.freeze||0;
  const soon = [];

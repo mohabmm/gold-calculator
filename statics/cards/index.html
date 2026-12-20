@@ -41,7 +41,7 @@
 </style></head>
 <body><div id="app" class="app"></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12200615"></script>
+<script src="/statics/kit/core.js?b=12201130"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
 <script src="/statics/kit/play.js?b=12200700"></script>
@@ -108,7 +108,7 @@ function arrowLine(x1,y1,x2,y2,c,w){ const a = Math.atan2(y2-y1, x2-x1), h = 11;
  return `<path d="M${x1} ${y1}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2.toFixed(1)} ${y2.toFixed(1)}L${(x2-h*Math.cos(a-.45)).toFixed(1)} ${(y2-h*Math.sin(a-.45)).toFixed(1)}L${(x2-h*Math.cos(a+.45)).toFixed(1)} ${(y2-h*Math.sin(a+.45)).toFixed(1)}Z" fill="${c}"/>`; }
 
 // back (top button or phone/browser back): a game in progress -> this game's start screen; start screen -> games page
-function goBack(){ if(S){ location.replace(location.pathname + location.search); return; } location.href = '/statics/play/' + location.search; }
+function goBack(){ if(S){ location.replace(location.pathname + location.search + location.hash); return; } location.href = '/statics/play/' + location.search + K.th; }
 window.KBack && KBack.set(()=>{ if(document.querySelector('.ov2 .qcard')) return; goBack(); });
 app.addEventListener('click', e=>{
  if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); goBack(); return; }
@@ -147,7 +147,7 @@ function finishPlay(p, cs, ok){ const r2 = R2(cs[0], cs[1]); if(!Number.isFinite
 function end(){ S.over = true; clearTimeout(botT); const [a, b] = S.pl, w = a.pts === b.pts ? null : (a.pts > b.pts ? a : b); if(w && w.human) P.quest('win', 1); K.sfx.win(); if(w === a) K.confetti(120);
  render(); const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:50px;margin:0">${w?'🏆':'🤝'}</p><p class="disp" style="font-size:26px;margin:0 0 10px">${esc(w ? W().win(w.n) : W().tie)}</p>
   <p style="font-weight:800">${esc(a.n)}: ${num(a.pts)} · ${esc(b.n)}: ${num(b.pts)}</p><div class="stack"><button class="btn" data-x="again">${W().again}</button>${mode==='bot'?`<button class="btn teal" data-x="send">${W().send}</button>`:''}<button class="btn ghost" data-x="home">${W().home}</button></div></div>`, true);
- ov.addEventListener('click', e=>{ const x = e.target.closest('[data-x]'); if(!x) return; const k = x.dataset.x; if(k==='again'){ ov.remove(); start(); } else if(k==='home') location.href = '/statics/play/' + location.search;
+ ov.addEventListener('click', e=>{ const x = e.target.closest('[data-x]'); if(!x) return; const k = x.dataset.x; if(k==='again'){ ov.remove(); start(); } else if(k==='home') location.href = '/statics/play/' + location.search + K.th;
   else if(k==='send') K.askName(()=>K.sendReport({v:'cards', score:a.ok, of:Math.max(1, a.qn), ls:[[0, a.ok, a.qn]]})); });
  if(P.breakDue()) P.breakCard(); }
 home();

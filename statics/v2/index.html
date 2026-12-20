@@ -599,7 +599,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <main class="wrap" id="app" aria-live="polite"></main>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script>
-const BUILD='12200700';
+const BUILD='12201130';
 {
 /* =========================================================
    Settings
@@ -2481,7 +2481,7 @@ function runClick(e){
   if(R && R.phase==='run' && !R.paused && !R.learn){ const l = +b.dataset.l; if(l!==R.lane){ R.lane = l; tone([[480,.04,'triangle']]); } rMarkLane(); } break;
   case 'learnok': SFX.tap(); if(R){ R.learn = false; R.inv = Math.max(R.inv, 1); R.fbT = .01; gAdd(2, GT().learnBonus); save(); } break;
   case 'shop': SFX.tap(); rShop('rides'); break;
-  case 'arcade': { SFX.tap(); const u = new URLSearchParams(location.search), o = new URLSearchParams(); if(u.get('t')) o.set('t', u.get('t')); o.set('lang', S.lang==='en'?'en':'ar'); location.href = '/statics/play/?' + o.toString(); break; }
+  case 'arcade': { SFX.tap(); const u = new URLSearchParams(location.search), o = new URLSearchParams(); if(u.get('t')) o.set('t', u.get('t')); o.set('lang', S.lang==='en'?'en':'ar'); location.href = '/statics/play/?' + o.toString() + (/#(.*[&])?test\b/.test(location.hash) ? '#test' : ''); break; }
   case 'stab': SFX.tap(); rShop(b.dataset.k); break;
   case 'buy': case 'equip': shopAct(a, b.dataset.k, b.dataset.id); break;
   case 'story': shareStory(); break;

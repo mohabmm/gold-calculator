@@ -35,7 +35,7 @@
 </style></head>
 <body><div id="app" class="app"></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12200615"></script>
+<script src="/statics/kit/core.js?b=12201130"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
 <script src="/statics/kit/play.js?b=12200700"></script>
@@ -78,7 +78,7 @@ function home(){
 }
 app.addEventListener('input', e=>{ const i = e.target.dataset && e.target.dataset.i; if(i!=null) setup.names[+i] = e.target.value.replace(/[<>&"'`\\]/g,'').slice(0,16); });
 // back (top button or phone/browser back): a game in progress -> this game's start screen; start screen -> games page
-function goBack(){ if(S){ location.replace(location.pathname + location.search); return; } location.href = '/statics/play/' + location.search; }
+function goBack(){ if(S){ location.replace(location.pathname + location.search + location.hash); return; } location.href = '/statics/play/' + location.search + K.th; }
 window.KBack && KBack.set(()=>{ if(document.querySelector('.ov2 .qcard')) return; goBack(); });
 app.addEventListener('click', e=>{
  if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); goBack(); return; }
@@ -87,7 +87,7 @@ app.addEventListener('click', e=>{
  const a = e.target.closest('[data-a]'); if(!a) return; const act = a.dataset.a;
  if(act==='go'){ K.sfx.tap(); start(); }
  else if(act==='roll') roll();
- else if(act==='again'){ start(); } else if(act==='home'){ location.href = '/statics/play/' + location.search; }
+ else if(act==='again'){ start(); } else if(act==='home'){ location.href = '/statics/play/' + location.search + K.th; }
 }, true);
 
 function start(){
@@ -194,7 +194,7 @@ function win(p){ S.done = true; K.sfx.win(); K.confetti(130); K.buzz([40,40,80])
   <div style="display:grid;gap:6px;text-align:start">${S.pl.map(x=>`<div style="display:flex;gap:8px;align-items:center;font-weight:800"><span style="width:18px;height:18px;border-radius:50%;background:${x.c};border:2px solid #17140F"></span>${esc(x.n)}<span style="margin-inline-start:auto">${x.human?`${num(x.ok)}/${num(x.qn||0)} ✓`:''}</span></div>`).join('')}</div>
   <div class="stack"><button class="btn" data-x="again">${W().again}</button>${setup.mode==='solo'?`<button class="btn teal" data-x="send">${W().send}</button>`:''}<button class="btn ghost" data-x="home">${W().home}</button></div></div>`, true);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-x]'); if(!b) return; const a = b.dataset.x;
-   if(a==='again'){ ov.remove(); start(); } else if(a==='home') location.href = '/statics/play/' + location.search;
+   if(a==='again'){ ov.remove(); start(); } else if(a==='home') location.href = '/statics/play/' + location.search + K.th;
    else if(a==='send'){ const ls = [0,1,2,3].map(i=>[i, me.ls[i], me.lsn[i]]); K.askName(()=>K.sendReport({v:'dice', score:me.ok, of:Math.max(1, me.qn), ls})); } });
   if(P.breakDue()) P.breakCard(); }, 900); }
 home();

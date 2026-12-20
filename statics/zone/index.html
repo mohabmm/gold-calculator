@@ -46,7 +46,7 @@ body.home{overflow:auto}
 <body class="home"><div id="app" class="app"></div>
 <div id="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12200615"></script>
+<script src="/statics/kit/core.js?b=12201130"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
 <script src="/statics/kit/play.js?b=12200700"></script>
@@ -241,7 +241,7 @@ function end(){ const z = Z; z.done = true; z.frozen = true; const pl = z.place 
   <div class="grid3"><div><b>${num(pl)}</b>/${num(10)}</div><div><b>${num(z.ok)}/${num(z.n)}</b>${W().ok}</div><div><b>${num(Math.floor(z.t))}</b>${W().time}</div></div>
   <div class="stack"><button class="btn" data-a="again">${W().again}</button><button class="btn teal" data-a="send">${W().send}</button><button class="btn ghost" data-a="home">${W().home}</button></div></div>`, true);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a;
-   if(a==='again'){ ov.remove(); start(); } else if(a==='home'){ location.href = '/statics/play/' + location.search; }
+   if(a==='again'){ ov.remove(); start(); } else if(a==='home'){ location.href = '/statics/play/' + location.search + K.th; }
    else if(a==='send'){ const ls = [0,1,2,3].map(i=>[i, z.ls[i], z.lsn[i]]); K.askName(()=>K.sendReport({v:'zone', score:z.ok, of:Math.max(1, z.n), ls})); } });
   if(P.breakDue()) P.breakCard(); }, 700);
 }
@@ -259,9 +259,9 @@ function heroArt(){ const c = document.getElementById('hc'); if(!c) return; cons
  [[.45,.6,'#2747E8'],[.58,.7,'#E4412E'],[.52,.82,'#F5B301'],[.38,.75,'#0E7C72']].forEach(p=>{ g.fillStyle = p[2]; g.strokeStyle = '#17140F'; g.lineWidth = 3*d; g.beginPath(); g.arc(w*p[0], h*p[1], 11*d, 0, 7); g.fill(); g.stroke(); });
  g.fillStyle = '#C98B3C'; g.fillRect(w*.62, h*.48, 26*d, 22*d); g.strokeRect(w*.62, h*.48, 26*d, 22*d); }
 app.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(b && b.dataset.a==='play'){ K.sfx.tap(); start(); } });
-app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = '/statics/play/' + location.search; } }, true);
+app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = '/statics/play/' + location.search + K.th; } }, true);
 // phone/browser back: game -> pause, pause or results -> this game's start, start -> games page; a question stays open
-window.KBack && KBack.set(()=>{ if(!Z) return void (location.href = '/statics/play/' + location.search); const pz = document.querySelector('.ov2.pz'); if(pz){ pz.remove(); return quit(); } if(Z.done) return quit(); if(!Z.frozen) return pause(); });
+window.KBack && KBack.set(()=>{ if(!Z) return void (location.href = '/statics/play/' + location.search + K.th); const pz = document.querySelector('.ov2.pz'); if(pz){ pz.remove(); return quit(); } if(Z.done) return quit(); if(!Z.frozen) return pause(); });
 home();
 })();
 </script></body></html>

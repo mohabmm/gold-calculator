@@ -150,5 +150,7 @@ document.addEventListener('click', e=>{ const b = e.target.closest('[data-k]'); 
  if(k==='snd'){ st.sound = !st.sound; save(); b.innerHTML = I.sound(st.sound); if(st.sound) sfx.tap(); }
  else if(k==='lang'){ st.lang = st.lang==='ar' ? 'en' : 'ar'; save(); const u = new URL(location.href); u.searchParams.set('lang', st.lang); location.replace(u.toString()); } });
 
-window.K = {BANK, st, save, test, esc, t, L, num, joinUrl, shareAd, pick, shuffle, I, sfx, buzz, pickQ, qView, teacherChip, reportURL, sendReport, askName, toast, confetti, meter, dbgLine, topBar, applyLang, VNAME};
+// the owner's test link (#test) is kept when moving between games, so test plays are never counted
+const th = /#(.*[&])?test\b/.test(hs) ? '#test' : '';
+window.K = {BANK, st, save, test, th, esc, t, L, num, joinUrl, shareAd, pick, shuffle, I, sfx, buzz, pickQ, qView, teacherChip, reportURL, sendReport, askName, toast, confetti, meter, dbgLine, topBar, applyLang, VNAME};
 })();

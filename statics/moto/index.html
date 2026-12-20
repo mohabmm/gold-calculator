@@ -102,7 +102,7 @@ body.home{overflow:auto}
 <body class="home"><div id="app" class="app"></div>
 <div id="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12200615"></script>
+<script src="/statics/kit/core.js?b=12201130"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
 <script src="/statics/kit/play.js?b=12200700"></script>
@@ -653,7 +653,7 @@ function home(){
   <p class="sec">${W().tracks}</p><div class="tracks">${TRACKS.map((tr,i)=>{ const b = MS.best[tr.id], s = MS.stars[tr.id]||0, x = MS.ls[tr.id];
    return `<button class="trk" data-a="race" data-i="${i}"><img class="th" alt="" src="${thumb(tr)}"><span><b>${esc(K.t(tr.name))}</b><small>${W().lessonL} ${esc(K.t(G.META[tr.id].n))} · ${esc(K.t(G.META[tr.id].topic))}</small>${x&&x.n?`<small>${ar()?'إتقانك':'Mastery'} ${num(Math.round(100*x.ok/x.n))}٪</small>`:''}</span><span class="st"><span>${'⭐'.repeat(s)||'☆'}</span><span>${b ? (ar() ? fmtT(b.t).replace(/\d/g, d=>'٠١٢٣٤٥٦٧٨٩'[d]) : fmtT(b.t)) : W().none}</span></span></button>`; }).join('')}</div>
   <p class="sec">${W().garage} · ${W().starsN(tot)}</p><div class="garage">${SKINS.map((s,i)=>`<button class="sk ${MS.skin===i?'on':''} ${tot<s.need?'lock':''}" data-a="skin" data-i="${i}"><canvas data-sk="${i}" width="120" height="150"></canvas>${tot<s.need?W().unlock(s.need):(MS.skin===i?'✓':'')}</button>`).join('')}</div>
-  <div class="stack"><a class="btn ghost" href="/statics/play/${location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,'')}" style="text-decoration:none">${ar()?'كل الألعاب 🎮':'All games 🎮'}</a></div>`;
+  <div class="stack"><a class="btn ghost" href="/statics/play/${location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,'')}${K.th}" style="text-decoration:none">${ar()?'كل الألعاب 🎮':'All games 🎮'}</a></div>`;
  app.querySelectorAll('canvas[data-sk]').forEach(c=>{ const s = SKINS[+c.dataset.sk]; c.getContext('2d').drawImage(bikeSprite(s.c, s.h), 0, 0); });
  heroArt();
 }
@@ -668,7 +668,7 @@ app.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(!b
  else if(a==='ch' && CH) go(CH.tr, {seed:CH.s, ghost:{t:CH.t, n:CH.n||'?'}, ch:CH});
  else if(a==='skin'){ const i = +b.dataset.i; if(totalStars() >= SKINS[i].need){ MS.skin = i; save(); home(); } else K.toast(W().unlock(SKINS[i].need)); }
 });
-const toHub = () => { location.href = '/statics/play/' + location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,''); };
+const toHub = () => { location.href = '/statics/play/' + location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,'') + K.th; };
 app.addEventListener('click', e=>{ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); toHub(); } }, true);
 // phone/browser back: race -> pause, pause or results -> track list, track list -> games page; a question stays open
 window.KBack && KBack.set(()=>{ if(!R) return toHub(); const pz = document.querySelector('.ov2.pz'); if(pz){ pz.remove(); return quit(); } if(R.done) return quit(); if(!R.frozen) return pause(); });
