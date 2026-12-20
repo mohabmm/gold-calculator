@@ -234,18 +234,6 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   </details>
  </section>
 
- <section class="card" id="alertCard">
-  <h2>عايز نبعتلك لما السعر يتحرك جامد؟</h2>
-  <p class="small" style="margin:0 0 8px">سيب رقم الواتساب، ولما الدهب ينزل أو يطلع بشكل كبير نبعتلك رسالة.</p>
-  <form id="alertForm" novalidate>
-   <input type="tel" id="aPhone" inputmode="tel" maxlength="14" placeholder="01xxxxxxxxx" aria-label="رقم الموبايل">
-   <p class="hint" id="aHint"></p>
-   <input type="text" id="aName" maxlength="30" placeholder="اسمك (لو حابب)" aria-label="الاسم" style="font-size:1.1rem;direction:rtl;text-align:right">
-   <label class="check"><input type="checkbox" id="aOk"><span>موافق إنكم تبعتولي رسائل عن سعر الدهب على الواتساب.</span></label>
-   <button class="btn" type="submit" id="aGo">نبّهني</button>
-  </form>
-  <p class="note good hide" id="aDone">تمام، سجلنا رقمك. هنبعتلك لما السعر يتحرك جامد.</p>
- </section>
 
  <section class="card">
   <h2>أسئلة بتتسأل كتير</h2>
@@ -563,37 +551,9 @@ $("shImg").addEventListener("click", function(){
   }, "image/png");
 });
 
-/* ===== تنبيه السعر ===== */
+/* ===== أدوات الموبايل ===== */
 function phoneOk(p){ return /^01[0125]\d{8}$/.test(p); }
 function cleanPhone(v){ return String(v||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/\D/g,"").replace(/^20(?=1)/,"0").replace(/^(?=1[0125]\d{8}$)/,"0"); }
-$("aPhone").addEventListener("input", function(){
-  var p = cleanPhone(this.value), h = $("aHint");
-  if (!this.value.trim()) { h.textContent=""; h.className="hint"; return; }
-  if (phoneOk(p)) { h.textContent = "✓ تمام"; h.className="hint"; }
-  else { h.textContent = p.length < 11 ? "الرقم 11 رقم ويبدأ بـ 01" : "الرقم ده مش مظبوط"; h.className = "hint err"; }
-});
-$("alertForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var p = cleanPhone($("aPhone").value), h = $("aHint");
-  if (!phoneOk(p)) { h.textContent = "اكتب رقم موبايل مصري صح، 11 رقم ويبدأ بـ 01"; h.className = "hint err"; try{$("aPhone").focus()}catch(e2){} return; }
-  if (!$("aOk").checked) { h.textContent = "علّم على الموافقة الأول"; h.className = "hint err"; return; }
-  var name = $("aName").value.replace(/[<>]/g,"").trim().slice(0,30) || "-";
-  bump("alert");
-  var a = last && !last.none ? last : null;
-  if (SHEET && window.fetch && !ME) {
-    fetch(SHEET, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body: JSON.stringify({kind:"lead", stage:"حاسبة الدهب", name:"دهب: " + name, role:"طالب", phone:p, parent:"", gov:"", email:"", score:null, src:"حاسبة الدهب", vid:"gold", consent:true,
-        flag: a ? ("حسب " + fmt(a.amount) + " جنيه") : "من غير حساب"})}).catch(function(){});
-  }
-  if (MAIL && window.fetch && !ME) {
-    fetch("https://formsubmit.co/ajax/" + MAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
-      body: JSON.stringify({_subject:"تنبيه دهب جديد", "الاسم":name, "الموبايل":p, "المبلغ اللي حسبه": a ? fmt(a.amount) : "-", _template:"table", _captcha:"false"})})
-      .then(function(r){ return r.json().then(function(j){ bump(r.ok && String(j.success)==="true" ? "alert_mail_ok" : "alert_mail_fail"); }); }, function(){ bump("alert_mail_fail"); });
-  }
-  $("alertForm").classList.add("hide"); $("aDone").classList.remove("hide");
-  LS.setItem("gold_alert","1");
-});
-if (LS.getItem("gold_alert")) { $("alertForm").classList.add("hide"); $("aDone").classList.remove("hide"); }
 
 /* ===== عايز تشتري؟ ===== */
 var buySent = false;
