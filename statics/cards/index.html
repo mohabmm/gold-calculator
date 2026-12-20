@@ -51,18 +51,18 @@ K.VNAME.cards = {ar:'كوتشينة القوى', en:'Force Cards'};
 const app = document.getElementById('app');
 const X = {
  ar:{title:'كوتشينة القوى', sub:'اختار كارتين قوى، احسب محصلتهم، وقرّب من كارت الهدف', vs:'هتلعب ضد مين؟', bot:'الكمبيوتر', friend:'صاحبي على نفس الموبايل', go:'وزّع الكروت 🃏',
-  rules:[['🎯','كل جولة فيها كارت هدف: محصلة مطلوبة'],['🃏','اختار كارتين من إيدك، وبعدين احسب المحصلة صح'],['🏆','أقرب واحد للهدف ياخد النقط. ٥ جولات']],
+  rules:[['🎯','كل جولة فيها كارت هدف: محصلة مطلوبة'],['🃏','اختار كارتين من إيدك، وبعدين احسب المحصلة صح'],['🧭','الرقم تحت السهم = اتجاه القوة من ناحية الشرق'],['🏆','كل ما تقرّب من الهدف نقطك تزيد لحد ١٠، ولو حسبت المحصلة غلط تاخد صفر. ٥ جولات']],
   target:'الهدف', zero:'اتزان', pick:'اختار كارتين', play:'العب الكارتين', round:n=>`الجولة ${num(n)} من ٥`, calc:'محصلة الكارتين دول كام؟', turn:n=>`دور ${n}`, pass:n=>`ادي الموبايل لـ ${n} 📱`, ok:'تمام',
-  pts:(n,p)=>`${n} +${num(p)} نقطة`, wrongCalc:n=>`${n} حسبها غلط، صفر الجولة دي`, win:n=>`${n} كسب الكوتشينة 🏆`, tie:'تعادل 🤝', again:'دور تاني', home:'الألعاب', send:'ابعت النتيجة للمستر', you:'إنت', botN:'زيزو'},
+  pts:(n,p)=>`${n}: +${num(p)} نقطة`, wrongCalc:n=>`${n}: الحساب غلط، صفر الجولة دي`, win:n=>`الكوتشينة لـ ${n} 🏆`, tie:'تعادل 🤝', again:'دور تاني', home:'الألعاب', send:'ابعت النتيجة للمستر', you:'إنت', botN:'زيزو'},
  en:{title:'Force Cards', sub:'Pick two force cards, work out their resultant, get closest to the target', vs:'Who are you playing?', bot:'The computer', friend:'A friend on this phone', go:'Deal the cards 🃏',
-  rules:[['🎯','Each round has a target card: a resultant to hit'],['🃏','Pick two cards, then work out their resultant correctly'],['🏆','Closest to the target scores. 5 rounds']],
+  rules:[['🎯','Each round has a target card: a resultant to hit'],['🃏','Pick two cards, then work out their resultant correctly'],['🧭','The number under the arrow = the direction from east'],['🏆','The closer to the target, the more points (up to 10). A wrong resultant scores zero. 5 rounds']],
   target:'Target', zero:'Balance', pick:'Pick two cards', play:'Play the two cards', round:n=>`Round ${n} of 5`, calc:'What is the resultant of these two cards?', turn:n=>`${n}'s turn`, pass:n=>`Pass the phone to ${n} 📱`, ok:'OK',
-  pts:(n,p)=>`${n} +${p} points`, wrongCalc:n=>`${n} got the sum wrong, zero this round`, win:n=>`${n} wins the cards 🏆`, tie:"It's a tie 🤝", again:'Play again', home:'Games', send:'Send the result to my teacher', you:'You', botN:'Zizo'}
+  pts:(n,p)=>`${n} +${p} points`, wrongCalc:n=>`${n} got the resultant wrong, zero this round`, win:n=>`${n} wins the cards 🏆`, tie:"It's a tie 🤝", again:'Play again', home:'Games', send:'Send the result to my teacher', you:'You', botN:'Zizo'}
 };
 const W = () => X[K.L()];
 // a force card: magnitude and direction (degrees, anticlockwise from east)
-const MAGS = [3,4,5,6,8,10,12], ANGS = [0,60,90,120,180,240,270,300];
-const sq = n => { let k = 1, r = n; for(let i=2;i*i<=r;i++){ while(r%(i*i)===0){ r /= i*i; k *= i; } } return r===1 ? String(k) : (k===1?'':k)+'√'+r; };
+const MAGS = [3,4,5,6,8,10,12], FAM = [[0,90,180,270],[0,60,120,180,240,300]]; let ANGS = FAM[1];
+const sq = n => { if(!(n > 0)) return '0'; let k = 1, r = n; for(let i=2;i*i<=r;i++){ while(r%(i*i)===0){ r /= i*i; k *= i; } } return r===1 ? String(k) : (k===1?'':k)+'√'+r; };
 const cosv = d => ({0:1,60:.5,90:0,120:-.5,180:-1,240:-.5,270:0,300:.5}[((d%360)+360)%360]);
 function deal(n){ return Array.from({length:n}, ()=>({f:K.pick(MAGS), a:K.pick(ANGS), id:Math.random().toString(36).slice(2,7)})); }
 function R2(c1, c2){ const d = Math.abs(c1.a - c2.a), c = cosv(d); return c1.f*c1.f + c2.f*c2.f + 2*c1.f*c2.f*c; }
@@ -76,9 +76,10 @@ function home(){ app.innerHTML = K.topBar({back:true, title:W().title}) + `<div 
  <p class="sec">${W().vs}</p><div class="seg"><button data-m="bot" class="${mode==='bot'?'on':''}">${W().bot}</button><button data-m="friend" class="${mode==='friend'?'on':''}">${W().friend}</button></div>
  <button class="btn red" data-a="go" style="margin-top:14px;font-size:24px">${W().go}</button>`; }
 
-function start(){ P.playedMode('cards');
+let botT = 0;
+function start(){ P.playedMode('cards'); clearTimeout(botT); ANGS = Math.random() < .35 ? FAM[0] : FAM[1];
  const me = K.st.name || W().you;
- S = {round:1, pl:[{n:me, human:true, hand:deal(5), pts:0, ok:0, qn:0}, {n:mode==='bot'?W().botN:(ar()?'صاحبك':'Friend'), human:mode!=='bot', hand:deal(5), pts:0, ok:0, qn:0}], turn:0, sel:[], plays:[], target:null, msg:''};
+ S = {round:1, pl:[{n:me, human:true, hand:deal(5), pts:0, ok:0, qn:0}, {n:mode==='bot'?W().botN:(ar()?'صاحبك':'Friend'), human:mode!=='bot', hand:deal(5), pts:0, ok:0, qn:0}], over:false, turn:0, sel:[], plays:[], target:null, msg:''};
  newTarget(); render(); }
 function newTarget(){ const zero = Math.random() < .25; S.target = zero ? 0 : K.pick([5,7,8,10,12,14,15]); S.plays = []; S.turn = (S.round-1) % 2; }
 
@@ -86,14 +87,14 @@ function render(){
  const p = S.pl[S.turn], other = S.pl[1-S.turn];
  app.innerHTML = K.topBar({back:true, title:W().title}) + `<div class="table">
   <div class="top2"><span class="sc ${S.turn===0?'on':''}">${esc(S.pl[0].n)} · ${num(S.pl[0].pts)}</span><span style="font-size:14px">${W().round(S.round)}</span><span class="sc ${S.turn===1?'on':''}">${esc(S.pl[1].n)} · ${num(S.pl[1].pts)}</span></div>
-  <div class="target"><small>🎯 ${W().target}</small><b>${S.target===0 ? W().zero+' ⚖️' : `<bdi dir="ltr">R = ${num(S.target)}</bdi>`}</b>${S.target===0?`<small><bdi dir="ltr">R = 0</bdi></small>`:''}</div>
+  <div class="target"><small>🎯 ${W().target}</small><b>${S.target===0 ? W().zero+' ⚖️' : `<bdi dir="${ar()?'rtl':'ltr'}">${ar()?'ح':'R'} = ${num(S.target)}</bdi>`}</b>${S.target===0?`<small><bdi dir="${ar()?'rtl':'ltr'}">${ar()?'ح = ٠':'R = 0'}</bdi></small>`:''}</div>
   <svg id="vec" viewBox="0 0 300 170"></svg>
   <div class="msg" id="msg">${esc(S.msg || (p.human ? W().pick : W().turn(p.n)))}</div>
-  <div class="hand">${(p.human ? p.hand : p.hand).map(c=>p.human ? `<button class="card2 ${S.sel.includes(c.id)?'sel':''}" data-c="${c.id}"><b><bdi dir="ltr">${num(c.f)} N</bdi></b>${arrowSvg(c.a, '#2747E8')}<small><bdi dir="ltr">${num(c.a)}°</bdi></small></button>` : `<div class="card2 back"></div>`).join('')}</div>
+  <div class="hand">${(p.human ? p.hand : p.hand).map(c=>p.human ? `<button class="card2 ${S.sel.includes(c.id)?'sel':''}" data-c="${c.id}"><b>${ar() ? num(c.f)+' نيوتن' : `<bdi dir="ltr">${c.f} N</bdi>`}</b>${arrowSvg(c.a, '#2747E8')}<small><bdi dir="ltr">${num(c.a)}°</bdi></small></button>` : `<div class="card2 back"></div>`).join('')}</div>
  </div>
  ${p.human ? `<button class="btn" data-a="play" style="margin-top:12px" ${S.sel.length===2?'':'disabled'}>${W().play}</button>` : ''}`;
  drawVec(S.sel.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean));
- if(!p.human) setTimeout(botTurn, 900);
+ if(!p.human && !S.over){ clearTimeout(botT); botT = setTimeout(botTurn, 900); }
 }
 // tip to tail, then the resultant in yellow
 function drawVec(cs, showR){ const sv = document.getElementById('vec'); if(!sv) return; const sc = 7, ox = 150, oy = 95; let x = ox, y = oy, out = `<circle cx="${ox}" cy="${oy}" r="4" fill="#fff"/>`;
@@ -115,17 +116,21 @@ app.addEventListener('click', e=>{
 
 function humanPlay(){ const p = S.pl[S.turn], cs = S.sel.map(id=>p.hand.find(c=>c.id===id)); drawVec(cs, true);
  const r2 = R2(cs[0], cs[1]), right = sq(r2), d = Math.abs(cs[0].a - cs[1].a) % 360;
- const wrongs = [sq(cs[0].f*cs[0].f + cs[1].f*cs[1].f), String(cs[0].f + cs[1].f), sq(Math.max(0, cs[0].f*cs[0].f + cs[1].f*cs[1].f - 2*cs[0].f*cs[1].f*cosv(d))), String(Math.abs(cs[0].f - cs[1].f))].filter(x=>x!==right);
- const o = [...new Set(wrongs)].slice(0,3); while(o.length < 3) o.push(String(Math.round(Rval(r2)) + o.length + 1));
+ const cand = [[sq(cs[0].f*cs[0].f + cs[1].f*cs[1].f),'noangle'], [String(cs[0].f + cs[1].f),'sum'], [sq(Math.max(0, cs[0].f*cs[0].f + cs[1].f*cs[1].f - 2*cs[0].f*cs[1].f*cosv(d))),'cossign'], [String(Math.abs(cs[0].f - cs[1].f)),'diff']];
+ const o = [], why = [null]; cand.forEach(([v,k])=>{ if(v!==right && !o.includes(v) && o.length < 3){ o.push(v); why.push(k); } });
+ for(let n = 1; o.length < 3 && n < 60; n++){ const v = String(Math.round(Rval(r2)) + n); if(v!==right && !o.includes(v)){ o.push(v); why.push(null); } }
  const dd = d > 180 ? 360 - d : d;
- const q = {id:'m1', key:'m1:cards', t:'mc', q:{ar:`قوتان مقدارهما <bdi dir="ltr">${cs[0].f}</bdi> ، <bdi dir="ltr">${cs[1].f}</bdi> نيوتن وقياس الزاوية بينهما <bdi dir="ltr">${dd}°</bdi> فإن مقدار محصلتهما = ........ نيوتن`, en:`Forces of ${cs[0].f} N and ${cs[1].f} N with ${dd}° between them. Their resultant = ........ N`},
-  o:{ar:[right, ...o].map(x=>`<bdi dir="ltr">${x}</bdi>`), en:[right, ...o]}, exp:{ar:`<bdi dir="ltr">R² = ${cs[0].f}² + ${cs[1].f}² + 2(${cs[0].f})(${cs[1].f}) cos ${dd}° = ${r2}</bdi> يعني <bdi dir="ltr">R = ${right}</bdi> نيوتن.`, en:`R² = ${cs[0].f}² + ${cs[1].f}² + 2(${cs[0].f})(${cs[1].f}) cos ${dd}° = ${r2}, so R = ${right} N.`}};
- P.ask(q, {tag:W().calc, onAnswer:ok=>{ p.qn++; if(ok) p.ok++; }, onClose:ok=>finishPlay(p, cs, ok)});
+ const q = {id:'m1', key:'m1:cards', t:'mc', q:{ar:`قوتان مقدارهما ${G.M(cs[0].f)} ، ${G.M(cs[1].f)} نيوتن تؤثران في نقطة مادية وقياس الزاوية بينهما ${G.M(dd+'°')} فإن مقدار محصلتهما = ........ نيوتن`, en:`Forces of ${cs[0].f} N and ${cs[1].f} N with ${dd}° between them. Their resultant = ........ N`},
+  o:{ar:[right, ...o].map(x=>G.M(x)), en:[right, ...o].map(x=>G.M(x)), why}, exp:{ar:`${G.M(`R² = ${cs[0].f}² + ${cs[1].f}² + 2(${cs[0].f})(${cs[1].f}) cos ${dd}° = ${r2}`)} يعني ${G.M(`R = ${right}`)} نيوتن.`, en:`R² = ${cs[0].f}² + ${cs[1].f}² + 2(${cs[0].f})(${cs[1].f}) cos ${dd}° = ${r2}, so R = ${right} N.`}};
+ G.localise(q); P.ask(q, {tag:W().calc, onAnswer:ok=>{ p.qn++; if(ok) p.ok++; }, onClose:ok=>finishPlay(p, cs, ok)});
 }
-function botTurn(){ if(!S) return; const p = S.pl[S.turn]; let best = null, bd = 1e9;
- for(let i=0;i<p.hand.length;i++) for(let j=i+1;j<p.hand.length;j++){ const v = Rval(R2(p.hand[i], p.hand[j])); const dlt = Math.abs(v - S.target) + Math.random()*2.5; if(dlt < bd){ bd = dlt; best = [p.hand[i], p.hand[j]]; } }
- drawVec(best, true); K.sfx.tap(); setTimeout(()=>finishPlay(p, best, Math.random() < .72), 1100); }
-function finishPlay(p, cs, ok){ const v = Rval(R2(cs[0], cs[1])), pts = ok ? Math.max(1, Math.round(10 - Math.abs(v - S.target)*1.5)) : 0;
+// the computer plays like an average student: often a rough pick, and about as accurate as you are
+function botTurn(){ if(!S || S.over) return; const p = S.pl[S.turn]; if(p.human) return; let best = null, bd = 1e9;
+ if(Math.random() < .4){ const h = K.shuffle(p.hand.slice()); best = [h[0], h[1]]; }
+ else for(let i=0;i<p.hand.length;i++) for(let j=i+1;j<p.hand.length;j++){ const v = Rval(R2(p.hand[i], p.hand[j])); const dlt = Math.abs(v - S.target) + Math.random()*6; if(dlt < bd){ bd = dlt; best = [p.hand[i], p.hand[j]]; } }
+ const me = S.pl[0], acc = Math.min(.7, Math.max(.5, (me.ok + 1) / (me.qn + 2)));
+ drawVec(best, true); K.sfx.tap(); botT = setTimeout(()=>{ if(S && !S.over) finishPlay(p, best, Math.random() < acc); }, 1100); }
+function finishPlay(p, cs, ok){ const r2 = R2(cs[0], cs[1]); if(!Number.isFinite(r2)) ok = false; const v = Rval(r2), pts = ok && Number.isFinite(v) ? Math.max(1, Math.round(10 - Math.abs(v - S.target)*1.5)) : 0;
  p.pts += pts; S.plays.push({p, v, pts}); S.msg = ok ? W().pts(p.n, pts) : W().wrongCalc(p.n); if(ok){ K.sfx.coin(); if(pts >= 9) K.confetti(40); } else K.sfx.bad();
  // replace the two used cards
  p.hand = p.hand.filter(c=>!cs.includes(c)).concat(deal(2)); S.sel = [];
@@ -134,7 +139,7 @@ function finishPlay(p, cs, ok){ const v = Rval(R2(cs[0], cs[1])), pts = ok ? Mat
  render(); const cur = S.pl[S.turn];
  if(mode==='friend' && cur.human){ const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:26px;margin:0 0 8px">${esc(W().pass(cur.n))}</p><button class="btn" data-x="1">${W().ok}</button></div>`, true); ov.addEventListener('click', e=>{ if(e.target.closest('[data-x]')) ov.remove(); }); }
 }
-function end(){ const [a, b] = S.pl, w = a.pts === b.pts ? null : (a.pts > b.pts ? a : b); if(w && w.human) P.quest('win', 1); K.sfx.win(); if(w === a) K.confetti(120);
+function end(){ S.over = true; clearTimeout(botT); const [a, b] = S.pl, w = a.pts === b.pts ? null : (a.pts > b.pts ? a : b); if(w && w.human) P.quest('win', 1); K.sfx.win(); if(w === a) K.confetti(120);
  render(); const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:50px;margin:0">${w?'🏆':'🤝'}</p><p class="disp" style="font-size:26px;margin:0 0 10px">${esc(w ? W().win(w.n) : W().tie)}</p>
   <p style="font-weight:800">${esc(a.n)}: ${num(a.pts)} · ${esc(b.n)}: ${num(b.pts)}</p><div class="stack"><button class="btn" data-x="again">${W().again}</button>${mode==='bot'?`<button class="btn teal" data-x="send">${W().send}</button>`:''}<button class="btn ghost" data-x="home">${W().home}</button></div></div>`, true);
  ov.addEventListener('click', e=>{ const x = e.target.closest('[data-x]'); if(!x) return; const k = x.dataset.x; if(k==='again'){ ov.remove(); start(); } else if(k==='home') location.href = '/statics/play/' + location.search;
