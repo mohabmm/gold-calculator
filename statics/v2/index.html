@@ -598,7 +598,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12200530';
+const BUILD='12200610';
 {
 /* =========================================================
    Settings
@@ -2542,7 +2542,7 @@ function missionPassed(){ const el = document.getElementById('rmp'); if(!el || !
  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ el.hidden = true; }, 450); }, 1700); }
 /* ===== settings Moe can change ===== */
 // each teacher's look on the first screen: photo file in /statics/teachers/ (leave '' to show the first letter of the name) and an accent colour
-const TEACHERS = { 'صلاح بهزاد': {photo:'salah.webp', color:'#2E5BFF'} };
+const TEACHERS = { 'صلاح بهزاد': {photo:'salah.webp', color:'#2E5BFF', wa:'201123116565'} }; // wa: this teacher's WhatsApp for "I want to join" (country code, no + or 0). Empty = the help number below.
 // the product's own name, always shown small at the bottom of the first screen
 const PLATFORM = {ar:'جري الاستاتيكا · مراجعة تانية ثانوي', en:'Statics Run · Year 2 revision'};
 function tBrand(t){ const k = String(t||'').replace(/^(مستر|ميس|مس|أستاذ|استاذ|أ\.|د\.|Mr\.?|Ms\.?|Mrs\.?|Miss|Dr\.?)\s*/i,'').trim(), b = TEACHERS[k] || {}; return {photo: /^[\w\-.]+\.(jpe?g|png|webp)$/i.test(b.photo||'') ? '/statics/teachers/'+b.photo : '', color: /^#[0-9a-f]{6}$/i.test(b.color||'') ? b.color : '#2E5BFF', ini: (k || '?').charAt(0)}; }
@@ -2556,6 +2556,11 @@ function qRef(q){ const i = ['m1','m2','m3','m4'].indexOf(q && q.id); if(i<0) re
 function helpUrl(q, picked){ const ar = S.lang==='ar', k = kitSt(); const lines = [ar ? 'محتاج مساعدة في سؤال من لعبة الاستاتيكا 🙏' : 'I need help with a question from the Statics game 🙏'];
  if(k.name) lines.push((ar ? 'اسمي: ' : 'Name: ')+k.name); if(q){ lines.push((ar ? 'الدرس: ' : 'Lesson: ')+qRef(q)); lines.push((ar ? 'السؤال: ' : 'Question: ')+stripM(q.q)); if(picked!=null) lines.push((ar ? 'إجابتي: ' : 'My answer: ')+stripM(String(picked))); }
  return 'https://wa.me/'+HELP_WA+'?text='+encodeURIComponent(lines.join('\n')); }
+// "I want to join" on WhatsApp: goes to the teacher's own number (TEACHERS[..].wa), or to the help number when a teacher has none yet
+function tWa(t){ const k = String(t||'').replace(/^(مستر|ميس|مس|أستاذ|استاذ|أ\.|د\.|Mr\.?|Ms\.?|Mrs\.?|Miss|Dr\.?)\s*/i,'').trim(), w = String((TEACHERS[k]||{}).wa||'').replace(/\D/g,''); return /^\d{10,15}$/.test(w) ? w : ''; }
+function joinUrl(){ const k = kitSt(), ar = S.lang==='ar', own = k.teacher ? tWa(k.teacher) : '', t = k.teacher && !own ? tName(k.teacher) : '';
+ const msg = ar ? 'أنا مهتم باللعبة وعايز أشترك فيها '+(t ? 'مع '+t : 'معاكم') : 'I am interested in the game and I want to join '+(t ? 'with '+t : 'with you');
+ return 'https://wa.me/'+(own || HELP_WA)+'?text='+encodeURIComponent(msg); }
 function helpBtn(q, picked){ return `<a class="rhelp" href="${escH(helpUrl(q, picked))}" target="_blank" rel="noopener" data-ract="help">💬 ${GT().helpBtn}</a>`; }
 function reviewRefs(){ const seen = []; (R && R.missed || []).forEach(q=>{ const r = qRef(q); if(r && !seen.includes(r)) seen.push(r); }); return seen; }
 const FORM = {
@@ -2653,7 +2658,7 @@ function rSpawn(){
   if(R.ride.kind==='plane'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:(G3 && G3.on ? 9.2 : 5.2)+Math.sin((z+k*2.2)*.3)*.9}); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 6, Math.random()<.5); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 4); R.spawnZ += 14; return; }
  if(!R.tut && z < (R.safeZ||0)){ rSpawnCoins(z, pick([-1,0,1]), 4); R.spawnZ += 12; return; }
  if(V2 && !R.tut && rPrize(z)) return;
- const gap = Math.max(s>=2 ? 7 : 8, st.gap*.93 - R.t*.04 - R.done*.5) * (R.hard ? .9 : 1) + (R.hard ? 0 : Math.max(0, 3 - R.t*.1)); // first 30 seconds: a little more room between obstacles
+ const gap = Math.max(s>=2 ? 7 : 8, st.gap*.93 - R.t*.04 - R.done*.5) * (R.hard ? .9 : 1) + (R.hard ? 0 : Math.max(0, 1.2 - R.t*.1)); // first 12 seconds: a little more room between obstacles
  const r = Math.random(), lanes = [-1,0,1].sort(()=>Math.random()-.5);
  const veh = () => pick(s===0 ? ['car','taxi','tuk'] : ['car','taxi','tuk','micro','cart']);
  if(Math.random()<.55){ const pl = R.lane; lanes.sort((a,b)=>(a===pl?-1:0)-(b===pl?-1:0)); }
@@ -2844,7 +2849,7 @@ function rStep(dt){
  if(R.jetQ && live_() && !R.ride && !R.riding){ R.jetW = (R.jetW||0)+dt; if(R.jetW>.6){ R.jetW = 0; jetStart(); } }
  R.t += dt;
  // speed
- const g = R.gate; let tgt = R.vBase*Math.min(1.55, (1+R.t*.007)*(1+R.done*.045)) * (R.hard ? 1 : .9 + .1*Math.min(1, R.t/25)); // starts 10% slower, full speed by 25 seconds
+ const g = R.gate; let tgt = R.vBase*Math.min(1.55, (1+R.t*.007)*(1+R.done*.045)) * (R.hard ? 1 : .96 + .04*Math.min(1, R.t/12)); // starts 4% slower, full speed by 12 seconds
  if(g && R.dist > g.at && R.dist < g.z) tgt = g.vs;
  const rd = R.ride, nowRide = live && rd && R.dist > rd.from && R.dist < rd.to ? rd.kind : null;
  if(nowRide && !R.riding){ rd.on = true; seenMark(nowRide==='car'||nowRide==='plane'||nowRide==='sand'||nowRide==='surf'||nowRide==='jet' ? nowRide : 'own'); if(nowRide!=='plane') R.y = 0; R.vy = 0; R.slide = 0; rFlash(GT().rideOn[nowRide]||RT().rideS, '#7CFFB2'); SFX.combo(); rideSound(nowRide); }
@@ -3960,8 +3965,7 @@ function streakTick(){ const d = today(), y = dkey(new Date(Date.now()-864e5)); 
 const tName = t => /^(مستر|ميس|مس |أستاذ|استاذ|أ\.|د\.|Mr|Ms|Mrs|Miss|Dr)/i.test(t) ? t : (S.lang==='ar' ? 'مستر '+t : 'Mr '+t);
 let STORY = null;
 function storyText(){ const k = kitSt(), ar = S.lang==='ar', t = k.teacher ? tName(k.teacher) : '';
- return ar ? `بلعب لعبة الاستاتيكا${t ? ' مع '+t : ''} 🔥 تحدّاني!` : `I'm playing the Statics game${t ? ' with '+t : ''} 🔥 Beat me!`; }
-function storyUrl(){ const k = kitSt(); return location.origin+'/statics/v2/?lang='+S.lang+(k.teacher ? '&t='+encodeURIComponent(k.teacher) : '')+'&s=1'; }
+ return ar ? `بذاكر استاتيكا وأنا بلعب${t ? ' مع '+t : ''} 🔥\nعايز تشترك؟ ابعت ${t ? 'للمستر' : 'لنا'} على واتساب 👇` : `I study Statics by playing${t ? ' with '+t : ''} 🔥\nWant to join? Message ${t ? 'the teacher' : 'us'} on WhatsApp 👇`; }
 function storyPrep(){ try{ const sig = [S.lang, Object.keys(S.run||{}).length, S.coins, S.streak, kitSt().teacher].join('|'); if(STORY && storyPrep.sig===sig) return; storyPrep.sig = sig;
  const c = storyPrep.c || (storyPrep.c = document.createElement('canvas')); c.width = 1080; c.height = 1920; const g = c.getContext('2d'), ar = S.lang==='ar', k = kitSt();
  const bg = g.createLinearGradient(0,0,1080,1920); bg.addColorStop(0,'#3b2ccf'); bg.addColorStop(.5,'#b23ccf'); bg.addColorStop(1,'#ff8a4c'); g.fillStyle = bg; g.fillRect(0,0,1080,1920);
@@ -3980,13 +3984,13 @@ function storyPrep(){ try{ const sig = [S.lang, Object.keys(S.run||{}).length, S
  g.fillStyle = 'rgba(20,22,34,.85)'; rr(170,1060,740,130,65); g.fill(); g.fillStyle = '#FFD23F'; g.font = F(64); g.fillText(ar ? 'القاهرة ← طنطا ← إسكندرية ← أسوان' : 'Cairo → Tanta → Alex → Aswan', 540, 1145, 680);
  // the teacher, big
  if(k.teacher){ g.fillStyle = '#fff'; g.font = F(64); g.fillText(ar ? 'بذاكر مع' : 'Studying with', 540, 1390, 980); g.font = F(118); g.fillStyle = '#FFE27A'; g.fillText(tName(k.teacher), 540, 1540, 980);
-  g.font = F(52); g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText(ar ? 'عايز تذاكر كده؟ انضم للمجموعة 👇' : 'Want to study like this? Join the class 👇', 540, 1660, 980); }
- g.font = '600 38px "Readex Pro", sans-serif'; g.fillStyle = 'rgba(255,255,255,.8)'; g.direction = 'ltr'; g.fillText(location.host+'/statics/v2', 540, 1840);
+  g.font = F(52); g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText(ar ? 'عايز تشترك؟ ابعت للمستر على واتساب 👇' : 'Want to join? Message the teacher on WhatsApp 👇', 540, 1660, 980); }
+ g.font = '600 38px "Readex Pro", sans-serif'; g.fillStyle = 'rgba(255,255,255,.8)'; g.fillText(PLATFORM[ar ? 'ar' : 'en'], 540, 1840, 980);
  c.toBlob(b=>{ if(b) try{ STORY = new window.File([b], 'statics-game.png', {type:'image/png'}); }catch(e){} }, 'image/png');
 }catch(e){} }
 function storyReward(){ seenMark('story'); if(S.shareD===today()) return; S.shareD = today(); gInit(); S.coins += 50; S.bst.heart = (S.bst.heart||0)+1; save(); ev('share_reward'); SFX.win(); rFlash(GT().shareGot, '#FFD23F'); if(!R) setTimeout(rMenu, 400); }
-function shareStory(){ ev('share_open'); const txt = storyText(), url = storyUrl();
- try{ if(STORY && navigator.canShare && navigator.canShare({files:[STORY]})){ navigator.share({files:[STORY], text:txt+' '+url}).then(()=>{ ev('share_done'); storyReward(); }).catch(()=>{}); return; }
+function shareStory(){ ev('share_open'); const txt = storyText(), url = joinUrl();
+ try{ if(STORY && navigator.canShare && navigator.canShare({files:[STORY]})){ navigator.share({files:[STORY], text:txt+'\n'+url}).then(()=>{ ev('share_done'); storyReward(); }).catch(()=>{}); return; }
   if(navigator.share){ navigator.share({title:txt, text:txt, url}).then(()=>{ ev('share_done'); storyReward(); }).catch(()=>{}); return; } }catch(e){}
  ev('share_wa'); window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank'); storyReward(); }
 function menuExtras(slim){
