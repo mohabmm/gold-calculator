@@ -101,7 +101,7 @@ body.home{overflow:auto}
 </style></head>
 <body class="home"><div id="app" class="app"></div>
 <div id="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div></div>
-<script src="/statics/kit/core.js?b=12200200"></script>
+<script src="/statics/kit/core.js?b=12200615"></script>
 <script src="/statics/kit/bank.js?b=12200200"></script>
 <script src="/statics/kit/play.js?b=12200200"></script>
 <script>
@@ -118,11 +118,11 @@ const save = K.save;
 const X = {
  ar:{title:'سباق القوى', sub:'موتوسيكلات + استاتيكا. الإجابة الصح نيترو.', daily:'سباق النهارده', dailyS:'أضعف درس عندك، والنجوم دبل', tracks:'المضامير', garage:'الجراج', race:'سباق', best:'أحسن مركز', none:'لسه', starsN:n=>`${num(n)} نجمة`, unlock:n=>`يتفتح بـ ${num(n)} ⭐`, back:'رجوع', street:'الجري في الشارع',
   go:'انطلق!', gate:'بوابة نيترو', pit:'بيت ستوب: اكتب الحل زي ورقة الامتحان', pitS:'اختار السطر الجاي في الحل. كل غلطة بتأخرك ثانية ونص والمنافسين ماشيين.', pitT:'وقت البيت ستوب', right:'نيترو! ⚡', wrong:'اتأخرت، بص الحل', cont:'كمّل السباق', next:'السطر الجاي', done:'الحل خلص ✓',
-  pos:'المركز', of:'من', finish:'خط النهاية!', res:['الأول 🏆','التاني 🥈','التالت 🥉','الرابع','الخامس','السادس'], time:'الوقت', ok:'إجابات صح', stars:'نجوم', again:'سباق تاني', tracksB:'المضامير', send:'ابعت النتيجة للمستر', chal:'تحدّى صاحبك على نفس المضمار', missH:'راجع دول', newBest:'رقم قياسي جديد!',
+  pos:'المركز', of:'من', finish:'خط النهاية!', res:['الأول 🏆','التاني 🥈','التالت 🥉','الرابع','الخامس','السادس'], time:'الوقت', ok:'إجابات صح', stars:'نجوم', again:'سباق تاني', tracksB:'المضامير', send:'ابعت النتيجة للمستر', chal:'شارك نتيجتك 📣', missH:'راجع دول', newBest:'رقم قياسي جديد!',
   chIn:(n,tr,tm)=>`${n} بيتحداك في «${tr}». وقته ${tm}. اكسره!`, chGo:'اقبل التحدي', beat:n=>`كسبت ${n} 😎`, lost:n=>`${n} لسه أسرع منك. جرّب تاني`, ghost:'شبح', pause:'واقف', resume:'كمّل', quit:'اخرج', steerHint:'دوس يمين أو شمال الشاشة عشان تميل', hill:n=>`طلعة ${num(n)}°: مركبة وزنك بتشدّك لورا`, wind:'رياح! المحصلة بتزقّك', balance:'متزن ✓ نيترو بيتملي', nitroBtn:'نيترو', lessonL:'الدرس', share:(n,tr,tm,p)=>`${n} خلّص «${tr}» في ${tm} وجه ${p}. تقدر تكسره؟`},
  en:{title:'Force Rally', sub:'Motorbikes + statics. A right answer is nitro.', daily:"Today's race", dailyS:'Your weakest lesson, double stars', tracks:'Tracks', garage:'Garage', race:'Race', best:'Best', none:'—', starsN:n=>`${n} stars`, unlock:n=>`Unlocks at ${n} ⭐`, back:'Back', street:'Street run',
   go:'GO!', gate:'Nitro gate', pit:'Pit stop: write the solution like the exam paper', pitS:'Pick the next line of the solution. Each mistake costs 1.5 s while rivals keep riding.', pitT:'Pit time', right:'NITRO! ⚡', wrong:'Slowed down, check the solution', cont:'Back to the race', next:'Next line', done:'Solution done ✓',
-  pos:'Pos', of:'of', finish:'FINISH!', res:['1st 🏆','2nd 🥈','3rd 🥉','4th','5th','6th'], time:'Time', ok:'Right', stars:'Stars', again:'Race again', tracksB:'Tracks', send:'Send the result to my teacher', chal:'Challenge a friend on this track', missH:'Review these', newBest:'New record!',
+  pos:'Pos', of:'of', finish:'FINISH!', res:['1st 🏆','2nd 🥈','3rd 🥉','4th','5th','6th'], time:'Time', ok:'Right', stars:'Stars', again:'Race again', tracksB:'Tracks', send:'Send the result to my teacher', chal:'Share your result 📣', missH:'Review these', newBest:'New record!',
   chIn:(n,tr,tm)=>`${n} challenges you on “${tr}”. Their time: ${tm}. Beat it!`, chGo:'Accept', beat:n=>`You beat ${n} 😎`, lost:n=>`${n} is still faster. Try again`, ghost:'ghost', pause:'Paused', resume:'Resume', quit:'Quit', steerHint:'Hold the left or right side to lean', hill:n=>`${n}° climb: your weight's component pulls you back`, wind:'Wind! The resultant pushes you', balance:'Balanced ✓ nitro filling', nitroBtn:'NITRO', lessonL:'Lesson', share:(n,tr,tm,p)=>`${n} finished “${tr}” in ${tm}, ${p}. Can you beat it?`}
 };
 const W = () => X[K.L()];
@@ -627,8 +627,7 @@ function finish(){
   if(a==='again'){ ov.remove(); const ti = r.ti; cancelAnimationFrame(raf); startRace(ti, {daily:r.daily}); }
   else if(a==='home'){ quit(); }
   else if(a==='send'){ const ls = [0,1,2,3].map(i=>[i, i===r.ti ? r.ls[0] : 0, i===r.ti ? r.ls[1] : 0]); K.askName(()=>K.sendReport({v:'moto', score:r.ok, of:Math.max(1,r.n), ls, w:r.miss.map(m=>String(m.q).replace(/<[^>]+>/g,'').slice(0,80))})); }
-  else if(a==='chal'){ K.askName(n=>{ const d = {tr:r.ti, s:r.seed, t:Math.round(t*10)/10, n:n.slice(0,20), p}; const u = new URL(location.origin + '/statics/moto/'); u.searchParams.set('ch', b64(JSON.stringify(d))); if(st.teacher) u.searchParams.set('t', st.teacher); u.searchParams.set('lang', K.L());
-    const txt = W().share(n, K.t(r.tr.name), fmtT(t), W().res[p-1]); if(navigator.share) navigator.share({title:txt, text:txt, url:u.toString()}).catch(()=>{}); else window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+u.toString()), '_blank'); }); }
+  else if(a==='chal'){ K.sfx.tap(); K.shareAd(ar() ? `خلّصت سباق «${K.t(r.tr.name)}» ${W().res[p-1]} في ${fmtT(t).replace(/\d/g, d=>'٠١٢٣٤٥٦٧٨٩'[d])} 🏍️` : `Finished the “${K.t(r.tr.name)}” race ${W().res[p-1]} in ${fmtT(t)} 🏍️`); }
  });
 }
 const fmtT = s => { const m = Math.floor(s/60), x = (s - m*60).toFixed(1); return m+':'+(x<10?'0':'')+x; };

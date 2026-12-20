@@ -106,6 +106,17 @@ function sendReport(r){
  if(navigator.share){ navigator.share({title:txt, text:txt, url}).catch(()=>{}); return; }
  window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank');
 }
+// Sharing is an ad for the teacher only, never a link to the game. "I want to join" goes to the teacher's own
+// WhatsApp, or to the help number. Keep TEACH_WA in step with TEACHERS[..].wa in statics/v2/index.html.
+const TEACH_WA = {'صلاح بهزاد':'201123116565'}, HELP_WA = '201123116565';
+const tKey = x => String(x||'').replace(/^(مستر|ميس|مس|أستاذ|استاذ|أ\.|د\.|Mr\.?|Ms\.?|Mrs\.?|Miss|Dr\.?)\s*/i,'').trim();
+function joinUrl(){ const k = tKey(st.teacher), own = String(TEACH_WA[k]||'').replace(/\D/g,''), tn = k && !own ? (L()==='ar' ? 'مستر '+k : 'Mr '+k) : '';
+ const msg = L()==='ar' ? 'أنا مهتم باللعبة وعايز أشترك فيها '+(tn ? 'مع '+tn : 'معاكم') : 'I am interested in the game and I want to join '+(tn ? 'with '+tn : 'with you');
+ return 'https://wa.me/'+(/^\d{10,15}$/.test(own) ? own : HELP_WA)+'?text='+encodeURIComponent(msg); }
+function shareAd(line){ const k = tKey(st.teacher), ar = L()==='ar', tn = k ? (ar ? 'مستر '+k : 'Mr '+k) : '';
+ const txt = (line ? line+'\n' : '') + (ar ? `بذاكر استاتيكا وأنا بلعب${tn ? ' مع '+tn : ''} 🔥\nعايز تشترك؟ ابعت ${tn ? 'للمستر' : 'لنا'} على واتساب 👇` : `I study Statics by playing${tn ? ' with '+tn : ''} 🔥\nWant to join? Message ${tn ? 'the teacher' : 'us'} on WhatsApp 👇`), url = joinUrl();
+ if(navigator.share){ navigator.share({title:txt, text:txt, url}).catch(()=>{}); return; }
+ window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank'); }
 function askName(cb){
  if(st.name) return cb(st.name);
  const ov = document.createElement('div'); ov.className = 'ov'; ov.innerHTML = `<div class="card pop" style="max-width:380px;margin:auto">
@@ -139,5 +150,5 @@ document.addEventListener('click', e=>{ const b = e.target.closest('[data-k]'); 
  if(k==='snd'){ st.sound = !st.sound; save(); b.innerHTML = I.sound(st.sound); if(st.sound) sfx.tap(); }
  else if(k==='lang'){ st.lang = st.lang==='ar' ? 'en' : 'ar'; save(); const u = new URL(location.href); u.searchParams.set('lang', st.lang); location.replace(u.toString()); } });
 
-window.K = {BANK, st, save, test, esc, t, L, num, pick, shuffle, I, sfx, buzz, pickQ, qView, teacherChip, reportURL, sendReport, askName, toast, confetti, meter, dbgLine, topBar, applyLang, VNAME};
+window.K = {BANK, st, save, test, esc, t, L, num, joinUrl, shareAd, pick, shuffle, I, sfx, buzz, pickQ, qView, teacherChip, reportURL, sendReport, askName, toast, confetti, meter, dbgLine, topBar, applyLang, VNAME};
 })();
