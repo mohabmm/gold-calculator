@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script>(function(){try{if(!/\.vercel\.app$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();</script>
+<script>(function(){try{if(!/\.vercel\.app$/i.test(location.hostname)||/[#&?]test\b/.test(location.search+location.hash))return;/* the owner's test link is not counted as a visit */window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();</script>
 <meta charset="utf-8">
 <link rel="modulepreload" href="/statics/vendor/three-0.160.0.module.min.js">
 <script>/* دخول بكود المدرس: نسخة GitHub بتروح لـ Vercel، وعلى Vercel لو الجهاز مالوش كود شغال بيروح لصفحة الكود */(function(){var h=location.hostname;if(/github\.io$/i.test(h)){location.replace("https://qureo-practice-zeyo.vercel.app"+location.pathname.replace(/^\/qureo-practice/,"")+location.search+location.hash);return}if(!/\.vercel\.app$/i.test(h)||!window.fetch)return;fetch("/api/access?g=statics",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.ok===false)location.replace("/gate/?g=statics"+location.hash)}).catch(function(){})})();</script>
@@ -598,7 +598,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script>
-const BUILD='12200610';
+const BUILD='12200620';
 {
 /* =========================================================
    Settings
