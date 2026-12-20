@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>سعر السبيكة النهارده وحاسبة سبايك الدهب بالمصنعية</title>
-<meta name="description" content="سعر سبيكة الدهب النهارده في مصر بالمصنعية: سبيكة 1 جرام و5 و10 جرام وكل الأوزان. اكتب المبلغ اللي معاك ونقولك تجيب كام جرام، والمصنعية كام، وتخسر كام لو بعت بكرة.">
+<meta name="description" content="سعر سبيكة الدهب النهارده في مصر بالمصنعية: سبيكة 1 جرام و5 و10 جرام وكل الأوزان. اكتب المبلغ اللي معاك ونقولك تجيب كام جرام، ولو عندك سبايك نقولك تتباع بكام النهارده، وقارن الدهب بالشهادة الإسلامية.">
 <link rel="canonical" href="https://qureo-practice-zeyo.vercel.app/gold/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -31,6 +31,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1408">
+<link rel="manifest" href="/gold/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/gold/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سعر السبيكة">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='18' width='52' height='28' rx='6' fill='%23e3b341'/%3E%3Crect x='12' y='24' width='40' height='16' rx='3' fill='%23f6d77a'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -91,34 +96,84 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .buy form input[type=tel]{font-size:1.15rem;margin-top:8px}
 .toast{position:fixed;bottom:16px;right:12px;left:12px;max-width:520px;margin:0 auto;background:#f6d77a;color:#1b1408;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
+.tabs{display:flex;gap:6px;background:#1d1609;border:1px solid #4a3a1c;border-radius:14px;padding:5px;margin-top:14px}
+.tab{flex:1;min-width:0;border:0;background:transparent;color:#d9ccb3;font-family:inherit;font-size:.95rem;font-weight:700;padding:10px 4px;border-radius:10px;cursor:pointer;line-height:1.3}
+.tab.on{background:linear-gradient(180deg,#f6d77a,#d9a52b);color:#1b1408}
+.barrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#2d2212;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:.92rem}
+.barrow b{color:#fff}
+.day{font-size:1rem;font-weight:700;margin:8px 0 0}
+.spark{display:block;width:100%;height:54px;margin-top:6px}
+.back{border-color:#e0a91f;background:#2a1f0c}
+.back p{margin:0 0 6px}
+.back .btn{margin-top:8px}
+select{width:100%;font-size:1.15rem;padding:11px;border-radius:12px;border:2px solid #6b5426;background:#fffaf0;color:#1b1408;font-family:inherit}
+.ownrow{display:flex;gap:8px;margin-top:8px}.ownrow>*{flex:1;min-width:0}
+.ownlist{list-style:none;margin:8px 0 0;padding:0}
+.ownlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #3a2d16;padding:8px 2px}
+.x{border:1px solid #6b5426;background:#2d2212;color:#ffb4a2;border-radius:10px;padding:4px 10px;font-family:inherit;cursor:pointer}
+.ownout .big-res em{font-size:1.5rem}
+.facts{margin:8px 0 0;padding:0 18px 0 0;font-size:.92rem;color:#d9ccb3}
+.facts li{margin-bottom:4px}
+.saved{font-size:.88rem;color:#cdbb95;margin:10px 0 0;text-align:center}
+.a2hs{background:#2d2212;border:1px dashed #e0a91f;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.95rem}
 footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header>
-  <h1>بفلوسك تجيب سبيكة دهب كام جرام؟</h1>
-  <p class="sub">سعر السبيكة النهارده بالمصنعية. اكتب المبلغ اللي معاك، نقولك الجرامات والمصنعية، وهتخسر كام لو بعت بكرة.</p>
+  <h1>سعر سبيكة الدهب النهارده</h1>
+  <p class="sub">تشتري بكام، وسبايكك تتباع بكام، والدهب ولا الشهادة.</p>
  </header>
+
+ <section class="card back hide" id="back"></section>
 
  <section class="card" id="priceCard">
   <div class="price">
-   <div class="pbox"><span>جرام عيار 24 (بيع)</span><b id="p24s">...</b><span id="p24b"></span></div>
-   <div class="pbox"><span>جرام عيار 21 (بيع)</span><b id="p21s">...</b><span id="p21b"></span></div>
+   <div class="pbox"><span>جرام عيار 24 تشتريه بـ</span><b id="p24s">...</b><span id="p24b"></span></div>
+   <div class="pbox"><span>جرام عيار 21 تشتريه بـ</span><b id="p21s">...</b><span id="p21b"></span></div>
   </div>
+  <div class="barrow" id="bar10"></div>
+  <p class="day" id="day"></p>
+  <svg class="spark hide" id="spark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
   <p class="trend" id="trend"></p>
   <p class="ptime" id="ptime">بنجيب سعر النهارده...</p>
  </section>
 
- <section class="card">
-  <label class="big" for="amt">معاك كام جنيه؟</label>
+ <div class="tabs" role="tablist">
+  <button class="tab on" data-t="buy" role="tab">عايز أشتري</button>
+  <button class="tab" data-t="own" role="tab">عندي سبايك</button>
+  <button class="tab" data-t="cert" role="tab">دهب ولا شهادة؟</button>
+ </div>
+
+ <section class="card hide" id="ownCard">
+  <h2>سبايكك تتباع بكام النهارده؟</h2>
+  <div class="ownout hide" id="ownOut"></div>
+  <ul class="ownlist" id="ownList"></ul>
+  <p class="small hide" id="ownAddT" style="margin:10px 0 0;font-weight:700">عندك سبيكة تانية؟ ضيفها:</p>
+  <form id="ownForm" novalidate>
+   <div class="ownrow">
+    <label><span class="small">وزن السبيكة</span><select id="oW" aria-label="وزن السبيكة"></select></label>
+    <label><span class="small">عددها</span><input type="text" id="oN" inputmode="numeric" maxlength="3" value="1" aria-label="عدد السبايك"></label>
+   </div>
+   <label style="display:block;margin-top:8px"><span class="small">اشتريتها بكام كلها؟ (لو فاكر، عشان نقولك كسبت ولا خسرت)</span>
+    <input type="text" id="oP" inputmode="numeric" maxlength="12" placeholder="مثلا 70000" aria-label="اشتريتها بكام"></label>
+   <p class="hint" id="oHint"></p>
+   <button class="btn" type="submit" id="oGo">احسب واحفظ</button>
+  </form>
+  <p class="saved hide" id="ownSaved">سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك. ارجع أي يوم تلاقي قيمتها بسعر اليوم.</p>
+  <div class="a2hsSlot"></div>
+ </section>
+
+ <section class="card" id="calcCard">
+  <label class="big" for="amt" id="amtLabel">معاك كام جنيه؟</label>
   <input type="text" id="amt" inputmode="numeric" autocomplete="off" placeholder="مثلا 50000" maxlength="14">
   <p class="hint" id="amtHint"></p>
   <div class="chips" id="chips">
    <button class="chip" data-v="10000">10 آلاف</button>
-   <button class="chip" data-v="25000">25 ألف</button>
    <button class="chip" data-v="50000">50 ألف</button>
    <button class="chip" data-v="100000">100 ألف</button>
+   <button class="chip" data-v="150000">150 ألف</button>
    <button class="chip" data-v="250000">250 ألف</button>
    <button class="chip" data-v="500000">نص مليون</button>
   </div>
@@ -148,6 +203,8 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <button class="btn alt" id="shImg">صورة النتيجة</button>
   </div>
   <button class="btn alt" id="shAny">شير في أي حتة</button>
+  <p class="saved" id="calcSaved">حفظنا الحسبة دي على موبايلك. لما ترجع، نقولك نفس الفلوس بقت تجيب كام جرام.</p>
+  <div class="a2hsSlot"></div>
  </section>
 
  <section class="card hide" id="cert">
@@ -161,6 +218,11 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   </div>
   <p class="small" style="margin:4px 0 0">الأرقام دي عائد متوقع لصكوك 3 سنين بعائد سنوي، من نشرة مصرف أبوظبي الإسلامي مصر (من 1 نوفمبر 2026).</p>
   <div class="note" id="certOut" style="background:#2d2212"></div>
+  <ul class="facts">
+   <li>فلوس الشهادة بتفضل في البنك طول مدتها، ولو احتجتها بدري كل بنك ليه شروطه في الاسترداد.</li>
+   <li>الدهب تقدر تبيعه أي يوم، بس بتخسر فرق البيع والشرا والمصنعية، فهو مناسب للمدة الطويلة.</li>
+   <li>الشهادة بالجنيه، وسعر الدهب ماشي مع السعر العالمي وسعر الدولار، يطلع وينزل.</li>
+  </ul>
   <p class="small">العائد المتوقع مش مضمون، البنك بيحدد الربح الفعلي وقت التوزيع، وكل شهادة ليها شروطها. ده حساب تقريبي مش نصيحة استثمار.</p>
  </section>
 
@@ -210,7 +272,7 @@ var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorag
 // سبايك BTC: الوزن بالجرام، مصنعية الجرام، الكاش باك للجرام لما تبيعها مقفولة (جدول 19 ديسمبر 2026)
 var BARS = [[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]];
 // آخر سعر معروف لو السعر الحي ما وصلش
-var FALLBACK = {k24:{sell:6630,buy:6585},k21:{sell:5800,buy:5760},srcTime:"السبت 19 ديسمبر، 2:36 مساءً",
+var FALLBACK = {k24:{sell:6630,buy:6585},k21:{sell:5800,buy:5760},srcTime:"السبت 19 ديسمبر، 2:36 مساءً",at:"2026-12-19T12:36:00Z",
   hist:[{d:"18 ديسمبر",k24:6640},{d:"17 ديسمبر",k24:6680},{d:"16 ديسمبر",k24:6650},{d:"15 ديسمبر",k24:6695},{d:"14 ديسمبر",k24:6695},{d:"13 ديسمبر",k24:6755},{d:"12 ديسمبر",k24:6755},{d:"11 ديسمبر",k24:6790},{d:"10 ديسمبر",k24:6770},{d:"9 ديسمبر",k24:6835}]};
 var NS = "gold_mm_2026";
 var SHEET = window.BARWA_ENDPOINT || "";
@@ -223,6 +285,12 @@ if (location.hash === "#test") LS.setItem("gold_me","1");
 // ?probe=1 بيبعت الطلب للجدول والإيميل كتجربة من غير ما يتعدّ في الأرقام
 var PROBE = params.get("probe") === "1";
 var ME = PROBE || LS.getItem("gold_me") === "1" || !/\.vercel\.app$/i.test(location.hostname);
+// تاريخ النهارده بتوقيت الموبايل نفسه (مش جرينتش)
+function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
+var TODAY = dayKey(), SRC = "-";
+var STANDALONE = false; try{ STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }catch(e){}
+function getJ(k){ try{ return JSON.parse(LS.getItem(k)||"null"); }catch(e){ return null; } }
+function setJ(k,v){ try{ LS.setItem(k, JSON.stringify(v)); }catch(e){} }
 function bump(k){
   if (ME || !window.fetch) return;
   try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
@@ -232,16 +300,17 @@ function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; 
   bump("visit");
   if (!LS.getItem("gold_seen")) { LS.setItem("gold_seen","1"); bump("visitor"); }
   // زيارة راجعة = الجهاز ده جه قبل كده في يوم تاني (العدّ ده بدأ 20 ديسمبر)
-  var today = new Date().toISOString().slice(0,10), lastDay = LS.getItem("gold_day");
-  if (lastDay && lastDay !== today) { bump("return"); once("return_dev", LS); }
-  LS.setItem("gold_day", today);
+  var lastDay = LS.getItem("gold_day");
+  if (lastDay && lastDay !== TODAY) { bump("return"); once("return_dev", LS); }
+  LS.setItem("gold_day", TODAY);
+  if (STANDALONE) { once("home_open"); }
   var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
   if (!src && (params.get("gclid") || params.get("gbraid") || params.get("wbraid"))) src = "gads";
   if (!src) {
     var r = ""; try{ r = document.referrer ? new URL(document.referrer).hostname : ""; }catch(e){}
     src = /google\./.test(r) ? "google" : /facebook|fb\./.test(r) ? "fb" : /(^|\.)t\.co$|twitter|x\.com/.test(r) ? "x" : /tiktok/.test(r) ? "tiktok" : /instagram/.test(r) ? "ig" : r ? "other" : "direct";
   }
-  once("src_"+src);
+  SRC = src; once("src_"+src);
 })();
 
 /* ===== أدوات ===== */
@@ -254,24 +323,67 @@ function pct(n){ return (Math.round(n*1000)/10).toLocaleString("en-US") + "%"; }
 var toastT;
 function toast(t){ var e=$("toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(function(){e.classList.remove("on")},2600); }
 
+/* ===== آخر زيارة ===== */
+// gold_last = آخر زيارة، gold_prev = آخر زيارة في يوم غير النهارده (بنقارن بيها لما يرجع)
+(function(){ var L = getJ("gold_last"); if (L && L.day && L.day !== TODAY) setJ("gold_prev", L); })();
+var BACK = getJ("gold_prev");
+if (BACK && (!BACK.day || BACK.day === TODAY || !(BACK.s > 1000))) BACK = null;
+var MODE = "buy";
+
 /* ===== السعر ===== */
 var P = null, live = false, loading = true;
 try{ var c = JSON.parse(LS.getItem("gold_price")||"null"); if (c && c.k24 && c.k24.sell > 1000) P = c; }catch(e){}
 if (!P) P = FALLBACK;
+var MONTHS = ["يناير","فبراير","مارس","ابريل","مايو","يونيو","يوليو","اغسطس","سبتمبر","اكتوبر","نوفمبر","ديسمبر"];
+function normA(t){ return String(t||"").replace(/[إأآ]/g,"ا").trim(); }
+// "19 ديسمبر" -> تاريخ
+function histDate(d){
+  var m = String(d||"").match(/(\d{1,2})\s+(\S+)/); if (!m) return null;
+  var mi = MONTHS.indexOf(normA(m[2])); if (mi < 0) return null;
+  var now = new Date(), dt = new Date(now.getFullYear(), mi, +m[1]);
+  if (dt - now > 2*864e5) dt = new Date(now.getFullYear()-1, mi, +m[1]);
+  return dt;
+}
+// أقرب يوم قبل النهارده في الجدول، ولو الجدول قديم (أكتر من 5 أيام) منعرضش مقارنة
+function prevDay(){
+  var h = P.hist || [];
+  for (var i=0;i<h.length;i++){ var dt = histDate(h[i].d); if (!dt || !(h[i].k24 > 1000)) continue; if (dayKey(dt) === TODAY) continue;
+    if (new Date() - dt > 5*864e5) return null;
+    var y = new Date(); y.setDate(y.getDate()-1);
+    return {d:h[i].d, k24:h[i].k24, yest: dayKey(dt) === dayKey(y)}; }
+  return null;
+}
+function changeTxt(ch, unit){
+  if (Math.abs(ch) < 0.5) return "ما اتغيرش";
+  return ch < 0 ? '<b class="down">نزل ' + fmt(-ch) + unit + "</b>" : '<b class="up">زاد ' + fmt(ch) + unit + "</b>";
+}
 function showPrice(){
   $("p24s").textContent = fmt(P.k24.sell) + " ج";
-  $("p24b").textContent = "لو بعت للصاغة: " + fmt(P.k24.buy);
-  if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "لو بعت للصاغة: " + fmt(P.k21.buy); }
+  $("p24b").textContent = "تبيعه للصاغة بـ " + fmt(P.k24.buy);
+  if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "تبيعه للصاغة بـ " + fmt(P.k21.buy); }
+  var b10 = BARS[3];
+  $("bar10").innerHTML = "<span>سبيكة 10 جرام: تشتريها بـ <b>" + fmt((P.k24.sell + b10[1]) * 10) + "</b></span><span>تبيعها بـ <b>" + fmt((P.k24.buy + b10[2]) * 10) + "</b></span>";
   var t = $("ptime");
   t.textContent = loading ? "بنجيب سعر النهارده..." : live ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
   t.className = "ptime" + (live || loading ? "" : " old");
-  var h = P.hist || [];
-  var old = h.length ? h[h.length-1] : null;
-  if (old && old.k24 > 1000) {
-    var ch = (P.k24.sell - old.k24) / old.k24;
-    $("trend").innerHTML = "من يوم " + old.d + " لحد النهارده الجرام " + (ch < 0 ? '<b class="down">نزل ' + pct(-ch) + "</b>" : '<b class="up">طلع ' + pct(ch) + "</b>") + " (كان " + fmt(old.k24) + " وبقى " + fmt(P.k24.sell) + ")";
-  }
+  var pd = prevDay(), day = $("day"), sp = $("spark"), tr = $("trend");
+  if (pd) {
+    var ch = P.k24.sell - pd.k24;
+    day.innerHTML = "النهارده مقارنة بـ" + (pd.yest ? "امبارح" : "يوم " + pd.d) + ": الجرام " + changeTxt(ch, " ج") + (Math.abs(ch) >= 0.5 ? " (" + pct(Math.abs(ch)/pd.k24) + ")" : "");
+    var pts = (P.hist || []).filter(function(x){ var dt = histDate(x.d); return dt && dayKey(dt) !== TODAY && x.k24 > 1000; }).slice(0,10).reverse().map(function(x){ return x.k24; });
+    pts.push(P.k24.sell);
+    if (pts.length >= 4) {
+      var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), rg = Math.max(mx - mn, 1);
+      var xy = pts.map(function(v,i){ return [Math.round(i*296/(pts.length-1))+2, Math.round(48 - (v-mn)/rg*42)+2]; });
+      var lc = pts[pts.length-1] <= pts[0] ? "#ff9f8a" : "#8fe3a0";
+      sp.innerHTML = '<polyline fill="none" stroke="' + lc + '" stroke-width="2.5" vector-effect="non-scaling-stroke" points="' + xy.map(function(p){return p.join(",")}).join(" ") + '"/><circle cx="' + xy[xy.length-1][0] + '" cy="' + xy[xy.length-1][1] + '" r="3.5" fill="' + lc + '"/>';
+      sp.classList.remove("hide");
+      var first = pts[0], cht = (P.k24.sell - first) / first;
+      tr.innerHTML = "في آخر " + pts.length + " أيام: من " + fmt(first) + " لـ " + fmt(P.k24.sell) + " " + (cht < 0 ? '<b class="down">(نزل ' + pct(-cht) + ")</b>" : '<b class="up">(طلع ' + pct(cht) + ")</b>");
+    } else { sp.classList.add("hide"); tr.textContent = ""; }
+  } else { day.textContent = ""; sp.classList.add("hide"); tr.textContent = ""; }
   fillTable();
+  renderOwn(); renderBack();
 }
 function loadPrice(){
   if (!window.fetch) { loading = false; showPrice(); return; }
@@ -281,7 +393,7 @@ function loadPrice(){
     clearTimeout(tm); loading = false;
     if (j && j.ok && j.k24 && j.k24.sell > 1000) {
       P = {k24:j.k24, k21:j.k21, srcTime:j.srcTime, hist:(j.hist && j.hist.length ? j.hist : P.hist), at:j.at};
-      live = true; LS.setItem("gold_price", JSON.stringify(P)); once("price_live");
+      live = !j.stale; LS.setItem("gold_price", JSON.stringify(P)); once(live ? "price_live" : "price_old");
     } else { once("price_old"); }
     showPrice(); if (last) calc(last.amount, true);
   }).catch(function(){ clearTimeout(tm); loading = false; once("price_old"); showPrice(); });
@@ -344,8 +456,9 @@ function calc(amount, quiet){
   } else tip.classList.add("hide");
   if (b.capped) { tip.textContent = "المبلغ كبير، حسبنا لحد 3 كيلو بس."; tip.classList.remove("hide"); }
   certCalc();
-  if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); }
-  if (!quiet) setTimeout(function(){ try{ $("res").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ $("res").scrollIntoView(); } }, 60);
+  if (!quiet) setJ("gold_calc", {amount:amount, g:Math.round(g*10)/10, day:TODAY});
+  if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); if (MODE === "cert") bump("calc_cert"); }
+  if (!quiet) setTimeout(function(){ var el = MODE === "cert" ? $("cert") : $("res"); try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(); } }, 60);
 }
 function certCalc(){
   if (!last || last.none) return;
@@ -354,8 +467,14 @@ function certCalc(){
   if (!(r > 0 && r < 1)) { out.textContent = "اكتب العائد رقم، مثلا 15.25"; return; }
   var gain = last.cost * r;
   var need = ((last.cost*(1+r) - last.cb)/last.g)/P.k24.buy - 1;
-  out.innerHTML = "لو حطيت نفس الـ " + fmt(last.cost) + " جنيه في شهادة إسلامية بعائد متوقع " + (Math.round(r*10000)/100).toLocaleString("en-US") + "%" + "، المتوقع تاخد حوالي <b>" + fmt(gain) + " جنيه</b> في السنة.<br>" +
-    "عشان الدهب يكسب الشهادة دي، لازم الجرام يطلع أكتر من <b>" + pct(need) + "</b> في السنة دي (يعني يوصل لحوالي " + fmt(P.k24.buy*(1+need)) + " جنيه بيع للصاغة).";
+  var gain3 = gain * 3, need3 = ((last.cost + gain3 - last.cb)/last.g)/P.k24.buy - 1;
+  out.innerHTML = "لو حطيت نفس الـ " + fmt(last.cost) + " جنيه في شهادة إسلامية بعائد متوقع " + (Math.round(r*10000)/100).toLocaleString("en-US") + "%:" +
+    '<table class="lines" style="margin-top:6px"><tbody>' +
+    "<tr><td>بعد سنة الشهادة تديك حوالي</td><td>" + ej(gain) + "</td></tr>" +
+    "<tr><td>والدهب عشان يكسبها لازم يطلع</td><td>" + pct(need) + "</td></tr>" +
+    "<tr><td>بعد 3 سنين الشهادة تديك حوالي</td><td>" + ej(gain3) + "</td></tr>" +
+    "<tr><td>والدهب عشان يكسبها لازم يطلع</td><td>" + pct(need3) + "</td></tr></tbody></table>" +
+    '<p class="small" style="margin:6px 0 0">يعني بعد 3 سنين الجرام لازم يتباع للصاغة بأكتر من حوالي ' + fmt(P.k24.buy*(1+need3)) + " جنيه. الحساب ده على إن عائد الشهادة بيتصرف كل سنة وما بيتحطش تاني فيها.</p>";
 }
 function fillTable(){
   var s=P.k24.sell, buy=P.k24.buy, h="";
@@ -395,7 +514,7 @@ $("tblBox").addEventListener("toggle", function(){ if ($("tblBox").open) once("t
 function shareText(){
   if (!last || last.none) return "احسب بفلوسك تجيب سبيكة دهب كام جرام، وتخسر كام لو بعت بكرة: " + SITE + "?src=wa";
   return "معايا " + fmt(last.amount) + " جنيه: أجيب " + g1(last.g) + " جرام دهب سبايك، مصنعيتهم " + fmt(last.mk) +
-    " جنيه، ولو بعت بكرة هخسر " + fmt(last.loss) + " جنيه.\nاحسبها لنفسك: " + SITE + "?src=wa";
+    " جنيه، ولو بعت بكرة هخسر " + fmt(last.loss) + " جنيه.\nاحسبها لنفسك: " + SITE + "?m=" + Math.round(last.amount) + "&src=wa";
 }
 $("shWa").addEventListener("click", function(){ bump("share_wa"); location.href = "https://wa.me/?text=" + encodeURIComponent(shareText()); });
 $("shAny").addEventListener("click", function(){
@@ -475,7 +594,7 @@ if (LS.getItem("gold_alert")) { $("alertForm").classList.add("hide"); $("aDone")
 
 /* ===== عايز تشتري؟ ===== */
 var buySent = false;
-var bSrc = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20) || (params.get("gclid") ? "gads" : "-");
+var bSrc = SRC || "-";
 $("buyGo").addEventListener("click", function(){
   bump("buy_tap"); once("buy_tap_dev", LS);
   $("buyGo").classList.add("hide"); $("buyForm").classList.remove("hide");
@@ -506,13 +625,138 @@ $("buyForm").addEventListener("submit", function(e){
   var d = $("bDone"); d.classList.remove("hide");
   d.textContent = p ? "تمام، وصلنا طلبك. هنبعتلك على الواتساب اسم محل قريب من " + area + "."
     : "تمام، وصلنا إنك في " + area + ". لو عايز نبعتلك اسم محل قريب منك، اضغط تاني وسيب رقمك.";
+  d.innerHTML = d.textContent.replace(/</g,"&lt;") + '<br><br><b>قبل ما تشتري:</b><br>• اتأكد إن السبيكة في غلافها المقفول ومعاها فاتورة.<br>• اسأل المحل هيشتريها منك تاني بكام، وهيرجعلك كام من المصنعية.<br>• قارن سعر الجرام اللي في المحل بالسعر اللي فوق.';
   if (!p) { $("buyGo").textContent = "سيب رقمك ونبعتلك اسم المحل"; $("buyGo").classList.remove("hide"); }
   LS.setItem("gold_buy","1");
 });
 
+/* ===== الأوضاع: أشتري / عندي سبايك / دهب ولا شهادة ===== */
+function setMode(m, quiet){
+  MODE = m;
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){ t.classList.toggle("on", t.getAttribute("data-t") === m); t.setAttribute("aria-selected", t.getAttribute("data-t") === m ? "true" : "false"); });
+  var own = m === "own";
+  $("ownCard").classList.toggle("hide", !own);
+  $("calcCard").classList.toggle("hide", own);
+  var has = last && !last.none;
+  $("res").classList.toggle("hide", own || !last);
+  $("cert").classList.toggle("hide", own || !has);
+  $("amtLabel").textContent = m === "cert" ? "عايز تقارن بمبلغ كام؟" : "معاك كام جنيه؟";
+  $("go").textContent = m === "cert" ? "قارن" : "احسب";
+  if (!quiet && m !== "buy") once("tab_" + m);
+  if (m === "cert" && has && !quiet) setTimeout(function(){ try{ $("cert").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }, 60);
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+  t.addEventListener("click", function(){ setMode(t.getAttribute("data-t")); });
+});
+
+/* ===== عندي سبايك ===== */
+function bars(){ var b = getJ("gold_bars"); return Array.isArray(b) ? b.filter(function(x){ return x && x.i >= 0 && x.i < BARS.length && x.n > 0; }) : []; }
+function ownTotals(){
+  var bs = bars(), t = {g:0, val:0, paid:0, gPaid:0, valPaid:0, cbPaid:0};
+  bs.forEach(function(x){ var w = BARS[x.i][0], g = w*x.n, v = (P.k24.buy + BARS[x.i][2]) * g;
+    t.g += g; t.val += v; if (x.p > 0) { t.paid += x.p; t.gPaid += g; t.valPaid += v; t.cbPaid += BARS[x.i][2]*g; } });
+  return t;
+}
+function renderOwn(){
+  var sel = $("oW");
+  if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = "سبيكة " + g1(b[0]) + " جرام"; if (i === 3) o.selected = true; sel.appendChild(o); });
+  var bs = bars(), out = $("ownOut");
+  $("ownList").innerHTML = bs.map(function(x,k){ return "<li><span>" + x.n + " × سبيكة " + g1(BARS[x.i][0]) + " جرام" + (x.p > 0 ? ' <span class="small">(اشتريتها بـ ' + fmt(x.p) + ")</span>" : "") + '</span><button class="x" data-k="' + k + '" aria-label="امسح">امسح</button></li>'; }).join("");
+  $("ownAddT").classList.toggle("hide", !bs.length);
+  $("ownSaved").classList.toggle("hide", !bs.length);
+  $("oGo").textContent = bs.length ? "ضيفها" : "احسب واحفظ";
+  if (!bs.length) { out.classList.add("hide"); return; }
+  var t = ownTotals(), pd = prevDay(), h = "";
+  h += '<p class="big-res">سبايكك (' + g1(t.g) + " جرام) تتباع النهارده بحوالي <em>" + fmt(t.val) + " ج</em></p>";
+  h += '<table class="lines"><tbody>';
+  if (pd) h += "<tr><td>من " + (pd.yest ? "امبارح" : "يوم " + pd.d) + "</td><td>" + changeTxt((P.k24.sell - pd.k24) * t.g, " ج") + "</td></tr>";
+  if (t.paid > 0) {
+    var pr = t.valPaid - t.paid;
+    h += "<tr><td>اشتريتها بـ</td><td>" + ej(t.paid) + "</td></tr>";
+    h += "<tr" + (pr < 0 ? ' class="loss"' : "") + "><td>لو بعت النهارده</td><td>" + (pr >= 0 ? "تكسب " : "تخسر ") + ej(Math.abs(pr)) + " (" + pct(Math.abs(pr)/t.paid) + ")</td></tr>";
+    if (pr < 0) h += "<tr><td>عشان ترجّع فلوسك، الجرام 24 لازم يتباع للصاغة بـ</td><td>" + ej((t.paid - t.cbPaid)/t.gPaid) + "</td></tr>";
+  }
+  h += "</tbody></table>";
+  h += '<p class="small" style="margin:6px 0 0">ده سعر بيعها للصاغة وهي في غلافها المقفول، بجدول BTC، والمحل ممكن يفرق شوية.</p>';
+  out.innerHTML = h; out.classList.remove("hide");
+}
+$("ownList").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".x") : null; if (!b) return;
+  var bs = bars(); bs.splice(+b.getAttribute("data-k"), 1); setJ("gold_bars", bs); renderOwn(); renderBack();
+});
+$("ownForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var i = +$("oW").value, n = toNum($("oN").value), pv = $("oP").value.trim(), p = pv ? toNum(pv) : 0, h = $("oHint");
+  if (!(n >= 1 && n <= 999 && Math.round(n) === n)) { h.textContent = "اكتب عدد السبايك، مثلا 1"; h.className = "hint err"; return; }
+  if (pv && !(p >= 500 && p < 1e9)) { h.textContent = "اكتب المبلغ اللي دفعته كله بالجنيه، أو سيبه فاضي"; h.className = "hint err"; return; }
+  h.textContent = ""; h.className = "hint";
+  var bs = bars(); bs.push({i:i, n:n, p:Math.round(p)||0, day:TODAY}); setJ("gold_bars", bs);
+  bump("own_save"); once("own_dev", LS); if (p) once("own_paid_dev", LS);
+  $("oN").value = "1"; $("oP").value = "";
+  renderOwn(); renderBack();
+  try{ $("ownOut").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e2){}
+});
+
+/* ===== أهلا بيك تاني ===== */
+var AR_M = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function dayLabel(k){
+  var y = new Date(); y.setDate(y.getDate()-1);
+  if (k === dayKey(y)) return "امبارح";
+  var m = String(k).split("-"); return "يوم " + (+m[2]) + " " + AR_M[(+m[1])-1];
+}
+var backShown = false;
+function renderBack(){
+  if (!loading) setJ("gold_last", {day:TODAY, s:P.k24.sell, b:P.k24.buy});
+  var box = $("back"); if (!box) return;
+  if (!BACK) { box.classList.add("hide"); return; }
+  var t = ownTotals(), C = getJ("gold_calc"), h = "";
+  h += "<p><b>أهلا بيك تاني.</b> من آخر زيارة (" + dayLabel(BACK.day) + ") الجرام 24 " + changeTxt(P.k24.sell - BACK.s, " ج") + ".</p>";
+  if (t.g > 0) {
+    h += "<p>سبايكك تتباع النهارده بـ <b>" + fmt(t.val) + " ج</b>" + (BACK.b > 1000 ? "، يعني " + changeTxt((P.k24.buy - BACK.b) * t.g, " ج") + " من آخر زيارة" : "") + ".</p>";
+    h += '<button class="btn alt" id="backOwn">شوف سبايكك</button>';
+  }
+  if (C && C.amount > 0) {
+    var b = best(C.amount), gNow = 0;
+    if (b) b.cnt.forEach(function(n,i){ gNow += n*BARS[i][0]; });
+    if (gNow > 0) {
+      h += "<p>الـ " + fmt(C.amount) + " جنيه اللي حسبتها، النهارده تجيب <b>" + g1(gNow) + " جرام</b>" + (C.g > 0 ? " (آخر مرة " + g1(C.g) + " جرام)" : "") + ".</p>";
+      h += '<button class="btn alt" id="backCalc">شوف الحسبة بسعر النهارده</button>';
+    }
+  }
+  box.innerHTML = h; box.classList.remove("hide");
+  if (!backShown) { backShown = true; once("back_show"); }
+  var bo = $("backOwn"); if (bo) bo.onclick = function(){ bump("back_own"); setMode("own", true); try{ $("ownCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} };
+  var bc = $("backCalc"); if (bc) bc.onclick = function(){ bump("back_calc"); setMode("buy", true); amt.value = String(C.amount); amt.dispatchEvent(new Event("input")); calc(C.amount); };
+}
+
+/* ===== حطها على الشاشة ===== */
+var deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; });
+window.addEventListener("appinstalled", function(){ once("a2hs_ok", LS); LS.setItem("gold_a2hs","1"); });
+var IOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(slot){
+  if (STANDALONE || LS.getItem("gold_a2hs")) return;
+  slot.innerHTML = '<button class="btn alt a2b">حط الحاسبة على شاشة موبايلك، وتابع السعر بضغطة</button><div class="a2hs hide"></div>';
+  var btn = slot.querySelector(".a2b"), how = slot.querySelector(".a2hs");
+  btn.addEventListener("click", function(){
+    bump("a2hs_tap"); once("a2hs_tap_dev", LS);
+    if (deferredPrompt) {
+      var dp = deferredPrompt; deferredPrompt = null; dp.prompt();
+      (dp.userChoice || Promise.resolve({})).then(function(c){ if (c && c.outcome === "accepted") { once("a2hs_ok", LS); LS.setItem("gold_a2hs","1"); btn.textContent = "تمام، الحاسبة بقت على شاشتك"; btn.disabled = true; } });
+      return;
+    }
+    how.innerHTML = IOS ? "دوس على زرار المشاركة تحت (المربع اللي طالع منه سهم)، وبعدين اختار <b>«إضافة إلى الشاشة الرئيسية»</b>."
+      : "دوس على التلات نقط فوق جنب اللينك، وبعدين اختار <b>«إضافة إلى الشاشة الرئيسية»</b> أو <b>«تثبيت التطبيق»</b>.";
+    how.classList.remove("hide");
+  });
+});
+
+setMode(bars().length ? "own" : "buy", true);
+renderOwn(); renderBack();
+
 // لينك فيه مبلغ (?m=50000) بيحسب على طول
 var m0 = toNum(params.get("m"));
-if (m0 > 0 && m0 <= 50000000) { amt.value = String(Math.round(m0)); amt.dispatchEvent(new Event("input")); calc(Math.round(m0), true); }
+if (m0 > 0 && m0 <= 50000000) { setMode("buy", true); amt.value = String(Math.round(m0)); amt.dispatchEvent(new Event("input")); calc(Math.round(m0), true); }
 })();
 </script>
 </body>
