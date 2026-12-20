@@ -327,6 +327,8 @@ function toast(t){ var e=$("toast"); e.textContent=t; e.classList.add("on"); cle
 // gold_last = آخر زيارة، gold_prev = آخر زيارة في يوم غير النهارده (بنقارن بيها لما يرجع)
 (function(){ var L = getJ("gold_last"); if (L && L.day && L.day !== TODAY) setJ("gold_prev", L); })();
 var BACK = getJ("gold_prev");
+// تجربة لصاحب الموقع بس: ?backtest=1 يعرض «أهلا بيك تاني» كأنه جه امبارح والسعر كان أعلى 40 جنيه
+if (ME && params.get("backtest") === "1") { var yd = new Date(); yd.setDate(yd.getDate()-1); var cp = getJ("gold_price") || FALLBACK; BACK = {day:dayKey(yd), s:cp.k24.sell+40, b:cp.k24.buy+40}; }
 if (BACK && (!BACK.day || BACK.day === TODAY || !(BACK.s > 1000))) BACK = null;
 var MODE = "buy";
 
@@ -369,8 +371,9 @@ function showPrice(){
   var pd = prevDay(), day = $("day"), sp = $("spark"), tr = $("trend");
   if (pd) {
     var ch = P.k24.sell - pd.k24;
-    day.innerHTML = "النهارده مقارنة بـ" + (pd.yest ? "امبارح" : "يوم " + pd.d) + ": الجرام " + changeTxt(ch, " ج") + (Math.abs(ch) >= 0.5 ? " (" + pct(Math.abs(ch)/pd.k24) + ")" : "");
-    var pts = (P.hist || []).filter(function(x){ var dt = histDate(x.d); return dt && dayKey(dt) !== TODAY && x.k24 > 1000; }).slice(0,10).reverse().map(function(x){ return x.k24; });
+    day.innerHTML = "النهارده مقارنة ب" + (pd.yest ? "امبارح" : "يوم " + pd.d) + ": الجرام " + changeTxt(ch, " ج") + (Math.abs(ch) >= 0.5 ? " (" + pct(Math.abs(ch)/pd.k24) + ")" : "");
+    var hs = (P.hist || []).filter(function(x){ var dt = histDate(x.d); return dt && dayKey(dt) !== TODAY && x.k24 > 1000; }).slice(0,10).reverse();
+    var pts = hs.map(function(x){ return x.k24; });
     pts.push(P.k24.sell);
     if (pts.length >= 4) {
       var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), rg = Math.max(mx - mn, 1);
@@ -379,7 +382,7 @@ function showPrice(){
       sp.innerHTML = '<polyline fill="none" stroke="' + lc + '" stroke-width="2.5" vector-effect="non-scaling-stroke" points="' + xy.map(function(p){return p.join(",")}).join(" ") + '"/><circle cx="' + xy[xy.length-1][0] + '" cy="' + xy[xy.length-1][1] + '" r="3.5" fill="' + lc + '"/>';
       sp.classList.remove("hide");
       var first = pts[0], cht = (P.k24.sell - first) / first;
-      tr.innerHTML = "في آخر " + pts.length + " أيام: من " + fmt(first) + " لـ " + fmt(P.k24.sell) + " " + (cht < 0 ? '<b class="down">(نزل ' + pct(-cht) + ")</b>" : '<b class="up">(طلع ' + pct(cht) + ")</b>");
+      tr.innerHTML = "من يوم " + hs[0].d + " لحد النهارده: من " + fmt(first) + " لـ " + fmt(P.k24.sell) + " " + (cht < 0 ? '<b class="down">(نزل ' + pct(-cht) + ")</b>" : '<b class="up">(طلع ' + pct(cht) + ")</b>");
     } else { sp.classList.add("hide"); tr.textContent = ""; }
   } else { day.textContent = ""; sp.classList.add("hide"); tr.textContent = ""; }
   fillTable();
