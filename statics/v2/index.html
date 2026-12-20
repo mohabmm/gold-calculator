@@ -3222,6 +3222,9 @@ window.__r = {openRun, closeRun, rStart, get R(){return R}, rStep, rMove, rJump,
 
 /* ---------- Street Run in real 3D (three.js from a CDN). Falls back to the 2D renderer if WebGL or the CDN is not there. Original low-poly art. ---------- */
 let G3 = null;
+/* New look (test flag for now: add look=2 to the link). The look file is evaluated right here, inside the game's scope, so it can restyle the 3D world without touching the code above. Without the flag nothing changes. */
+const LOOK2 = /[?&#]look=2\b/.test(location.search+location.hash) && !/[?&#]look=1\b/.test(location.search+location.hash);
+function lookLoad(){ return lookLoad.p || (lookLoad.p = !LOOK2 || !window.fetch ? Promise.resolve(false) : fetch('/statics/v2/look2.js?v='+BUILD).then(r=>r.ok ? r.text() : '').then(src=>{ if(!src) return false; eval(src+'\n//# sourceURL=look2.js'); return true; }).catch(e=>{ lookLoad.err = String(e && (e.stack||e.message) || e).slice(0,300); return false; })); }
 const T3URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 function r3Want(){ if(window.__T3) return true; if(/\b2d\b/.test(location.search+location.hash)) return false; try{ const c = document.createElement('canvas'); return !!(c.getContext && (c.getContext('webgl2') || c.getContext('webgl'))); }catch(e){ return false; } }
 function r3Init(){
@@ -3230,6 +3233,7 @@ function r3Init(){
   if(!r3Want()){ r3Init.err = 'no webgl'; return false; }
   try{
    const T = window.__T3 || await import('/statics/vendor/three-0.160.0.module.min.js').catch(()=>import(T3URL));
+   await lookLoad();
    try{ await Promise.race([document.fonts.load('64px Lalezar'), document.fonts.load('64px "Lilita One"'), new Promise(r=>setTimeout(r,1500))]); }catch(e){}
    const cv = document.createElement('canvas'); cv.id = 'r3'; cv.className = 'r3';
    const lowEnd = (navigator.hardwareConcurrency||8) <= 4 || (navigator.deviceMemory||8) <= 4, dpr = window.devicePixelRatio||1;
