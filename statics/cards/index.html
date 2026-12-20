@@ -41,10 +41,11 @@
 </style></head>
 <body><div id="app" class="app"></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12201130"></script>
+<script src="/statics/kit/core.js?b=12201330"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
-<script src="/statics/kit/play.js?b=12200700"></script>
+<script src="/statics/kit/day.js?b=12201330"></script>
+<script src="/statics/kit/play.js?b=12201330"></script>
 <script>
 (function(){
 'use strict';
@@ -127,7 +128,7 @@ function humanPlay(){ const p = S.pl[S.turn], cs = S.sel.map(id=>p.hand.find(c=>
  const dd = d > 180 ? 360 - d : d;
  const q = {id:'m1', key:'m1:cards', t:'mc', q:{ar:`قوتان مقدارهما ${G.M(cs[0].f)} ، ${G.M(cs[1].f)} نيوتن تؤثران في نقطة مادية وقياس الزاوية بينهما ${G.M(dd+'°')} فإن مقدار محصلتهما = ........ نيوتن`, en:`Forces of ${cs[0].f} N and ${cs[1].f} N with ${dd}° between them. Their resultant = ........ N`},
   o:{ar:[right, ...o].map(x=>G.M(x)), en:[right, ...o].map(x=>G.M(x)), why}, exp:{ar:`${G.M(`R² = ${cs[0].f}² + ${cs[1].f}² + 2(${cs[0].f})(${cs[1].f}) cos ${dd}° = ${r2}`)} يعني ${G.M(`R = ${right}`)} نيوتن.`, en:`R² = ${cs[0].f}² + ${cs[1].f}² + 2(${cs[0].f})(${cs[1].f}) cos ${dd}° = ${r2}, so R = ${right} N.`}};
- G.localise(q); P.ask(q, {tag:W().calc, onAnswer:ok=>{ p.qn++; if(ok) p.ok++; }, onClose:ok=>finishPlay(p, cs, ok)});
+ G.localise(q); P.ask(q, {nolog:p !== S.pl[0], tag:(mode==='friend' ? esc(p.n)+' · ' : '')+W().calc, onAnswer:ok=>{ p.qn++; if(ok) p.ok++; }, onClose:ok=>finishPlay(p, cs, ok)});
 }
 // the computer plays like an average student: often a rough pick, and about as accurate as you are
 function botTurn(){ if(!S || S.over) return; const p = S.pl[S.turn]; if(p.human) return; let best = null, bd = 1e9;
@@ -146,7 +147,7 @@ function finishPlay(p, cs, ok){ const r2 = R2(cs[0], cs[1]); if(!Number.isFinite
 }
 function end(){ S.over = true; clearTimeout(botT); const [a, b] = S.pl, w = a.pts === b.pts ? null : (a.pts > b.pts ? a : b); if(w && w.human) P.quest('win', 1); K.sfx.win(); if(w === a) K.confetti(120);
  render(); const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:50px;margin:0">${w?'🏆':'🤝'}</p><p class="disp" style="font-size:26px;margin:0 0 10px">${esc(w ? W().win(w.n) : W().tie)}</p>
-  <p style="font-weight:800">${esc(a.n)}: ${num(a.pts)} · ${esc(b.n)}: ${num(b.pts)}</p><div class="stack"><button class="btn" data-x="again">${W().again}</button>${mode==='bot'?`<button class="btn teal" data-x="send">${W().send}</button>`:''}<button class="btn ghost" data-x="home">${W().home}</button></div></div>`, true);
+  <p style="font-weight:800">${esc(a.n)}: ${num(a.pts)} · ${esc(b.n)}: ${num(b.pts)}</p><div class="stack"><button class="btn" data-x="again">${W().again}</button>${mode==='bot'?`<button class="btn teal" data-x="send">${W().send}</button>`:''}${P.dayBtn()}<button class="btn ghost" data-x="home">${W().home}</button></div></div>`, true);
  ov.addEventListener('click', e=>{ const x = e.target.closest('[data-x]'); if(!x) return; const k = x.dataset.x; if(k==='again'){ ov.remove(); start(); } else if(k==='home') location.href = '/statics/play/' + location.search + K.th;
   else if(k==='send') K.askName(()=>K.sendReport({v:'cards', score:a.ok, of:Math.max(1, a.qn), ls:[[0, a.ok, a.qn]]})); });
  if(P.breakDue()) P.breakCard(); }

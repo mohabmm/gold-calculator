@@ -46,10 +46,11 @@ body.home{overflow:auto}
 <body class="home"><div id="app" class="app"></div>
 <div id="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12201130"></script>
+<script src="/statics/kit/core.js?b=12201330"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
-<script src="/statics/kit/play.js?b=12200700"></script>
+<script src="/statics/kit/day.js?b=12201330"></script>
+<script src="/statics/kit/play.js?b=12201330"></script>
 <script>
 (function(){
 'use strict';
@@ -239,7 +240,7 @@ function end(){ const z = Z; z.done = true; z.frozen = true; const pl = z.place 
  const st = K.st.zone = K.st.zone || {}; st.best = Math.min(st.best||11, pl); st.games = (st.games||0)+1; K.save();
  setTimeout(()=>{ const ov = P.overlay(`<div class="card res"><div class="medal">${pl===1?'🏆':pl<=3?'🥈':'🌀'}<small>${pl===1?W().win:W().res(pl)}</small></div>
   <div class="grid3"><div><b>${num(pl)}</b>/${num(10)}</div><div><b>${num(z.ok)}/${num(z.n)}</b>${W().ok}</div><div><b>${num(Math.floor(z.t))}</b>${W().time}</div></div>
-  <div class="stack"><button class="btn" data-a="again">${W().again}</button><button class="btn teal" data-a="send">${W().send}</button><button class="btn ghost" data-a="home">${W().home}</button></div></div>`, true);
+  <div class="stack"><button class="btn" data-a="again">${W().again}</button><button class="btn teal" data-a="send">${W().send}</button>${P.dayBtn()}<button class="btn ghost" data-a="home">${W().home}</button></div></div>`, true);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a;
    if(a==='again'){ ov.remove(); start(); } else if(a==='home'){ location.href = '/statics/play/' + location.search + K.th; }
    else if(a==='send'){ const ls = [0,1,2,3].map(i=>[i, z.ls[i], z.lsn[i]]); K.askName(()=>K.sendReport({v:'zone', score:z.ok, of:Math.max(1, z.n), ls})); } });

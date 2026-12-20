@@ -18,6 +18,7 @@
 .dice.roll{animation:dr .5s cubic-bezier(.3,1.6,.5,1)}@keyframes dr{0%{transform:rotate(0) scale(.8)}60%{transform:rotate(380deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
 .dice.go{animation:dg 1s ease-in-out infinite alternate}@keyframes dg{to{box-shadow:0 0 0 6px rgba(245,179,1,.6),4px 4px 0 var(--ink)}}
 .dice:disabled{opacity:.55}
+.dice.small{background:#FDE2DE;border-style:dashed}
 .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:8px}
 .legend span{display:flex;align-items:center;gap:4px}
 .players{display:grid;gap:8px;margin:10px 0}
@@ -35,10 +36,11 @@
 </style></head>
 <body><div id="app" class="app"></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12201130"></script>
+<script src="/statics/kit/core.js?b=12201330"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
-<script src="/statics/kit/play.js?b=12200700"></script>
+<script src="/statics/kit/day.js?b=12201330"></script>
+<script src="/statics/kit/play.js?b=12201330"></script>
 <script>
 (function(){
 'use strict';
@@ -46,14 +48,14 @@ const K = window.K, G = window.QGEN, P = window.P, esc = K.esc, num = K.num, ar 
 K.VNAME.dice = {ar:'سلالم القوى', en:'Force Ladders'};
 const app = document.getElementById('app');
 const X = {
- ar:{title:'سلالم القوى', sub:'زهر وسلالم بالقوى. العب مع صحابك على نفس الموبايل أو ضد الكمبيوتر', who:'مين هيلعب؟', solo:'أنا لوحدي ضد الكمبيوتر', friends:'صحاب على نفس الموبايل', nPl:'كام واحد؟', name:n=>`اسم اللاعب ${num(n)}`, start:'يلا نرمي الزهر 🎲',
+ ar:{title:'سلالم القوى', sub:'قبل كل رمية سؤال: الصح يديك زهر كامل ويطلّعك السلالم على طول، والغلط زهر صغير من ١ لـ ٣ وفرصة تانية عند السلم أو الزحليقة. والكمبيوتر بيلعب بنفس القواعد.', who:'مين هيلعب؟', solo:'أنا لوحدي ضد الكمبيوتر', friends:'صحاب على نفس الموبايل', nPl:'كام واحد؟', name:n=>`اسم اللاعب ${num(n)}`, start:'يلا نرمي الزهر 🎲',
   roll:'ارمي', your:n=>`دور ${n}`, bot:'(كمبيوتر)', ladder:'سلّم! جاوب صح واطلع 🪜', slide:'زحليقة! جاوب صح وماتنزلش 🛝', star:'نجمة! جاوب صح وخد خطوتين زيادة ⭐', pit:'مسألة مقالي: اكتب الحل وخد ٣ خطوات 📝',
   up:n=>`طلع ${num(n)} خانة 🪜`, down:n=>`نزل ${num(n)} خانة 🛝`, saved:'اتحمى من الزحليقة 🛡️', bonus:n=>`+${num(n)} خطوات ⭐`, won:n=>`${n} كسب! 🏆`, again:'دور تاني', home:'الألعاب', send:'ابعت النتيجة للمستر', pass:n=>`ادي الموبايل لـ ${n} 📱`, ok:'تمام',
-  lg:['🪜 سلّم','🛝 زحليقة','⭐ نجمة','📝 مقالي'], botAns:(n,ok)=>ok?`${n} جاوب صح`:`${n} غلط`},
- en:{title:'Force Ladders', sub:'Dice and ladders with forces. Play friends on one phone or the computer', who:"Who's playing?", solo:'Me vs the computer', friends:'Friends on one phone', nPl:'How many?', name:n=>`Player ${n} name`, start:'Roll the dice 🎲',
+  lg:['🪜 سلّم','🛝 زحليقة','⭐ نجمة','📝 مقالي'], botAns:(n,ok)=>ok?`${n} جاوب صح`:`${n} غلط`, pre:'جاوب علشان ترمي الزهر 🎲', full:'صح! زهر كامل من ١ لـ ٦ 🎲', small:'زهر صغير من ١ لـ ٣ المرة دي', upR:n=>`إجابتك صح، فطلعت ${num(n)} خانة 🪜`, noUp:'المرة دي ماطلعتش السلّم، الرمية الجاية', savedR:'إجابتك صح حمتك من الزحليقة 🛡️', starR:n=>`إجابتك صح، +${num(n)} خطوات ⭐`},
+ en:{title:'Force Ladders', sub:'A question before every roll: right = the full die and straight up the ladders, wrong = a small die (1 to 3) and a second chance at ladders and slides. The computer plays by the same rules.', who:"Who's playing?", solo:'Me vs the computer', friends:'Friends on one phone', nPl:'How many?', name:n=>`Player ${n} name`, start:'Roll the dice 🎲',
   roll:'Roll', your:n=>`${n}'s turn`, bot:'(bot)', ladder:'Ladder! Answer right to climb 🪜', slide:'Slide! Answer right to stay up 🛝', star:'Star! Answer right for 2 extra steps ⭐', pit:'Written problem: build the solution for 3 steps 📝',
   up:n=>`Climbed ${n} squares 🪜`, down:n=>`Slid down ${n} squares 🛝`, saved:'Saved from the slide 🛡️', bonus:n=>`+${n} steps ⭐`, won:n=>`${n} wins! 🏆`, again:'Play again', home:'Games', send:'Send the result to my teacher', pass:n=>`Pass the phone to ${n} 📱`, ok:'OK',
-  lg:['🪜 Ladder','🛝 Slide','⭐ Star','📝 Written'], botAns:(n,ok)=>ok?`${n} got it right`:`${n} missed`}
+  lg:['🪜 Ladder','🛝 Slide','⭐ Star','📝 Written'], botAns:(n,ok)=>ok?`${n} got it right`:`${n} missed`, pre:'Answer to roll the dice 🎲', full:'Right! The full die, 1 to 6 🎲', small:'A small die this time, 1 to 3', upR:n=>`Your right answer climbed ${n} squares 🪜`, noUp:'No climb this time, next roll', savedR:'Your right answer saved you from the slide 🛡️', starR:n=>`Right answer: +${n} steps ⭐`}
 };
 const W = () => X[K.L()];
 const COLS = ['#2747E8','#E4412E','#F5B301','#0E7C72'];
@@ -145,10 +147,16 @@ function setLog(t){ S.last = t; const l = document.getElementById('lg'); if(l) l
 
 /* ---------- a turn ---------- */
 function roll(){ if(!S || S.busy || S.done) return; const cur = S.pl[S.turn]; S.busy = true;
- const dice = app.querySelector('.dice'); dice.classList.remove('go'); dice.disabled = true; dice.classList.add('roll'); K.sfx.whoosh(); K.buzz(20);
- let k = 0; const spin = setInterval(()=>{ dice.innerHTML = dieSvg(1+Math.floor(Math.random()*6)); if(++k > 7){ clearInterval(spin); const v = 1+Math.floor(Math.random()*6); S.lastRoll = v; dice.innerHTML = dieSvg(v); K.sfx.tap(); move(cur, v, ()=>land(cur)); } }, 60);
+ // a question before every roll: right = the full die (and ladders, stars, saves), wrong = a small die 1-3
+ const lv = Math.min(3, 1 + Math.floor(cur.at/12)), q = P.anyQ(lv), li = G.IDS.indexOf(q.id);
+ P.ask(q, {tag:(setup.mode==='friends' ? esc(cur.n)+' · ' : '')+W().pre, nolog:cur !== S.pl[0], onAnswer:ok=>{ cur.qn++; cur.lsn[li]++; if(ok){ cur.ok++; cur.ls[li]++; } }, onClose:ok=>{ S.pre = ok; setLog(ok ? W().full : W().small); spinRoll(cur, ok ? 6 : 3); }}); }
+// the computer plays by the same rule: a hidden answer about as good as yours, then the full or the small die
+const botAcc = () => { const me = S.pl[0]; return Math.min(.75, Math.max(.45, (me.ok + 1) / (me.qn + 2) - .05)); };
+function spinRoll(cur, faces){
+ const dice = app.querySelector('.dice'); dice.classList.remove('go'); dice.disabled = true; dice.classList.add('roll'); dice.classList.toggle('small', faces < 6); K.sfx.whoosh(); K.buzz(20);
+ let k = 0; const spin = setInterval(()=>{ dice.innerHTML = dieSvg(1+Math.floor(Math.random()*faces)); if(++k > 7){ clearInterval(spin); const v = 1+Math.floor(Math.random()*faces); S.lastRoll = v; dice.innerHTML = dieSvg(v); K.sfx.tap(); move(cur, v, ()=>land(cur)); } }, 60);
 }
-function move(p, steps, cb){ const target = Math.min(N-1, p.at + steps); const from = p.at; p.at = target; const t0 = performance.now(), dur = 260*(target-from);
+function move(p, steps, cb){ const target = Math.min(N-1, p.at + steps); const from = p.at; p.at = target; const t0 = performance.now(), dur = (p.human ? 260 : 170)*(target-from);
  if(target === from){ cb(); return; }
  const step = now => { const k = Math.min(1, (now-t0)/dur); p.draw = from + (target-from)*k; if(Math.floor(p.draw) !== p._lastHop){ p._lastHop = Math.floor(p.draw); K.sfx.tap(); } if(k < 1) requestAnimationFrame(step); else { p.draw = target; cb(); } }; requestAnimationFrame(step); }
 function fly(p, to, cb){ const a = cellXY(p.at), b = cellXY(to), t0 = performance.now(), dur = 700; p.at = to;
@@ -156,25 +164,28 @@ function fly(p, to, cb){ const a = cellXY(p.at), b = cellXY(to), t0 = performanc
 function land(p){
  const i = p.at;
  if(i >= N-1) return win(p);
- if(LAD[i] != null) return challenge(p, W().ladder, ok=>{ if(ok){ const up = LAD[i]-i; K.sfx.combo(); fly(p, LAD[i], ()=>{ setLog(`${p.n}: ${W().up(up)}`); next(); }); } else next(); });
- if(SLD[i] != null) return challenge(p, W().slide, ok=>{ if(ok){ setLog(`${p.n}: ${W().saved}`); next(); } else { const dn = i-SLD[i]; K.sfx.hit(); K.buzz([30,40,30]); fly(p, SLD[i], ()=>{ setLog(`${p.n}: ${W().down(dn)}`); next(); }); } });
- if(STAR.includes(i)) return challenge(p, W().star, ok=>{ if(ok){ setLog(`${p.n}: ${W().bonus(2)}`); move(p, 2, ()=>{ if(p.at >= N-1) win(p); else next(); }); } else next(); });
+ if(LAD[i] != null) return challenge(p, W().ladder, ok=>{ if(ok){ const up = LAD[i]-i; K.sfx.combo(); fly(p, LAD[i], ()=>{ setLog(p.human ? W().upR(up) : `${p.n}: ${W().up(up)}`); next(); }); } else { if(p.human) setLog(W().noUp); next(); } });
+ if(SLD[i] != null) return challenge(p, W().slide, ok=>{ if(ok){ setLog(p.human ? W().savedR : `${p.n}: ${W().saved}`); next(); } else { const dn = i-SLD[i]; K.sfx.hit(); K.buzz([30,40,30]); fly(p, SLD[i], ()=>{ setLog(`${p.n}: ${W().down(dn)}`); next(); }); } });
+ if(STAR.includes(i)) return challenge(p, W().star, ok=>{ if(ok){ setLog(p.human ? W().starR(2) : `${p.n}: ${W().bonus(2)}`); move(p, 2, ()=>{ if(p.at >= N-1) win(p); else next(); }); } else next(); });
  if(PIT.includes(i)) return writtenQ(p, ok=>{ if(ok){ setLog(`${p.n}: ${W().bonus(3)}`); move(p, 3, ()=>{ if(p.at >= N-1) win(p); else next(); }); } else next(); });
- setLog(''); next();
+ if(!(S.pre === false)) setLog(''); next();
 }
 function challenge(p, tag, cb){
- if(!p.human){ const ok = Math.random() < .62; setTimeout(()=>{ setLog(W().botAns(p.n, ok)); cb(ok); }, 500); return; }
+ if(S.pre === true) return cb(true); // a right answer before the roll is enough
+ if(S.pre === false && tag === W().star) return cb(false); // stars need that right answer
+ // a wrong answer before the roll still gets a second chance on ladders and slides
+ if(!p.human){ const ok = Math.random() < botAcc(); setTimeout(()=>{ setLog(W().botAns(p.n, ok)); cb(ok); }, 300); return; }
  const lv = Math.min(3, 1 + Math.floor(p.at/12)), q = P.anyQ(lv), li = G.IDS.indexOf(q.id);
- P.ask(q, {tag, onAnswer:ok=>{ p.qn++; p.lsn[li]++; if(ok){ p.ok++; p.ls[li]++; } }, onClose:ok=>cb(ok)});
+ P.ask(q, {tag:(setup.mode==='friends' ? esc(p.n)+' · ' : '')+tag, nolog:p !== S.pl[0], onAnswer:ok=>{ p.qn++; p.lsn[li]++; if(ok){ p.ok++; p.ls[li]++; } }, onClose:ok=>cb(ok)});
 }
 // the written half: pick each next line of the solution
 function writtenQ(p, cb){
- if(!p.human){ const ok = Math.random() < .5; setTimeout(()=>{ setLog(W().botAns(p.n, ok)); cb(ok); }, 500); return; }
+ if(!p.human){ const ok = Math.random() < botAcc() - .1; setTimeout(()=>{ setLog(W().botAns(p.n, ok)); cb(ok); }, 300); return; }
  const id = P.nextLesson(), PS = G.steps(id), L = K.L(); let i = 0, wrong = 0;
  const ov = P.overlay(`<div class="card"><div class="gtag"><span class="b" style="background:var(--red)">📝</span>${W().pit}</div>${G.figFor(PS, L)}<div class="qtext" style="font-size:16px">${PS.q[L]}</div>
   <div id="nt" style="background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:60px;margin:8px 0;background-image:repeating-linear-gradient(180deg,transparent 0 33px,#c8d6f5 33px 34px)"></div><p class="ctx" id="hn" style="min-height:18px"></p><div id="ch" style="display:grid;gap:8px"></div><div id="end"></div></div>`);
  const nt = ov.querySelector('#nt'), ch = ov.querySelector('#ch'), hn = ov.querySelector('#hn');
- const show = () => { if(i >= PS.steps.length){ const ok = wrong <= 1; P.quest('steps', 1); P.log(id, ok, PS.key); p.qn++; p.lsn[G.IDS.indexOf(id)]++; if(ok){ p.ok++; p.ls[G.IDS.indexOf(id)]++; K.sfx.win(); } ch.innerHTML = ''; ov.querySelector('#end').innerHTML = `<div class="fb ${ok?'good':'bad'}"><b>${ok ? P.SL.right[L][0] : (ar()?'خلصت الحل، راجع الخطوات':'Solution done, review the steps')}</b>${PS.exp[L]}</div><button class="btn ${ok?'blue':''}" data-x="1" style="margin-top:10px">${P.SL.cont[L]}</button>`; ov._ok = ok; return; }
+ const show = () => { if(i >= PS.steps.length){ const ok = wrong <= 1; if(p === S.pl[0]){ P.quest('steps', 1); P.log(id, ok, PS.key, PS); } p.qn++; p.lsn[G.IDS.indexOf(id)]++; if(ok){ p.ok++; p.ls[G.IDS.indexOf(id)]++; K.sfx.win(); } ch.innerHTML = ''; ov.querySelector('#end').innerHTML = `<div class="fb ${ok?'good':'bad'}"><b>${ok ? P.SL.right[L][0] : (ar()?'خلصت الحل، راجع الخطوات':'Solution done, review the steps')}</b>${PS.exp[L]}</div><button class="btn ${ok?'blue':''}" data-x="1" style="margin-top:10px">${P.SL.cont[L]}</button>`; ov._ok = ok; return; }
   const s = PS.steps[i]; const o = K.shuffle([{h:s.ok[L], ok:true}, ...s.bad.map(b=>({h:b[L], ok:false}))]); ch._o = o; ch.innerHTML = o.map((x,k)=>`<button class="opt" data-k="${k}" style="min-height:50px;font-size:15px"><span>${x.h}</span></button>`).join(''); };
  ov.addEventListener('click', e=>{ if(e.target.closest('[data-x]')){ ov.remove(); cb(ov._ok); return; }
   const b = e.target.closest('#ch .opt'); if(!b || b.disabled) return; const x = ch._o[+b.dataset.k];
@@ -182,17 +193,17 @@ function writtenQ(p, cb){
   hn.textContent = ''; const pp = document.createElement('p'); pp.style.cssText = 'margin:0;line-height:34px;font-weight:700'; pp.innerHTML = `<b style="color:var(--blue)">${num(i+1)}.</b> ${PS.steps[i].ok[L]}`; nt.appendChild(pp); K.sfx.coin(); i++; show(); });
  show();
 }
-function next(){ if(S.done) return; S.turn = (S.turn + 1) % S.pl.length; S.busy = false; const keep = S.last; render(); setLog(keep); passIfNeeded(); }
+function next(){ if(S.done) return; S.pre = null; S.turn = (S.turn + 1) % S.pl.length; S.busy = false; const keep = S.last; render(); setLog(keep); passIfNeeded(); }
 function passIfNeeded(){ const cur = S.pl[S.turn];
- if(!cur.human){ S.busy = true; render(); setTimeout(()=>{ S.busy = false; rollBot(); }, 700); return; }
+ if(!cur.human){ S.busy = true; render(); setTimeout(()=>{ S.busy = false; rollBot(); }, 450); return; }
  if(setup.mode==='friends'){ const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:28px;margin:0 0 6px"><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:${cur.c};border:2.5px solid #17140F;vertical-align:middle"></span> ${esc(W().pass(cur.n))}</p><button class="btn" data-x="1">${W().ok}</button></div>`, true); ov.addEventListener('click', e=>{ if(e.target.closest('[data-x]')) ov.remove(); }); }
 }
-function rollBot(){ const cur = S.pl[S.turn]; S.busy = true; const v = 1+Math.floor(Math.random()*6); S.lastRoll = v; const dice = app.querySelector('.dice'); if(dice){ dice.innerHTML = dieSvg(v); dice.classList.add('roll'); } K.sfx.tap(); move(cur, v, ()=>land(cur)); }
+function rollBot(){ const cur = S.pl[S.turn]; S.busy = true; S.pre = Math.random() < botAcc(); const v = 1+Math.floor(Math.random()*(S.pre ? 6 : 3)); setLog(W().botAns(cur.n, S.pre)); S.lastRoll = v; const dice = app.querySelector('.dice'); if(dice){ dice.innerHTML = dieSvg(v); dice.classList.add('roll'); dice.classList.toggle('small', !S.pre); } K.sfx.tap(); move(cur, v, ()=>land(cur)); }
 function win(p){ S.done = true; K.sfx.win(); K.confetti(130); K.buzz([40,40,80]); if(p.human) P.quest('win', 1);
  const me = S.pl.find(x=>x.human) || S.pl[0];
  setTimeout(()=>{ const ov = P.overlay(`<div class="card" style="text-align:center"><p class="disp" style="font-size:52px;margin:0">🏆</p><p class="disp" style="font-size:28px;margin:0 0 8px">${esc(W().won(p.n))}</p>
   <div style="display:grid;gap:6px;text-align:start">${S.pl.map(x=>`<div style="display:flex;gap:8px;align-items:center;font-weight:800"><span style="width:18px;height:18px;border-radius:50%;background:${x.c};border:2px solid #17140F"></span>${esc(x.n)}<span style="margin-inline-start:auto">${x.human?`${num(x.ok)}/${num(x.qn||0)} ✓`:''}</span></div>`).join('')}</div>
-  <div class="stack"><button class="btn" data-x="again">${W().again}</button>${setup.mode==='solo'?`<button class="btn teal" data-x="send">${W().send}</button>`:''}<button class="btn ghost" data-x="home">${W().home}</button></div></div>`, true);
+  <div class="stack"><button class="btn" data-x="again">${W().again}</button>${setup.mode==='solo'?`<button class="btn teal" data-x="send">${W().send}</button>`:''}${P.dayBtn()}<button class="btn ghost" data-x="home">${W().home}</button></div></div>`, true);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-x]'); if(!b) return; const a = b.dataset.x;
    if(a==='again'){ ov.remove(); start(); } else if(a==='home') location.href = '/statics/play/' + location.search + K.th;
    else if(a==='send'){ const ls = [0,1,2,3].map(i=>[i, me.ls[i], me.lsn[i]]); K.askName(()=>K.sendReport({v:'dice', score:me.ok, of:Math.max(1, me.qn), ls})); } });

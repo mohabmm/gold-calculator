@@ -15,7 +15,7 @@
 </style></head>
 <body><div class="app" id="app"></div>
 <script>window.KBUILD='12191425';</script>
-<script src="/statics/kit/core.js?b=12201130"></script>
+<script src="/statics/kit/core.js?b=12201330"></script>
 <script>/* Teacher view of one student's result. Everything comes from the link itself: no account, no server. */
 (function(){
 const {t, num, esc, BANK, VNAME} = K;
@@ -33,7 +33,7 @@ app.innerHTML = K.topBar({title: ar?'تقرير طالب':'Student report'}) + `
  <div class="big"><span class="grade">${num(r.s)}<span style="font-size:34px">/${num(r.of)}</span></span><span class="pct">${num(pct)}٪</span></div>
  <div class="bars">${ls.map(x=>`<div class="bar ${x.ok/x.n<.6?'weak':''}"><span>${esc(t(BANK.lessons[x.i].n))}</span><i><b style="transform:scaleX(${(x.ok/x.n).toFixed(2)})"></b></i><span>${num(x.ok)}/${num(x.n)}</span></div>`).join('')}</div>
  <div class="tip"><b>${ar?'يحتاج منك إيه؟':'What they need from you'}</b>${weak.length ? (ar?'ضعيف في: ':'Weak in: ')+weak.map(x=>esc(t(BANK.lessons[x.i].n))+' '+esc(t(BANK.lessons[x.i].topic))).join('، ') + (ar?'. ابدأ معاه بالدرس ده في الحصة الجاية.':'. Start there next class.') : (ar?'كويس في كل الدروس اللي جاوب فيها. زوّده تمارين المستوى الأصعب.':'Solid on every lesson answered. Push harder level questions.')}</div>
- ${Array.isArray(r.w) && r.w.length ? `<div class="tip"><b>${ar?'يذاكر من الكتاب':'Study from the book'}</b>${r.w.slice(0,4).map(x=>esc(String(x).replace(/[<>&"'`\\]/g,'').slice(0,80))).join('<br>')}</div>` : ''} ${typeof r.stop==='number' && r.stop>0 ? `<p class="muted">${ar?'وقف عند البوابة '+num(r.stop+1)+' من '+num(r.of):'Stopped at gate '+(r.stop+1)+' of '+r.of}</p>` : ''}
+ ${r.v==='day' && r.x && typeof r.x==='object' ? `<div class="tip"><b>${ar?'مذاكرة اليوم':'Today'}</b>${ar?`حوالي ${num(Math.max(0,+r.x.mn||0))} دقيقة مذاكرة · صلّح ${num(Math.max(0,+r.x.fx||0))} غلطة بعد ما غلط فيها`:`About ${Math.max(0,+r.x.mn||0)} min of study · fixed ${Math.max(0,+r.x.fx||0)} earlier misses`}${Array.isArray(r.x.th) ? (ar?`<br>نظري: ${num(+r.x.th[0]||0)} من ${num(+r.x.th[1]||0)} · مسائل: ${num(+(r.x.pr||[])[0]||0)} من ${num(+(r.x.pr||[])[1]||0)}`:`<br>Theory: ${+r.x.th[0]||0}/${+r.x.th[1]||0} · Problems: ${+(r.x.pr||[])[0]||0}/${+(r.x.pr||[])[1]||0}`) : ''}<br><span class="muted" style="font-size:12px">${ar?'الأرقام دي من موبايل الطالب.':'These numbers come from the student’s phone.'}</span></div>` : ''}${Array.isArray(r.w) && r.w.length ? `<div class="tip"><b>${r.v==='day' ? (ar?'لسه محتاج يراجع':'Still to review') : (ar?'يذاكر من الكتاب':'Study from the book')}</b>${r.w.slice(0,4).map(x=>esc(String(x).replace(/[<>&"'`\\]/g,'').slice(0,80))).join('<br>')}</div>` : ''} ${typeof r.stop==='number' && r.stop>0 ? `<p class="muted">${ar?'وقف عند البوابة '+num(r.stop+1)+' من '+num(r.of):'Stopped at gate '+(r.stop+1)+' of '+r.of}</p>` : ''}
 </div>`;
 })();
 </script>

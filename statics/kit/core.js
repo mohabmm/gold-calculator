@@ -95,13 +95,13 @@ const TX = {
 /* ---------- teacher + report ---------- */
 function teacherChip(){ return st.teacher ? `<span class="chip">${I.teach()}<span>${L()==='ar'?'مع مستر':'With'} ${esc(st.teacher)}</span></span>` : ''; }
 function b64u(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
-function reportURL(r){ const d = {v:r.v, n:(st.name||'').slice(0,30), tc:st.teacher||'', s:r.score, of:r.of, ls:r.ls, w:r.w||[], at:Date.now(), l:st.lang};
+function reportURL(r){ const d = {v:r.v, n:(st.name||'').slice(0,30), tc:st.teacher||'', s:r.score, of:r.of, ls:r.ls, w:r.w||[], at:Date.now(), l:st.lang}; if(r.x) d.x = r.x;
  return location.origin+'/statics/report/?d='+b64u(JSON.stringify(d)); }
-const VNAME = {v1:{ar:'جولة امتحان',en:'Exam round'}, v2:{ar:'جري في الشارع',en:'Street run'}, v3:{ar:'المبارزة',en:'The duel'}};
+const VNAME = {v1:{ar:'جولة امتحان',en:'Exam round'}, v2:{ar:'جري في الشارع',en:'Street run'}, v3:{ar:'المبارزة',en:'The duel'}, moto:{ar:'سباق القوى',en:'Force Rally'}, zone:{ar:'الدايرة بتقفل',en:'Closing Circle'}, dice:{ar:'سلالم القوى',en:'Force Ladders'}, cards:{ar:'كوتشينة القوى',en:'Force Cards'}, day:{ar:'مذاكرة النهارده',en:"Today's study"}};
 function sendReport(r){
  const url = reportURL(r), who = st.name ? st.name+' ' : '';
  const txt = L()==='ar' ? `تقرير ${who}في الاستاتيكا (${t(VNAME[r.v])}): ${num(r.score)} من ${num(r.of)}` : `${who}Statics report (${t(VNAME[r.v])}): ${r.score}/${r.of}`;
- if(!test && SHEET_URL && window.fetch){ try{ fetch(SHEET_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({kind:'lead', stage:'نتيجة من لعبة الاستاتيكا', name:st.name||'-', role:'طالب', phone:'', parent:'', gov:'', email:'', score:Math.round(r.score/r.of*100), src:'لعبة الاستاتيكا '+r.v, vid:st.dev,
+ if(!test && !r.nosheet && SHEET_URL && window.fetch){ try{ fetch(SHEET_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({kind:'lead', stage:'نتيجة من لعبة الاستاتيكا', name:st.name||'-', role:'طالب', phone:'', parent:'', gov:'', email:'', score:Math.round(r.score/r.of*100), src:'لعبة الاستاتيكا '+r.v, vid:st.dev,
    flag:`لعبة الاستاتيكا · نسخة ${r.v} · ${st.teacher?'مستر '+st.teacher:'من غير مدرس'} · ${r.score} من ${r.of} · ${st.lang==='ar'?'عربي':'إنجليزي'}`})}).catch(()=>{}); }catch(e){} }
  if(navigator.share){ navigator.share({title:txt, text:txt, url}).catch(()=>{}); return; }
  window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url), '_blank');

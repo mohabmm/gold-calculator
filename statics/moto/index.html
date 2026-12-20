@@ -102,10 +102,11 @@ body.home{overflow:auto}
 <body class="home"><div id="app" class="app"></div>
 <div id="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12201130"></script>
+<script src="/statics/kit/core.js?b=12201330"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
-<script src="/statics/kit/play.js?b=12200700"></script>
+<script src="/statics/kit/day.js?b=12201330"></script>
+<script src="/statics/kit/play.js?b=12201330"></script>
 <script>
 (function(){
 'use strict';
@@ -573,7 +574,7 @@ function ask(g){
   if(c){ ov.remove(); resume(); return; }
   if(!b || done) return; done = true; const k = +b.dataset.k, ok = opts[k].ok;
   ov.querySelectorAll('.opt').forEach((x,i)=>{ x.disabled = true; if(opts[i].ok) x.classList.add('ok'); else if(i===k) x.classList.add('no'); else x.classList.add('dim'); });
-  r.n++; r.ls[1]++; logL(qq.id, ok, qq.key);
+  r.n++; r.ls[1]++; logL(qq.id, ok, qq.key, qq);
   if(ok){ r.ok++; r.ls[0]++; r.lv = Math.min(3, r.lv+1); K.sfx.ok(); r.nitroOn = r.n >= 5 ? 5 : 3.4; r.nitro = 0; r.nReady = false; r.speed = Math.max(r.speed, MAXS*.9); r.edge = {c:'43,217,254', t:.5}; r.zoom = .8; }
   else { r.lv = Math.max(1, r.lv-1); K.sfx.bad(); r.speed *= .8; r.edge = {c:'228,65,46', t:.5}; r.miss.push({q:qq.q[K.L()], a:isTF ? (qq.a ? (ar()?'صح':'True') : (ar()?'غلط':'False')) : qq.o[K.L()][0], e:qq.exp[K.L()]}); }
   const f = document.createElement('div'); f.className = 'fb '+(ok?'good':'bad'); f.innerHTML = `<b>${ok?W().right:W().wrong}</b>${qq.exp[K.L()]}`;
@@ -582,7 +583,7 @@ function ask(g){
  });
 }
 function resume(){ if(!R) return; R.frozen = false; lastT = 0; engine(true); if(R.nitroOn > 0) flash(W().right); }
-function logL(id, ok, key){ const x = MS.ls[id] || (MS.ls[id] = {ok:0, n:0}); x.n++; if(ok) x.ok++; window.P && window.P.log(id, ok, key); save(); }
+function logL(id, ok, key, q){ const x = MS.ls[id] || (MS.ls[id] = {ok:0, n:0}); x.n++; if(ok) x.ok++; window.P && window.P.log(id, ok, key, q); save(); }
 
 /* ---------- pit stop: build the written solution, line by line ---------- */
 function pitStop(){
@@ -593,7 +594,7 @@ function pitStop(){
  const tick = setInterval(()=>{ pT.textContent = num(((performance.now()-t0)/1000 + pen).toFixed(1)); }, 100);
  function show(){
   if(i >= PS.steps.length){ clearInterval(tick); const tot = (performance.now()-t0)/1000 + pen; const lost = Math.min(9, 2 + pen + wrongs*.5);
-   r.riders.forEach(v=>{ v.z += v.sp*lost*.6; }); r.n++; r.ls[1]++; const ok = wrongs === 0; if(ok){ r.ok++; r.ls[0]++; r.nitroOn = 3.4; } logL(id, ok);
+   r.riders.forEach(v=>{ v.z += v.sp*lost*.6; }); r.n++; r.ls[1]++; const ok = wrongs === 0; if(ok){ r.ok++; r.ls[0]++; r.nitroOn = 3.4; } logL(id, ok, PS.key, PS);
    if(!ok) r.miss.push({q:PS.q[K.L()], a:PS.steps.map(s=>s.ok[K.L()]).join('<br>'), e:PS.exp[K.L()]});
    ch.innerHTML = ''; ov.querySelector('#pEnd').innerHTML = `<div class="fb ${ok?'good':'bad'}"><b>${W().done}</b>${PS.exp[K.L()]}</div><button class="btn ${ok?'blue':''}" data-a="go" style="margin-top:10px">${W().cont}</button>`;
    ok ? K.sfx.win() : K.sfx.tap(); window.P && window.P.quest('steps', 1); return; }
@@ -624,7 +625,7 @@ function finish(){
   ${newBest && old ? `<p style="text-align:center;font-weight:800;color:var(--blue);margin:4px 0">${W().newBest}</p>`:''}
   <div class="grid3"><div><b>${ar() ? tm.replace(/\d/g, d=>'٠١٢٣٤٥٦٧٨٩'[d]) : tm}</b>${W().time}</div><div><b>${num(r.ok)}/${num(r.n)}</b>${W().ok}</div><div><b>${'⭐'.repeat(stars)}</b>${W().stars}</div></div>
   ${lw.length ? `<div class="miss"><b>${W().missH}</b>${lw.map(m=>`<div><p style="margin:0">${m.q}</p><span>✓ ${m.a}</span><br><small>${m.e}</small></div>`).join('')}</div>` : ''}
-  <div class="stack"><button class="btn" data-a="again">${W().again}</button><button class="btn blue" data-a="chal">${W().chal}</button><button class="btn teal" data-a="send">${W().send}</button><button class="btn ghost" data-a="home">${W().tracksB}</button></div></div>`);
+  <div class="stack"><button class="btn" data-a="again">${W().again}</button><button class="btn blue" data-a="chal">${W().chal}</button><button class="btn teal" data-a="send">${W().send}</button>${P.dayBtn()}<button class="btn ghost" data-a="home">${W().tracksB}</button></div></div>`);
  ov.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a;
   if(a==='again'){ ov.remove(); const ti = r.ti; cancelAnimationFrame(raf); startRace(ti, {daily:r.daily}); }
   else if(a==='home'){ quit(); }

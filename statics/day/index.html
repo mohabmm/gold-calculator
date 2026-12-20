@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script>(function(){try{if(!/\.vercel\.app$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();</script>
+<script>(function(){var h=location.hostname;if(/github\.io$/i.test(h)){location.replace("https://qureo-practice-zeyo.vercel.app"+location.pathname.replace(/^\/qureo-practice/,"")+location.search+location.hash);return}if(!/\.vercel\.app$/i.test(h)||!window.fetch)return;fetch("/api/access?g=statics",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.ok===false)location.replace("/gate/?g=statics"+location.hash)}).catch(function(){})})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F2E8D5"><title>Statics · Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/statics/kit/core.css?b=12200200"><link rel="stylesheet" href="/statics/kit/play.css?b=12200700">
+<style>
+.dhero{background:#17140F;color:#fff;border-radius:18px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px;margin-bottom:12px}
+.dhero h1{margin:0;font-family:var(--disp);font-weight:400;font-size:34px;line-height:1.05;text-shadow:3px 3px 0 #2747E8}
+.dhero p{margin:6px 0 0;font-weight:700;font-size:13.5px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.nums div{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:8px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.nums b{display:block;font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.1}
+.nums small{font-weight:800;font-size:12px}
+.sec2{font-family:var(--disp);font-size:20px;margin:14px 0 6px}
+.lsr{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-weight:800;font-size:13px;margin:6px 0}
+.lsr i{height:12px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;display:block}
+.lsr i b{display:block;height:100%;background:var(--teal,#0E7C72);transform-origin:right}
+[dir=ltr] .lsr i b{transform-origin:left}
+.idea{border:2.5px solid var(--ink);border-radius:12px;background:var(--card);padding:8px 10px;margin:6px 0;font-size:13.5px;font-weight:600;line-height:1.6}
+.idea small{display:block;font-weight:800;color:var(--ink2);font-size:11.5px}
+.idea.ok{background:#DDF5E7}.idea.no{background:#FDE2DE}
+.empty{border:2.5px dashed var(--ink);border-radius:14px;padding:16px;text-align:center;font-weight:700}
+</style></head>
+<body><div id="app" class="app"></div>
+<script src="/statics/kit/back.js?b=12201300"></script>
+<script src="/statics/kit/core.js?b=12201330"></script>
+<script src="/statics/kit/day.js?b=12201330"></script>
+<script src="/statics/kit/theory.js?b=12200700"></script>
+<script src="/statics/kit/bank.js?b=12200700"></script>
+<script src="/statics/kit/play.js?b=12201330"></script>
+<script>
+(function(){
+'use strict';
+const K = window.K, G = window.QGEN, P = window.P, esc = K.esc, num = K.num, ar = () => K.L()==='ar';
+const app = document.getElementById('app'), back = '/statics/play/' + location.search + K.th;
+const lessonN = id => K.t(G.META[id].n), lessonT = id => K.t(G.META[id].topic);
+const isW = k => /:s$/.test(k); // a written (step by step) problem
+const pc = (a, b) => b ? Math.round(100*a/b) : 0, P100 = v => ar() ? num(v)+'٪' : v+'%';
+function stats(x){ const ids = Object.keys(x.q), q = x.q;
+ const fixed = ids.filter(k=>q[k].fixed && q[k].last), need = ids.filter(k=>!q[k].last && !isW(k)).sort((a,b)=>q[b].at-q[a].at), needW = ids.filter(k=>!q[k].last && isW(k));
+ let th = [0,0], pr = [0,0]; ids.forEach(k=>{ const r = q[k], b = r.th ? th : pr; b[1] += r.n; b[0] += r.n - r.miss; });
+ return {ids, fixed, need, needW, th, pr, mins:Math.round((x.act||0)/60000)}; }
+function render(){
+ const x = KDay.load(), S = stats(x), q = x.q;
+ let h = K.topBar({back:true, title: ar()?'مذاكرة النهارده':"Today's study"}) + `<div class="dhero"><h1>${ar()?'مذاكرة النهارده 📋':"Today's study 📋"}</h1><p>${ar()?'كل اللي جاوبته النهارده في الألعاب، واللي محتاج يتراجع.':'What you answered today in the games, and what needs another look.'}</p></div>`;
+ if(!x.n){ app.innerHTML = h + `<div class="empty">${ar()?'لسه ما جاوبتش أسئلة النهارده هنا. العب أي لعبة وارجع.':'No answers here yet today. Play any game and come back.'}</div><a class="btn" href="${back}" style="margin-top:12px;display:block;text-align:center">${ar()?'الألعاب 🎮':'Games 🎮'}</a>`; return; }
+ h += `<div class="nums"><div><b>${num(x.n)}</b><small>${ar()?'سؤال':'questions'}</small></div><div><b>${num(Math.max(1,S.mins))}</b><small>${ar()?'دقيقة مذاكرة':'study min'}</small></div><div><b>${num(S.fixed.length)}</b><small>${ar()?'غلطة صلّحتها':'misses fixed'}</small></div></div>`;
+ h += `<p style="margin:0;font-weight:800;font-size:14px;text-align:center">${ar()?`صح ${P100(pc(x.ok,x.n))} · نظري ${num(S.th[0])} من ${num(S.th[1])} · مسائل ${num(S.pr[0])} من ${num(S.pr[1])}`:`${P100(pc(x.ok,x.n))} right · theory ${S.th[0]}/${S.th[1]} · problems ${S.pr[0]}/${S.pr[1]}`}</p>`;
+ h += `<p class="sec2">${ar()?'الدروس':'Lessons'}</p>` + G.IDS.filter(id=>x.ls[id]).map(id=>{ const l = x.ls[id]; return `<div class="lsr"><span>${esc(lessonN(id))} <small style="font-weight:700">${esc(lessonT(id))}</small></span><i><b style="transform:scaleX(${(l.ok/l.n).toFixed(2)})"></b></i><span>${num(l.ok)}/${num(l.n)}</span></div>`; }).join('');
+ if(S.fixed.length) h += `<p class="sec2">${ar()?`صلّحتها 💪 (${num(S.fixed.length)})`:`Fixed 💪 (${S.fixed.length})`}</p><p style="margin:0;font-weight:700;font-size:13px">${ar()?'غلطت فيها وبعدين جاوبتها صح. اللي عليها ✓✓ رجعتلها بعد ١٠ دقايق أو أكتر، يعني ثبتت.':'You missed these, then got them right. ✓✓ = right again 10+ minutes later, so it stuck.'}</p>` + S.fixed.slice(0,4).map(k=>`<div class="idea ok"><small>${esc(lessonN(q[k].id))} · ${esc(lessonT(q[k].id))} ${q[k].fixed===2?'✓✓':'✓'}</small>${esc(q[k].t)}</div>`).join('');
+ if(S.need.length) h += `<p class="sec2">${ar()?`محتاجة مراجعة (${num(S.need.length)})`:`Needs another look (${S.need.length})`}</p>` + S.need.slice(0,5).map(k=>`<div class="idea no"><small>${esc(lessonN(q[k].id))} · ${esc(lessonT(q[k].id))}</small>${esc(q[k].t)}${q[k].a ? `<small style="margin-top:4px;color:var(--ink)">${ar()?'الإجابة الصح: ':'Right answer: '}${esc(q[k].a)}</small>` : ''}</div>`).join('') + `<button class="btn red" data-a="rev" style="margin-top:8px;width:100%">${ar()?'راجعهم دلوقتي 🔁':'Review them now 🔁'}</button>`;
+ if(S.needW.length) h += `<div class="idea no" style="margin-top:10px">📝 ${ar()?`مسألة مقالي محتاجة تتحل تاني في: ${S.needW.map(k=>esc(lessonN(q[k].id))).join('، ')}. هتلاقيها في البيت ستوب في السباق أو مربعات المقالي في السلالم.`:`A written problem to solve again in: ${S.needW.map(k=>esc(lessonN(q[k].id))).join(', ')}. Find it at the race pit stop or the written squares in Ladders.`}</div>`;
+ if(!S.need.length && !S.needW.length) h += `<div class="idea ok" style="margin-top:12px">${ar()?'مفيش حاجة مستنية مراجعة. كل اللي غلطت فيه جاوبته صح بعد كده 👏':'Nothing waiting for review: you fixed every miss 👏'}</div>`;
+ h += `<div class="stack" style="margin-top:14px"><button class="btn teal" data-a="send">${ar()?'ابعت ملخص النهارده للمستر':"Send today's summary to my teacher"}</button><a class="btn ghost" href="${back}" style="text-align:center">${ar()?'الألعاب 🎮':'Games 🎮'}</a></div>`;
+ app.innerHTML = h;
+}
+// a missed idea again: the same kind of question (new numbers for problems, the same sentence for theory)
+function qOf(k, q){ const m = /^(m\d):(\d+|th\d+)$/.exec(k); if(m) return G.gen(m[1], 2, {t: /^th/.test(m[2]) ? m[2] : +m[2]}) || G.gen(m[1], 2); return P.qFor(q.id, 2); }
+function review(){ const x = KDay.load(), list = stats(x).need.slice(0,5); let i = 0;
+ const nx = () => { if(i >= list.length){ render(); return; } const k = list[i++], q = qOf(k, x.q[k]); if(!q || q.t === 'steps'){ nx(); return; } P.ask(q, {tag: ar()?`مراجعة ${num(i)} من ${num(list.length)}`:`Review ${i} of ${list.length}`, onClose:()=>nx()}); };
+ nx(); }
+app.addEventListener('click', e=>{
+ if(e.target.closest('[data-k="back"]')){ e.stopPropagation(); location.href = back; return; }
+ const a = e.target.closest('[data-a]'); if(!a) return;
+ if(a.dataset.a==='rev'){ K.sfx.tap(); review(); }
+ else if(a.dataset.a==='send'){ const x = KDay.load(), need = Object.keys(x.q).filter(k=>!x.q[k].last).map(k=>lessonN(x.q[k].id)+': '+x.q[k].t).slice(0,4);
+  const S = stats(x); K.askName(()=>K.sendReport({v:'day', nosheet:true, score:x.ok, of:Math.max(1,x.n), ls:G.IDS.map((id,i)=>[i, (x.ls[id]||{}).ok||0, (x.ls[id]||{}).n||0]).filter(r=>r[2]>0), w:need, x:{mn:Math.max(1,S.mins), fx:S.fixed.length, th:S.th, pr:S.pr}})); }
+}, true);
+window.KBack && KBack.set(()=>{ if(document.querySelector('.ov2 .qcard')) return; location.href = back; });
+window.__day = {render, review}; // test hook
+render();
+})();
+</script></body></html>

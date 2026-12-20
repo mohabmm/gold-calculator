@@ -18,7 +18,9 @@ const SL = {
 const pick = K.pick;
 
 /* ---------- mastery per lesson (shared by all modes) ---------- */
-function log(id, ok, key){ const x = PL.ls[id] || (PL.ls[id] = {ok:0, n:0, last:0}); x.n++; if(ok) x.ok++; x.last = Date.now(); quest('ans', ok?1:0);
+function log(id, ok, key, q){ const x = PL.ls[id] || (PL.ls[id] = {ok:0, n:0, last:0}); x.n++; if(ok) x.ok++; x.last = Date.now(); quest('ans', ok?1:0);
+ // today's study log for the summary page (every game writes to it)
+ if(window.KDay){ const L = K.L(); KDay.log({id, ok, key, text:q && q.q ? q.q[L] : '', ans:q ? (q.t==='tf' ? (q.a ? (L==='ar'?'صح':'True') : (L==='ar'?'غلط':'False')) : (q.o && q.o[L] ? q.o[L][0] : '')) : '', mode:(location.pathname.split('/')[2]||''), th:!!(q && q.th)}); }
  // the streak counts learning, not opening the game: 5 right answers a day
  const t = day(); if(!PL.today || PL.today.d !== t) PL.today = {d:t, ok:0}; if(ok){ PL.today.ok++; if(PL.today.ok === 5) markPlayed(); }
  // a miss comes back soon as a twin: same idea, new numbers
@@ -86,7 +88,7 @@ function ask(q, o){
   if(e.target.closest('[data-a="go"]')){ ov.remove(); o.onClose && o.onClose(okv); return; }
   const b = e.target.closest('.opt'); if(!b || done) return; done = true; const k = +b.dataset.k, ok = okv = opts[k].ok;
   ov.querySelectorAll('.opt').forEach((x,i)=>{ x.disabled = true; if(opts[i].ok) x.classList.add('ok'); else if(i===k) x.classList.add('no'); else x.classList.add('dim'); });
-  log(q.id, ok, q.key); ok ? K.sfx.ok() : K.sfx.bad(); K.buzz(ok ? 15 : [30,40,30]); if(!ok) b.classList.add('shake');
+  if(!o.nolog) log(q.id, ok, q.key, q); ok ? K.sfx.ok() : K.sfx.bad(); // nolog: a friend's turn on the same phone K.buzz(ok ? 15 : [30,40,30]); if(!ok) b.classList.add('shake');
   o.onAnswer && o.onAnswer(ok);
   const f = document.createElement('div'); f.className = 'fb '+(ok?'good':'bad'); const wy = !ok && opts[k].why && G.WHY && G.WHY[opts[k].why]; f.innerHTML = `<b>${pick(ok?SL.right[L]:SL.wrong[L])}</b>${wy ? `<span class="why">🔍 ${wy[L]}</span>` : ''}${q.exp[L]}`;
   const bt = document.createElement('button'); bt.className = 'btn '+(ok?'blue':''); bt.dataset.a = 'go'; bt.style.marginTop = '10px'; bt.textContent = o.cont || SL.cont[L];
@@ -98,5 +100,7 @@ function ask(q, o){
 function anyQ(lv){ const r = PL.retry; return qFor(r ? r.id : nextLesson(), lv||1); }
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-window.P = {ask, overlay, log, qFor, calm, mastery, nextLesson, anyQ, markPlayed, streak, quests, quest, playedMode, featured, MODES, session, breakDue, breakCard, SL, day, PL};
+// a link to today's study summary, for the end screen of every game
+function dayBtn(){ return `<a class="btn ghost" href="/statics/day/${location.search.replace(/([?&])ch=[^&]*&?/,'$1').replace(/[?&]$/,'')}${K.th}" style="text-align:center">${ar()?'📋 ملخص مذاكرة النهارده':"📋 Today's study summary"}</a>`; }
+window.P = {dayBtn, ask, overlay, log, qFor, calm, mastery, nextLesson, anyQ, markPlayed, streak, quests, quest, playedMode, featured, MODES, session, breakDue, breakCard, SL, day, PL};
 })();

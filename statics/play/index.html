@@ -19,10 +19,11 @@
 </style></head>
 <body><div id="app" class="app"></div>
 <script src="/statics/kit/back.js?b=12201100"></script>
-<script src="/statics/kit/core.js?b=12201130"></script>
+<script src="/statics/kit/core.js?b=12201330"></script>
 <script src="/statics/kit/theory.js?b=12200700"></script>
 <script src="/statics/kit/bank.js?b=12200700"></script>
-<script src="/statics/kit/play.js?b=12200700"></script>
+<script src="/statics/kit/day.js?b=12201330"></script>
+<script src="/statics/kit/play.js?b=12201330"></script>
 <script>
 (function(){
 'use strict';
@@ -35,6 +36,8 @@ function render(){
  app.innerHTML = K.topBar({back:true, title:ar()?'الألعاب':'Arcade'}) + `
   <div class="strk"><span class="fire">🔥 ${num(s)}</span><span><b>${ar() ? (s ? `ستريك ${num(s)} يوم 🔥` : 'ابدأ الستريك النهارده 🔥') : (s ? `${s}-day streak` : 'Start your streak today')}</b><small>${fz ? (ar() ? `معاك ${num(fz)} فريز 🧊: لو غبت يوم الستريك مش هيضيع` : `${fz} rest day${fz===1?'':'s'}: miss a day and the streak stays`) : (ar() ? '٥ إجابات صح في اليوم بتعدّي اليوم. وكل ٧ أيام تكسب فريز 🧊' : 'Every 7 days in a row earns a rest day')}</small></span></div>
   <a class="feat" href="${f.href}${qs}"><span class="ic">${f.ic}</span><span><small>${ar()?'تحدي النهارده ✨':"Today's challenge ✨"}</small><b>${esc(t(f.t))}</b><small>${esc(t(f.s))}</small></span><span class="go">${ar()?'العب':'Play'}</span></a>
+  ${(()=>{ const d = window.KDay ? KDay.load() : null; if(!d || !d.n) return ''; const need = Object.keys(d.q).filter(k=>!d.q[k].last).length;
+   return `<a class="feat" href="/statics/day/${qs}" style="background:#DDF5E7"><span class="ic">📋</span><span><small>${ar()?'مذاكرة النهارده':"Today's study"}</small><b>${ar()?`${num(d.n)} سؤال · ${num(Math.round(100*d.ok/d.n))}٪ صح`:`${d.n} questions · ${Math.round(100*d.ok/d.n)}% right`}</b><small>${need ? (ar()?`${num(need)} فكرة محتاجة مراجعة`:`${need} ideas to review`) : (ar()?'مفيش حاجة مستنية مراجعة 👏':'Nothing to review 👏')}</small></span><span class="go">${ar()?'شوف':'Open'}</span></a>`; })()}
   <p class="sec">${ar()?'مهام النهارده':"Today's quests"}</p>
   <div class="quests">${qd.map(q=>`<div class="qst ${q.have>=q.n?'done':''}">${q.have>=q.n?'✅':'⬜'} ${esc(t(q.t))}<i>${num(q.have)}/${num(q.n)}</i></div>`).join('')}</div>
   <p class="sec">${ar()?'كل الألعاب':'All modes'}</p>
