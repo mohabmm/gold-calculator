@@ -3,20 +3,20 @@
 <head>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
-(function(){try{if(/github\.io$/i.test(location.hostname)){location.replace("https://qureo-practice-zeyo.vercel.app/gold/"+location.search+location.hash);}}catch(e){}})();
+(function(){try{if(/github\.io$/i.test(location.hostname)){location.replace("https://eldahab.org/"+location.search+location.hash);}}catch(e){}})();
 </script>
 <script>
 // عدّاد زوار Vercel (على Vercel بس)
-(function(){try{if(!/\.vercel\.app$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();
+(function(){try{if(!/(\.vercel\.app|(^|\.)eldahab\.org)$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>سعر السبيكة النهارده وحاسبة سبايك الدهب بالمصنعية</title>
 <meta name="description" content="سعر سبيكة الدهب النهارده في مصر بالمصنعية: سبيكة 1 جرام و5 و10 جرام وكل الأوزان. اكتب المبلغ اللي معاك ونقولك تجيب كام جرام، ولو عندك سبايك نقولك تتباع بكام النهارده، وقارن الدهب بالشهادة الإسلامية.">
-<link rel="canonical" href="https://qureo-practice-zeyo.vercel.app/gold/">
+<link rel="canonical" href="https://eldahab.org/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"حاسبة سبايك الدهب","url":"https://qureo-practice-zeyo.vercel.app/gold/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ar-EG","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"description":"احسب بفلوسك تجيب سبيكة دهب كام جرام بسعر النهارده في مصر، والمصنعية، وتخسر كام لو بعت بكرة."},
+{"@type":"WebApplication","name":"حاسبة سبايك الدهب","url":"https://eldahab.org/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ar-EG","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"description":"احسب بفلوسك تجيب سبيكة دهب كام جرام بسعر النهارده في مصر، والمصنعية، وتخسر كام لو بعت بكرة."},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"ليه مصنعية السبيكة الكبيرة أقل؟","acceptedAnswer":{"@type":"Answer","text":"المصنعية بتتحسب على الجرام، وكل ما الوزن يكبر مصنعية الجرام بتقل. سبيكة 1 جرام مصنعيتها أعلى بكتير للجرام من سبيكة 10 جرام."}},
 {"@type":"Question","name":"لو اشتريت سبيكة وبعتها بكرة هخسر كام؟","acceptedAnswer":{"@type":"Answer","text":"هتخسر الفرق بين سعر البيع والشرا، والمصنعية اللي مش بترجع غير جزء منها. الحاسبة بتحسبلك المبلغ ده بالظبط بسعر النهارده."}},
@@ -26,10 +26,10 @@
 <meta property="og:title" content="بفلوسك تجيب سبيكة دهب كام جرام؟">
 <meta property="og:description" content="احسبها في ثانية: الجرامات، المصنعية، وهتخسر كام لو بعت بكرة.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://qureo-practice-zeyo.vercel.app/gold/">
+<meta property="og:url" content="https://eldahab.org/">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="حاسبة السبايك">
-<meta property="og:image" content="https://qureo-practice-zeyo.vercel.app/gold/og.png">
+<meta property="og:image" content="https://eldahab.org/gold/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -283,14 +283,14 @@ var FALLBACK = {k24:{sell:6630,buy:6585},k21:{sell:5800,buy:5760},srcTime:"ال�
 var NS = "gold_mm_2026";
 var SHEET = window.BARWA_ENDPOINT || "";
 var MAIL = window.BARWA_MAIL || "";
-var SITE = "https://qureo-practice-zeyo.vercel.app/gold/";
+var SITE = "https://eldahab.org/";
 
 /* ===== العدّاد ===== */
 var params = new URLSearchParams(location.search);
 if (location.hash === "#test") LS.setItem("gold_me","1");
 // ?probe=1 بيبعت الطلب للجدول والإيميل كتجربة من غير ما يتعدّ في الأرقام
 var PROBE = params.get("probe") === "1";
-var ME = PROBE || LS.getItem("gold_me") === "1" || !/\.vercel\.app$/i.test(location.hostname);
+var ME = PROBE || LS.getItem("gold_me") === "1" || !/(\.vercel\.app|(^|\.)eldahab\.org)$/i.test(location.hostname);
 // تاريخ النهارده بتوقيت الموبايل نفسه (مش جرينتش)
 function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
 var TODAY = dayKey(), SRC = "-";
@@ -563,7 +563,7 @@ $("shImg").addEventListener("click", function(){
   line("سعر جرام 24 النهارده: " + fmt(P.k24.sell) + " جنيه", 720, 44, "#d9ccb3", "500");
   x.fillStyle = "#e3b341"; x.fillRect(60,830,960,6);
   line("احسبها لنفسك:", 920, 44, "#f5efe3", "700");
-  x.textAlign = "left"; x.direction = "ltr"; x.font = "600 38px " + F; x.fillStyle = "#f6d77a"; x.fillText("qureo-practice-zeyo.vercel.app/gold", 60, 990);
+  x.textAlign = "left"; x.direction = "ltr"; x.font = "600 38px " + F; x.fillStyle = "#f6d77a"; x.fillText("eldahab.org", 60, 990);
   c.toBlob(function(blob){
     if (!blob) { toast("مقدرناش نعمل الصورة، جرّب زرار الواتساب"); return; }
     if (params.get("preview") === "1" && ME) { var im = new Image(); im.src = URL.createObjectURL(blob); im.style.width = "100%"; $("res").appendChild(im); return; }
