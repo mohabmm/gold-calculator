@@ -604,10 +604,10 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script src="/statics/kit/theory.js?b=12200700"></script>
-<script src="/statics/kit/bank.js?b=12202202" defer></script>
-<script src="/statics/kit/day.js?b=12202202" defer></script>
+<script src="/statics/kit/bank.js?b=12202203" defer></script>
+<script src="/statics/kit/day.js?b=12202203" defer></script>
 <script>
-const BUILD='12202202';
+const BUILD='12202203';
 {
 /* =========================================================
    Settings
@@ -2841,8 +2841,8 @@ function tfMaybe(){
 }
 function tfPut(w){ R.objs.push({k:'tft', z:w.z, lane:-1, w}); R.objs.push({k:'tfm', z:w.z, lane:0, w}); R.objs.push({k:'tff', z:w.z, lane:1, w}); }
 function tfBanner(){ const w = R && R.tfw, el = document.getElementById('rtf'), ar = S.lang==='ar', en = w && w.q.l==='en'; if(!w || !el) return; el.className = 'rtf'+(R.tfHold ? ' hold' : '');
- el.innerHTML = `<small>${R.tfHold ? (ar ? '⏸ الوقت واقف. اختار إجابتك علشان تكمّل' : '⏸ Time is stopped. Pick your answer to go on') : (ar ? 'صح ولا غلط؟ اسحب ناحية إجابتك أو دوس عليها' : 'True or false? Swipe to your answer, or tap it')}</small><b${en?' dir="ltr"':''}>${bidi(w.q.q)}</b><div class="rtfk" dir="ltr"><button class="t" data-ract="tfpick" data-l="-1">⬅ ${en?'True':'صح'} ✓</button><button class="f" data-ract="tfpick" data-l="1">✗ ${en?'False':'غلط'} ➡</button></div>`; el.hidden = false; }
-function tfPick(l){ const w = R && R.tfw; if(!w || w.hit || R.phase!=='run' || R.paused) return; R.lane = l<0 ? -1 : 1; tone([[520,.05,'triangle'],[780,.08,'triangle']]); if(R.tfHold){ R.tfHold = false; R.v = Math.max(R.v, 5); } const el = document.getElementById('rtf'); if(el){ el.classList.remove('hold'); el.querySelectorAll('button').forEach(b=>b.classList.toggle('sel', +b.dataset.l===R.lane)); } }
+ el.innerHTML = `<small>${R.tfHold ? (ar ? '⏸ الوقت واقف. اختار إجابتك علشان تكمّل' : '⏸ Time is stopped. Pick your answer to go on') : (ar ? 'صح ولا غلط؟ اسحب ناحية إجابتك أو دوس عليها' : 'True or false? Swipe to your answer, or tap it')}</small><b${en?' dir="ltr"':''}>${bidi(w.q.q)}</b><div class="rtfk" dir="ltr"><button class="t${R.lane<0?' sel':''}" data-ract="tfpick" data-l="-1">⬅ ${en?'True':'صح'} ✓</button><button class="f${R.lane>0?' sel':''}" data-ract="tfpick" data-l="1">✗ ${en?'False':'غلط'} ➡</button></div>`; el.hidden = false; }
+function tfPick(l){ const w = R && R.tfw; if(!w || w.hit || R.phase!=='run' || R.paused) return; R.lane = l<0 ? -1 : 1; tone([[520,.05,'triangle'],[780,.08,'triangle']]); if(R.tfHold){ R.tfHold = false; R.v = Math.max(R.v, 5); tfBanner(); } else { const el = document.getElementById('rtf'); if(el) el.querySelectorAll('button').forEach(b=>b.classList.toggle('sel', +b.dataset.l===R.lane)); } }
 function tfHit(w){
  w.hit = true; R.tfw = null; R.tfHold = false; const q = w.q, ln = R.lane, picked = ln<0 ? true : ln>0 ? false : null, ok = picked!==null && picked===q.a, ar = S.lang==='ar', el = document.getElementById('rtf');
  R.tfN = (R.tfN||0)+1;
@@ -2857,7 +2857,8 @@ function tfTick(dt){ if(!R) return; const w = R.tfw;
  else if(w && !R.objs.some(o=>o.w===w && !o.gone)) tfPut(w); // the road was cleared after a fall: the doors come back, the statement stays
  if(R.tfw && R.phase==='run'){ const el = document.getElementById('rtf'); if(el && el.hidden) tfBanner(); /* back after a fall: the statement shows again */
   if(!R.tfHold && R.lane===0 && !R.paused && w.z - R.dist < 9){ R.tfHold = true; tfBanner(); tone([[440,.06,'triangle']]); } // reached the doors without choosing: time stops until a side is picked
-  else if(R.tfHold && R.lane!==0) tfPick(R.lane); } // a swipe releases it too
+  else if(R.tfHold && R.lane!==0) tfPick(R.lane); // a swipe releases it too
+  if(w.ln !== R.lane){ w.ln = R.lane; const el2 = document.getElementById('rtf'); if(el2) el2.querySelectorAll('button').forEach(b=>b.classList.toggle('sel', +b.dataset.l===R.lane)); } }
  if(R.tfT>0){ R.tfT -= dt; if(R.tfT<=0 && !R.tfw){ const el = document.getElementById('rtf'); if(el) el.hidden = true; } }
  { const on = !!(R.tfw || R.tfT>0); if(on !== !!R.tfOn){ R.tfOn = on; const d = document.getElementById('run'); if(d) d.classList.toggle('tfon', on); } } // the missions panel steps aside while a statement is up
  tfMaybe(); solMaybe(); }
@@ -2937,7 +2938,7 @@ function rStep(dt){
  if(g && R.dist > g.at && R.dist < g.z) tgt = g.vs;
  const rd = R.ride, nowRide = live && rd && R.dist > rd.from && R.dist < rd.to ? rd.kind : null;
  if(nowRide && !R.riding){ rd.on = true; seenMark(nowRide==='car'||nowRide==='plane'||nowRide==='sand'||nowRide==='surf'||nowRide==='jet' ? nowRide : 'own'); if(nowRide!=='plane') R.y = 0; R.vy = 0; R.slide = 0; rFlash(GT().rideOn[nowRide]||RT().rideS, '#7CFFB2'); SFX.combo(); rideSound(nowRide); }
- if(!nowRide && R.riding){ rFlash(R.riding==='plane'?RT().landPlane:RT().land, '#fff'); R.ride = null; R.safeT = Math.max(R.safeT||0, R.t+1.2); rideSoundStop(); sLand(); }
+ if(!nowRide && R.riding){ rFlash(R.riding==='plane'?RT().landPlane:RT().land, '#fff'); R.ride = null; R.safeT = Math.max(R.safeT||0, R.t+1.2); R.ansT = Math.max(R.ansT||0, R.t-1.4); rideSoundStop(); sLand(); }
  if(!!nowRide !== !!R.riding){ const sp = document.getElementById('rspd'); if(sp) sp.classList.toggle('on', !!nowRide); }
  R.riding = nowRide; if(nowRide) tgt = R.vBase*(nowRide==='plane'?1.6:1.5);
  if(R.fire>0){ R.fire -= dt; if(!nowRide && !(g && R.dist > g.at)) tgt *= 1.22; }
