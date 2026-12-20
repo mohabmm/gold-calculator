@@ -842,8 +842,10 @@ document.addEventListener('click', e=>{ const b = e.target && e.target.closest &
  else if(a==='delph'){ faceSet(null); lkFaceApply(); lkMeSheet(); } });
 // a "my character" tile on the home screen
 const _rMenu = rMenu;
-rMenu = function(){ LK.meOpen = false; const r = _rMenu.apply(this, arguments); try{ const row = document.querySelector('#rscr .hmrow'); if(row && !row.querySelector('[data-lk]')){ const b = document.createElement('button'); b.className = 'hmtile'; b.dataset.lk = 'me'; b.innerHTML = `<i>${S.avatar==='h' ? '🧕' : S.avatar==='g' ? '👧' : '🧑'}</i><span>${S.lang==='ar' ? 'شخصيتي' : 'My look'}</span>`; row.insertBefore(b, row.firstChild); } }catch(e){} return r; };
+function lkMeTile(){ try{ const row = document.querySelector('#rscr .hmrow'); if(row && !row.querySelector('[data-lk]')){ const b = document.createElement('button'); b.className = 'hmtile'; b.dataset.lk = 'me'; b.innerHTML = `<i>${S.avatar==='h' ? '🧕' : S.avatar==='g' ? '👧' : '🧑'}</i><span>${S.lang==='ar' ? 'شخصيتي' : 'My look'}</span>`; row.insertBefore(b, row.firstChild); } }catch(e){} }
+rMenu = function(){ LK.meOpen = false; const r = _rMenu.apply(this, arguments); lkMeTile(); return r; };
 Object.keys(_rMenu).forEach(k=>{ rMenu[k] = _rMenu[k]; });
+lkMeTile(); setTimeout(lkMeTile, 400); setTimeout(lkMeTile, 1500);
 // the player's photo next to the hearts
 const _rUpdHud = rUpdHud;
 function lkHudFace(){ try{ const url = faceGet(), h1 = document.querySelector('#rhud .rh1'); if(!h1) return; let sp = h1.querySelector('.lkav');
