@@ -83,8 +83,10 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .ratein input{max-width:110px;font-size:1.15rem;padding:8px}
 .check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.95rem}
 .check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
-.buy{margin-top:12px}
-.btn.buy1{background:#fffaf0;color:#1b1408;border:2px solid #f6d77a;margin-top:0;font-size:1.2rem}
+.buy{margin:6px 0 12px}
+.btn.buy1{background:linear-gradient(180deg,#ffe08a,#e0a91f);color:#1b1408;margin-top:0;font-size:1.25rem;font-weight:900;box-shadow:0 0 0 3px rgba(246,215,122,.25),0 6px 18px rgba(224,169,31,.35);animation:buyPulse 2.2s ease-in-out 3}
+@keyframes buyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.btn.buy1{animation:none}}
 .buy form input[type=text]{direction:rtl;font-size:1.15rem}
 .buy form input[type=tel]{font-size:1.15rem;margin-top:8px}
 .toast{position:fixed;bottom:16px;right:12px;left:12px;max-width:520px;margin:0 auto;background:#f6d77a;color:#1b1408;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
@@ -126,11 +128,8 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
  <section class="card hide" id="res">
   <p class="big-res" id="rBig"></p>
   <p class="combo" id="rCombo"></p>
-  <table class="lines"><tbody id="rLines"></tbody></table>
-  <div class="note" id="rLossNote"></div>
-  <div class="note good hide" id="rTip"></div>
   <div class="buy" id="buyBox">
-   <button class="btn buy1" id="buyGo">عايز تشتري؟ اعرف محل قريب منك</button>
+   <button class="btn buy1" id="buyGo">عايز تشتري؟ اعرف أقرب محل ليك ←</button>
    <form id="buyForm" class="hide" novalidate>
     <p class="small" style="margin:0 0 6px">قولنا انت فين، ونعرّفك على محل دهب قريب منك.</p>
     <input type="text" id="bArea" maxlength="40" autocomplete="address-level2" placeholder="منطقتك، مثلا مدينة نصر" aria-label="المنطقة">
@@ -141,6 +140,9 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    </form>
    <p class="note good hide" id="bDone"></p>
   </div>
+  <table class="lines"><tbody id="rLines"></tbody></table>
+  <div class="note" id="rLossNote"></div>
+  <div class="note good hide" id="rTip"></div>
   <div class="row2">
    <button class="btn wa" id="shWa">ابعتها واتساب</button>
    <button class="btn alt" id="shImg">صورة النتيجة</button>
