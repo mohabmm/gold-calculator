@@ -366,6 +366,7 @@ r3MakePlayer = function(){
  tk.cyl(.045,.17, '#3bc9db', .2,.22,.2, 0,0,0, 8).cyl(.03,.03, '#ffffff', .2,.32,.2, 0,0,0, 8).at(geoSph(8,6), '#FF3B5C', -.13,.1,.3, .035,.035,.035);
  [-1,1].forEach(s=>tk.box(.055,.36,.03, packD, s*.115,.36,-.165));
  mesh(tk.geo(), torso);
+ const badge = new T.Mesh(GEO.badge || (GEO.badge = (()=>{ const g = new T.CircleGeometry(.082, 20); g.userData.keep = true; return g; })()), new T.MeshLambertMaterial({transparent:true, alphaTest:.3})); badge.position.set(0,.235,.329); badge.visible = false; badge.userData.noSh = true; torso.add(badge);
  const head = new T.Group(); head.position.set(0,.55,0); torso.add(head);
  const kind = (S.avatar==='g' || S.avatar==='h') ? S.avatar : 'b';
  const headM = mesh(lkHeadGeo(kind), head);
@@ -384,7 +385,7 @@ r3MakePlayer = function(){
  jet.visible = false; torso.add(jet);
  const shadow = new T.Object3D();
  const bubble = new T.Mesh(new T.SphereGeometry(1.08, 22, 14), new T.MeshBasicMaterial({color:'#7FD6FF', transparent:true, opacity:.22, depthWrite:false})); bubble.position.y = .95; bubble.visible = false; bubble.userData.noSh = true; g.add(bubble);
- const p = {g, body, piv, legs, arms, torso, head, headM, face, hood:{color:LK.hoodCol.value}, shadow, bubble, jet, kind};
+ const p = {g, body, piv, legs, arms, torso, head, headM, face, hood:{color:LK.hoodCol.value}, shadow, bubble, jet, kind, badge};
  lkRides(p); LK.player = p; G3.player = G3.player || p; try{ lkFaceApply(p); }catch(e){} return p;
 };
 r3MakeRides = function(p){ if(!p.skate) lkRides(p); };
@@ -702,7 +703,9 @@ function lkBuild(){
  LK.built = true;
 }
 const _r3Build = r3Build;
-r3Build = function(){ lkShaders(); _r3Build(); try{ lkBuild(); }catch(e){ LK.err = 'build: '+(e && (e.stack||e.message)); } };
+r3Build = function(){ lkShaders(); _r3Build(); try{ lkBuild(); }catch(e){ LK.err = 'build: '+(e && (e.stack||e.message)); }
+ // safety net: a phone that cannot compile the new look's shaders goes back to the classic look by itself (once), instead of a broken picture
+ try{ if(G3 && G3.ren && G3.ren.debug) G3.ren.debug.onShaderError = function(){ if(LK.shFail) return; LK.shFail = true; LK.err = LK.err || 'shader'; try{ localStorage.setItem('st2_look1', '1'); }catch(e){ return; } try{ if(typeof ev==='function') ev('look2_shader_fail'); }catch(e){} setTimeout(()=>{ try{ location.reload(); }catch(e){} }, 60); }; }catch(e){} };
 
 /* ---------- stage: called when the city changes ---------- */
 function lkStage(st){
@@ -749,13 +752,14 @@ function lkFrame(now, cam){
  if(G3.chaser && G3.chaser.visible && R){ const cd = R.chase, side = D.x>.3 ? -1 : 1; G3.chaser.position.x = px + side*1.02; G3.chaser.position.z = 1.25 + cd*.46; G3.chaser.scale.setScalar(G3.chaser.userData.kind==='blob' ? .5 : .56); G3.chaser.rotation.y = -side*.22 + Math.sin(now/400)*.12;
   // a nervous look over the shoulder when it gets close
   const near = cd < 1.9 && !ride && Math.sin(now/520) > .35; LK.glance = (LK.glance||0) + ((near ? side*1.25 : 0) - (LK.glance||0))*.14; p.head.rotation.y += LK.glance; } else LK.glance = 0;
+ if(p.badge) p.badge.visible = !!LK.photo && !(p.jet && p.jet.visible);
  // fire mode: a warm aura around the runner
  { const on = !!(R && R.fire>0); if(on && !LK.fireGlow){ LK.fireGlow = new T.Sprite(new T.SpriteMaterial({map:G3.glowTex, color:'#ff7a1a', transparent:true, blending:T.AdditiveBlending, depthWrite:false, opacity:.75})); LK.fireGlow.position.y = 1.0; p.g.add(LK.fireGlow); }
   if(LK.fireGlow){ LK.fireGlow.visible = on; if(on){ const s = 2.8 + Math.sin(now/60)*.3; LK.fireGlow.scale.set(s, s*1.25, 1); } } }
  // camera
  if(R && R.intro>0){ // mission start: the camera swings in from the side, then settles behind you
-  const k0 = Math.max(0, Math.min(1, R.intro/2.6)), e = k0*k0*(3-2*k0), a = e*1.75, rad = 6.4 - 2.2*Math.sin(Math.PI*e);
-  const sdc = R.st.sea ? 1 : R.st.nile ? -1 : 1, e2 = Math.min(1, e*2.4); cam.position.set(Math.max(-4.7, Math.min(4.7, px + sdc*Math.sin(a)*rad)), 3.5 - 1.8*e, Math.cos(a)*rad + .2*e); cam.up.set(0,1,0); cam.lookAt(lerp(px*.6, px, e2), lerp(1.25, 1.3, e2), lerp(-9, -.3, e2)); }
+  const k0 = Math.max(0, Math.min(1, R.intro/2.6)), e = k0*k0*(3-2*k0), a = e*2.4, rad = 6.2 - 2.0*Math.sin(Math.PI*e);
+  const sdc = R.st.sea ? 1 : R.st.nile ? -1 : 1, e2 = Math.min(1, e*2.4); cam.position.set(Math.max(-3.6, Math.min(3.6, px + sdc*Math.sin(a)*rad)), 3.5 - 1.8*e, Math.cos(a)*rad + .2*e); cam.up.set(0,1,0); cam.lookAt(lerp(px*.6, px, e2), lerp(1.25, 1.3, e2), lerp(-9, -.3, e2)); { const hk = Math.max(0, Math.min(1, (e-.35)/.3)); p.head.rotation.y += -sdc*.95*hk*hk*(3-2*hk); } }
  else if(R && (R.phase==='won' || R.phase==='over')){ LK.endK = Math.min(1, (LK.endK||0) + .03); const e = LK.endK*LK.endK*(3-2*LK.endK); cam.position.set(lerp(cam.position.x, px + .5, e), lerp(cam.position.y, R.phase==='won' ? 2.1 : 2.4, e), lerp(cam.position.z, 4.3, e)); cam.lookAt(px, lerp(1.25, R.phase==='won' ? 1.25 : .7, e), lerp(-9, 0, e));
   if(R.phase==='over' && G3.chaser){ G3.chaser.visible = true; G3.chaser.position.set(px - 1.25, 0, -.5); G3.chaser.rotation.y = Math.PI*.82 + Math.sin(now/300)*.1; } }
  else if(ride==='jet'){ cam.position.x += (px*.85 - cam.position.x)*.6; cam.position.y = D.y*.62 + 2.4; cam.position.z = 6.6; cam.lookAt(px*.9, D.y*.86 + .2, -9); }
@@ -777,13 +781,14 @@ r3Draw = function(now){
 
 /* ---------- my character: three looks and an optional selfie for the face. The photo is kept on this phone only (never uploaded, never shown to others). ---------- */
 const FACE_KEY = 'st2_face';
-const faceGet = () => { try{ return localStorage.getItem(FACE_KEY); }catch(e){ return null; } };
+const faceGet = () => { try{ const v = localStorage.getItem(FACE_KEY); if(v) return v; }catch(e){} return LK.faceMem || null; };
+const faceSet = url => { LK.faceMem = url || null; LK.faceTemp = false; try{ if(url) localStorage.setItem(FACE_KEY, url); else localStorage.removeItem(FACE_KEY); if(url && localStorage.getItem(FACE_KEY) !== url) LK.faceTemp = true; }catch(e){ LK.faceTemp = !!url; } lkHudFace(); };
 function lkFaceApply(p0){
  const p = p0 || (G3 && G3.player); if(!p || !p.face) return; const url = faceGet();
- if(!url){ p.face.material.map = lkFaceTex(); p.face.material.needsUpdate = true; LK.photo = null; return; }
+ if(!url){ p.face.material.map = lkFaceTex(); p.face.material.needsUpdate = true; LK.photo = null; if(p.badge) p.badge.visible = false; return; }
  const img = new Image(); img.onload = ()=>{ const t = cvTex(256, 256, (g,W)=>{ g.clearRect(0,0,W,W); g.save(); g.beginPath(); g.arc(W/2,W/2,W/2-4,0,7); g.clip(); g.drawImage(img,0,0,W,W); g.restore();
    g.globalCompositeOperation = 'destination-out'; const gr = g.createRadialGradient(W/2,W/2,W/2-26,W/2,W/2,W/2-3); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,1)'); g.fillStyle = gr; g.fillRect(0,0,W,W); g.globalCompositeOperation = 'source-over'; });
-  if(LK.photoTex) LK.photoTex.dispose(); LK.photoTex = t; p.face.material.map = t; p.face.material.needsUpdate = true; LK.photo = url; };
+  if(LK.photoTex) LK.photoTex.dispose(); LK.photoTex = t; p.face.material.map = t; p.face.material.needsUpdate = true; LK.photo = url; if(p.badge){ p.badge.material.map = t; p.badge.material.needsUpdate = true; p.badge.visible = true; } };
  img.src = url;
 }
 function lkAvatar(kind){ S.avatar = kind; save(); const p = G3 && G3.player; if(!p || !p.headM) return; const g = lkHeadGeo(kind); p.headM.geometry = g; if(p.headM.userData.lkSh && p.headM.userData.lkSh.isMesh) p.headM.userData.lkSh.geometry = g; p.face.geometry = lkFaceGeo(kind); p.kind = kind; }
@@ -794,7 +799,8 @@ function lkMeSheet(){
   <h2>${ar?'شخصيتي':'My character'}</h2>
   <div class="lkrow">${opt('b','🧑',ar?'ولد':'Boy')}${opt('g','👧',ar?'بنت':'Girl')}${opt('h','🧕',ar?'بنت بحجاب':'Hijab')}</div>
   <div class="lkph">${crop ? `<canvas id="lkcv" width="240" height="240"></canvas><input id="lkzoom" type="range" min="1" max="3" step="0.01" value="${crop.z}"><p class="lkhint">${ar?'حرّك الصورة وكبّرها لحد ما وشك يملى الدايرة':'Drag and zoom until your face fills the circle'}</p><div class="lkbt"><button class="hmplay sm" data-lk="saveph"><b>${ar?'تمام ✓':'Done ✓'}</b></button><button class="rlink" data-lk="cancelph">${ar?'إلغاء':'Cancel'}</button></div>`
-   : `<div class="lkprev">${has ? `<img src="${has.replace(/"/g,'')}" alt="">` : '<i>🙂</i>'}</div><button class="hmplay sm" data-lk="photo"><b>📸 ${has ? (ar?'غيّر صورتي':'Change my photo') : (ar?'العب بصورتك':'Play with your photo')}</b></button>${has ? `<button class="rlink" data-lk="delph">${ar?'شيل الصورة':'Remove photo'}</button>` : ''}`}
+   : `<div class="lkprev">${has ? `<img src="${has.replace(/"/g,'')}" alt="">` : '<i>🙂</i>'}</div><p class="lkhint lkt">${has ? (ar?'دي صورتك في اللعبة. تحب تغيّرها؟':'This is your photo in the game. Change it?') : (ar?'العب بصورتك: وشك يبقى وش اللاعب':'Play with your photo: your face on the runner')}</p><div class="lkbt"><button class="hmplay sm" data-lk="photo" data-v="cam"><b>📸 ${ar?'صوّر نفسك':'Take a selfie'}</b></button><button class="hmplay sm alt" data-lk="photo" data-v="pick"><b>🖼️ ${ar?'من صورك':'From photos'}</b></button></div>${has ? `<button class="rlink" data-lk="delph">${ar?'شيل الصورة':'Remove photo'}</button>` : ''}`}
+   ${LK.phErr ? `<p class="lknote lkerr">${ar?'الصورة دي ماتفتحتش. جرّب صورة تانية.':'That picture could not be opened. Try another one.'}</p>` : ''}${has && LK.faceTemp ? `<p class="lknote lkerr">${ar?'الموبايل مش سامح بالحفظ، فالصورة هتفضل لحد ما تقفل الصفحة بس.':'This phone is not allowing saving, so the photo stays only until you close the page.'}</p>` : ''}
    <p class="lknote">🔒 ${ar?'صورتك بتفضل على موبايلك بس، ومش بتتبعت لأي حد.':'Your photo stays on this phone only. It is never sent anywhere.'}</p></div></div>`);
  const sc = document.getElementById('rscr'), cd = sc.querySelector('.rcard'); if(cd) cd.classList.add('glass'); sc.classList.add('home'); LK.meOpen = true;
  if(crop) lkCropInit();
@@ -802,30 +808,49 @@ function lkMeSheet(){
 function lkCropDraw(){ const c = LK.crop, cv = document.getElementById('lkcv'); if(!c || !cv) return; const g = cv.getContext('2d'), W = 240, k = Math.max(W/c.img.width, W/c.img.height)*c.z, w = c.img.width*k, h = c.img.height*k;
  c.ox = Math.max(-(w-W)/2, Math.min((w-W)/2, c.ox)); c.oy = Math.max(-(h-W)/2, Math.min((h-W)/2, c.oy)); g.clearRect(0,0,W,W); g.drawImage(c.img, (W-w)/2 + c.ox, (W-h)/2 + c.oy, w, h); }
 function lkCropInit(){ const cv = document.getElementById('lkcv'), z = document.getElementById('lkzoom'), c = LK.crop; if(!cv || !c) return; lkCropDraw();
- let drag = null; cv.addEventListener('pointerdown', e=>{ drag = [e.clientX - c.ox, e.clientY - c.oy]; try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
- cv.addEventListener('pointermove', e=>{ if(!drag) return; c.ox = e.clientX - drag[0]; c.oy = e.clientY - drag[1]; lkCropDraw(); }); ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n, ()=>{ drag = null; }));
+ const pts = new Map(); let drag = null, pin = null; const two = () => { const a = [...pts.values()]; return Math.hypot(a[0][0]-a[1][0], a[0][1]-a[1][1]) || 1; };
+ cv.addEventListener('pointerdown', e=>{ e.preventDefault(); pts.set(e.pointerId, [e.clientX, e.clientY]); try{ cv.setPointerCapture(e.pointerId); }catch(_){} if(pts.size===2){ pin = [two(), c.z]; drag = null; } else if(pts.size===1) drag = [e.clientX - c.ox, e.clientY - c.oy]; });
+ cv.addEventListener('pointermove', e=>{ if(!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if(pts.size===2 && pin){ c.z = Math.max(1, Math.min(3, pin[1]*two()/pin[0])); if(z) z.value = c.z; lkCropDraw(); }
+  else if(drag){ c.ox = e.clientX - drag[0]; c.oy = e.clientY - drag[1]; lkCropDraw(); } });
+ ['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n, e=>{ pts.delete(e.pointerId); pin = null; drag = null; if(pts.size===1){ const a = [...pts.values()][0]; drag = [a[0] - c.ox, a[1] - c.oy]; } }));
  if(z) z.addEventListener('input', ()=>{ c.z = +z.value; lkCropDraw(); }); }
-function lkPickPhoto(){ const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'user');
- inp.addEventListener('change', ()=>{ const f = inp.files && inp.files[0]; if(!f) return; const url = URL.createObjectURL(f), img = new Image(); img.onload = ()=>{ LK.crop = {img, z:1.2, ox:0, oy:0}; lkMeSheet(); }; img.onerror = ()=>{ try{ URL.revokeObjectURL(url); }catch(_){} }; img.src = url; }); inp.click(); }
+/* The picker input sits in the page while it is open (iPhone can drop the answer of an input that is not in the page).
+   'cam' opens the front camera, 'pick' opens the phone's photos. A big photo is shrunk once, so dragging stays smooth on old phones. */
+function lkPickPhoto(mode){ const old = document.getElementById('lkfile'); if(old) old.remove();
+ const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'lkfile'; if(mode==='cam') inp.setAttribute('capture', 'user');
+ inp.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0'; document.body.appendChild(inp);
+ inp.addEventListener('change', ()=>{ const f = inp.files && inp.files[0]; inp.remove(); if(!f) return; lkLoadPhoto(f); }); inp.click(); }
+function lkLoadPhoto(f){ let url = ''; const fail = ()=>{ try{ URL.revokeObjectURL(url); }catch(_){} LK.phErr = true; LK.crop = null; lkMeSheet(); };
+ try{ url = URL.createObjectURL(f); }catch(e){ return fail(); }
+ const img = new Image(); img.onerror = fail;
+ img.onload = ()=>{ try{ const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; if(!iw || !ih) return fail();
+   const k = Math.min(1, 720/Math.max(iw, ih)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(iw*k)); cv.height = Math.max(1, Math.round(ih*k)); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+   try{ URL.revokeObjectURL(url); }catch(_){} LK.phErr = false; LK.crop = {img:cv, z:1.2, ox:0, oy:0}; lkMeSheet(); }catch(e){ fail(); } };
+ img.src = url; }
 function lkSavePhoto(){ const c = LK.crop; if(!c) return; const W = 256, cv = document.createElement('canvas'); cv.width = cv.height = W; const g = cv.getContext('2d'), q = W/240, k = Math.max(240/c.img.width, 240/c.img.height)*c.z*q, w = c.img.width*k, h = c.img.height*k;
- g.drawImage(c.img, (W-w)/2 + c.ox*q, (W-h)/2 + c.oy*q, w, h); try{ localStorage.setItem(FACE_KEY, cv.toDataURL('image/jpeg', .85)); }catch(e){} LK.crop = null; lkFaceApply(); lkMeSheet(); }
-LK.api = {me:lkMeSheet, avatar:lkAvatar, face:lkFaceApply};
+ g.drawImage(c.img, (W-w)/2 + c.ox*q, (W-h)/2 + c.oy*q, w, h); let out = ''; try{ out = cv.toDataURL('image/jpeg', .85); }catch(e){} if(!/^data:image\//.test(out)){ LK.phErr = true; LK.crop = null; return lkMeSheet(); } faceSet(out); LK.crop = null; lkFaceApply(); lkMeSheet(); }
+LK.api = {me:lkMeSheet, avatar:lkAvatar, face:lkFaceApply, load:lkLoadPhoto, save:lkSavePhoto, set:faceSet, get:faceGet};
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-lk]'); if(!b) return; const a = b.dataset.lk;
  try{ SFX.tap(); }catch(_){}
  if(a==='me') lkMeSheet();
  else if(a==='back'){ LK.meOpen = false; LK.crop = null; rMenu(); }
  else if(a==='av'){ lkAvatar(b.dataset.v); lkMeSheet(); }
- else if(a==='photo') lkPickPhoto();
+ else if(a==='photo'){ LK.phErr = false; lkPickPhoto(b.dataset.v); }
  else if(a==='saveph') lkSavePhoto();
  else if(a==='cancelph'){ LK.crop = null; lkMeSheet(); }
- else if(a==='delph'){ try{ localStorage.removeItem(FACE_KEY); }catch(_){} lkFaceApply(); lkMeSheet(); } });
+ else if(a==='delph'){ faceSet(null); lkFaceApply(); lkMeSheet(); } });
 // a "my character" tile on the home screen
 const _rMenu = rMenu;
 rMenu = function(){ LK.meOpen = false; const r = _rMenu.apply(this, arguments); try{ const row = document.querySelector('#rscr .hmrow'); if(row && !row.querySelector('[data-lk]')){ const b = document.createElement('button'); b.className = 'hmtile'; b.dataset.lk = 'me'; b.innerHTML = `<i>${S.avatar==='h' ? '🧕' : S.avatar==='g' ? '👧' : '🧑'}</i><span>${S.lang==='ar' ? 'شخصيتي' : 'My look'}</span>`; row.insertBefore(b, row.firstChild); } }catch(e){} return r; };
 Object.keys(_rMenu).forEach(k=>{ rMenu[k] = _rMenu[k]; });
 // the player's photo next to the hearts
 const _rUpdHud = rUpdHud;
-rUpdHud = function(){ const r = _rUpdHud.apply(this, arguments); try{ const url = faceGet(), h1 = document.querySelector('#rhud .rh1'); if(url && h1 && !h1.querySelector('.lkav')){ const sp = document.createElement('span'); sp.className = 'rhp lkav'; const im = document.createElement('img'); im.src = url; im.alt = ''; sp.appendChild(im); h1.insertBefore(sp, h1.firstChild); } }catch(e){} return r; };
+function lkHudFace(){ try{ const url = faceGet(), h1 = document.querySelector('#rhud .rh1'); if(!h1) return; let sp = h1.querySelector('.lkav');
+  if(!url){ if(sp) sp.remove(); return; }
+  if(!sp){ sp = document.createElement('span'); sp.className = 'rhp lkav'; const im = document.createElement('img'); im.alt = ''; sp.appendChild(im); h1.insertBefore(sp, h1.firstChild); }
+  const im = sp.firstChild; if(im && im.getAttribute('src') !== url) im.src = url; }catch(e){} }
+rUpdHud = function(){ const r = _rUpdHud.apply(this, arguments); lkHudFace(); return r; };
 { const st = document.createElement('style'); st.textContent = `.lkme{text-align:center}.lkme h2{margin:2px 0 12px;font:400 26px Lalezar,"Lilita One","Readex Pro",sans-serif}
 .lkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .lkopt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:16px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:inherit;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
@@ -833,6 +858,6 @@ rUpdHud = function(){ const r = _rUpdHud.apply(this, arguments); try{ const url 
 .lkprev{width:104px;height:104px;border-radius:50%;margin:0 auto 10px;overflow:hidden;border:3px solid #FFD23F;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12)}.lkprev img{width:100%;height:100%;object-fit:cover}.lkprev i{font-style:normal;font-size:52px}
 #lkcv{width:240px;height:240px;border-radius:50%;border:3px solid #FFD23F;touch-action:none;display:block;margin:0 auto 8px;background:#111}
 #lkzoom{width:220px}.lkhint,.lknote{font-size:12.5px;opacity:.88;margin:8px 0 0}
-.hmplay.sm{min-height:48px;padding:10px 20px;width:auto;display:inline-flex;animation:none}.lkbt{display:flex;gap:12px;justify-content:center;align-items:center}
+.hmplay.sm{min-height:48px;padding:10px 20px;width:auto;display:inline-flex;animation:none}.lkbt{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.hmplay.sm.alt{background:rgba(255,255,255,.16);box-shadow:none;color:inherit;border:2px solid rgba(255,255,255,.3)}.lkt{margin:0 0 10px}.lkerr{color:#FFD23F;opacity:1}
 .rhp.lkav{padding:2px}.rhp.lkav img{width:30px;height:30px;border-radius:50%;display:block;object-fit:cover}`; document.head.appendChild(st); }
 })();
