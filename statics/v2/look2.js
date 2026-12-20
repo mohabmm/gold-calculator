@@ -546,7 +546,7 @@ r3Make = function(o){
  if(k==='car' || k==='taxi' || k==='micro' || k==='tuk' || k==='cart'){ const g = lkMakeVehicle(k, !G3.player || (G3.player && !G3.player.car && k==='car')); G3.scene.add(g); return g; }
  if(k==='gate'){ const g = lkGate(o); G3.scene.add(g); return g; }
  const g = _r3Make(o);
- try{ g.traverse(m=>{ if(m.isMesh && m.geometry && m.geometry.type==='CircleGeometry' && m.material === G3.shMat) m.visible = false; }); if(k==='bar' || k==='ban' || k==='wall' || k==='gate' || k==='fin') lkCast(g); }catch(e){}
+ try{ g.traverse(m=>{ if(m.isMesh && m.geometry && m.geometry.type==='CircleGeometry' && m.material === G3.shMat) m.visible = false; }); if(k==='bar' || k==='ban' || k==='wall' || k==='tfm' || k==='gate' || k==='fin') lkCast(g); }catch(e){}
  return g;
 };
 

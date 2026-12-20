@@ -553,9 +553,9 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .rvo{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .rvb{border:0;border-radius:14px;padding:13px;font:inherit;font-weight:700;font-size:16px;background:#eef2ff;color:#141622;cursor:pointer;box-shadow:0 3px 0 #d5dcf5}
 .rvb.ok{background:#22C77F;color:#fff}.rvb.no{background:#FFB4A8}.rvb:disabled{cursor:default}
-.rtf{position:absolute;left:10px;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 100px);z-index:5;pointer-events:none;background:rgba(20,22,34,.92);color:#fff;border-radius:18px;padding:10px 14px 12px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:rqIn .2s ease-out both}
+.run.tfon .rmsn{opacity:0}.rtf{position:absolute;left:10px;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);z-index:5;pointer-events:none;background:rgba(20,22,34,.92);color:#fff;border-radius:18px;padding:10px 14px 12px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:rqIn .2s ease-out both}
 .rtf[hidden]{display:none}.rtf small{display:block;font-size:12.5px;font-weight:700;color:#FFD23F;margin-bottom:3px}.rtf b{display:block;font-size:16.5px;line-height:1.55;font-weight:700}
-.rtf .rtfk{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-weight:800;font-size:15px}.rtf .rtfk span{flex:1;border-radius:12px;padding:5px 6px}.rtf .rtfk .t{background:#22C77F}.rtf .rtfk .f{background:#FF4D6D}
+.rtf .rtfk{display:flex;justify-content:space-between;gap:10px;margin-top:8px}.rtf .rtfk button{flex:1;pointer-events:auto;border:0;border-radius:14px;padding:9px 6px;font:inherit;font-weight:800;font-size:16px;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 3px 0 rgba(0,0,0,.28)}.rtf .rtfk .t{background:#22C77F}.rtf .rtfk .f{background:#FF4D6D}.rtf .rtfk button.sel{outline:3px solid #fff}.rtf .rtfk button:active{transform:translateY(2px);box-shadow:none}.rtf.hold{box-shadow:0 0 0 3px #FFD23F,0 6px 20px rgba(0,0,0,.35)}.rtf.hold .rtfk button{padding:14px 6px;font-size:18px;animation:tfPulse .9s ease-in-out infinite}@keyframes tfPulse{50%{transform:scale(1.04)}}@media (prefers-reduced-motion:reduce){.rtf.hold .rtfk button{animation:none}}
 .rtf.good{background:rgba(22,140,90,.95)}.rtf.bad{background:rgba(150,40,40,.95)}
 .solp{background:#fffdf3;border:2px dashed #e6d9a8;border-radius:14px;padding:8px 12px;margin-top:10px;min-height:44px;text-align:start}.solp p{margin:4px 0;font-weight:700;font-size:15.5px;line-height:1.6}.solp p i{font-style:normal;color:#8a7a3a;margin-inline-end:6px}.solp .solz{color:#a89a66;font-weight:600;text-align:center}
 .solh{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#5b6078}.rcard a.rbtn{display:block;text-decoration:none;text-align:center;box-sizing:border-box}
@@ -604,10 +604,10 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <script src="/statics/kit/theory.js?b=12200700"></script>
-<script src="/statics/kit/bank.js?b=12202201" defer></script>
-<script src="/statics/kit/day.js?b=12202201" defer></script>
+<script src="/statics/kit/bank.js?b=12202202" defer></script>
+<script src="/statics/kit/day.js?b=12202202" defer></script>
 <script>
-const BUILD='12202201';
+const BUILD='12202202';
 {
 /* =========================================================
    Settings
@@ -2494,6 +2494,7 @@ function runClick(e){
   case 'lane': if(V2 && R && R.frozen){ const l = +b.dataset.l; R.lane = l; R.pick = l; R.frozen = false; { const cc = document.getElementById('calc'); if(cc) cc.hidden = true; } R.v = Math.max(R.v, 4); tone([[520,.05,'triangle'],[780,.08,'triangle']]); rMarkLane(); document.querySelectorAll('#rq .ro[data-l]').forEach(x=>x.disabled = true); break; }
   if(R && R.phase==='run' && !R.paused && !R.learn){ const l = +b.dataset.l; if(l!==R.lane){ R.lane = l; tone([[480,.04,'triangle']]); } rMarkLane(); } break;
   case 'solpick': solPick(i); break;
+  case 'tfpick': tfPick(+b.dataset.l); break;
   case 'solok': SFX.tap(); solEnd(); break;
   case 'learnok': SFX.tap(); if(R){ R.learn = false; R.ansT = R.t; R.inv = Math.max(R.inv, 1); R.fbT = .01; gAdd(2, GT().learnBonus); save(); } break;
   case 'shop': SFX.tap(); rShop('rides'); break;
@@ -2644,7 +2645,7 @@ function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) s
   fol:0, ok:0, done:0, nG:7, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null, earned:0, missed:[], log:{ok:0,n:0}, streakQ:0};
  R.lv = R.lv0; R.first = !(S.run||{})[R.id]; R.hurt = false; gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; { const ks = [S.ride||'scooter','plane','jet','car','sand','surf'].filter(k=>!RBUF[k]), idle = window.requestIdleCallback || (f=>setTimeout(f,300)); const one = () => { const k = ks.shift(); if(!k) return; try{ if(acx()) rideBuf(k); }catch(e){} idle(one, {timeout:2000}); }; setTimeout(()=>idle(one, {timeout:2000}), 600); }
  { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|surf|car|jet|plane)\b/); if(tr){ R.ride = {kind:tr[1], from:22, to:22+rideLen(tr[1]), on:false}; R.tut = null; } } // test only: start with a ride
- document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true;
+ document.getElementById('rq').hidden = true; document.getElementById('rtip').hidden = true; { const d = document.getElementById('run'), tf = document.getElementById('rtf'); if(d) d.classList.remove('tfon'); if(tf) tf.hidden = true; }
  if(!S.runHow){
   R.tut = {step:0, steps:[{k:'move', z:36}, {k:'jump', z:74}, {k:'duck', z:110}]};
   R.objs.push({k:'car', z:36, lane:0, tut:1}); rSpawnCoins(30, -1, 4); rSpawnCoins(30, 1, 4);
@@ -2652,13 +2653,13 @@ function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) s
   [-1,0,1].forEach(l=>R.objs.push({k:'ban', z:110, lane:l, full:true, tut:1})); rSpawnCoins(118, 0, 4);
   R.spawnZ = 135; rSchedule(150);
  } else { rSchedule(40); for(let k=0;k<3;k++) rSpawnCoins(26+k*6, 0, 4); }
- R.intro = V2 && G3 && G3.on && !reduced ? 2.6 : 0; if(!R.tut){ R.safeZ = 130; R.safeT = R.intro + 2.5; } if(V2){ msnInit(); missionMsg(); }
+ R.intro = R.intro0 = V2 && G3 && G3.on && !reduced ? 2 : 0; if(!R.tut){ R.safeZ = V2 ? R.vBase*3.9 : 130; R.safeT = R.intro + (V2 ? 1.2 : 2.5); R.easyZ = R.safeZ + R.vBase*2.2; } // the first car reaches the player about 4 seconds in (a second after control); the first rows are the simple kind if(V2){ msnInit(); missionMsg(); }
  rUpdHud(); if(!V2) setTimeout(()=>{ if(R && R.phase==='run') rFlash(RT().chaseIn(CH().name), '#FFD23F'); }, 300);
 }
 function rSchedule(fromZ){
  // rhythm per gate: calm after the last gate -> a real stretch of dodging -> a clear empty road (with a heads-up) -> the question card
  const appT = [10,13,16][R.lv-1], vs = R.vBase*.55, app = appT*vs, lead = R.vBase*2.6+6, after = (R.vBase*1.35+6)*2.6+24;
-  R.gate = {at:fromZ + (R.done ? after + R.vBase*6 : (R.tut ? 0 : R.vBase*5)) + lead, app, vs, lv:R.lv, shown:false, lead, after};
+  R.gate = {at:fromZ + (R.done ? after + R.vBase*6 : (R.tut ? 0 : V2 ? R.vBase*6.6 - 46 : R.vBase*5)) + lead, app, vs, lv:R.lv, shown:false, lead, after};
  if(V2 && R.done>=1) R.gate.at += 100; // room for a ride prize before the next question
  R.gate.z = R.gate.at + (V2 ? 18 : app);
  if(R.ride && R.ride.to > fromZ) rideMakeRoom();
@@ -2675,15 +2676,16 @@ function rSpawn(){
  if(rCalm(z)){ const ln = pick([-1,0,1]); if(inRide(z)){ if(R.ride.kind==='car'){ if(z > R.ride.from+30 && z < R.ride.to-25){ const ls = [-1,0,1].sort(()=>Math.random()-.5); R.objs.push({k:pick(['car','taxi','tuk','micro']), z, lane:ls[0], onc:true}); if(Math.random()<.35+R.si*.1) R.objs.push({k:pick(['car','taxi']), z:z+rnd(4,8), lane:ls[1], onc:true}); rSpawnCoins(z+2, ls[2], 4); } R.spawnZ += 15; return; }
   if(R.ride.kind==='jet'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:5.1+Math.sin((z+k*2.2)*.4)*.5}); R.spawnZ += 14; return; }
   if(R.ride.kind==='plane'){ for(let k=0;k<6;k++) R.objs.push({k:'coin', z:z+k*2.2, lane:ln, h:(G3 && G3.on ? 9.2 : 5.2)+Math.sin((z+k*2.2)*.3)*.9}); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 6, Math.random()<.5); R.spawnZ += 16; return; } rSpawnCoins(z, ln, 4); R.spawnZ += 14; return; }
- if(!R.tut && z < (R.safeZ||0)){ rSpawnCoins(z, pick([-1,0,1]), 4); R.spawnZ += 12; return; }
+ if(!R.tut && z < (R.safeZ||0)){ rSpawnCoins(z, pick([-1,0,1]), 4); R.spawnZ = z+12 > R.safeZ && R.safeZ-z > 5 ? R.safeZ : z+12; return; }
  if(V2 && !R.tut && rPrize(z)) return;
  const gap = Math.max(s>=2 ? 7 : 8, st.gap*.93 - R.t*.04 - R.done*.5) * (R.hard ? .9 : 1) + (R.hard ? 0 : Math.max(0, 1.2 - R.t*.1)); // first 12 seconds: a little more room between obstacles
  const r = Math.random(), lanes = [-1,0,1].sort(()=>Math.random()-.5);
  const veh = () => pick(s===0 ? ['car','taxi','tuk'] : ['car','taxi','tuk','micro','cart']);
  if(Math.random()<.55){ const pl = R.lane; lanes.sort((a,b)=>(a===pl?-1:0)-(b===pl?-1:0)); }
- if(r < .32 - R.done*.035 - Math.min(s,2)*.05){ // one thing in one lane, coins in another
-  const kind = Math.random()<(s===0?.7:.55) ? veh() : pick(['bar','ban']);
-  R.objs.push({k:kind, z, lane:lanes[0], sw: ['car','taxi','tuk','micro','cart'].includes(kind) && Math.random() < (st.sw||0)}); rSpawnCoins(z-4, lanes[1], 4, false);
+ const easy = !R.done && z < (R.easyZ||0); // opening rows: one vehicle, two free lanes
+ if(easy || r < .32 - R.done*.035 - Math.min(s,2)*.05){ // one thing in one lane, coins in another
+  const kind = easy || Math.random()<(s===0?.7:.55) ? veh() : pick(['bar','ban']);
+  R.objs.push({k:kind, z, lane:lanes[0], sw: !easy && ['car','taxi','tuk','micro','cart'].includes(kind) && Math.random() < (st.sw||0)}); rSpawnCoins(z-4, lanes[1], 4, false);
  } else if(r<.75){ // two vehicles, one free lane
   R.objs.push({k:veh(), z, lane:lanes[0]}); R.objs.push({k:veh(), z:z+rnd(0,3), lane:lanes[1]}); rSpawnCoins(z-5, lanes[2], 5);
  } else if(r<.88){ // full-width barrier: jump, coins arc over it
@@ -2827,26 +2829,38 @@ function tfMaybe(){
  const g = R.gate; if(!g || g.shown || g.hit || R.done<1 || R.done>=R.nG || R.tfGap===R.done) return;
  if(!R.solDone && R.done>=3 && window.QGEN) return;
  if(R.t - (R.ansT||0) < 3) return; // a breath after the gate, and by then a reward ride has shown itself
- const z = Math.max(R.spawnZ + 6, R.dist + 70);
+ if(R.y > .01 || R.objs.some(o=>!o.gone && o.t && o.t!=='heart' && o.t!=='magnet' && o.z > R.dist-1)) return; // a ride prize is still ahead: the statement waits, so a ride never wipes it mid-read
+ const z = R.dist + Math.max(72, R.vBase*5.2); // about 6 seconds to read it at the reading pace
  { const d = (z + 22) - (g.at - g.lead); if(d > 0){ g.at += d; g.z += d; const go = R.objs.find(x=>x.k==='gate' && x.g===g); if(go) go.z += d; } } // the next question waits until the wall is behind (same way a ride makes room)
  const all = QB[R.id].map((x,j)=>({x,j})).filter(o=>o.x.t==='tf' && !R.used.has(o.j)); R.tfGap = R.done; if(!all.length) return;
- const miss = (S.miss && S.miss[R.id]) || [], again = all.filter(o=>miss.includes(o.j)), p = pick(again.length ? again : all); R.used.add(p.j); R.tfDrops = R.tfGapN===R.done ? R.tfDrops : 0; R.tfGapN = R.done;
+ const miss = (S.miss && S.miss[R.id]) || [], again = all.filter(o=>miss.includes(o.j)), p = pick(again.length ? again : all); R.used.add(p.j);
  const w = R.tfw = {q:qNorm(p.x, R.id, p.j), z, hit:false};
- R.objs = R.objs.filter(o=> o.k==='coin' || o.k==='gate' || o.k==='fin' || o.k.slice(0,2)==='pw' || o.z < z-38 || o.z > z+26); // a calm stretch before the wall to read, and after it to take in the answer
- R.objs.push({k:'tft', z, lane:-1, w}); R.objs.push({k:'tff', z, lane:1, w}); R.spawnZ = Math.max(R.spawnZ, z+30);
+ R.objs = R.objs.filter(o=> o.k==='coin' || o.k==='gate' || o.k==='fin' || o.k.slice(0,2)==='pw' || o.z < R.dist-2 || o.z > z+26); // the road empties all the way to the wall (same as before a question), and stays calm after it to take in the answer
+ tfPut(w); R.spawnZ = Math.max(R.spawnZ, z+30); R.lane = 0; R.tfHold = false; // back to the middle: left or right is then a choice, never an accident
  tfBanner(); tone([[660,.05,'triangle'],[880,.06,'triangle']]);
 }
-function tfBanner(){ const w = R && R.tfw, el = document.getElementById('rtf'), ar = S.lang==='ar'; if(!w || !el) return; el.className = 'rtf'; el.innerHTML = `<small>${ar ? 'صح ولا غلط؟ اجري ناحية إجابتك' : 'True or false? Run to your answer'}</small><b${w.q.l==='en'?' dir="ltr"':''}>${bidi(w.q.q)}</b><div class="rtfk" dir="ltr"><span class="t">⬅ ${w.q.l==='en'?'True':'صح'} ✓</span><span class="f">✗ ${w.q.l==='en'?'False':'غلط'} ➡</span></div>`; el.hidden = false; }
+function tfPut(w){ R.objs.push({k:'tft', z:w.z, lane:-1, w}); R.objs.push({k:'tfm', z:w.z, lane:0, w}); R.objs.push({k:'tff', z:w.z, lane:1, w}); }
+function tfBanner(){ const w = R && R.tfw, el = document.getElementById('rtf'), ar = S.lang==='ar', en = w && w.q.l==='en'; if(!w || !el) return; el.className = 'rtf'+(R.tfHold ? ' hold' : '');
+ el.innerHTML = `<small>${R.tfHold ? (ar ? '⏸ الوقت واقف. اختار إجابتك علشان تكمّل' : '⏸ Time is stopped. Pick your answer to go on') : (ar ? 'صح ولا غلط؟ اسحب ناحية إجابتك أو دوس عليها' : 'True or false? Swipe to your answer, or tap it')}</small><b${en?' dir="ltr"':''}>${bidi(w.q.q)}</b><div class="rtfk" dir="ltr"><button class="t" data-ract="tfpick" data-l="-1">⬅ ${en?'True':'صح'} ✓</button><button class="f" data-ract="tfpick" data-l="1">✗ ${en?'False':'غلط'} ➡</button></div>`; el.hidden = false; }
+function tfPick(l){ const w = R && R.tfw; if(!w || w.hit || R.phase!=='run' || R.paused) return; R.lane = l<0 ? -1 : 1; tone([[520,.05,'triangle'],[780,.08,'triangle']]); if(R.tfHold){ R.tfHold = false; R.v = Math.max(R.v, 5); } const el = document.getElementById('rtf'); if(el){ el.classList.remove('hold'); el.querySelectorAll('button').forEach(b=>b.classList.toggle('sel', +b.dataset.l===R.lane)); } }
 function tfHit(w){
- w.hit = true; R.tfw = null; const q = w.q, ln = Math.round(R.x), picked = ln<0 ? true : ln>0 ? false : null, ok = picked!==null && picked===q.a, ar = S.lang==='ar', el = document.getElementById('rtf');
+ w.hit = true; R.tfw = null; R.tfHold = false; const q = w.q, ln = R.lane, picked = ln<0 ? true : ln>0 ? false : null, ok = picked!==null && picked===q.a, ar = S.lang==='ar', el = document.getElementById('rtf');
  R.tfN = (R.tfN||0)+1;
  if(picked===null) missAdd(q);
- else { dayLog(q, ok); if(ok){ R.tfOk = (R.tfOk||0)+1; missDrop(q); dqRight(); gAdd(3); sGateOk(); } else { lessonLog(false); missAdd(q); SFX.bad(); } save(); }
+ else { dayLog(q, ok); if(ok){ R.tfOk = (R.tfOk||0)+1; missDrop(q); dqRight(); gAdd(3); sGateOk(); R.boost = Math.max(R.boost||0, .9); r3Win(); } else { lessonLog(false); missAdd(q); SFX.bad(); R.shake = Math.max(R.shake||0, .25); } save(); }
  if(el){ el.className = 'rtf '+(ok ? 'good' : 'bad'); el.innerHTML = ok ? `<b>✓ ${ar ? 'صح عليك' : 'Correct'}  +${num(3)} 🪙</b>` : `<small>${picked===null ? (ar ? 'عدّيت من النص من غير ما تختار.' : 'You ran through the middle without choosing.') : (ar ? '✗ مش كده.' : '✗ Not quite.')} ${ar ? (q.a ? 'العبارة صح ✓' : 'العبارة غلط ✗') : (q.a ? 'The statement is true ✓' : 'The statement is false ✗')}</small><b${q.l==='en'?' dir="ltr"':''}>${bidi(q.exp)}</b>`; el.hidden = false; }
  R.tfT = ok ? 1.2 : 4.5;
 }
-function tfDrop(){ const w = R && R.tfw; if(!w) return; R.tfw = null; R.used.delete(w.q.j); R.tfDrops = (R.tfDrops||0)+1; if(R.tfDrops < 3) R.tfGap = null; /* try again after the ride */ R.objs.forEach(o=>{ if(o.w===w) o.gone = true; }); const el = document.getElementById('rtf'); if(el) el.hidden = true; }
-function tfTick(dt){ if(!R) return; if(R.tfw && (R.riding || R.dist > R.tfw.z + 4 || !R.objs.some(o=>o.w===R.tfw && !o.gone))) tfDrop(); if(R.tfw && R.phase==='run'){ const el = document.getElementById('rtf'); if(el && el.hidden) tfBanner(); } /* back after a fall: the statement shows again */ if(R.tfT>0){ R.tfT -= dt; if(R.tfT<=0 && !R.tfw){ const el = document.getElementById('rtf'); if(el) el.hidden = true; } } tfMaybe(); solMaybe(); }
+function tfDrop(){ const w = R && R.tfw; if(!w) return; R.tfw = null; R.tfHold = false; R.used.delete(w.q.j); R.tfGap = null; R.objs.forEach(o=>{ if(o.w===w) o.gone = true; }); const el = document.getElementById('rtf'); if(el) el.hidden = true; }
+function tfTick(dt){ if(!R) return; const w = R.tfw;
+ if(w && (R.riding || R.dist > w.z + 4)) tfDrop(); // only a test ride or a jump in distance gets here; in play nothing removes a statement that was shown
+ else if(w && !R.objs.some(o=>o.w===w && !o.gone)) tfPut(w); // the road was cleared after a fall: the doors come back, the statement stays
+ if(R.tfw && R.phase==='run'){ const el = document.getElementById('rtf'); if(el && el.hidden) tfBanner(); /* back after a fall: the statement shows again */
+  if(!R.tfHold && R.lane===0 && !R.paused && w.z - R.dist < 9){ R.tfHold = true; tfBanner(); tone([[440,.06,'triangle']]); } // reached the doors without choosing: time stops until a side is picked
+  else if(R.tfHold && R.lane!==0) tfPick(R.lane); } // a swipe releases it too
+ if(R.tfT>0){ R.tfT -= dt; if(R.tfT<=0 && !R.tfw){ const el = document.getElementById('rtf'); if(el) el.hidden = true; } }
+ { const on = !!(R.tfw || R.tfT>0); if(on !== !!R.tfOn){ R.tfOn = on; const d = document.getElementById('run'); if(d) d.classList.toggle('tfon', on); } } // the missions panel steps aside while a statement is up
+ tfMaybe(); solMaybe(); }
 /* ---------- once per run: build a written solution line by line, the way it is written on the exam paper (statics/kit/bank.js) ---------- */
 function solMaybe(){ if(!V2 || !R || R.solDone || R.phase!=='run' || R.done<3 || R.done>=R.nG || R.learn || R.frozen || R.fbT>0 || R.tfT>0 || R.tfw || R.riding || R.ride || R.fire>0 || R.t - (R.ansT||0) < 3.5 || R.y>.01 || (R.gate && R.gate.shown) || !window.QGEN) return;
  let q = null; try{ q = window.QGEN.steps(R.id); }catch(e){} R.solDone = 1; if(!q || !q.steps || !q.steps.length) return;
@@ -2943,8 +2957,9 @@ function rStep(dt){
  if(R.hold) tgt = .8;
  if(R.learn) tgt = 0;
  if(R.frozen) tgt = 0;
+ if(R.tfw && !R.frozen && !R.learn) tgt = R.tfHold ? 0 : Math.min(tgt, R.vBase*.86);
  if(V2 && R.pick!=null && g && g.shown && !g.hit){ tgt = R.vBase*.8; R.lane = R.pick; }
- R.v += (tgt-R.v)*Math.min(1, dt*((R.hold||R.learn||R.frozen) ? 6 : 1.6)); if(R.frozen && R.v<.25) R.v = 0;
+ R.v += (tgt-R.v)*Math.min(1, dt*((R.hold||R.learn||R.frozen||R.tfHold) ? 6 : 1.6)); if((R.frozen||R.tfHold) && R.v<.25) R.v = 0;
  R.dist += R.v*dt; R.ph += dt*(4+R.v*.55);
  // lateral and vertical
  R.x += (R.lane-R.x)*Math.min(1, dt*13); R.lean += ((R.lane-R.x)*.5 - R.lean)*Math.min(1,dt*10);
@@ -2952,7 +2967,7 @@ function rStep(dt){
  else if(R.riding==='plane'){ const fy = G3 && G3.on ? 8.3 : 5; R.y += (fy-R.y)*Math.min(1, dt*2.2); R.vy = 0; }
  else if(R.y>0 || R.vy>0){ R.vy -= 26*dt; R.y = Math.max(0, R.y+R.vy*dt); if(R.y===0){ R.vy = 0; if(live) sLand(); } }
  if(R.slide>0) R.slide -= dt;
- R.chaseT -= dt; { const ct = R.phase==='over' ? .4 : (g && g.shown && !g.hit) ? 14 : R.chaseT>0 ? 2.6 : [0,3.4,6.5,10.5,14][Math.max(0,Math.min(4,R.hearts))]; R.chase += (ct-R.chase)*Math.min(1,dt*1.4); }
+ R.chaseT -= dt; { const ct = R.phase==='over' ? .4 : ((g && g.shown && !g.hit) || R.tfHold) ? 14 : R.chaseT>0 ? 2.6 : [0,3.4,6.5,10.5,14][Math.max(0,Math.min(4,R.hearts))]; R.chase += (ct-R.chase)*Math.min(1,dt*1.4); }
  R.inv = Math.max(0, R.inv-dt); R.shake = Math.max(0, R.shake-dt); R.flash = Math.max(0, R.flash-dt);
  if(R.fbT>0 && !R.learn){ R.fbT -= dt; if(R.fbT<=0){ const el = document.getElementById('rq'); if(el && !(R.gate && R.gate.shown)) el.hidden = true; } }
  if(V2) tfTick(dt);
@@ -2978,7 +2993,7 @@ function rStep(dt){
   const same = Math.abs(R.x-o.lane) < .62;
   if(o.k.charCodeAt(0)===112 && o.k.charCodeAt(1)===119){ if(Math.abs(z)<1 && same && Math.abs(R.y+.9-o.h)<1.8) rTakePrize(o); continue; }
   if(o.k==='coin'){ if(Math.abs(z)<.9 && same && Math.abs((R.y+.9)-o.h) < 1.1){ o.gone = true; R.fol += 5; R.combo++; R.cf = (R.cf||0)+(R.fire>0 ? 2 : 1); R.mc = (R.mc||0)+1; msnSet('coins', R.mc); if(R.cf%5===0 || (R.fire>0 && R.cf%5===1)){ S.coins = (S.coins||0)+1; R.earned = (R.earned||0)+1; rUpdHudCoins(); } /* road coins: 1 per 5, so right answers stay the main way to earn */ if(R.t - (R.lastTone||0) > .09){ R.lastTone = R.t; tone([[880+Math.min(R.combo,12)*30,.035,'sine']]); } const p = rProj(o.lane*LW, 0, o.h); rBurst(p[0],p[1],5,['#FF5C8A','#FFD23F']); rUpdHudLite(); } continue; }
-  if(o.k==='tft' || o.k==='tff'){ if(z<=0 && !o.w.hit) tfHit(o.w); continue; }
+  if(o.k==='tft' || o.k==='tff' || o.k==='tfm'){ if(z<=0 && !o.w.hit) tfHit(o.w); continue; }
   if(Math.abs(z)>(o.k==='bar'?.5:.7) || !same) continue;
   if(o.k==='wall'){ o.hit = true; R.v *= .6; continue; }
   if(o.k==='bar'){ if(R.y < .55) rHit(o); }
@@ -3157,7 +3172,7 @@ function rObj(c,o,z,st,now){
  }
  if(o.k==='gate'){ rGate(c,o,z,st,now); return; }
  if(o.k==='fin'){ rFinish(c,z,st,now); return; }
- if(o.k==='wall'){ shadowAt(c,x,z,2.2); const a = rProj(x-1,z,0), b = rProj(x+1,z,2.6); c.fillStyle = '#f97316'; c.fillRect(a[0],b[1],b[0]-a[0],a[1]-b[1]);
+ if(o.k==='wall' || o.k==='tfm'){ shadowAt(c,x,z,2.2); const a = rProj(x-1,z,0), b = rProj(x+1,z,2.6); c.fillStyle = '#f97316'; c.fillRect(a[0],b[1],b[0]-a[0],a[1]-b[1]);
   c.fillStyle = '#fff'; for(let s=0;s<4;s++){ const yy = b[1]+(a[1]-b[1])*(s/4+.08); c.fillRect(a[0], yy, b[0]-a[0], (a[1]-b[1])*.09); }
   c.font = `${Math.round(k*.9)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('⛔', p[0], b[1]+(a[1]-b[1])*.45); return; }
  if(o.k==='bar'){ shadowAt(c,x,z,2.1); const l = rProj(x-.95,z,0), r = rProj(x+.95,z,.9), m = rProj(x,z,.55);
@@ -3165,7 +3180,7 @@ function rObj(c,o,z,st,now){
   const bh = k*.34, by = r[1]; c.fillStyle = '#fff'; c.fillRect(l[0], by, r[0]-l[0], bh);
   c.save(); c.beginPath(); c.rect(l[0], by, r[0]-l[0], bh); c.clip(); c.fillStyle = '#ef4444'; for(let s=-2;s<10;s++){ const xx = l[0]+s*(r[0]-l[0])/7; c.beginPath(); c.moveTo(xx,by+bh); c.lineTo(xx+bh,by); c.lineTo(xx+bh+(r[0]-l[0])/14,by); c.lineTo(xx+(r[0]-l[0])/14,by+bh); c.fill(); } c.restore();
   if(st.night){ c.fillStyle = '#ff6b6b'; c.beginPath(); c.arc(l[0]+k*.06, by-k*.08, k*.08,0,7); c.arc(r[0]-k*.06, by-k*.08, k*.08,0,7); c.fill(); } return; }
- if(o.k==='tft' || o.k==='tff'){ const yes = o.k==='tft', a = rProj(x-.95,z,2.3), b = rProj(x+.95,z,.85); c.globalAlpha = .9; c.fillStyle = yes ? '#22C77F' : '#FF4D6D'; c.fillRect(a[0], a[1], b[0]-a[0], b[1]-a[1]); c.globalAlpha = 1;
+ if(o.k==='tft' || o.k==='tff'){ const yes = o.k==='tft', a = rProj(x-1,z,2.9), b = rProj(x+1,z,0); c.globalAlpha = .55; c.fillStyle = yes ? '#22C77F' : '#FF4D6D'; c.fillRect(a[0], a[1], b[0]-a[0], b[1]-a[1]); c.globalAlpha = 1;
   c.fillStyle = '#fff'; c.font = `700 ${Math.max(10, Math.round(k*.55))}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(yes ? '✓' : '✗', (a[0]+b[0])/2, (a[1]+b[1])/2); return; }
  if(o.k==='ban'){ const l0 = rProj(x-1.05,z,0), tp = rProj(x+1.05,z,2.9), lo = rProj(x,z,1.25);
   c.fillStyle = '#4b5563'; c.fillRect(l0[0], tp[1], k*.1, l0[1]-tp[1]); c.fillRect(tp[0]-k*.1, tp[1], k*.1, l0[1]-tp[1]);
@@ -3723,11 +3738,13 @@ function r3Make(o){
   [-1,1].forEach(s=>box(.1,2.9,.1,'#4b5563',s*1.02,1.45,0));
   const key = 'ban'+S.lang; const tx = G3.tex[key] || (G3.tex[key] = r3text(S.lang==='ar'?'⬇ وطّي':'⬇ DUCK', 512, 180, '#FFD23F', '#141622', 110, '#141622'));
   const m = new T.Mesh(new T.PlaneGeometry(2.0,.8), new T.MeshBasicMaterial({map:tx, side:T.DoubleSide})); m.position.y = 1.75; g.add(m);
- } else if(k==='tft' || k==='tff'){ const yes = k==='tft', key = k+S.lang;
-  [-1,1].forEach(s=>box(.08,2.4,.08,'#374151',s*.98,1.2,0));
-  const tx = G3.tex[key] || (G3.tex[key] = r3text(yes ? (S.lang==='ar' ? '✓ صح' : '✓ TRUE') : (S.lang==='ar' ? '✗ غلط' : '✗ FALSE'), 512, 384, yes ? '#22C77F' : '#FF4D6D', '#ffffff', 150, '#ffffff'));
-  const m = new T.Mesh(new T.PlaneGeometry(1.9,1.42), new T.MeshBasicMaterial({map:tx, side:T.DoubleSide, transparent:true, opacity:.9})); m.position.y = 1.6; g.add(m);
- } else if(k==='wall'){
+ } else if(k==='tft' || k==='tff'){ const yes = k==='tft', key = k+S.lang, col = yes ? '#22C77F' : '#FF4D6D'; // a door as wide as the lane: coloured lane on the ground, a see-through curtain, and the sign above the head
+  [-1,1].forEach(s=>box(.1,3.5,.1,'#374151',s*1.04,1.75,0));
+  const tx = G3.tex[key] || (G3.tex[key] = r3text(yes ? (S.lang==='ar' ? '✓ صح' : '✓ TRUE') : (S.lang==='ar' ? '✗ غلط' : '✗ FALSE'), 512, 256, col, '#ffffff', 150, '#ffffff'));
+  const m = new T.Mesh(new T.PlaneGeometry(2.1,1.05), new T.MeshBasicMaterial({map:tx, side:T.DoubleSide})); m.position.y = 3.0; g.add(m);
+  const cur = new T.Mesh(new T.PlaneGeometry(2.0,2.45), new T.MeshBasicMaterial({color:col, side:T.DoubleSide, transparent:true, opacity:.3, depthWrite:false})); cur.position.y = 1.24; g.add(cur);
+  const fl = new T.Mesh(new T.PlaneGeometry(2.0,16), new T.MeshBasicMaterial({color:col, transparent:true, opacity:.34, depthWrite:false})); fl.rotation.x = -Math.PI/2; fl.position.y = .035; g.add(fl);
+ } else if(k==='wall' || k==='tfm'){
   const st = r3canvas(64,128,(gg,W,H)=>{ gg.fillStyle = '#f97316'; gg.fillRect(0,0,W,H); gg.fillStyle = '#fff'; for(let j=0;j<4;j++) gg.fillRect(0, j*H/4+H/10, W, H/12); });
   const m = new T.Mesh(new T.BoxGeometry(2,2.6,.5), new T.MeshLambertMaterial({map:st})); m.position.y = 1.3; m.castShadow = true; g.add(m);
   const tx = G3.tex.stop || (G3.tex.stop = r3text('⛔', 128, 128, null, '#fff', 100)); const p = new T.Mesh(new T.PlaneGeometry(.9,.9), new T.MeshBasicMaterial({map:tx, transparent:true})); p.position.set(0,1.4,-.26); p.rotation.y = Math.PI; g.add(p);
@@ -3880,8 +3897,8 @@ function r3Draw(now){
  const shake = R && R.shake>0 ? R.shake : 0;
  const flyY = Math.max(0, D.y-1.8), inCar = ride==='car', camY = (sand ? 3.0 : inCar ? 4.4 : 3.5) + flyY*.82, camZ = sand ? 5.8 : inCar ? 8.6 : 6.4;
  cam.position.set(cx + rnd(-1,1)*shake*.4, camY + rnd(-1,1)*shake*.3 + (R ? Math.abs(Math.sin(D.ph))*.03 : 0), camZ);
- if(R && R.intro>0){ const k = Math.max(0, R.intro/2.6), e = k*k*(3-2*k); cam.position.x += Math.sin(e*1.6)*9*e; cam.position.y += 16*e; cam.position.z += 10*e; }
- cam.lookAt(cx*.6, (sand ? .6 : 1.25) + flyY*.9, -9 - (R && R.intro>0 ? 20*Math.max(0,R.intro/2.6) : 0));
+ if(R && R.intro>0){ const k = Math.max(0, R.intro/(R.intro0||2.6)), e = k*k*(3-2*k); cam.position.x += Math.sin(e*1.6)*9*e; cam.position.y += 16*e; cam.position.z += 10*e; }
+ cam.lookAt(cx*.6, (sand ? .6 : 1.25) + flyY*.9, -9 - (R && R.intro>0 ? 20*Math.max(0,R.intro/(R.intro0||2.6)) : 0));
  G3.kick = (G3.kick||0)*.9; const fov = (R && R.frozen ? cam.fov : boost ? 72 : 63) + G3.kick; if(Math.abs(cam.fov-fov) > .1){ cam.fov += (fov-cam.fov)*(G3.kick>.5 ? .35 : .08); cam.updateProjectionMatrix(); }
  G3.sky.position.copy(cam.position); G3.sunDisc.position.set(cam.position.x+60, 70, cam.position.z-240); G3.sunDisc.lookAt(cam.position);
  G3.skyline.position.x = cx*.2;
@@ -4211,10 +4228,10 @@ function autoStep(){
   if(g.q.t!=='tf' && !g.hinted && R.done===2 && S.coins>=15){ useHint(); autoStep.t = now+400; return; }
   const b = document.querySelector(`#rq .ro[data-l="${want.lane}"]:not(:disabled)`) || document.querySelector('#rq .ro[data-l]:not(:disabled)'); if(b){ autoStep.t = now+500; b.click(); } return; }
  if(R.phase!=='run' || R.paused) return; autoStep.t = now + 60;
- if(R.tfw && !R.tfw.hit && R.tfw.z - R.dist < 34){ const want = R.tfw.q.a ? -1 : 1; if(R.lane!==want) rMove(want>R.lane ? 1 : -1); return; }
+ if(R.tfw && !R.tfw.hit){ if(R.tfHold){ const b = document.querySelector(`#rtf [data-l="${R.tfw.q.a ? -1 : 1}"]`); if(b) b.click(); return; } if(R.tfw.z - R.dist < 34 && (R.tfN||0)%3!==2){ const want = R.tfw.q.a ? -1 : 1; if(R.lane!==want) rMove(want>R.lane ? 1 : -1); } return; } // every third statement the test bot waits in the middle, to use the stop
  if(R.si===1 && !R.lrev){ R.shield = 0; return; } // stage 2: crash on purpose once, to test the revive question
  // dodge: look ahead in each lane
- const look = l => { let worst = null; for(const o of R.objs){ if(o.gone || o.hit) continue; const z = o.z-R.dist; if(z<0 || z>9) continue; if(['coin','gate','fin','tft','tff'].includes(o.k) || o.k.slice(0,2)==='pw') continue; if(Math.abs(o.lane-l)<.5 || o.full) if(!worst || z<worst.z) worst = {k:o.k, z, full:o.full}; } return worst; };
+ const look = l => { let worst = null; for(const o of R.objs){ if(o.gone || o.hit) continue; const z = o.z-R.dist; if(z<0 || z>9) continue; if(['coin','gate','fin','tft','tff','tfm'].includes(o.k) || o.k.slice(0,2)==='pw') continue; if(Math.abs(o.lane-l)<.5 || o.full) if(!worst || z<worst.z) worst = {k:o.k, z, full:o.full}; } return worst; };
  const here = look(R.lane);
  // go for prizes (hearts, magnet, rides) when the lane is safe
  if(!here) for(const o of R.objs){ if(o.gone || !o.t) continue; const z = o.z-R.dist; if(z>2 && z<14 && o.lane!==R.lane && !look(o.lane)){ rMove(o.lane>R.lane?1:-1); return; } }
