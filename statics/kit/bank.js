@@ -16,12 +16,25 @@ const root = n => { const [k,r] = sq(n); return S(k,r); };
 const T = (ar, en) => ({ar, en});
 
 // keep the right answer first and fill three different wrong ones
+// a wrong choice tagged with the slip behind it, so a miss can say why
+function w(v, k){ return {v, k}; }
+const WHY = {
+ sum:{ar:'جمعت المقدارين على طول، وده يصح بس لو القوتين في نفس الاتجاه. هنا في زاوية بينهم.', en:'You added the magnitudes. That only works when both forces point the same way.'},
+ diff:{ar:'طرحت المقدارين، وده يصح بس لو القوتين عكس بعض تمامًا.', en:'You subtracted the magnitudes. That only works when the forces are exactly opposite.'},
+ nosqrt:{ar:'ده مربع المحصلة. فاضل تاخد الجذر.', en:'That is the resultant squared. Take the square root.'},
+ swap:{ar:'بدّلت جا وجتا. المركبة اللي على الضلع اللي جنب الزاوية بتاخد جتا.', en:'You swapped sin and cos. The component next to the angle uses cos.'},
+ whole:{ar:'ده مقدار القوة كلها، والمطلوب مركبة واحدة منها بس.', en:'That is the whole force. The question asks for one component.'},
+ sign:{ar:'الرقم مظبوط بس الإشارة لأ. شوف القوة رايحة ناحية أنهي ربع.', en:'Right size, wrong sign. Check which quarter the force points into.'},
+ compsum:{ar:'جمعت المركبتين على طول، بس هما متعامدين، فالمحصلة = جذر مجموع مربعاتهم.', en:'You added the components, but they are at right angles: take the root of the sum of squares.'},
+ weight:{ar:'ده الوزن نفسه. ارسم القوى الأول وطبّق شرط الاتزان أو قاعدة لامي.', en:'That is the weight itself. Draw the forces, then use equilibrium or Lami.'}
+};
 function opts(right, wrongs, unit){
- const u = unit || RAW, seen = new Set([right]), out = [right];
- for(const w of wrongs){ const s = String(w); if(out.length>=4) break; if(!seen.has(s) && s!=='NaN' && s!=='undefined'){ seen.add(s); out.push(s); } }
+ const u = unit || RAW, seen = new Set([right]), out = [right], why = [null];
+ for(const x of wrongs){ const tg = x && typeof x === 'object', s = String(tg ? x.v : x); if(out.length>=4) break; if(!seen.has(s) && s!=='NaN' && s!=='undefined'){ seen.add(s); out.push(s); why.push(tg ? x.k : null); } }
  let n = 1; const mm = /^(−?)(\d+)(√\d+)?$/.exec(right);
  while(out.length<4 && n<40){ let v; if(Number.isFinite(+right)) v = String(+right + n*(n%2?1:-1)*2); else if(mm){ const k = +mm[2], f = [2, .5, 3, 4][(n-1)%4]*(n>4?2:1); v = mm[1] + (k*f%1 ? k+n : k*f) + (mm[3]||''); } else v = String(n*2); if(!seen.has(v) && !(+v<0)){ seen.add(v); out.push(v); } n++; }
- return {ar:out.map(x=>u(x).ar), en:out.map(x=>u(x).en)};
+ while(why.length < out.length) why.push(null);
+ return {ar:out.map(x=>u(x).ar), en:out.map(x=>u(x).en), why};
 }
 
 /* ---------- figures (small SVGs, no images) ---------- */
@@ -77,7 +90,7 @@ const L1 = [
  // perpendicular forces, Pythagorean triples
  lv=>{ const [a,b,c] = pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25]]), k = lv>1 ? pick([1,2]) : 1, A = a*k, B = b*k, C = c*k;
   return {lv:1, t:'mc', q:T(`قوتان مقدارهما ${M(A)} ، ${M(B)} نيوتن تؤثران في نقطة مادية وقياس الزاوية بينهما ${M('90°')} فإن مقدار محصلتهما = ........ نيوتن`, `Two forces of ${A} N and ${B} N act at a particle at right angles. The magnitude of their resultant = ........ N`),
-   o:opts(String(C), [A+B, Math.abs(B-A), A*A+B*B, root(B*B-A*A)]), exp:T(`${M(`R = √(${A}² + ${B}²) = √${A*A+B*B} = ${C}`)} نيوتن. الزاوية قائمة فـ ${M('cos 90° = 0')}.`, `R = √(${A}² + ${B}²) = √${A*A+B*B} = ${C} N, because cos 90° = 0.`),
+   o:opts(String(C), [w(A+B,'sum'), w(Math.abs(B-A),'diff'), w(A*A+B*B,'nosqrt'), root(B*B-A*A)]), exp:T(`${M(`R = √(${A}² + ${B}²) = √${A*A+B*B} = ${C}`)} نيوتن. الزاوية قائمة فـ ${M('cos 90° = 0')}.`, `R = √(${A}² + ${B}²) = √${A*A+B*B} = ${C} N, because cos 90° = 0.`),
    fig:figForces([{a:0,l:.8,t:A+' N'},{a:90,l:.8,t:B+' N'}],[{a1:0,a2:90,t:'90°',r:18}])}; },
  // two equal forces
  lv=>{ const F = pick([4,6,8,10,12]), th = pick([60,90,120]); const R = th===60 ? S(F,3) : th===90 ? S(F,2) : String(F);
@@ -89,7 +102,7 @@ const L1 = [
  lv=>{ const [a,b,th,c] = pick([[3,5,60,7],[7,8,60,13],[5,16,60,19],[3,8,120,7],[5,8,120,7],[7,15,120,13],[5,21,120,19]]), k = pick([1,2]), A = a*k, B = b*k, C = c*k;
   const other = th===60 ? root(A*A+B*B-A*B) : root(A*A+B*B+A*B);
   return {lv:2, t:'mc', q:T(`قوتان مقدارهما ${M(A)} ، ${M(B)} نيوتن تؤثران في نقطة مادية وقياس الزاوية بينهما ${M(th+'°')} فإن مقدار محصلتهما = ........ نيوتن`, `Two forces of ${A} N and ${B} N act at a particle with ${th}° between them. The magnitude of their resultant = ........ N`),
-   o:opts(String(C), [other, A+B, root(A*A+B*B), Math.abs(B-A)]),
+   o:opts(String(C), [other, w(A+B,'sum'), root(A*A+B*B), w(Math.abs(B-A),'diff')]),
    exp:T(`${M(`R² = ${A}² + ${B}² + 2(${A})(${B}) cos ${th}° = ${C*C}`)}، إذن ${M('R = '+C)} نيوتن. لو طلعت ${M(other)} تبقى غلطت في إشارة ${M('cos '+th+'°')}.`, `R² = ${A}² + ${B}² + 2(${A})(${B}) cos ${th}° = ${C*C}, so R = ${C} N. If you got ${other}, check the sign of cos ${th}°.`),
    fig:figForces([{a:0,l:.75,t:A+' N'},{a:th,l:.85,t:B+' N'}],[{a1:0,a2:th,t:th+'°',r:20}])}; },
  // greatest and least resultant
@@ -134,38 +147,38 @@ const L2 = [
  lv=>{ const F = pick([4,6,8,10,12,16,20]), th = pick([30,45,60]), ax = pick(['x','y']);
   const right = ax==='x' ? fcos(F,th) : fsin(F,th), swap = ax==='x' ? fsin(F,th) : fcos(F,th);
   return {lv:1, t:'mc', q:T(`قوة مقدارها ${M(F)} نيوتن تصنع زاوية قياسها ${M(th+'°')} مع الاتجاه الموجب لمحور السينات فإن مركبتها في اتجاه محور ${ax==='x'?'السينات':'الصادات'} = ........ نيوتن`, `A force of ${F} N makes ${th}° with the positive x-axis. Its component along the ${ax}-axis = ........ N`),
-   o:opts(right, [swap, String(F), String(F/2), S(F,2)]), exp:T(ax==='x' ? `${M(`X = F cos θ = ${F} cos ${th}° = ${right}`)}` : `${M(`Y = F sin θ = ${F} sin ${th}° = ${right}`)}`, ax==='x' ? `X = F cos θ = ${F} cos ${th}° = ${right} N.` : `Y = F sin θ = ${F} sin ${th}° = ${right} N.`),
+   o:opts(right, [w(swap,'swap'), w(String(F),'whole'), String(F/2), S(F,2)]), exp:T(ax==='x' ? `${M(`X = F cos θ = ${F} cos ${th}° = ${right}`)}` : `${M(`Y = F sin θ = ${F} sin ${th}° = ${right}`)}`, ax==='x' ? `X = F cos θ = ${F} cos ${th}° = ${right} N.` : `Y = F sin θ = ${F} sin ${th}° = ${right} N.`),
    fig:figForces([{a:th,l:1,t:F+' N'}],[{a1:0,a2:th,t:th+'°',r:22}])}; },
  // component with a sign (other quadrants)
  lv=>{ const F = pick([4,6,8,10,12,20]), th = pick([120,135,150,210,240,300,330]);
   const right = fcos(F,th);
   return {lv:2, t:'mc', q:T(`قوة مقدارها ${M(F)} نيوتن تصنع زاوية قياسها ${M(th+'°')} مع الاتجاه الموجب لمحور السينات فإن مركبتها في الاتجاه الموجب لمحور السينات = ........ نيوتن`, `A force of ${F} N makes ${th}° with the positive x-axis. Its x-component = ........ N`),
-   o:opts(right, [neg(right), fsin(F,th), neg(fsin(F,th)), String(F)]),
+   o:opts(right, [w(neg(right),'sign'), fsin(F,th), neg(fsin(F,th)), String(F)]),
    exp:T(`${M(`X = ${F} cos ${th}° = ${right}`)}. الإشارة من الربع اللي فيه القوة، مش بنكتبها موجبة على طول.`, `X = ${F} cos ${th}° = ${right} N. The sign comes from the quadrant the force is in.`),
    fig:figForces([{a:th,l:1,t:F+' N'}],[{a1:0,a2:th,t:th+'°',r:20}])}; },
  // weight on a smooth inclined plane
  lv=>{ const W = pick([10,20,30,40,50,60,80]), th = pick([30,45,60]), along = pick([true,false]);
   const right = along ? fsin(W,th) : fcos(W,th), swap = along ? fcos(W,th) : fsin(W,th);
   return {lv:2, t:'mc', q:T(`جسم وزنه ${M(W)} نيوتن موضوع على مستوى أملس يميل على الأفقي بزاوية قياسها ${M(th+'°')} فإن مركبة وزنه ${along?'في اتجاه خط أكبر ميل للمستوى':'في الاتجاه العمودي على المستوى'} = ........ نيوتن`, `A body of weight ${W} N rests on a smooth plane inclined at ${th}°. The component of its weight ${along?'along the line of greatest slope':'perpendicular to the plane'} = ........ N`),
-   o:opts(right, [swap, String(W), String(W/2), S(W,3)]), exp:T(`على المستوى ${M(`W sin θ = ${fsin(W,th)}`)} وعمودي عليه ${M(`W cos θ = ${fcos(W,th)}`)}. زاوية المستوى هي نفسها الزاوية بين الوزن والعمودي على المستوى.`, `Along the plane: W sin θ = ${fsin(W,th)} N. Perpendicular: W cos θ = ${fcos(W,th)} N. The plane's angle is also the angle between the weight and the normal.`),
+   o:opts(right, [w(swap,'swap'), w(String(W),'whole'), String(W/2), S(W,3)]), exp:T(`على المستوى ${M(`W sin θ = ${fsin(W,th)}`)} وعمودي عليه ${M(`W cos θ = ${fcos(W,th)}`)}. زاوية المستوى هي نفسها الزاوية بين الوزن والعمودي على المستوى.`, `Along the plane: W sin θ = ${fsin(W,th)} N. Perpendicular: W cos θ = ${fcos(W,th)} N. The plane's angle is also the angle between the weight and the normal.`),
    fig:figIncline(th, W+' N')}; },
  // back from components to the force
  lv=>{ const c = pick([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[12,5,13]]), sx = pick([1,-1]), sy = pick([1,-1]), X = c[0]*sx, Y = c[1]*sy;
   const f = v => v<0 ? '−'+(-v) : String(v);
   return {lv:1, t:'mc', q:T(`قوة مركبتاها ${M(`X = ${f(X)}`)} نيوتن ، ${M(`Y = ${f(Y)}`)} نيوتن فإن مقدارها = ........ نيوتن`, `A force has components X = ${f(X)} N and Y = ${f(Y)} N. Its magnitude = ........ N`),
-   o:opts(String(c[2]), [c[0]+c[1], Math.abs(c[0]-c[1]), c[0]*c[0]+c[1]*c[1], c[2]+1]), exp:T(`${M(`F = √(X² + Y²) = √(${c[0]*c[0]} + ${c[1]*c[1]}) = ${c[2]}`)} نيوتن. الإشارة بتحدد الاتجاه بس، مش المقدار.`, `F = √(X² + Y²) = √(${c[0]*c[0]} + ${c[1]*c[1]}) = ${c[2]} N. Signs only set the direction.`)}; },
+   o:opts(String(c[2]), [w(c[0]+c[1],'compsum'), Math.abs(c[0]-c[1]), w(c[0]*c[0]+c[1]*c[1],'nosqrt'), c[2]+1]), exp:T(`${M(`F = √(X² + Y²) = √(${c[0]*c[0]} + ${c[1]*c[1]}) = ${c[2]}`)} نيوتن. الإشارة بتحدد الاتجاه بس، مش المقدار.`, `F = √(X² + Y²) = √(${c[0]*c[0]} + ${c[1]*c[1]}) = ${c[2]} N. Signs only set the direction.`)}; },
  // compass directions
  lv=>{ const F = pick([10,20,30,40]), c = pick([['الشمال الشرقي','north-east',45,'الشرق','east'],['الشمال الغربي','north-west',135,'الغرب','west'],['30° شمال الشرق','30° north of east',30,'الشرق','east'],['60° شمال الشرق','60° north of east',60,'الشمال','north']]);
   const ang = c[4]==='north' ? 90-c[2] : c[4]==='west' ? 180-c[2] : c[2], right = fcos(F, ang).replace('−','');
   return {lv:2, t:'mc', q:T(`قوة مقدارها ${M(F)} نيوتن تؤثر في اتجاه ${c[0].replace(/(\d+°)/, M('$1'))} فإن مركبتها في اتجاه ${c[3]} = ........ نيوتن`, `A force of ${F} N acts towards ${c[1]}. Its component towards the ${c[4]} = ........ N`),
-   o:opts(right, [fsin(F,ang).replace('−',''), String(F), String(F/2), S(F,2)]),
+   o:opts(right, [fsin(F,ang).replace('−',''), w(String(F),'whole'), String(F/2), S(F,2)]),
    exp:T(`الزاوية بين القوة و${c[3]} ${M(ang+'°')}، يعني المركبة ${M(`${F} cos ${ang}° = ${right}`)} نيوتن.`, `The angle between the force and the ${c[4]} is ${ang}°, so the component is ${F} cos ${ang}° = ${right} N.`)}; },
  // resolve into two components at given angles with the force (ask for one of them)
  lv=>{ const F = pick([12,18,24,30]), c = pick([[60,60],[30,60],[45,45]]), one = c[0]===30 ? pick([30,60]) : c[0];
   const val = c[0]===60 ? String(F) : c[0]===45 ? S(F/2,2) : (one===30 ? S(F/2,3) : String(F/2));
   const other = c[0]===30 ? (one===30 ? String(F/2) : S(F/2,3)) : String(F/2);
   return {lv:3, t:'mc', q:T(`إذا حُللت قوة مقدارها ${M(F)} نيوتن إلى مركبتين تصنعان معها زاويتين قياساهما ${M(c[0]+'°')} ، ${M(c[1]+'°')} في جهتين مختلفتين منها فإن مقدار المركبة التي تصنع مع القوة زاوية قياسها ${M(one+'°')} = ........ نيوتن`, `A force of ${F} N is resolved into two components making ${c[0]}° and ${c[1]}° with it, on opposite sides. The component making ${one}° with the force = ........ N`),
-   o:opts(val, [other, String(F), S(F,3), String(F/2), S(F,2)]),
+   o:opts(val, [other, w(String(F),'whole'), S(F,3), String(F/2), S(F,2)]),
    exp:T(`${M(`F₁ = F sin β / sin(α + β)`)}: المركبة اللي بتعمل زاوية ${M(one+'°')} بتاخد جيب الزاوية التانية في البسط، وفي المقام ${M(`sin(${c[0]+c[1]}°)`)}.`, `F₁ = F sin β / sin(α + β): the component at ${one}° takes the sine of the other angle on top, and sin(${c[0]+c[1]}°) underneath.`)}; },
  lv=>{ const c = pick([
    [T('مركبة قوة في اتجاه عمودي عليها تساوي صفرًا','The component of a force in a direction perpendicular to it is zero'), true, T(`${M('F cos 90° = 0')}.`, 'F cos 90° = 0.')],
@@ -193,11 +206,11 @@ const L3 = [
  // magnitude from ΣX ΣY
  lv=>{ const [x,y,r] = pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]]), sx = pick(['','−']), sy = pick(['','−']);
   return {lv:1, t:'mc', q:T(`مجموعة قوى مستوية متلاقية في نقطة فيها ${M(`ΣX = ${sx}${x}`)} نيوتن ، ${M(`ΣY = ${sy}${y}`)} نيوتن فإن مقدار محصلتها = ........ نيوتن`, `For forces meeting at a point, ΣX = ${sx}${x} N and ΣY = ${sy}${y} N. The magnitude of the resultant = ........ N`),
-   o:opts(String(r), [x+y, Math.abs(x-y), x*x+y*y, r+2]), exp:T(`${M(`R = √(ΣX² + ΣY²) = √(${x*x} + ${y*y}) = ${r}`)} نيوتن.`, `R = √(ΣX² + ΣY²) = √(${x*x} + ${y*y}) = ${r} N.`)}; },
+   o:opts(String(r), [w(x+y,'compsum'), Math.abs(x-y), w(x*x+y*y,'nosqrt'), r+2]), exp:T(`${M(`R = √(ΣX² + ΣY²) = √(${x*x} + ${y*y}) = ${r}`)} نيوتن.`, `R = √(ΣX² + ΣY²) = √(${x*x} + ${y*y}) = ${r} N.`)}; },
  // the force that balances (equilibrant)
  lv=>{ const [x,y,r] = pick([[6,8,10],[3,4,5],[5,12,13],[9,12,15]]);
   return {lv:2, t:'mc', q:T(`قوتان مقدارهما ${M(x)} نيوتن في اتجاه الشرق ، ${M(y)} نيوتن في اتجاه الشمال تؤثران في نقطة مادية فإن مقدار القوة الواحدة التي تتزن معهما = ........ نيوتن`, `Forces of ${x} N east and ${y} N north act at a particle. The force that keeps them in equilibrium = ........ N`),
-   o:opts(String(r), [x+y, Math.abs(y-x), 0, r*2]), exp:T(`القوة اللي بتتزن معاهم بتساوي المحصلة ${M(`√(${x}² + ${y}²) = ${r}`)} وعكسها في الاتجاه.`, `The balancing force equals the resultant √(${x}² + ${y}²) = ${r} N, in the opposite direction.`),
+   o:opts(String(r), [w(x+y,'compsum'), Math.abs(y-x), 0, r*2]), exp:T(`القوة اللي بتتزن معاهم بتساوي المحصلة ${M(`√(${x}² + ${y}²) = ${r}`)} وعكسها في الاتجاه.`, `The balancing force equals the resultant √(${x}² + ${y}²) = ${r} N, in the opposite direction.`),
    fig:figForces([{a:0,l:.8,t:x+''},{a:90,l:.8,t:y+''},{a:180+Math.atan2(y,x)*180/Math.PI,l:.9,t:'?',c:'#E4412E'}],[],true)}; },
  // unknown P so the resultant is due north
  lv=>{ const d = pick([2,3,4,5]), up = d+ri(2,6);
@@ -225,13 +238,13 @@ const L4 = [
  lv=>{ const th = pick([60,45,30]), W = th===60 ? pick([10,20,30,40]) : th===45 ? pick([10,20,30]) : pick([6,12,18,24]);
   const T1 = th===60 ? String(W) : th===45 ? S(W/2,2) : S(W/3,3);
   return {lv:2, t:'mc', q:T(`ثقل مقداره ${M(W)} نيوتن معلق بخيطين متساويين في الطول يميل كل منهما على الرأسي بزاوية قياسها ${M(th+'°')} فإن مقدار الشد في كل خيط = ........ نيوتن`, `A weight of ${W} N hangs from two equal strings, each at ${th}° to the vertical. The tension in each string = ........ N`),
-   o:opts(T1, [String(W/2), String(2*W), th===60?S(W/2,3):String(W), S(W,2)]),
+   o:opts(T1, [String(W/2), String(2*W), th===60?S(W/2,3):w(String(W),'weight'), S(W,2)]),
    exp:T(`رأسيًا: ${M(`2T cos ${th}° = ${W}`)} إذن ${M(`T = ${T1}`)} نيوتن.`, `Vertically: 2T cos ${th}° = ${W}, so T = ${T1} N.`), fig:figHang(th, th, W+' N', 'T', 'T')}; },
  // pulled aside by a horizontal force
  lv=>{ const th = pick([30,45,60]), W = th===30 ? pick([6,12,18]) : pick([10,20,30]), ask = pick(['P','T']);
   const P = th===45 ? String(W) : th===60 ? S(W,3) : S(W/3,3), Tn = th===45 ? S(W,2) : th===60 ? String(2*W) : S(2*W/3,3);
   return {lv:2, t:'mc', q:T(`ثقل مقداره ${M(W)} نيوتن معلق في خيط، أثرت فيه قوة أفقية ${M('P')} فاتزن عندما كان الخيط يميل على الرأسي بزاوية قياسها ${M(th+'°')} فإن ${ask==='P'?M('P'):'الشد في الخيط'} = ........ نيوتن`, `A weight of ${W} N hangs from a string and a horizontal force P holds it with the string at ${th}° to the vertical. ${ask==='P'?'P':'The tension'} = ........ N`),
-   o:opts(ask==='P'?P:Tn, ask==='P'?[Tn, String(W), String(W/2), S(W,2)]:[P, String(W), S(W,3), String(W/2)]),
+   o:opts(ask==='P'?P:Tn, ask==='P'?[Tn, w(String(W),'weight'), String(W/2), S(W,2)]:[P, w(String(W),'weight'), S(W,3), String(W/2)]),
    exp:T(`رأسيًا ${M(`T cos ${th}° = ${W}`)} وأفقيًا ${M(`T sin ${th}° = P`)}، يعني ${M(`P = W tan ${th}° = ${P}`)} و ${M(`T = ${Tn}`)}.`, `Vertically T cos ${th}° = ${W}, horizontally T sin ${th}° = P, so P = W tan ${th}° = ${P} N and T = ${Tn} N.`),
    fig:figHang(th, 90, W+' N', 'T', 'P', true)}; },
  // smooth plane held by a force along the plane
@@ -244,7 +257,7 @@ const L4 = [
  lv=>{ const W = pick([20,40,60,80]), ask = pick([30,60]);
   const T30 = S(W/2,3), T60 = String(W/2);
   return {lv:3, t:'mc', q:T(`ثقل مقداره ${M(W)} نيوتن معلق بخيطين على جانبي الرأسي يميلان عليه بزاويتين قياساهما ${M('30°')} ، ${M('60°')} فإن مقدار الشد في الخيط المائل على الرأسي بزاوية ${M(ask+'°')} = ........ نيوتن`, `A weight of ${W} N hangs from two strings on either side of the vertical at 30° and 60° to it. The tension in the string at ${ask}° = ........ N`),
-   o:opts(ask===30?T30:T60, [ask===30?T60:T30, String(W), S(W,3), String(W/4)]),
+   o:opts(ask===30?T30:T60, [ask===30?T60:T30, w(String(W),'weight'), S(W,3), String(W/4)]),
    exp:T(`بلامي: الزاوية بين الخيطين ${M('90°')}، و ${M(`T₁ / sin 120° = T₂ / sin 150° = ${W} / sin 90°`)}. الخيط الأقرب للرأسي شدّه أكبر.`, `Lami: the strings meet at 90°, and T₁ / sin 120° = T₂ / sin 150° = ${W} / sin 90°. The string nearer the vertical pulls harder.`),
    fig:figHang(30, 60, W+' N')}; },
  // 3-4-5 strings
@@ -287,7 +300,7 @@ const STEPS = {
     {ok:RAW(`W cos θ = ${W} cos ${th}° = ${P}`), bad:[RAW(`W sin θ = ${W} sin ${th}° = ${A}`), RAW(`W = ${A} + ${P}`)]},
     {ok:T(`المركبة على المستوى ${M(A)} نيوتن لأسفل، والعمودية ${M(P)} نيوتن`, `Along the plane: ${A} N down the slope. Perpendicular: ${P} N`), bad:[T(`المركبة على المستوى ${M(P)} نيوتن، والعمودية ${M(A)} نيوتن`, `Along: ${P} N. Perpendicular: ${A} N`), T(`المركبتين ${M(W/2)} نيوتن`, `Both components are ${W/2} N`)]}],
    exp:T('الترتيب ده هو اللي المصحح بيدوّر عليه: الزاوية، كل مركبة بقانونها، وبعدين النتيجة بالوحدة.', 'This is what the marker looks for: the angle, each component with its rule, then the answer with units.')}; },
- m3: ()=>{ const [x,y,r] = pick([[3,4,5],[6,8,10],[5,12,13]]), w = ri(1,5), s = ri(1,5), E = x+w, Nn = y+s;
+ m3: ()=>{ const [x,y,r] = pick([[3,4,5],[6,8,10],[5,12,13]]), w = ri(1,5), s = (w % 5) + 1, E = x+w, Nn = y+s;
   return {lv:3, t:'steps', q:T(`قوى مقاديرها ${M(E)} ، ${M(Nn)} ، ${M(w)} ، ${M(s)} نيوتن تؤثر في نقطة في اتجاهات الشرق والشمال والغرب والجنوب. أوجد مقدار المحصلة واتجاهها.`, `Forces of ${E}, ${Nn}, ${w} and ${s} N act at a point towards east, north, west and south. Find the resultant and its direction.`),
    fig:figForces([{a:0,l:.85,t:E+''},{a:90,l:.85,t:Nn+''},{a:180,l:.55,t:w+''},{a:270,l:.55,t:s+''}],[],true),
    steps:[
@@ -306,6 +319,47 @@ const STEPS = {
     {ok:{ar:M(`T₂ = ${W} sin 150° = ${W/2}`)+' نيوتن', en:M(`T₂ = ${W} sin 150° = ${W/2} N`)}, bad:[{ar:M(`T₂ = ${W} sin 120° = ${S(W/2,3)}`)+' نيوتن', en:M(`T₂ = ${W} sin 120° = ${S(W/2,3)} N`)}, {ar:M(`T₂ = ${W} − ${S(W/2,3)}`), en:M(`T₂ = ${W} − ${S(W/2,3)}`)}]}],
    exp:T('لامي: كل قوة على جيب الزاوية اللي قصادها، يعني بين القوتين التانيين.', "Lami: each force over the sine of the angle opposite it, between the other two.")}; }
 };
+
+// a second written solution per lesson, so the pit stop is not the same sheet every time
+const STEPS_B = {
+ m1: ()=>{ const F = pick([6,8,10,12]), th = pick([60,120]), v = th===60 ? S(F,3) : String(F), bv = th===60 ? String(F) : S(F,3);
+  return {lv:3, t:'steps', q:T(`قوتان متساويتان مقدار كل منهما ${M(F)} نيوتن وقياس الزاوية بينهما ${M(th+'°')}. أوجد مقدار المحصلة واتجاهها.`, `Two equal forces of ${F} N each act at ${th}° to each other. Find the magnitude and direction of the resultant.`),
+   fig:figForces([{a:0,l:.8,t:F+' N'},{a:th,l:.8,t:F+' N'}],[{a1:0,a2:th,t:th+'°',r:20}]),
+   steps:[
+    {ok:RAW('R = 2F cos(θ / 2)'), bad:[RAW('R = 2F sin(θ / 2)'), RAW('R = F cos(θ / 2)')]},
+    {ok:RAW(`R = 2 × ${F} × cos ${th/2}°`), bad:[RAW(`R = 2 × ${F} × cos ${th}°`), RAW(`R = 2 × ${F} × sin ${th/2}°`)]},
+    {ok:{ar:M(`R = ${v}`)+' نيوتن', en:M(`R = ${v} N`)}, bad:[{ar:M(`R = ${bv}`)+' نيوتن', en:M(`R = ${bv} N`)}, {ar:M(`R = ${2*F}`)+' نيوتن', en:M(`R = ${2*F} N`)}]},
+    {ok:T(`المحصلة بتنصّف الزاوية، فبتعمل ${M(th/2+'°')} مع كل قوة`, `The resultant bisects the angle: ${th/2}° with each force`), bad:[T(`المحصلة بتعمل ${M(th+'°')} مع كل قوة`, `The resultant makes ${th}° with each force`), T(`المحصلة عمودية على القوتين`, 'The resultant is perpendicular to both forces')]}],
+   exp:T(`للقوتين المتساويتين القانون بيختصر لـ ${M('R = 2F cos(θ / 2)')}، والمحصلة دايمًا في نص الزاوية.`, 'For equal forces the rule shortens to R = 2F cos(θ / 2), and the resultant always bisects the angle.')}; },
+ m2: ()=>{ const F = pick([10,20,40]), th = pick([120,150]), X = fcos(F,th), Y = fsin(F,th);
+  return {lv:3, t:'steps', q:T(`قوة مقدارها ${M(F)} نيوتن تعمل زاوية ${M(th+'°')} مع الاتجاه الموجب لمحور السينات. أوجد مركبتيها في اتجاهي المحورين.`, `A force of ${F} N makes ${th}° with the positive x-axis. Find its components along the two axes.`),
+   fig:figForces([{a:th,l:.85,t:F+' N'}],[{a1:0,a2:th,t:th+'°',r:20}],true),
+   steps:[
+    {ok:RAW('X = F cos θ ، Y = F sin θ'.replace('،',',')), bad:[RAW('X = F sin θ , Y = F cos θ'), RAW('X = F cos θ , Y = F cos θ')]},
+    {ok:RAW(`X = ${F} cos ${th}° = ${X}`), bad:[RAW(`X = ${F} cos ${th}° = ${neg(X)}`), RAW(`X = ${F} sin ${th}° = ${Y}`)]},
+    {ok:RAW(`Y = ${F} sin ${th}° = ${Y}`), bad:[RAW(`Y = ${F} sin ${th}° = ${neg(Y)}`), RAW(`Y = ${F} cos ${th}° = ${X}`)]},
+    {ok:T('المركبة السينية سالبة لأن القوة في الربع التاني، والصادية موجبة', 'X is negative because the force is in the second quarter, Y is positive'), bad:[T('المركبتين موجبين', 'Both components are positive'), T('المركبة الصادية هي اللي سالبة', 'Y is the negative one')]}],
+   exp:T(`القانون واحد في كل الأرباع، والإشارة بتطلع لوحدها من ${M(`cos ${th}°`)} السالبة.`, `The rule is the same in every quarter. The sign comes out of cos ${th}° by itself.`)}; },
+ m3: ()=>{ const [a,b,c] = pick([[7,8,13],[5,16,19],[14,16,26]]), X = a + b/2, Yv = S(b/2,3), Y2 = 3*(b/2)*(b/2);
+  return {lv:3, t:'steps', q:T(`قوتان مقدارهما ${M(a)} نيوتن في اتجاه الشرق و ${M(b)} نيوتن في اتجاه ${M('60°')} شمال الشرق. باستخدام التحليل أوجد مقدار المحصلة.`, `Forces of ${a} N towards east and ${b} N at 60° north of east. Using components, find the magnitude of the resultant.`),
+   fig:figForces([{a:0,l:.6,t:a+''},{a:60,l:.85,t:b+''}],[{a1:0,a2:60,t:'60°',r:20}],true),
+   steps:[
+    {ok:RAW(`X = ${a} + ${b} cos 60° = ${X}`), bad:[RAW(`X = ${a} + ${b} sin 60° = ${a} + ${Yv}`), RAW(`X = ${a} + ${b} = ${a+b}`)]},
+    {ok:RAW(`Y = ${b} sin 60° = ${Yv}`), bad:[RAW(`Y = ${b} cos 60° = ${b/2}`), RAW(`Y = ${a} sin 60° = ${S(a/2,3)}`)]},
+    {ok:RAW(`R² = ${X}² + (${Yv})² = ${X*X} + ${Y2} = ${c*c}`), bad:[RAW(`R² = ${X}² + ${b/2}² = ${X*X + b*b/4}`), RAW(`R = ${X} + ${Yv}`)]},
+    {ok:{ar:M(`R = √${c*c} = ${c}`)+' نيوتن', en:M(`R = √${c*c} = ${c} N`)}, bad:[{ar:M(`R = ${c*c}`)+' نيوتن', en:M(`R = ${c*c} N`)}, {ar:M(`R = ${a+b}`)+' نيوتن', en:M(`R = ${a+b} N`)}]}],
+   exp:T('حلّل كل قوة على المحورين، اجمع كل محور لوحده، وبعدين فيثاغورث.', 'Resolve each force on both axes, add each axis on its own, then Pythagoras.')}; },
+ m4: ()=>{ const W = pick([10,20,30]), th = pick([45,60]), Tv = th===60 ? String(2*W) : S(W,2), Pv = th===60 ? S(W,3) : String(W);
+  return {lv:3, t:'steps', q:T(`ثقل وزنه ${M(W)} نيوتن معلق بخيط، وشُدّ بقوة أفقية ${M('P')} حتى اتزن والخيط يميل على الرأسي بزاوية ${M(th+'°')}. أوجد الشد في الخيط ومقدار ${M('P')}.`, `A weight of ${W} N hangs from a string and is pulled aside by a horizontal force P until it rests with the string at ${th}° to the vertical. Find the tension and P.`),
+   fig:figHang(th, 90, W+' N', 'T', 'P', true),
+   steps:[
+    {ok:RAW(`T cos ${th}° = ${W}`), bad:[RAW(`T sin ${th}° = ${W}`), RAW(`T = ${W}`)]},
+    {ok:RAW(`T = ${W} / cos ${th}° = ${Tv}`), bad:[RAW(`T = ${W} cos ${th}°`), RAW(`T = ${W} / sin ${th}°`)]},
+    {ok:RAW(`P = T sin ${th}° = ${Pv}`), bad:[RAW(`P = T cos ${th}°`), RAW(`P = T − ${W}`)]},
+    {ok:T(`الشد ${M(Tv)} نيوتن و ${M(`P = ${Pv}`)} نيوتن`, `T = ${Tv} N and P = ${Pv} N`), bad:[T(`الشد ${M(Pv)} نيوتن و ${M(`P = ${Tv}`)} نيوتن`, `T = ${Pv} N and P = ${Tv} N`), T(`الشد = الوزن = ${M(W)} نيوتن`, `T = W = ${W} N`)]}],
+   exp:T('تلات قوى متزنة: حلّل رأسي وأفقي، وكل اتجاه مجموعه صفر.', 'Three forces in equilibrium: resolve vertically and horizontally; each direction sums to zero.')}; }
+};
+for(const k in STEPS_B){ const a1 = STEPS[k], b1 = STEPS_B[k]; STEPS[k] = () => (Math.random() < .5 ? a1 : b1)(); }
 
 function arSym(t, o){ if(typeof t!=='string') return t; o = o || {};
  t = t.replace(/F₁/g,'ق١').replace(/F₂/g,'ق٢').replace(/F₃/g,'ق٣').replace(/T₁/g,'ش١').replace(/T₂/g,'ش٢').replace(/ΣX/g,'س').replace(/ΣY/g,'ص');
@@ -343,5 +397,5 @@ function gen(id, lv, opt){
  }
  const i = Math.floor(Math.random()*L.length); const q = L[i](lv||1); q.id = id; q.key = id+':'+i; return localise(q);
 }
-window.QGEN = {gen, IDS, META, count:Object.fromEntries(IDS.map(k=>[k, LESSONS[k].length])), steps:k=>{ const q = STEPS[k](); q.id = k; q.key = k+':s'; return localise(q); }, figFor, figForces, figIncline, figHang, M};
+window.QGEN = {gen, WHY, IDS, META, count:Object.fromEntries(IDS.map(k=>[k, LESSONS[k].length])), steps:k=>{ const q = STEPS[k](); q.id = k; q.key = k+':s'; return localise(q); }, figFor, figForces, figIncline, figHang, M};
 })();

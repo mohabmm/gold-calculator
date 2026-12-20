@@ -33,3 +33,4 @@
 .strk{display:flex;gap:10px;align-items:center;border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:10px 12px;box-shadow:3px 3px 0 var(--ink);margin-bottom:12px}
 .strk .fire{font-family:var(--disp);font-size:34px;line-height:1}
 .strk small{display:block;font-size:12px;font-weight:700;color:var(--ink2)}
+.fb .why{display:block;background:#fff8;border-radius:8px;padding:4px 8px;margin:4px 0 6px;font-weight:700}

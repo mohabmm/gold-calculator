@@ -77,7 +77,7 @@ function overlay(html, mid){ const ov = document.createElement('div'); ov.classN
 // ask(q, {tag, ctx, cont, onAnswer(ok), onClose(ok)})
 function ask(q, o){
  o = o || {}; const L = K.L(), isTF = q.t === 'tf', keys = ar() ? ['أ','ب','ج','د'] : ['A','B','C','D'];
- const opts = isTF ? [{h:ar()?'صح':'True', ok:q.a===true},{h:ar()?'غلط':'False', ok:q.a===false}] : K.shuffle(q.o[L].map((h,j)=>({h, ok:j===0})));
+ const opts = isTF ? [{h:ar()?'صح':'True', ok:q.a===true},{h:ar()?'غلط':'False', ok:q.a===false}] : K.shuffle(q.o[L].map((h,j)=>({h, ok:j===0, why:q.o.why && q.o.why[j]})));
  const M = G.META[q.id];
  const ov = overlay(`<div class="card qcard"><div class="gtag"><span class="b">${esc(K.t(M.n))}</span>${o.tag||esc(K.t(M.topic))}</div>${o.ctx?`<p class="ctx">${esc(o.ctx)}</p>`:''}
   ${G.figFor(q, L)}${q.twin ? `<p class="ctx" style="color:var(--blue)">${ar()?'🔁 نفس فكرة السؤال اللي فات، بأرقام جديدة':'🔁 Same idea as before, new numbers'}</p>` : ''}<div class="qtext">${q.q[L]}</div><div class="opts ${isTF?'tf':''}">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${isTF?'':`<span class="k">${keys[k]}</span>`}<span>${x.h}</span></button>`).join('')}</div><div class="fbs"></div></div>`);
@@ -88,7 +88,7 @@ function ask(q, o){
   ov.querySelectorAll('.opt').forEach((x,i)=>{ x.disabled = true; if(opts[i].ok) x.classList.add('ok'); else if(i===k) x.classList.add('no'); else x.classList.add('dim'); });
   log(q.id, ok, q.key); ok ? K.sfx.ok() : K.sfx.bad(); K.buzz(ok ? 15 : [30,40,30]); if(!ok) b.classList.add('shake');
   o.onAnswer && o.onAnswer(ok);
-  const f = document.createElement('div'); f.className = 'fb '+(ok?'good':'bad'); f.innerHTML = `<b>${pick(ok?SL.right[L]:SL.wrong[L])}</b>${q.exp[L]}`;
+  const f = document.createElement('div'); f.className = 'fb '+(ok?'good':'bad'); const wy = !ok && opts[k].why && G.WHY && G.WHY[opts[k].why]; f.innerHTML = `<b>${pick(ok?SL.right[L]:SL.wrong[L])}</b>${wy ? `<span class="why">🔍 ${wy[L]}</span>` : ''}${q.exp[L]}`;
   const bt = document.createElement('button'); bt.className = 'btn '+(ok?'blue':''); bt.dataset.a = 'go'; bt.style.marginTop = '10px'; bt.textContent = o.cont || SL.cont[L];
   const fs = ov.querySelector('.fbs'); fs.appendChild(f); fs.appendChild(bt); setTimeout(()=>{ try{ bt.scrollIntoView({block:'nearest', behavior:'smooth'}); }catch(_){} }, 60);
  });

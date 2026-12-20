@@ -326,6 +326,7 @@ function startRace(ti, opts){
  document.body.classList.remove('home'); app.innerHTML = ''; stage.classList.add('on'); const gq = MS.gq || ((navigator.hardwareConcurrency||8) <= 4 || (navigator.deviceMemory||8) <= 3 ? {q:.8, d:110, h:false} : null); q = gq ? gq.q : 1; drawDist = gq ? gq.d : 150; HIQ = gq ? gq.h : true; resize(); buildHud(); hint(true);
  engine(true); lastT = 0; acc = 0; frames = 0; fpsT = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
  K.meter && K.test && K.meter.start();
+ setTimeout(()=>line(ar()?'💡 دوس على الشاشة لحظة «انطلق» بالظبط = انطلاقة صاروخ':'💡 Tap right as GO shows = rocket start'), 30);
  if(!MS.tut){ R.frozen = true; engine(false); const ov = overlay(`<div class="card"><p class="disp" style="font-size:26px;margin:0 0 10px">${ar()?'إزاي تكسب السباق 🏍️':'How to win 🏍️'}</p>
   <div style="display:grid;gap:10px;font-weight:700;font-size:15px;line-height:1.6">
    <div>👆 ${ar()?'دوس يمين أو شمال الشاشة عشان تميل وتعدّي العربيات':'Hold the left or right side to lean past the traffic'}</div>
@@ -338,7 +339,8 @@ function startRace(ti, opts){
 
 /* ---------- input: hold left or right half of the screen ---------- */
 const touches = new Map();
-stage.addEventListener('pointerdown', e=>{ if(e.target.closest('.pausebtn') || e.target.closest('.nitro')) return; touches.set(e.pointerId, e.clientX < innerWidth/2 ? -1 : 1); try{ stage.setPointerCapture(e.pointerId); }catch(_){} upd(); hint(false); });
+function launchTap(){ if(!R || !(R.start > 0) || R.launch) return; R.launch = R.start < .45 ? 1 : 2; if(R.launch===2) line(ar()?'بدري شوية 😅 استنى «انطلق»':'Too early 😅 wait for GO'); }
+stage.addEventListener('pointerdown', e=>{ if(e.target.closest('.pausebtn') || e.target.closest('.nitro')) return; launchTap(); touches.set(e.pointerId, e.clientX < innerWidth/2 ? -1 : 1); try{ stage.setPointerCapture(e.pointerId); }catch(_){} upd(); hint(false); });
 stage.addEventListener('pointermove', e=>{ if(touches.has(e.pointerId)){ touches.set(e.pointerId, e.clientX < innerWidth/2 ? -1 : 1); upd(); } });
 const up = e=>{ touches.delete(e.pointerId); upd(); };
 stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
@@ -372,7 +374,10 @@ function loop(now){
 const pick2 = a => a[Math.floor(Math.random()*a.length)];
 function update(dt){
  const r = R; if(r.hitStop > 0){ r.hitStop -= dt; return; }
- if(r.start > 0){ r.start -= dt; if(r.start <= 0){ flash(W().go); K.sfx.whoosh(); } return; }
+ if(r.start > 0){ const c0 = Math.ceil(r.start); r.start -= dt; const c1 = Math.ceil(r.start);
+  if(r.start > 0 && c1 !== c0 && c1 <= 3){ flash(ar() ? '٠١٢٣'[c1] : String(c1)); K.sfx.tap(); K.buzz(12); }
+  if(r.start <= 0){ if(r.launch === 1){ r.nitroOn = 1.4; r.speed = MAXS*.55; flash(ar()?'انطلاقة صاروخ 🚀':'Rocket start 🚀'); K.sfx.combo && K.sfx.combo(); K.buzz([20,30,40]); r.edge = {c:'255,204,51', t:.6}; } else { flash(W().go); } K.sfx.whoosh(); line(''); }
+  return; }
  r.t += dt;
  const seg = findSeg(r.pos + CAMH*CAMD), sp = r.speed/MAXS, top = MAXS*.84*(r.nitroOn>0?1.34:1);
  // winds (tracks 1, 3, 4): change every few seconds, push sideways and along the road
@@ -499,8 +504,8 @@ function forceGauge(){
  ctx.fillStyle = 'rgba(23,20,15,.55)'; ctx.beginPath(); ctx.arc(cx, cy, s*.95, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 2; ctx.stroke();
  const arw = (a, f, c, w) => { const x2 = cx + Math.cos(a*Math.PI/180)*f*sc, y2 = cy - Math.sin(a*Math.PI/180)*f*sc; ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x2, y2); ctx.stroke(); const an = Math.atan2(y2-cy, x2-cx), hh = Math.max(6, w*2.4); ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - hh*Math.cos(an-.45), y2 - hh*Math.sin(an-.45)); ctx.lineTo(x2 - hh*Math.cos(an+.45), y2 - hh*Math.sin(an+.45)); ctx.fill(); };
  arrows.forEach(a=>{ if(a.f > .2) arw(a.a, Math.min(a.f, 11), a.c, Math.max(2, s*.035)); });
- const R2 = Math.hypot(rx, ry); arw(Math.atan2(ry, rx)*180/Math.PI, Math.min(R2, 11), '#F5B301', Math.max(3, s*.05)); ctx.fillStyle = '#F5B301'; ctx.font = `800 ${Math.round(s*.17)}px Readex Pro, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('R = '+R2.toFixed(1), cx, cy + s*.95 + s*.22);
- if(r.tr.id==='m2'){ ctx.fillStyle = '#FFFBF1'; ctx.fillText('θ = '+Math.round(Math.abs(r.slope||0)*180/Math.PI)+'°', cx, cy - s*.95 - s*.1); }
+ const R2 = Math.hypot(rx, ry); arw(Math.atan2(ry, rx)*180/Math.PI, Math.min(R2, 11), '#F5B301', Math.max(3, s*.05)); ctx.fillStyle = '#F5B301'; ctx.font = `800 ${Math.round(s*.17)}px Readex Pro, sans-serif`; ctx.textAlign = 'center'; ctx.fillText(ar() ? '\u2067ح = '+num(R2.toFixed(1))+'\u2069' : 'R = '+R2.toFixed(1), cx, cy + s*.95 + s*.22);
+ if(r.tr.id==='m2'){ ctx.fillStyle = '#FFFBF1'; { const dg = Math.round(Math.abs(r.slope||0)*180/Math.PI); ctx.fillText(ar() ? '\u2067هـ = '+num(dg)+'°\u2069' : 'θ = '+dg+'°', cx, cy - s*.95 - s*.1); } }
  if(r.tr.id==='m4' && r.bal > .4){ ctx.fillStyle = '#7CFFB2'; ctx.fillText(ar()?'متزن ✓':'balanced ✓', cx, cy - s*.95 - s*.1); }
  ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.round(s*.2)}px Readex Pro, sans-serif`; ctx.fillText(ar()?'الأصفر = المحصلة':'yellow = resultant', cx, cy + s*.95 + s*.45); ctx.globalAlpha = 1;
 }
@@ -514,21 +519,21 @@ function buildHud(){
   <div class="flash" id="hFlash"></div>
   <div class="hint" id="hHint"><i>⬅</i><i>➡</i></div>
   <button class="nitro" id="hNb"><b id="hNit"></b><span>${W().nitroBtn}</span></button>
-  <div class="spd"><span id="hSpd">0</span><small>km/h</small></div>`;
+  <div class="spd"><span id="hSpd">0</span><small>${ar()?"كم/س":"km/h"}</small></div>`;
  hudEls = {pos:hud.querySelector('#hPos'), prog:hud.querySelector('#hProg'), nit:hud.querySelector('#hNit'), spd:hud.querySelector('#hSpd'), fl:hud.querySelector('#hFlash'), line:hud.querySelector('#hLine'), hint:hud.querySelector('#hHint')};
  hud.querySelector('#hPause').addEventListener('click', e=>{ e.stopPropagation(); pause(); });
  hudEls.nb = hud.querySelector('#hNb'); hudEls.nb.addEventListener('pointerdown', e=>{ e.stopPropagation(); fireNitro(); });
  line(K.t(R.tr.flav));
 }
 function fireNitro(){ const r = R; if(!r || !r.nReady || r.frozen) return; r.nReady = false; r.nitro = 0; r.nitroOn = 3; hudEls.nb.classList.remove('ready'); flash(ar()?'نيترو! ⚡':'NITRO! ⚡'); K.sfx.combo(); K.buzz(30); }
-addEventListener('keydown', e=>{ if(e.key===' '||e.key==='ArrowUp') fireNitro(); });
+addEventListener('keydown', e=>{ if(e.key===' '||e.key==='ArrowUp'){ launchTap(); fireNitro(); } });
 function place(){ const pz = R.pos + CAMH*CAMD; let p = 1; R.riders.forEach(v=>{ if(v.z > pz) p++; }); return p; }
 let lastPos = 0;
 function hudTick(){ const r = R; if(!hudEls.pos) return; const p = place();
  if(p !== lastPos){ hudEls.pos.innerHTML = `${num(p)}<sup>/${num(6)}</sup>`; hudEls.pos.classList.remove('pop'); void hudEls.pos.offsetWidth; hudEls.pos.classList.add('pop'); if(lastPos && p < lastPos && r.start <= 0){ K.sfx.coin(); line(pick2(ar()?['عديت واحد 🔥','باي باي 👋','مين ده؟ 😎']:['Overtake 🔥','Bye bye 👋'])); K.buzz(15); } lastPos = p; }
  hudEls.prog.style.transform = `scaleX(${Math.min(1, (r.pos+CAMH*CAMD)/finishZ).toFixed(3)})`;
  const nv = (r.nitroOn > 0 ? r.nitroOn/3 : r.nitro).toFixed(2); if(nv !== hudEls._nv){ hudEls._nv = nv; hudEls.nit.style.transform = `scaleX(${nv})`; }
- const kmh = Math.round(r.speed/MAXS*180); if(kmh !== hudEls._k){ hudEls._k = kmh; hudEls.spd.textContent = kmh; }
+ const kmh = Math.round(r.speed/MAXS*180); if(kmh !== hudEls._k){ hudEls._k = kmh; hudEls.spd.textContent = num(kmh); }
  if(r.start > 0){ const c = Math.ceil(r.start - .2); if(c !== r._c && c > 0 && c <= 3){ r._c = c; flash(num(c)); K.sfx.tap(); } }
 }
 function flash(t){ R.flash = t; R.flashT = 1.1; if(hudEls.fl){ hudEls.fl.textContent = t; hudEls.fl.classList.add('on'); } }
