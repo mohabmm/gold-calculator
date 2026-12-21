@@ -918,7 +918,7 @@ function openIOS(){
   }
   steps.push("انزل في القايمة شوية، واختار <b>«" + A + "»</b>، وبعدين <b>«إضافة»</b> فوق." + mockRows([["نسخ"], [A,"plus"], ["إضافة إلى المفضلة"]], 1));
   h += '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a2t"><h3 id="a2t">نزّل الحاسبة على الآيفون</h3>';
-  h += '<p class="why">الآيفون مش بيسمح بالتنزيل بضغطة واحدة، بس هي ' + steps.length + " خطوات بس:</p>";
+  h += '<p class="why">الآيفون مش بيسمح بالتنزيل بضغطة واحدة، بس هي ' + (steps.length === 2 ? "خطوتين" : steps.length + " خطوات") + " بس:</p>";
   h += '<ol class="steps">' + steps.map(function(t,i){ return '<li><span class="num">' + (i+1) + '</span><span style="flex:1;min-width:0">' + t + "</span></li>"; }).join("") + "</ol>";
   h += '<p class="sm">لو الشريط اللي تحت مش ظاهر، دوس على آخر الشاشة تحت يظهر. ولو مش لاقي «' + A + '»، يبقى اللينك مفتوح من جوه تطبيق: دوس على أيقونة البوصلة عشان يفتح في سفاري.</p>';
   h += '<button class="btn alt" id="a2ok">قفل</button></div>';
