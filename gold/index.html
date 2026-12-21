@@ -35,7 +35,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1408">
-<link rel="manifest" href="/gold/manifest.webmanifest">
+<link rel="manifest" id="mf" href="/gold/manifest.webmanifest">
+<script>
+// على eldahab.org الحاسبة في أول الدومين، فبتاخد ملف التطبيق اللي نطاقه الدومين كله
+(function(){try{if(/(^|\.)eldahab\.org$/i.test(location.hostname))document.getElementById("mf").href="/gold/manifest-eldahab.webmanifest";}catch(e){}})();
+</script>
 <link rel="apple-touch-icon" href="/gold/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -127,6 +131,20 @@ select{width:100%;font-size:1.15rem;padding:11px;border-radius:12px;border:2px s
 .saved{font-size:.88rem;color:#cdbb95;margin:10px 0 0;text-align:center}
 .btn.a2b{background:#2d2212;color:#f6d77a;border:2px solid #e0a91f;display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.05rem}
 .btn.a2b svg{flex:0 0 22px}
+.top .btn.a2b{display:inline-flex;width:auto;margin:10px auto 0;padding:9px 16px;font-size:.98rem;border-radius:999px}
+.iosg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.62)}
+.iosg .sheet{border-radius:18px;margin:10px auto 0;width:calc(100% - 20px);max-height:calc(100vh - 120px)}
+.iarrow{position:fixed;bottom:6px;z-index:21;display:flex;flex-direction:column;align-items:center;color:#f6d77a;font-weight:900;font-size:1.05rem;text-shadow:0 1px 3px #000;animation:ibounce 1s ease-in-out infinite;pointer-events:none}
+.iarrow svg{width:64px;height:64px}
+@keyframes ibounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.mock{margin-top:8px;border:1px solid #d9ccb3;border-radius:14px;background:#f3eee3;padding:8px;direction:ltr}
+.mbar{display:flex;align-items:center;gap:8px}
+.mbar.rtl{flex-direction:row-reverse}
+.mpill{flex:1;background:#fff;border-radius:999px;padding:6px 10px;color:#555;font-size:.85rem;text-align:center}
+.mbtn{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#888;flex:0 0 34px}
+.mhi{box-shadow:0 0 0 3px #e0a91f,0 0 0 7px rgba(224,169,31,.35);background:#fff7dc;color:#1b1408}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:10px;padding:8px 10px;margin-top:4px;font-size:.92rem;color:#999;direction:rtl}
+.mrow.mhi{color:#1b1408;font-weight:800}
 .sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#fffaf0;color:#1b1408;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.4);font-size:1.08rem;line-height:1.65}
 .sheet h3{margin:0 0 4px;font-size:1.3rem;color:#1b1408}
@@ -149,6 +167,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
  <header>
   <h1>سعر سبيكة الدهب النهارده</h1>
   <p class="sub">تشتري بكام، وسبايكك تتباع بكام، والدهب ولا الشهادة.</p>
+  <div class="a2hsSlot top"></div>
  </header>
 
  <section class="card back hide" id="back"></section>
@@ -798,7 +817,13 @@ function renderBack(){
 /* ===== حطها على الشاشة ===== */
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; });
-window.addEventListener("appinstalled", function(){ once("a2hs_ok", LS); LS.setItem("gold_a2hs","1"); });
+function a2Done(){ once("a2hs_ok", LS); LS.setItem("gold_a2hs","1"); Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(x){ x.innerHTML = ""; }); toast("تمام، الحاسبة نزلت على موبايلك"); }
+window.addEventListener("appinstalled", a2Done);
+// عامل الخدمة: من غيره كروم مش بيعرض «تثبيت» بضغطة
+var ELD = /(^|\.)eldahab\.org$/i.test(location.hostname);
+if ("serviceWorker" in navigator && (ELD || /\.vercel\.app$/i.test(location.hostname))) {
+  try{ navigator.serviceWorker.register("/gold-sw.js", {scope: ELD ? "/" : "/gold/"}).catch(function(){}); }catch(e){}
+}
 var UA = navigator.userAgent || "";
 var ENV = (function(){
   var f = ME ? (params.get("ua")||"") : "";
@@ -806,9 +831,12 @@ var ENV = (function(){
   var ios = /iphone|ipad|ipod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
   var inapp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Twitter|TikTok|musical_ly|Bytedance|Snapchat|; wv\)/i.test(UA);
   if (inapp) return ios ? "fb_ios" : "fb_and";
-  if (ios) return /CriOS|FxiOS|EdgiOS/.test(UA) ? "ios_chrome" : "ios";
+  if (ios) return /CriOS|FxiOS|EdgiOS/.test(UA) ? "ios_chrome" : (+((UA.match(/Version\/(\d+)/)||[])[1]) >= 26 ? "ios26" : "ios");
+  if (!/Mobi|Android|Tablet/i.test(UA)) return "desktop";
   return /SamsungBrowser/.test(UA) ? "samsung" : "android";
 })();
+var PC = ENV === "desktop";
+var AR_UI = /^ar/i.test(navigator.language || "");
 var ICO = {
   share:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a63d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>',
   dotsH:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#1b1408"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>',
@@ -825,7 +853,7 @@ function stepsFor(env){
     return {warn:"إنت فاتح الصفحة من جوه تطبيق زي فيسبوك أو انستجرام، ومن جواه ماينفعش تتحط على الشاشة. افتحها في " + br + " الأول.",
       steps:["دوس على زرار <b>«انسخ اللينك»</b> اللي تحت.",
              "افتح <b>" + br + "</b>، والزق اللينك في خانة العنوان فوق، وادخل عليه.",
-             "هناك دوس على زرار «حط الحاسبة على شاشة موبايلك» تاني، وهنقولك باقي الخطوات."],
+             "هناك دوس على زرار «نزّل الحاسبة على موبايلك» تاني، وهنقولك باقي الخطوات."],
       sm:"أو دوس على التلات نقط " + ic(env === "fb_ios" ? "dotsH" : "dotsV") + " فوق في التطبيق، واختار «فتح في المتصفح» لو موجودة.", copy:true};
   }
   if (env === "ios") return {steps:[
@@ -841,6 +869,10 @@ function stepsFor(env){
       "دوس على التلات شرط " + ic("lines") + " اللي تحت على الشمال.",
       "اختار <b>«إضافة صفحة إلى»</b>، وبعدين <b>«الشاشة الرئيسية»</b>.",
       "دوس <b>«إضافة»</b>. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك."]};
+  if (env === "desktop") return {steps:[
+      "دوس على علامة التنزيل اللي في آخر خانة اللينك فوق، أو على التلات نقط " + ic("dotsV") + " فوق.",
+      "اختار <b>«تثبيت»</b> أو <b>«حفظ وشير ← تثبيت الصفحة كتطبيق»</b>.",
+      "دوس <b>«تثبيت»</b>. هتلاقي الحاسبة في قايمة البرامج عندك."]};
   return {steps:[
       "دوس على التلات نقط " + ic("dotsV") + " فوق جنب اللينك.",
       "اختار " + ic("plus") + " <b>" + A + "</b> أو <b>«تثبيت التطبيق»</b>.",
@@ -851,7 +883,7 @@ function openSheet(){
   closeSheet();
   var d = stepsFor(ENV), h = "";
   h += '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a2t">';
-  h += '<h3 id="a2t">حط الحاسبة على شاشة موبايلك</h3><p class="why">وتفتح سعر السبيكة وسبايكك بضغطة، زي أي تطبيق، من غير ما تنزّل حاجة.</p>';
+  h += '<h3 id="a2t">نزّل الحاسبة على ' + (PC ? "جهازك" : "موبايلك") + '</h3><p class="why">وتفتح سعر السبيكة وسبايكك بضغطة، زي أي تطبيق، من غير ما تنزّل حاجة.</p>';
   if (d.warn) h += '<p class="warn">' + d.warn + "</p>";
   h += '<ol class="steps">' + d.steps.map(function(t,i){ return '<li><span class="num">' + (i+1) + "</span><span>" + t + "</span></li>"; }).join("") + "</ol>";
   if (d.sm) h += '<p class="sm">' + d.sm + "</p>";
@@ -864,18 +896,53 @@ function openSheet(){
   var cp = $("a2copy"); if (cp) cp.addEventListener("click", function(){ bump("a2hs_copy"); copy(SITE + "?src=home_copy"); cp.textContent = "اتنسخ. افتح المتصفح والزقه"; });
   once("a2hs_sheet_" + ENV.replace(/[^a-z_]/g,""));
 }
+// آيفون: مفيش تنزيل بضغطة، فبنوريه بسهم مكان الزرار في الشريط اللي تحت، وبرسمة لكل خطوة
+function mockBar(hiDots){
+  var dots = '<span class="mbtn' + (hiDots ? " mhi" : "") + '">' + ICO.dotsH + "</span>";
+  var share = '<span class="mbtn' + (hiDots ? "" : " mhi") + '">' + ICO.share + "</span>";
+  var back = '<span class="mbtn">‹</span>', pill = '<span class="mpill">eldahab.org</span>';
+  var inner = hiDots ? back + pill + dots : back + '<span class="mbtn">›</span>' + share + '<span class="mbtn">▢</span>';
+  return '<div class="mock"><div class="mbar' + (hiDots && AR_UI ? " rtl" : "") + '">' + inner + "</div>" + (hiDots ? "" : '<div class="mpill" style="margin-top:6px">eldahab.org</div>') + "</div>";
+}
+function mockRows(list, hi){
+  return '<div class="mock">' + list.map(function(t,i){ return '<div class="mrow' + (i === hi ? " mhi" : "") + '"><span>' + t[0] + "</span>" + (t[1] ? ICO[t[1]] : "") + "</div>"; }).join("") + "</div>";
+}
+function openIOS(){
+  closeSheet();
+  var v26 = ENV === "ios26", A = "إضافة إلى الشاشة الرئيسية", h = "", steps = [];
+  if (v26) {
+    steps.push("دوس على التلات نقط اللي <b>تحت جنب خانة اللينك</b> (السهم الدهبي بيشاور عليه)." + mockBar(true));
+    steps.push("اختار <b>«مشاركة»</b>." + mockRows([["نسخ"], ["مشاركة","share"], ["إضافة إشارة مرجعية"]], 1));
+  } else {
+    steps.push("دوس على زرار المشاركة اللي <b>تحت في النص</b> (السهم الدهبي بيشاور عليه)." + mockBar(false));
+  }
+  steps.push("انزل في القايمة شوية، واختار <b>«" + A + "»</b>، وبعدين <b>«إضافة»</b> فوق." + mockRows([["نسخ"], [A,"plus"], ["إضافة إلى المفضلة"]], 1));
+  h += '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a2t"><h3 id="a2t">نزّل الحاسبة على الآيفون</h3>';
+  h += '<p class="why">الآيفون مش بيسمح بالتنزيل بضغطة واحدة، بس هي ' + steps.length + " خطوات بس:</p>";
+  h += '<ol class="steps">' + steps.map(function(t,i){ return '<li><span class="num">' + (i+1) + '</span><span style="flex:1;min-width:0">' + t + "</span></li>"; }).join("") + "</ol>";
+  h += '<p class="sm">لو الشريط اللي تحت مش ظاهر، دوس على آخر الشاشة تحت يظهر. ولو مش لاقي «' + A + '»، يبقى اللينك مفتوح من جوه تطبيق: دوس على أيقونة البوصلة عشان يفتح في سفاري.</p>';
+  h += '<button class="btn alt" id="a2ok">قفل</button></div>';
+  var side = !v26 ? "left:50%;margin-left:-32px" : (AR_UI ? "left:14px" : "right:14px");
+  h += '<div class="iarrow" style="' + side + '"><svg viewBox="0 0 24 24" fill="none" stroke="#f6d77a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="M5 12l7 7 7-7"/></svg></div>';
+  var bg = document.createElement("div"); bg.className = "iosg"; bg.id = "a2sheet"; bg.innerHTML = h;
+  document.body.appendChild(bg); document.body.style.overflow = "hidden";
+  $("a2ok").addEventListener("click", closeSheet);
+  once("a2hs_sheet_" + ENV);
+}
 Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(slot){
   if (STANDALONE || LS.getItem("gold_a2hs")) return;
-  slot.innerHTML = '<button class="btn a2b">' + ICO.phone + '<span>حط الحاسبة على شاشة موبايلك، وتابع السعر بضغطة</span></button>';
+  var top = slot.classList.contains("top"), where = PC ? "جهازك" : "موبايلك";
+  slot.innerHTML = '<button class="btn a2b">' + ICO.phone + "<span>نزّل الحاسبة على " + where + (top ? "" : "، وتابع السعر بضغطة") + "</span></button>";
   var btn = slot.querySelector(".a2b");
   btn.addEventListener("click", function(){
     bump("a2hs_tap"); once("a2hs_tap_dev", LS);
     if (deferredPrompt && !(ME && params.get("ua"))) {
       var dp = deferredPrompt; deferredPrompt = null; dp.prompt();
-      (dp.userChoice || Promise.resolve({})).then(function(c){ if (c && c.outcome === "accepted") { once("a2hs_ok", LS); LS.setItem("gold_a2hs","1"); btn.textContent = "تمام، الحاسبة بقت على شاشتك"; btn.disabled = true; } });
+      once("a2hs_prompt", LS);
+      (dp.userChoice || Promise.resolve({})).then(function(c){ if (c && c.outcome === "accepted") a2Done(); });
       return;
     }
-    openSheet();
+    if (ENV === "ios" || ENV === "ios26") openIOS(); else openSheet();
   });
 });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
