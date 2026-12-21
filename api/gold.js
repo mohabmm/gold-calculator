@@ -75,7 +75,7 @@ module.exports = async (req, res) => {
     const p = parse(await r.text());
     if (!p) throw new Error("parse");
     memo = { ok: true, ...p, src: "gold-price-today.com", at: new Date().toISOString() };
-    return send(200, memo, "public, s-maxage=900, stale-while-revalidate=86400");
+    return send(200, memo, "public, s-maxage=900, stale-while-revalidate=600");
   } catch (e) {
     if (memo) return send(200, { ...memo, stale: true }, "public, s-maxage=120");
     return send(200, { ok: false, why: String(e && e.message || e).slice(0, 60) }, "public, s-maxage=60");

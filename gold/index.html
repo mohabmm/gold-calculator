@@ -280,7 +280,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <summary>سعر السبيكة النهارده بكل الأوزان (1 و5 و10 جرام وأكتر)</summary>
    <p class="small" style="margin:4px 0 0">الجدول ده للشركة اللي مختارها فوق.</p>
    <table class="tbl"><thead><tr><th>الوزن</th><th>تشتريها بـ</th><th>لو بعتها</th><th>كاش باك</th></tr></thead><tbody id="tblBody"></tbody></table>
-   <p class="small">«لو بعتها» يعني السبيكة في غلافها المقفول، وده شامل الكاش باك. «كاش باك» هو اللي بيرجعلك من المصنعية على السبيكة كلها. المصنعية والكاش باك حسب جدول <span id="tblBrand">الشركة</span> يوم 21 ديسمبر 2026، وممكن يختلفوا من محل لمحل.</p>
+   <p class="small">«لو بعتها» يعني السبيكة في غلافها المقفول، وده شامل الكاش باك. «كاش باك» هو اللي بيرجعلك من المصنعية على السبيكة كلها. المصنعية والكاش باك حسب جدول <span id="tblBrand">الشركة</span> يوم 21 ديسمبر 2026 على موقعين أسعار («سبايك مصر» و«دهبك»)، وممكن يختلفوا من محل لمحل. لو اشتريت من فرع الشركة نفسها، سعر الجرام عندها ممكن يبقى أعلى من سعر السوق.</p>
   </details>
  </section>
 
@@ -309,7 +309,7 @@ var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorag
 
 /* ===== الإعدادات ===== */
 // شركات السبايك: لكل وزن [الوزن بالجرام، مصنعية الجرام، الكاش باك للجرام لما تبيعها مقفولة]
-// من صفحات كل شركة على موقع «سبايك مصر» يوم 21 ديسمبر 2026 (أسعار استرشادية). أوزان أقل من جرام والأوزان الكسر زي 15.55 و116.65 مش محطوطة
+// من صفحات كل شركة على موقعين: «سبايك مصر» و«دهبك» يوم 21 ديسمبر 2026، والاتنين متطابقين (أسعار استرشادية، مش من الشركات نفسها). أوزان أقل من جرام والأوزان الكسر زي 15.55 و116.65 مش محطوطة
 var BRANDS = {
   btc:{n:"بي تي سي", bars:[[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]]},
   master:{n:"ماستر جولد", bars:[[1,100,24],[2.5,75,24],[5,60,24],[10,58,24],[20,57,24],[31.1,55.5,24],[50,54.5,24]]},
@@ -494,11 +494,15 @@ function compareBrands(amount, myLoss){
     if (k === BRAND) return;
     var bs = BRANDS[k].bars, r = best(amount, bs); if (!r) return;
     var g = 0, cb = 0; r.cnt.forEach(function(n,i){ g += n*bs[i][0]; cb += n*bs[i][0]*bs[i][2]; });
-    var ls = r.cost - (P.k24.buy*g + cb);
+    var ls = Math.round(r.cost) - Math.round(P.k24.buy*g + cb);
     if (!top || ls < top.loss) top = {k:k, g:g, loss:ls};
   });
-  if (!top || myLoss - top.loss < 50) {
+  if (!top || top.loss >= myLoss) {
     box.innerHTML = "<b>" + bName() + "</b> هي الأقل خسارة للمبلغ ده لو بعت بكرة، من الشركات اللي في الحاسبة.";
+    box.classList.remove("hide"); return;
+  }
+  if (myLoss - top.loss < 50) {
+    box.innerHTML = "<b>" + BRANDS[top.k].n + "</b> أقل خسارة بشوية للمبلغ ده (" + fmt(top.loss) + " جنيه بدل " + fmt(myLoss) + ")، والفرق أقل من 50 جنيه.";
     box.classList.remove("hide"); return;
   }
   box.innerHTML = "لو جبت من <b>" + BRANDS[top.k].n + "</b>، نفس الفلوس تجيب " + g1(top.g) + " جرام، ولو بعت بكرة هتخسر " + fmt(top.loss) + " جنيه بدل " + fmt(myLoss) + ". اسأل المحل الأول عنده سبايكها ولا لأ." +
@@ -540,14 +544,18 @@ function calc(amount, quiet){
   $("shImg").classList.remove("hide"); $("buyBox").classList.remove("hide");
   var g=0, mk=0, cb=0, parts=[];
   b.cnt.forEach(function(n,i){ if(!n) return; var w=BARS[i][0]; g+=n*w; mk+=n*w*BARS[i][1]; cb+=n*w*BARS[i][2]; parts.push((n>1? n+" × ":"") + "سبيكة " + g1(w) + " جرام"); });
-  var cost = b.cost, resale = buy*g + cb, loss = cost - resale, left = amount - cost;
-  var even = ((cost - cb)/g)/buy - 1;
+  var even = ((b.cost - cb)/g)/buy - 1;
+  // بنقرّب الأرقام الأساسية الأول، والباقي بيتحسب منها، عشان السطور تتجمع صح بالجنيه
+  var cost = Math.round(b.cost); mk = Math.round(mk); cb = Math.round(cb);
+  var gold = cost - mk, resale = Math.round(buy*g + b.cnt.reduce(function(a,n,i){ return a + n*BARS[i][0]*BARS[i][2]; }, 0));
+  var loss = cost - resale, left = Math.round(amount) - cost, avgMk = mk / g;
   last = {amount:amount, g:g, mk:mk, cb:cb, cost:cost, loss:loss, even:even, left:left};
   $("rBig").innerHTML = "تقدر تجيب <em>" + g1(g) + " جرام</em> دهب عيار 24";
   $("rCombo").textContent = parts.join(" + ") + " من " + bName();
   $("rLines").innerHTML =
     "<tr><td>هتدفع</td><td>" + ej(cost) + "</td></tr>" +
-    "<tr><td>منهم مصنعية</td><td>" + ej(mk) + "</td></tr>" +
+    "<tr><td>منهم تمن الدهب<span class=\"small\">" + g1(g) + " جرام × " + fmt(s) + " ج سعر الجرام النهارده</span></td><td>" + ej(gold) + " (" + pct(gold/cost) + ")</td></tr>" +
+    "<tr><td>ومنهم مصنعية<span class=\"small\">متوسط " + fmt(avgMk) + " ج للجرام، حسب جدول " + bName() + "</span></td><td>" + ej(mk) + " (" + pct(mk/cost) + ")</td></tr>" +
     '<tr class="cb"><td>الكاش باك اللي بيرجعلك لما تبيعها<span class="small">' + cbTxt(b.cnt) + "، والسبيكة في غلافها المقفول</span></td><td>" + ej(cb) + "</td></tr>" +
     "<tr><td>يعني المصنعية بتتكلفك فعلا</td><td>" + ej(mk - cb) + "</td></tr>" +
     "<tr><td>يفضل معاك</td><td>" + ej(left) + "</td></tr>" +
@@ -556,8 +564,9 @@ function calc(amount, quiet){
   var ln = $("rLossNote"); ln.classList.remove("hide");
   ln.textContent = "عشان ترجّع فلوسك بس، الدهب لازم يطلع حوالي " + pct(even) + ". الفرق ده بين سعر البيع والشرا والمصنعية اللي ما بترجعش، وده اللي بيخلي الدهب ينفع للمدى الطويل مش للبيع السريع. الكاش باك بيرجع لو السبيكة في غلافها المقفول ومعاك فاتورتها، ولو الغلاف اتفتح بيقل أو بيروح.";
   var tip = $("rTip"), smallOnly = b.cnt[0] && g === b.cnt[0];
-  if (g >= 2 && mk < g*BARS[0][1] - 1) {
-    tip.textContent = "لو كنت جبت نفس الـ " + g1(g) + " جرام سبايك 1 جرام، كنت هتدفع " + fmt(g*BARS[0][1] - mk) + " جنيه مصنعية زيادة. السبيكة الكبيرة مصنعيتها أقل.";
+  var extra1 = g*(BARS[0][1] - BARS[0][2]) - (mk - cb);
+  if (g >= 2 && extra1 >= 1) {
+    tip.textContent = "لو الـ " + g1(g) + " جرام دول كانوا كلهم بمصنعية سبيكة الجرام الواحد، كانت المصنعية بعد الكاش باك هتزيد " + fmt(extra1) + " جنيه. السبيكة الكبيرة مصنعيتها أقل.";
     tip.classList.remove("hide");
   } else if (smallOnly) {
     var b5 = BARS[wIdx(5)], c5 = (s + b5[1]) * 5;
@@ -584,7 +593,7 @@ function certCalc(){
     "<tr><td>بعد سنة الشهادة تديك حوالي</td><td>" + ej(gain) + "</td></tr>" +
     "<tr><td>والدهب عشان يكسبها لازم يطلع</td><td>" + pct(need) + "</td></tr>" +
     "<tr><td>بعد 3 سنين الشهادة تديك حوالي</td><td>" + ej(gain3) + "</td></tr>" +
-    "<tr><td>والدهب عشان يكسبها لازم يطلع</td><td>" + pct(need3) + "</td></tr></tbody></table>" +
+    "<tr><td>والدهب عشان يكسبها لازم يطلع في الـ 3 سنين كلهم</td><td>" + pct(need3) + "</td></tr></tbody></table>" +
     '<p class="small" style="margin:6px 0 0">يعني بعد 3 سنين الجرام لازم يتباع للصاغة بأكتر من حوالي ' + fmt(P.k24.buy*(1+need3)) + " جنيه. الحساب ده على إن عائد الشهادة بيتصرف كل سنة وما بيتحطش تاني فيها.</p>";
 }
 function fillTable(){
@@ -736,7 +745,10 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
 /* ===== عندي سبايك ===== */
 // كل سبيكة محفوظة بشركتها (القديم من غير شركة = بي تي سي)
 function bBars(x){ return (BRANDS[x.b] || BRANDS.btc).bars; }
-function bars(){ var b = getJ("gold_bars"); return Array.isArray(b) ? b.filter(function(x){ return x && x.i >= 0 && x.i < bBars(x).length && x.n > 0; }) : []; }
+// السبيكة بتتحفظ بوزنها، والقديمة بمكانها في الجدول
+function bars(){ var b = getJ("gold_bars"); if (!Array.isArray(b)) return [];
+  b.forEach(function(x){ if (x && x.w > 0) x.i = wIdx(x.w, bBars(x)); });
+  return b.filter(function(x){ return x && x.i >= 0 && x.i < bBars(x).length && x.n > 0; }); }
 function ownTotals(){
   var bs = bars(), t = {g:0, val:0, cb:0, paid:0, gPaid:0, valPaid:0, cbPaid:0};
   bs.forEach(function(x){ var B = bBars(x)[x.i], w = B[0], g = w*x.n, v = (P.k24.buy + B[2]) * g;
@@ -778,7 +790,7 @@ $("ownForm").addEventListener("submit", function(e){
   if (!(n >= 1 && n <= 999 && Math.round(n) === n)) { h.textContent = "اكتب عدد السبايك، مثلا 1"; h.className = "hint err"; return; }
   if (pv && !(p >= 500 && p < 1e9)) { h.textContent = "اكتب المبلغ اللي دفعته كله بالجنيه، أو سيبه فاضي"; h.className = "hint err"; return; }
   h.textContent = ""; h.className = "hint";
-  var bs = bars(); bs.push({i:i, b:BRAND, n:n, p:Math.round(p)||0, day:TODAY}); setJ("gold_bars", bs);
+  var bs = bars(); bs.push({i:i, w:BARS[i][0], b:BRAND, n:n, p:Math.round(p)||0, day:TODAY}); setJ("gold_bars", bs);
   bump("own_save"); once("own_dev", LS); if (p) once("own_paid_dev", LS);
   $("oN").value = "1"; $("oP").value = "";
   renderOwn(); renderBack();
