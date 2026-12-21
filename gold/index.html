@@ -403,7 +403,7 @@ function showPrice(){
   $("p24b").textContent = "تبيعه للصاغة بـ " + fmt(P.k24.buy);
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "تبيعه للصاغة بـ " + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
-  $("bar10").innerHTML = "<span>سبيكة 10 جرام: تشتريها بـ <b>" + fmt((P.k24.sell + b10[1]) * 10) + "</b></span><span>تبيعها بـ <b>" + fmt((P.k24.buy + b10[2]) * 10) + "</b> (منهم كاش باك " + fmt(b10[2] * 10) + ")</span>";
+  $("bar10").innerHTML = "<span>سبيكة 10 جرام: تشتريها بـ <b>" + fmt((P.k24.sell + b10[1]) * 10) + "</b></span><span>تبيعها بـ <b>" + fmt((P.k24.buy + b10[2]) * 10) + "</b> (منهم كاش باك " + fmt(b10[2] * 10) + ")</span><span class=\"small\" style=\"flex-basis:100%\">مصنعية الجرام " + g1(b10[1]) + " ج، والكاش باك " + g1(b10[2]) + " ج للجرام</span>";
   var t = $("ptime");
   t.textContent = loading ? "بنجيب سعر النهارده..." : live ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
   t.className = "ptime" + (live || loading ? "" : " old");
@@ -496,9 +496,7 @@ function setBrand(k){
 (function(){
   var sel = $("brand"); if (!sel) return;
   Object.keys(BRANDS).forEach(function(k){
-    var bs = BRANDS[k].bars, b10 = bs[wIdx(10, bs)];
-    var o = document.createElement("option"); o.value = k;
-    o.textContent = BRANDS[k].n + " (مصنعية 10 جرام " + g1(b10[1]) + "، كاش باك " + g1(b10[2]) + ")";
+    var o = document.createElement("option"); o.value = k; o.textContent = BRANDS[k].n;
     sel.appendChild(o);
   });
   sel.value = BRAND;
