@@ -20,6 +20,7 @@
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"ليه مصنعية السبيكة الكبيرة أقل؟","acceptedAnswer":{"@type":"Answer","text":"المصنعية بتتحسب على الجرام، وكل ما الوزن يكبر مصنعية الجرام بتقل. سبيكة 1 جرام مصنعيتها أعلى بكتير للجرام من سبيكة 10 جرام."}},
 {"@type":"Question","name":"لو اشتريت سبيكة وبعتها بكرة هخسر كام؟","acceptedAnswer":{"@type":"Answer","text":"هتخسر الفرق بين سعر البيع والشرا، والمصنعية اللي مش بترجع غير جزء منها. الحاسبة بتحسبلك المبلغ ده بالظبط بسعر النهارده."}},
+{"@type":"Question","name":"يعني إيه كاش باك السبيكة؟","acceptedAnswer":{"@type":"Answer","text":"جزء من المصنعية الشركة بترجعهولك لما تبيع السبيكة. في BTC 28.5 جنيه للجرام في السبايك من 1 لحد 100 جرام، وحوالي 12 جنيه للجرام في 250 جرام والأكبر، لو السبيكة في غلافها المقفول ومعاك الفاتورة."}},
 {"@type":"Question","name":"الحاسبة بتجيب سعر الدهب منين؟","acceptedAnswer":{"@type":"Answer","text":"السعر استرشادي من مواقع أسعار الصاغة وبيتحدث طول اليوم، والمصنعية حسب جدول BTC، والسعر في المحل ممكن يفرق شوية."}}
 ]}]}
 </script>
@@ -78,6 +79,8 @@ input:focus{outline:none;border-color:#f6d77a}
 .lines td{padding:7px 2px;border-top:1px solid #3a2d16;vertical-align:top}
 .lines td:last-child{text-align:left;font-weight:700;white-space:nowrap}
 .lines tr.loss td{color:#ffb4a2}
+.lines tr.cb td{color:#8fe3a0}
+.lines td .small{display:block;font-weight:400}
 .note{background:#3a1f12;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.98rem}
 .note.good{background:#163021}
 .small{font-size:.85rem;color:#bfae8a}
@@ -247,8 +250,8 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
  <section class="card">
   <details id="tblBox">
    <summary>سعر السبيكة النهارده بكل الأوزان (1 و5 و10 جرام وأكتر)</summary>
-   <table class="tbl"><thead><tr><th>الوزن</th><th>تشتريها بـ</th><th>لو بعتها</th></tr></thead><tbody id="tblBody"></tbody></table>
-   <p class="small">«لو بعتها» يعني السبيكة في غلافها المقفول. المصنعية حسب جدول BTC يوم 19 ديسمبر 2026، وممكن تختلف من محل لمحل.</p>
+   <table class="tbl"><thead><tr><th>الوزن</th><th>تشتريها بـ</th><th>لو بعتها</th><th>كاش باك</th></tr></thead><tbody id="tblBody"></tbody></table>
+   <p class="small">«لو بعتها» يعني السبيكة في غلافها المقفول، وده شامل الكاش باك. «كاش باك» هو اللي بيرجعلك من المصنعية على السبيكة كلها. المصنعية والكاش باك حسب جدول BTC يوم 21 ديسمبر 2026، وممكن يختلفوا من محل لمحل.</p>
   </details>
  </section>
 
@@ -257,6 +260,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   <h2>أسئلة بتتسأل كتير</h2>
   <details><summary>ليه مصنعية السبيكة الكبيرة أقل؟</summary><p class="small">المصنعية بتتحسب على الجرام، وكل ما الوزن يكبر مصنعية الجرام بتقل. سبيكة 1 جرام مصنعيتها أعلى بكتير للجرام من سبيكة 10 جرام.</p></details>
   <details><summary>لو اشتريت سبيكة وبعتها بكرة هخسر كام؟</summary><p class="small">هتخسر الفرق بين سعر البيع والشرا، والمصنعية اللي مش بترجع غير جزء منها. الحاسبة بتحسبلك المبلغ ده بالظبط بسعر النهارده.</p></details>
+  <details><summary>يعني إيه كاش باك السبيكة؟</summary><p class="small">جزء من المصنعية الشركة بترجعهولك لما تبيع السبيكة. في BTC النهارده 28.5 جنيه للجرام في السبايك من 1 لحد 100 جرام، وحوالي 12 جنيه للجرام في 250 جرام والأكبر. بيرجع لو السبيكة في غلافها المقفول ومعاك الفاتورة، وبعتها لمحل بيتعامل مع الشركة. الحاسبة بتطرحه من المصنعية عشان تعرف بتدفع كام فعلا.</p></details>
   <details><summary>الحاسبة بتجيب سعر الدهب منين؟</summary><p class="small">السعر استرشادي من مواقع أسعار الصاغة وبيتحدث طول اليوم، والمصنعية حسب جدول BTC، والسعر في المحل ممكن يفرق شوية.</p></details>
  </section>
 
@@ -275,7 +279,7 @@ var $ = function(id){ return document.getElementById(id); };
 var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return localStorage; }catch(e){ var m={}; return {getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}; } })();
 
 /* ===== الإعدادات ===== */
-// سبايك BTC: الوزن بالجرام، مصنعية الجرام، الكاش باك للجرام لما تبيعها مقفولة (جدول 19 ديسمبر 2026)
+// سبايك BTC: الوزن بالجرام، مصنعية الجرام، الكاش باك للجرام لما تبيعها مقفولة (جدول 21 ديسمبر 2026: 28.5 لحد 100 جرام، و12.2 و12.1 و12.05 للـ 250 و500 والكيلو)
 var BARS = [[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]];
 // آخر سعر معروف لو السعر الحي ما وصلش
 var FALLBACK = {k24:{sell:6630,buy:6585},k21:{sell:5800,buy:5760},srcTime:"السبت 19 ديسمبر، 2:36 مساءً",at:"2026-12-19T12:36:00Z",
@@ -379,7 +383,7 @@ function showPrice(){
   $("p24b").textContent = "تبيعه للصاغة بـ " + fmt(P.k24.buy);
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "تبيعه للصاغة بـ " + fmt(P.k21.buy); }
   var b10 = BARS[3];
-  $("bar10").innerHTML = "<span>سبيكة 10 جرام: تشتريها بـ <b>" + fmt((P.k24.sell + b10[1]) * 10) + "</b></span><span>تبيعها بـ <b>" + fmt((P.k24.buy + b10[2]) * 10) + "</b></span>";
+  $("bar10").innerHTML = "<span>سبيكة 10 جرام: تشتريها بـ <b>" + fmt((P.k24.sell + b10[1]) * 10) + "</b></span><span>تبيعها بـ <b>" + fmt((P.k24.buy + b10[2]) * 10) + "</b> (منهم كاش باك " + fmt(b10[2] * 10) + ")</span>";
   var t = $("ptime");
   t.textContent = loading ? "بنجيب سعر النهارده..." : live ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
   t.className = "ptime" + (live || loading ? "" : " old");
@@ -434,6 +438,11 @@ function best(budget){
   }
   return null;
 }
+// نص الكاش باك للجرام حسب السبايك اللي في الحسبة
+function cbTxt(cnt){
+  var r = []; cnt.forEach(function(n,i){ if (n && r.indexOf(BARS[i][2]) < 0) r.push(BARS[i][2]); });
+  return r.length === 1 ? (g1(r[0]) + " ج للجرام") : (r.map(g1).join(" و") + " ج للجرام حسب الوزن");
+}
 var last = null, lastCounted = 0;
 function calc(amount, quiet){
   var b = best(amount);
@@ -458,11 +467,13 @@ function calc(amount, quiet){
   $("rLines").innerHTML =
     "<tr><td>هتدفع</td><td>" + ej(cost) + "</td></tr>" +
     "<tr><td>منهم مصنعية</td><td>" + ej(mk) + "</td></tr>" +
+    '<tr class="cb"><td>الكاش باك اللي بيرجعلك لما تبيعها<span class="small">' + cbTxt(b.cnt) + "، والسبيكة في غلافها المقفول</span></td><td>" + ej(cb) + "</td></tr>" +
+    "<tr><td>يعني المصنعية بتتكلفك فعلا</td><td>" + ej(mk - cb) + "</td></tr>" +
     "<tr><td>يفضل معاك</td><td>" + ej(left) + "</td></tr>" +
-    "<tr><td>لو بعتها بكرة بنفس السعر</td><td>" + ej(resale) + "</td></tr>" +
+    "<tr><td>لو بعتها بكرة بنفس السعر<span class=\"small\">ده شامل الكاش باك</span></td><td>" + ej(resale) + "</td></tr>" +
     '<tr class="loss"><td>يعني هتخسر</td><td>' + ej(loss) + " (" + pct(loss/cost) + ")</td></tr>";
   var ln = $("rLossNote"); ln.classList.remove("hide");
-  ln.textContent = "عشان ترجّع فلوسك بس، الدهب لازم يطلع حوالي " + pct(even) + ". الفرق ده بين سعر البيع والشرا والمصنعية، وده اللي بيخلي الدهب ينفع للمدى الطويل مش للبيع السريع.";
+  ln.textContent = "عشان ترجّع فلوسك بس، الدهب لازم يطلع حوالي " + pct(even) + ". الفرق ده بين سعر البيع والشرا والمصنعية اللي ما بترجعش، وده اللي بيخلي الدهب ينفع للمدى الطويل مش للبيع السريع. الكاش باك بيرجع لما تبيع السبيكة في غلافها المقفول ومعاك فاتورتها، لمحل بيتعامل مع الشركة. لو الغلاف اتفتح أو الفاتورة ضاعت، الكاش باك بيقل أو بيروح.";
   var tip = $("rTip"), smallOnly = b.cnt[0] && g === b.cnt[0];
   if (g >= 2 && mk < g*BARS[0][1] - 1) {
     tip.textContent = "لو كنت جبت نفس الـ " + g1(g) + " جرام سبايك 1 جرام، كنت هتدفع " + fmt(g*BARS[0][1] - mk) + " جنيه مصنعية زيادة. السبيكة الكبيرة مصنعيتها أقل.";
@@ -496,7 +507,7 @@ function certCalc(){
 }
 function fillTable(){
   var s=P.k24.sell, buy=P.k24.buy, h="";
-  BARS.forEach(function(b){ var w=b[0]; h += "<tr><td>" + g1(w) + " جرام</td><td class='n'>" + fmt((s+b[1])*w) + "</td><td class='n'>" + fmt((buy+b[2])*w) + "</td></tr>"; });
+  BARS.forEach(function(b){ var w=b[0]; h += "<tr><td>" + g1(w) + " جرام</td><td class='n'>" + fmt((s+b[1])*w) + "</td><td class='n'>" + fmt((buy+b[2])*w) + "</td><td class='n'>" + fmt(b[2]*w) + "</td></tr>"; });
   $("tblBody").innerHTML = h;
 }
 
@@ -532,7 +543,7 @@ $("tblBox").addEventListener("toggle", function(){ if ($("tblBox").open) once("t
 function shareText(){
   if (!last || last.none) return "احسب بفلوسك تجيب سبيكة دهب كام جرام، وتخسر كام لو بعت بكرة: " + SITE + "?src=wa";
   return "معايا " + fmt(last.amount) + " جنيه: أجيب " + g1(last.g) + " جرام دهب سبايك، مصنعيتهم " + fmt(last.mk) +
-    " جنيه، ولو بعت بكرة هخسر " + fmt(last.loss) + " جنيه.\nاحسبها لنفسك: " + SITE + "?m=" + Math.round(last.amount) + "&src=wa";
+    " جنيه وبيرجعلي منها " + fmt(last.cb) + " كاش باك لما أبيع، ولو بعت بكرة هخسر " + fmt(last.loss) + " جنيه.\nاحسبها لنفسك: " + SITE + "?m=" + Math.round(last.amount) + "&src=wa";
 }
 $("shWa").addEventListener("click", function(){ bump("share_wa"); location.href = "https://wa.me/?text=" + encodeURIComponent(shareText()); });
 $("shAny").addEventListener("click", function(){
@@ -557,7 +568,7 @@ $("shImg").addEventListener("click", function(){
   function line(t, y, size, color, weight){ x.font = (weight||"700") + " " + size + "px " + F; x.fillStyle = color; x.fillText(t, 1020, y); }
   line("معايا " + fmt(last.amount) + " جنيه", 180, 62, "#f5efe3");
   line("أجيب " + g1(last.g) + " جرام دهب عيار 24", 290, 70, "#f6d77a", "800");
-  line("المصنعية: " + fmt(last.mk) + " جنيه", 420, 52, "#f5efe3", "600");
+  line("المصنعية: " + fmt(last.mk) + " جنيه، والكاش باك: " + fmt(last.cb), 420, 48, "#f5efe3", "600");
   line("لو بعت بكرة هخسر: " + fmt(last.loss) + " جنيه", 510, 52, "#ffb4a2", "600");
   line("الدهب لازم يطلع " + pct(last.even) + " عشان أرجّع فلوسي", 600, 46, "#d9ccb3", "600");
   line("سعر جرام 24 النهارده: " + fmt(P.k24.sell) + " جنيه", 720, 44, "#d9ccb3", "500");
@@ -642,9 +653,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
 /* ===== عندي سبايك ===== */
 function bars(){ var b = getJ("gold_bars"); return Array.isArray(b) ? b.filter(function(x){ return x && x.i >= 0 && x.i < BARS.length && x.n > 0; }) : []; }
 function ownTotals(){
-  var bs = bars(), t = {g:0, val:0, paid:0, gPaid:0, valPaid:0, cbPaid:0};
+  var bs = bars(), t = {g:0, val:0, cb:0, paid:0, gPaid:0, valPaid:0, cbPaid:0};
   bs.forEach(function(x){ var w = BARS[x.i][0], g = w*x.n, v = (P.k24.buy + BARS[x.i][2]) * g;
-    t.g += g; t.val += v; if (x.p > 0) { t.paid += x.p; t.gPaid += g; t.valPaid += v; t.cbPaid += BARS[x.i][2]*g; } });
+    t.g += g; t.val += v; t.cb += BARS[x.i][2]*g; if (x.p > 0) { t.paid += x.p; t.gPaid += g; t.valPaid += v; t.cbPaid += BARS[x.i][2]*g; } });
   return t;
 }
 function renderOwn(){
@@ -659,6 +670,7 @@ function renderOwn(){
   var t = ownTotals(), pd = prevDay(), h = "";
   h += '<p class="big-res">سبايكك (' + g1(t.g) + " جرام) تتباع النهارده بحوالي <em>" + fmt(t.val) + " ج</em></p>";
   h += '<table class="lines"><tbody>';
+  h += '<tr class="cb"><td>منهم كاش باك<span class="small">لو في غلافها المقفول ومعاك الفاتورة</span></td><td>' + ej(t.cb) + "</td></tr>";
   if (pd) h += "<tr><td>من " + (pd.yest ? "امبارح" : "يوم " + pd.d) + "</td><td>" + changeTxt((P.k24.sell - pd.k24) * t.g, " ج") + "</td></tr>";
   if (t.paid > 0) {
     var pr = t.valPaid - t.paid;
@@ -667,7 +679,7 @@ function renderOwn(){
     if (pr < 0) h += "<tr><td>عشان ترجّع فلوسك، الجرام 24 لازم يتباع للصاغة بـ</td><td>" + ej((t.paid - t.cbPaid)/t.gPaid) + "</td></tr>";
   }
   h += "</tbody></table>";
-  h += '<p class="small" style="margin:6px 0 0">ده سعر بيعها للصاغة وهي في غلافها المقفول، بجدول BTC، والمحل ممكن يفرق شوية.</p>';
+  h += '<p class="small" style="margin:6px 0 0">ده سعر بيعها للصاغة وهي في غلافها المقفول شامل الكاش باك، بجدول BTC، والمحل ممكن يفرق شوية.</p>';
   out.innerHTML = h; out.classList.remove("hide");
 }
 $("ownList").addEventListener("click", function(e){
