@@ -132,10 +132,13 @@ select{width:100%;font-size:1.15rem;padding:11px;border-radius:12px;border:2px s
 .btn.a2b{background:#2d2212;color:#f6d77a;border:2px solid #e0a91f;display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.05rem}
 .btn.a2b svg{flex:0 0 22px}
 .top .btn.a2b{display:inline-flex;width:auto;margin:10px auto 0;padding:9px 16px;font-size:.98rem;border-radius:999px}
-.iosg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.62)}
+.iosg{position:fixed;inset:0;z-index:20;background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.62) 70%,rgba(0,0,0,.95) 100%)}
 .iosg .sheet{border-radius:18px;margin:10px auto 0;width:calc(100% - 20px);max-height:calc(100vh - 120px)}
-.iarrow{position:fixed;bottom:6px;z-index:21;display:flex;flex-direction:column;align-items:center;color:#f6d77a;font-weight:900;font-size:1.05rem;text-shadow:0 1px 3px #000;animation:ibounce 1s ease-in-out infinite;pointer-events:none}
-.iarrow svg{width:64px;height:64px}
+.iarrow{position:fixed;bottom:4px;width:140px;z-index:21;display:flex;flex-direction:column;align-items:center;color:#f6d77a;font-weight:900;font-size:1.05rem;text-shadow:0 1px 3px #000;animation:ibounce 1s ease-in-out infinite;pointer-events:none}
+.iarrow svg{width:56px;height:56px}
+.iarrow span{background:#f6d77a;color:#1b1408;border-radius:999px;padding:3px 12px;font-size:.95rem;text-shadow:none;white-space:nowrap}
+.mpill .mi{display:inline-flex;vertical-align:middle;border-radius:8px;padding:2px 4px}
+.mpill.big{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#333}
 @keyframes ibounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 .mock{margin-top:8px;border:1px solid #d9ccb3;border-radius:14px;background:#f3eee3;padding:8px;direction:ltr}
 .mbar{display:flex;align-items:center;gap:8px}
@@ -897,6 +900,11 @@ function openSheet(){
   once("a2hs_sheet_" + ENV.replace(/[^a-z_]/g,""));
 }
 // آيفون: مفيش تنزيل بضغطة، فبنوريه بسهم مكان الزرار في الشريط اللي تحت، وبرسمة لكل خطوة
+var ICO_LINES = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="#1b1408" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M7 17h10"/></svg>';
+function mockBar26(){
+  var pill = '<span class="mpill big"><span>⟳</span><span>eldahab.org</span><span class="mi mhi">' + ICO_LINES + "</span></span>";
+  return '<div class="mock"><div class="mbar' + (AR_UI ? " rtl" : "") + '"><span class="mbtn">‹</span>' + pill + '<span class="mbtn">⧉</span></div></div>';
+}
 function mockBar(hiDots){
   var dots = '<span class="mbtn' + (hiDots ? " mhi" : "") + '">' + ICO.dotsH + "</span>";
   var share = '<span class="mbtn' + (hiDots ? "" : " mhi") + '">' + ICO.share + "</span>";
@@ -911,19 +919,20 @@ function openIOS(){
   closeSheet();
   var v26 = ENV === "ios26", A = "إضافة إلى الشاشة الرئيسية", h = "", steps = [];
   if (v26) {
-    steps.push("دوس على التلات نقط اللي <b>تحت جنب خانة اللينك</b> (السهم الدهبي بيشاور عليه)." + mockBar(true));
-    steps.push("اختار <b>«مشاركة»</b>." + mockRows([["نسخ"], ["مشاركة","share"], ["إضافة إشارة مرجعية"]], 1));
+    steps.push("دوس على علامة <b>التلات شرط ≡</b> اللي <b>جوه خانة اللينك تحت</b>، جنب اسم الموقع (السهم الدهبي بيشاور عليها). لو عندك تلات نقط بدلها، دوس عليها." + mockBar26());
+    steps.push("من القايمة اللي تطلع اختار <b>«مشاركة»</b>." + mockRows([["إضافة إشارة مرجعية"], ["مشاركة","share"], ["البحث في الصفحة"]], 1));
   } else {
     steps.push("دوس على زرار المشاركة اللي <b>تحت في النص</b> (السهم الدهبي بيشاور عليه)." + mockBar(false));
   }
-  steps.push("انزل في القايمة شوية، واختار <b>«" + A + "»</b>، وبعدين <b>«إضافة»</b> فوق." + mockRows([["نسخ"], [A,"plus"], ["إضافة إلى المفضلة"]], 1));
+  steps.push("انزل في القايمة شوية، واختار <b>«" + A + "»</b> (لو مش ظاهرة دوس «عرض المزيد»)، وبعدين <b>«إضافة»</b> فوق." + mockRows([["نسخ"], [A,"plus"], ["إضافة إلى المفضلة"]], 1));
   h += '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a2t"><h3 id="a2t">نزّل الحاسبة على الآيفون</h3>';
   h += '<p class="why">الآيفون مش بيسمح بالتنزيل بضغطة واحدة، بس هي ' + (steps.length === 2 ? "خطوتين" : steps.length + " خطوات") + " بس:</p>";
   h += '<ol class="steps">' + steps.map(function(t,i){ return '<li><span class="num">' + (i+1) + '</span><span style="flex:1;min-width:0">' + t + "</span></li>"; }).join("") + "</ol>";
   h += '<p class="sm">لو الشريط اللي تحت مش ظاهر، دوس على آخر الشاشة تحت يظهر. ولو مش لاقي «' + A + '»، يبقى اللينك مفتوح من جوه تطبيق: دوس على أيقونة البوصلة عشان يفتح في سفاري.</p>';
   h += '<button class="btn alt" id="a2ok">قفل</button></div>';
-  var side = !v26 ? "left:50%;margin-left:-32px" : (AR_UI ? "left:14px" : "right:14px");
-  h += '<div class="iarrow" style="' + side + '"><svg viewBox="0 0 24 24" fill="none" stroke="#f6d77a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="M5 12l7 7 7-7"/></svg></div>';
+  // في سفاري 26 العلامة جوه خانة اللينك، قريبة من طرفها (حوالي 71% من عرض الشاشة، أو 29% لو الموبايل عربي)
+  var side = !v26 ? "left:50%;margin-left:-70px" : (AR_UI ? "left:29%;margin-left:-70px" : "left:71%;margin-left:-70px");
+  h += '<div class="iarrow" style="' + side + '"><span>' + (v26 ? "دوس ≡ هنا تحت" : "دوس هنا تحت") + '</span><svg viewBox="0 0 24 24" fill="none" stroke="#f6d77a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="M5 12l7 7 7-7"/></svg></div>';
   var bg = document.createElement("div"); bg.className = "iosg"; bg.id = "a2sheet"; bg.innerHTML = h;
   document.body.appendChild(bg); document.body.style.overflow = "hidden";
   $("a2ok").addEventListener("click", closeSheet);
