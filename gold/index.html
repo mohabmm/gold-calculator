@@ -179,7 +179,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   <p class="small hide" id="ownAddT" style="margin:10px 0 0;font-weight:700">عندك سبيكة تانية؟ ضيفها:</p>
   <form id="ownForm" novalidate>
    <div class="ownrow">
-    <label><span class="small">وزن السبيكة</span><select id="oW" aria-label="وزن السبيكة"></select></label>
+    <label><span class="small" id="oWl">وزن السبيكة</span><select id="oW" aria-label="وزن السبيكة"></select></label>
     <label><span class="small">عددها</span><input type="text" id="oN" inputmode="numeric" maxlength="3" value="1" aria-label="عدد السبايك"></label>
    </div>
    <label style="display:block;margin-top:8px"><span class="small">اشتريتها بكام كلها؟ (لو فاكر، عشان نقولك كسبت ولا خسرت)</span>
@@ -723,7 +723,8 @@ function ownTotals(){
 }
 function renderOwn(){
   var sel = $("oW");
-  if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = "سبيكة " + g1(b[0]) + " جرام " + bName(); if (b[0] === 10) o.selected = true; sel.appendChild(o); });
+  if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = "سبيكة " + g1(b[0]) + " جرام"; if (b[0] === 10) o.selected = true; sel.appendChild(o); });
+  var wl = $("oWl"); if (wl) wl.textContent = "وزن سبيكة " + bName();
   var bs = bars(), out = $("ownOut");
   $("ownList").innerHTML = bs.map(function(x,k){ return "<li><span>" + x.n + " × سبيكة " + g1(bBars(x)[x.i][0]) + " جرام " + (BRANDS[x.b] || BRANDS.btc).n + (x.p > 0 ? ' <span class="small">(اشتريتها بـ ' + fmt(x.p) + ")</span>" : "") + '</span><button class="x" data-k="' + k + '" aria-label="امسح">امسح</button></li>'; }).join("");
   $("ownAddT").classList.toggle("hide", !bs.length);
