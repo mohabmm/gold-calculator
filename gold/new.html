@@ -386,6 +386,10 @@ footer .langbtn{min-height:var(--touch);padding:0 var(--s5);border-radius:var(--
 @media (max-width:359px){ .tp b{font-size:1.2rem!important} .big-res em{font-size:2rem} }
 details summary{color:var(--md-primary)}
 .tools details.trow summary{color:var(--md-on-surface)}
+#tpTime{white-space:nowrap}
+#amtHint{min-height:20px;margin:var(--s1) var(--s1) 0}
+#res:not(.hide)~#back{display:none!important}
+.back{margin-top:var(--s4)!important}
 </style>
 </head>
 <body>
@@ -399,7 +403,6 @@ details summary{color:var(--md-primary)}
   </div>
   <p class="tpnote" id="tpNote">سعر الصاغة النهارده<span id="tpTime"></span> · <button class="tpref" id="tpRef" type="button">حدّث السعر</button></p>
  </header>
-<section class="card back hide" id="back"></section>
 
 
 
@@ -486,6 +489,7 @@ details summary{color:var(--md-primary)}
   <div class="a2hsSlot"></div>
  </section>
 
+<section class="card back hide" id="back"></section>
  <section class="card hide" id="cert">
   <h2>الدهب ولا الشهادة الإسلامية؟</h2>
   <p class="small" style="margin:0">الشهادات والصكوك الإسلامية مالهاش فايدة ثابتة. ليها عائد متوقع من أرباح البنك، وممكن الربح الفعلي يزيد أو يقل. اكتب العائد المتوقع للشهادة اللي في بالك:</p>
