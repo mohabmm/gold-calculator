@@ -608,13 +608,13 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
-<script src="/statics/kit/theory.js?b=12222000"></script>
-<script src="/statics/kit/friction.js?b=12222000"></script>
-<script src="/statics/kit/why.js?b=12222000" defer></script>
-<script src="/statics/kit/bank.js?b=12222000" defer></script>
+<script src="/statics/kit/theory.js?b=12222120"></script>
+<script src="/statics/kit/friction.js?b=12222120"></script>
+<script src="/statics/kit/why.js?b=12222120" defer></script>
+<script src="/statics/kit/bank.js?b=12222120" defer></script>
 <script src="/statics/kit/day.js?b=12202203" defer></script>
 <script>
-const BUILD='12222000';
+const BUILD='12222120';
 {
 /* =========================================================
    Settings
@@ -2731,7 +2731,7 @@ function rSpawn(){
 }
 const RIDE_LEN = {jet:80, car:90, sand:90, surf:90, plane:80, scooter:90, skate:85, bike:95, hover:90};
 // a won ride lasts long enough to enjoy (about 15 seconds), and the next question waits until it is over
-const RIDE_SEC = {jet:12, plane:15, sand:16, surf:16, car:15, scooter:15, skate:15, bike:15, hover:15};
+const RIDE_SEC = {jet:9, plane:11, sand:11, surf:11, car:10, scooter:10, skate:10, bike:10, hover:10}; // short peaks, like the best runners: the thrill stays and more of the run goes to questions
 const rideLen = k => V2 && R ? Math.round((RIDE_SEC[k]||15) * R.vBase * (k==='plane' ? 1.6 : 1.5)) : RIDE_LEN[k];
 function rideMakeRoom(){ const g = R.gate, rd = R.ride; if(!g || g.hit || !rd) return; const d = (rd.to + 40) - (g.at - g.lead); if(d <= 0) return; g.at += d; g.z += d; const o = R.objs.find(x=>x.k==='gate' && x.g===g); if(o) o.z += d; }
 const CITY_RIDES = [['car','own','plane'], ['own','car','plane'], ['surf','car','plane'], ['sand','car','plane']];
@@ -2853,7 +2853,7 @@ function rGateHit(o){
   if(V2 && R.done<R.nG) setTimeout(()=>{ if(R && R.phase==='run') rFlash(GT().prize(GT().rides[nextRide()]), '#FFD23F'); }, 1700);
   if(V2 && R.streakQ===3) setTimeout(()=>{ if(R && R.phase==='run') rFlash((S.lang==='ar' ? '💪 إنت ماسك ' : '💪 You’ve got ')+MISSIONS_()[R.si].topic, '#7CFFB2'); }, 5200);
   if(V2 && R.streakQ%2===1 && !gift1 && R.done<R.nG) setTimeout(()=>{ if(R && R.phase==='run' && R.streakQ%2===1) rFlash(S.lang==='ar' ? '🔥 صح كمان واحدة ورا بعض = وضع النار + 🚀 جت باك' : '🔥 One more right in a row = fire mode + 🚀 jetpack', '#FF9F1C'); }, 3600);
- } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.fire = 0; R.nmC = 0; if(V2 && R.hearts>1){ R.hearts--; R.hurt = true; R.shield = 0; R.chaseT = 3.5; R.shake = .45; screenFlash(true); setTimeout(rUpdHud, 50); } R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; if(!V2) rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
+ } else { R.combo = 0; R.lastOk = false; R.streakQ = 0; R.fire = 0; R.nmC = 0; if(V2 && R.hearts>1){ R.hearts--; R.hurt = true; R.shield = 0; R.chaseT = 3.5; R.shake = .45; screenFlash(true); setTimeout(rUpdHud, 50); } R.missed.push(q); stuLog(false); lessonLog(false); missAdd(q); ruleQueue(q); R.reaskAt = R.done+2; R.lv = Math.max(1, R.lv-1); save(); SFX.bad(); R.v *= .75; if(!V2) rFlash(t.no+': '+(right? (q.t==='tf' ? right.txt : stripM(q.o[right.j])) : ''), '#FFB4A8'); }
  el.className = 'rq '+(V2?'v2 ':'')+(ok?'good':'bad'); const hint = el.querySelector('.rhint'); if(hint) hint.remove(); el.querySelectorAll('.ro[data-l]').forEach(b=>{ b.disabled = true; const l = +b.dataset.l; if(right && l===right.lane) b.classList.add('ok'); else if(l===ln) b.classList.add('no'); });
  (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>${ok ? '' : `<p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}`}${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
  if(V2 && ok){ el.innerHTML = `<div class="rfb"><b>✓ ${t.ok}</b></div>`; el.classList.add('mini'); R.fbT = .9; }
@@ -2868,6 +2868,14 @@ function rGateHit(o){
 /* ---------- quick true/false walls between the gates (time does not stop): left side = true, right side = false.
    Right = coins. Wrong or running through the middle costs no heart: the correction shows for a moment and the statement comes back later.
    They stay out of the 7 gate questions, so the star rule does not change. ---------- */
+/* a rule the student missed comes back a little later as a quick true/false wall: the rule as it is, or (half the time) with one
+   classic slip inside the formula (جا↔جتا, + ↔ −, × ↔ ÷), so recalling it is the point */
+function ruleSwap(r){ if(/45°/.test(r)) return null; // sin 45° = cos 45°: a swap there would still be true
+ const T = [[/جتا|جا/g, m=>m==='جا'?'جتا':'جا'], [/cos|sin/g, m=>m==='sin'?'cos':'sin'], [/[÷×]/g, m=>m==='÷'?'×':'÷'], [/ \+ | − /g, m=>m===' + '?' − ':' + ']], seg = t => (t.match(/\$[^$]+\$/g)||[]).slice().sort().join('|');
+ for(const [re,f] of T){ const y = r.replace(/\$([^$]+)\$/g, (m,x)=>'$'+x.replace(re,f)+'$'); if(y!==r) return seg(y)===seg(r) ? null : y; } return null; } // a swap that only reorders the same pieces would still be true
+function ruleQueue(q){ if(!V2 || !R || !q || q.rule) return; const e = qWhy(q), l = q.l==='en' ? 'en' : 'ar', r = e && e.r && e.r[l]; if(!r || !/\$/.test(r) || /\d²?\s*[−+×÷]\s*\d/.test(r) || !ruleSwap(r)) return; R.ruleQ = R.ruleQ || []; if(!R.ruleQ.some(x=>x.r===r) && !(R.ruleDone||[]).includes(r)) R.ruleQ.push({r, l, id:q.id}); }
+function ruleTF(x){ const ar = x.l!=='en', truth = Math.random() < .5; return {t:'tf', rule:x, l:x.l, id:x.id, q:truth ? x.r : ruleSwap(x.r), a:truth, exp:(ar ? '📌 القاعدة: ' : '📌 The rule: ')+x.r}; }
+const ruleLine = q => { if(!q || q.rule) return ''; const e = qWhy(q), l = q.l==='en' ? 'en' : 'ar'; return e && e.r && e.r[l] ? `<p class="rrule"${l==='en' ? ' dir="ltr"' : ''}>📌 ${bidi(e.r[l])}</p>` : ''; };
 function tfMaybe(){
  if(!V2 || !R || R.phase!=='run' || R.tfw || R.sol || R.learn || R.frozen || R.tut || R.riding || R.ride || R.fire>0 || R.fbT>0 || R.tfT>0) return;
  const g = R.gate; if(!g || g.shown || g.hit || R.done<1 || R.done>=R.nG || R.tfGap===R.done) return;
@@ -2876,27 +2884,29 @@ function tfMaybe(){
  if(R.y > .01 || R.objs.some(o=>!o.gone && o.t && o.t!=='heart' && o.t!=='magnet' && o.z > R.dist-1)) return; // a ride prize is still ahead: the statement waits, so a ride never wipes it mid-read
  const base = Math.max(72, R.vBase*5.2), z = R.dist + Math.max(base, Math.min(93, base + Math.max(0, R.v - R.vBase*.86))); // about 6 seconds to read it at the reading pace; a fast runner gets the wall a bit further, so the slow-down can be gentle
  { const d = (z + 22) - (g.at - g.lead); if(d > 0){ g.at += d; g.z += d; const go = R.objs.find(x=>x.k==='gate' && x.g===g); if(go) go.z += d; } } // the next question waits until the wall is behind (same way a ride makes room)
+ let w; if(R.ruleQ && R.ruleQ.length){ R.tfGap = R.done; w = R.tfw = {q:ruleTF(R.ruleQ.shift()), z, hit:false}; } else {
  const all = QB[R.id].map((x,j)=>({x,j})).filter(o=>o.x.t==='tf' && !R.used.has(o.j)); R.tfGap = R.done; if(!all.length) return;
  const miss = (S.miss && S.miss[R.id]) || [], again = all.filter(o=>miss.includes(o.j)), p = pick(again.length ? again : all); R.used.add(p.j);
- const w = R.tfw = {q:qNorm(p.x, R.id, p.j), z, hit:false};
+ w = R.tfw = {q:qNorm(p.x, R.id, p.j), z, hit:false}; }
  R.objs = R.objs.filter(o=> o.k==='coin' || o.k==='gate' || o.k==='fin' || o.k.slice(0,2)==='pw' || o.z < R.dist-2 || o.z > z+26); // the road empties all the way to the wall (same as before a question), and stays calm after it to take in the answer
  tfPut(w); R.spawnZ = Math.max(R.spawnZ, z+30); R.lane = 0; R.tfHold = false; // back to the middle: left or right is then a choice, never an accident
  tfBanner(); tone([[660,.05,'triangle'],[880,.06,'triangle']]);
 }
 function tfPut(w){ R.objs.push({k:'tft', z:w.z, lane:-1, w}); R.objs.push({k:'tfm', z:w.z, lane:0, w}); R.objs.push({k:'tff', z:w.z, lane:1, w}); }
 function tfBanner(){ const w = R && R.tfw, el = document.getElementById('rtf'), ar = S.lang==='ar', en = w && w.q.l==='en'; if(!w || !el) return; el.className = 'rtf'+(R.tfHold ? ' hold' : '');
- el.innerHTML = `<small>${R.tfHold ? (ar ? '⏸ الوقت واقف. اختار إجابتك علشان تكمّل' : '⏸ Time is stopped. Pick your answer to go on') : (ar ? 'صح ولا غلط؟ اسحب ناحية إجابتك أو دوس عليها' : 'True or false? Swipe to your answer, or tap it')}</small><b${en?' dir="ltr"':''}>${bidi(w.q.q)}</b><div class="rtfk" dir="ltr"><button class="t${R.lane<0?' sel':''}" data-ract="tfpick" data-l="-1">⬅ ${en?'True':'صح'} ✓</button><button class="f${R.lane>0?' sel':''}" data-ract="tfpick" data-l="1">✗ ${en?'False':'غلط'} ➡</button></div>`; el.hidden = false; }
+ el.innerHTML = `<small>${R.tfHold ? (ar ? '⏸ الوقت واقف. اختار إجابتك علشان تكمّل' : '⏸ Time is stopped. Pick your answer to go on') : (w.q.rule ? (ar ? '📌 فاكر القاعدة اللي غلطت فيها؟ صح ولا غلط' : '📌 Remember the rule you missed? True or false') : (ar ? 'صح ولا غلط؟ اسحب ناحية إجابتك أو دوس عليها' : 'True or false? Swipe to your answer, or tap it'))}</small><b${en?' dir="ltr"':''}>${bidi(w.q.q)}</b><div class="rtfk" dir="ltr"><button class="t${R.lane<0?' sel':''}" data-ract="tfpick" data-l="-1">⬅ ${en?'True':'صح'} ✓</button><button class="f${R.lane>0?' sel':''}" data-ract="tfpick" data-l="1">✗ ${en?'False':'غلط'} ➡</button></div>`; el.hidden = false; }
 function tfPick(l){ const w = R && R.tfw; if(!w || w.hit || R.phase!=='run' || R.paused) return; R.lane = l<0 ? -1 : 1; tone([[520,.05,'triangle'],[780,.08,'triangle']]); if(R.tfHold){ R.tfHold = false; R.v = Math.max(R.v, 5); tfBanner(); } else { const el = document.getElementById('rtf'); if(el) el.querySelectorAll('button').forEach(b=>b.classList.toggle('sel', +b.dataset.l===R.lane)); } }
 function tfHit(w){
  w.hit = true; R.tfw = null; R.tfHold = false; const q = w.q, ln = R.lane, picked = ln<0 ? true : ln>0 ? false : null, ok = picked!==null && picked===q.a, ar = S.lang==='ar', el = document.getElementById('rtf');
  R.tfN = (R.tfN||0)+1;
  if(picked===null) missAdd(q);
  else { dayLog(q, ok); if(ok){ R.tfOk = (R.tfOk||0)+1; missDrop(q); dqRight(); gAdd(3); sGateOk(); R.boost = Math.max(R.boost||0, .9); r3Win(); } else { lessonLog(false); missAdd(q); SFX.bad(); R.shake = Math.max(R.shake||0, .25); } save(); }
- if(el){ el.className = 'rtf '+(ok ? 'good' : 'bad'); el.innerHTML = ok ? `<b>✓ ${ar ? 'صح عليك' : 'Correct'}  +${num(3)} 🪙</b>` : `<small>${picked===null ? (ar ? 'عدّيت من النص من غير ما تختار.' : 'You ran through the middle without choosing.') : (ar ? '✗ مش كده.' : '✗ Not quite.')} ${ar ? (q.a ? 'العبارة صح ✓' : 'العبارة غلط ✗') : (q.a ? 'The statement is true ✓' : 'The statement is false ✗')}</small><b${q.l==='en'?' dir="ltr"':''}>${bidi(q.exp)}</b>`; el.hidden = false; }
- R.tfT = ok ? 1.2 : 4.5;
- if(!ok){ const clr = R.dist + 8 + Math.max(R.v, R.vBase*1.5)*4.5; R.objs.forEach(o=>{ if(!o.gone && !o.g && !o.w && !o.t && o.k!=='coin' && o.k!=='gate' && o.k!=='fin' && o.k.slice(0,2)!=='pw' && o.z > R.dist+2 && o.z < clr) o.gone = true; }); R.spawnZ = Math.max(R.spawnZ, clr); } // a wrong answer: the road stays empty while the explanation is up, so reading it never costs a heart
+ if(el){ el.className = 'rtf '+(ok ? 'good' : 'bad'); el.innerHTML = ok ? `<b>✓ ${ar ? 'صح عليك' : 'Correct'}  +${num(3)} 🪙</b>` : `<small>${picked===null ? (ar ? 'عدّيت من النص من غير ما تختار.' : 'You ran through the middle without choosing.') : (ar ? '✗ مش كده.' : '✗ Not quite.')} ${ar ? (q.a ? 'العبارة صح ✓' : 'العبارة غلط ✗') : (q.a ? 'The statement is true ✓' : 'The statement is false ✗')}</small><b${q.l==='en'?' dir="ltr"':''}>${bidi(q.exp)}</b>${ok ? '' : ruleLine(q)}`; el.hidden = false; }
+ if(q.rule){ if(ok){ R.ruleDone = R.ruleDone || []; R.ruleDone.push(q.rule.r); } } else if(picked!==null && !ok) ruleQueue(q);
+ R.tfT = ok ? 1.2 : (q.rule || ruleLine(q)) ? 5.5 : 4.5; // the rule takes a second more to read
+ if(!ok){ const clr = R.dist + 8 + Math.max(R.v, R.vBase*1.5)*R.tfT; R.objs.forEach(o=>{ if(!o.gone && !o.g && !o.w && !o.t && o.k!=='coin' && o.k!=='gate' && o.k!=='fin' && o.k.slice(0,2)!=='pw' && o.z > R.dist+2 && o.z < clr) o.gone = true; }); R.spawnZ = Math.max(R.spawnZ, clr); } // a wrong answer: the road stays empty while the explanation is up, so reading it never costs a heart
 }
-function tfDrop(){ const w = R && R.tfw; if(!w) return; R.tfw = null; R.tfHold = false; R.used.delete(w.q.j); R.tfGap = null; R.objs.forEach(o=>{ if(o.w===w) o.gone = true; }); const el = document.getElementById('rtf'); if(el) el.hidden = true; }
+function tfDrop(){ const w = R && R.tfw; if(!w) return; if(w.q.rule){ R.ruleQ = R.ruleQ || []; R.ruleQ.unshift(w.q.rule); } R.tfw = null; R.tfHold = false; R.used.delete(w.q.j); R.tfGap = null; R.objs.forEach(o=>{ if(o.w===w) o.gone = true; }); const el = document.getElementById('rtf'); if(el) el.hidden = true; }
 function tfTick(dt){ if(!R) return; const w = R.tfw;
  if(w && (R.riding || R.dist > w.z + 4)) tfDrop(); // only a test ride or a jump in distance gets here; in play nothing removes a statement that was shown
  else if(w && !R.objs.some(o=>o.w===w && !o.gone)) tfPut(w); // the road was cleared after a fall: the doors come back, the statement stays
