@@ -510,6 +510,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .rmp b{font-family:Lalezar,"Lilita One",var(--display);font-weight:400;font-size:56px;line-height:1;background:linear-gradient(180deg,#fff 20%,#FFD23F);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-4deg);text-transform:uppercase}
 .rmp span{font-size:44px;color:#FFD23F;letter-spacing:4px;text-shadow:0 4px 0 rgba(0,0,0,.25)}.rmp small{font-weight:800;font-size:18px;color:#fff}
 @keyframes mpIn{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}@keyframes mpOut{to{transform:scale(.9);opacity:0}}
+.rq.bad .rfb b.rright{color:#159a5f}.rsol{margin-top:8px;border-top:1px dashed #d9ddeb;padding-top:6px}.rsol summary{cursor:pointer;font-weight:800;color:#2747E8;list-style:none;font-size:14.5px}.rsol summary::-webkit-details-marker{display:none}.rsol summary::after{content:' ⌄'}.rsol[open] summary::after{content:' ⌃'}.rwhy s{color:#b42318;opacity:.85}
 .rwhy{margin:6px 0 0!important;font-weight:700;color:#9a2c16!important;background:#FFF1EC;border-radius:10px;padding:6px 10px;font-size:14.5px}.rrule{margin:6px 0 0!important;font-weight:800;color:#14532d!important;background:#E8FFF1;border-radius:10px;padding:6px 10px;font-size:14.5px}
 .rref{margin:6px 0 0!important;font-weight:800;color:#1d2a6b!important;background:#EEF1FF;border-radius:10px;padding:6px 10px;font-size:14px}
 .rhelp{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:44px;border-radius:12px;background:#25D366;color:#fff!important;font-weight:800;text-decoration:none;font-size:14.5px}.rrev small{display:block;color:#7a5300;font-weight:700;margin-bottom:4px}
@@ -605,13 +606,13 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
-<script src="/statics/kit/theory.js?b=12221400"></script>
-<script src="/statics/kit/friction.js?b=12221400"></script>
-<script src="/statics/kit/why.js?b=12221400" defer></script>
-<script src="/statics/kit/bank.js?b=12221400" defer></script>
+<script src="/statics/kit/theory.js?b=12221600"></script>
+<script src="/statics/kit/friction.js?b=12221600"></script>
+<script src="/statics/kit/why.js?b=12221600" defer></script>
+<script src="/statics/kit/bank.js?b=12221600" defer></script>
 <script src="/statics/kit/day.js?b=12202203" defer></script>
 <script>
-const BUILD='12202203';
+const BUILD='12221600';
 {
 /* =========================================================
    Settings
@@ -805,7 +806,7 @@ const EXPLAIN_AR = {
 /* $…$ → a left-to-right island inside Arabic text */
 const bidi = s => typeof s==='string' ? s.replace(/\$([^$]+)\$/g, (m,x)=>/[\u0600-\u06FF]/.test(x) ? '<bdi dir="rtl" class="m ar">\u2067'+x+'\u2069</bdi>' : '<bdi dir="ltr" class="m">\u2066'+x+'\u2069</bdi>') : s;
 function deepBidi(o){ if(Array.isArray(o)) return o.map(deepBidi); if(o && typeof o==='object'){ const r = {}; for(const k in o) r[k] = typeof o[k]==='function' ? o[k] : deepBidi(o[k]); return r; } return bidi(o); }
-if(window.SFR){ MISSIONS_EN.push(SFR.m5.LEARN.en, SFR.m6.LEARN.en); MISSIONS_AR_RAW.push(SFR.m5.LEARN.ar, SFR.m6.LEARN.ar); EXPLAIN_EN.m5 = SFR.m5.EXPLAIN.en; EXPLAIN_EN.m6 = SFR.m6.EXPLAIN.en; EXPLAIN_AR.m5 = SFR.m5.EXPLAIN.ar; EXPLAIN_AR.m6 = SFR.m6.EXPLAIN.ar; }
+if(window.SFR){ MISSIONS_EN.push(SFR.m5.LEARN.en, SFR.m6.LEARN.en); MISSIONS_AR_RAW.push(SFR.m5.LEARN.ar, SFR.m6.LEARN.ar); const vc = L => L.map(c=>({h:c.h, p:c.p, v:()=>V[c.vk](...c.va)})); EXPLAIN_EN.m5 = vc(SFR.m5.EXPLAIN.en); EXPLAIN_EN.m6 = vc(SFR.m6.EXPLAIN.en); EXPLAIN_AR.m5 = vc(SFR.m5.EXPLAIN.ar); EXPLAIN_AR.m6 = vc(SFR.m6.EXPLAIN.ar); }
 const MISSIONS_AR = MISSIONS_EN.map((m,i)=>{
  const a = deepBidi(MISSIONS_AR_RAW[i]);
  return {...m, n:a.n, title:a.title, topic:a.topic, q:m.q.map((q,j)=>({...q, ...a.q[j]}))};
@@ -2526,9 +2527,10 @@ function runClick(e){
   case 'bname': { const v = (document.getElementById('bnm')||{}).value; if(v && v.trim()){ const k = kitSt(); k.name = v.replace(/[<>&"'`\\]/g,'').trim().slice(0,30); try{ localStorage.setItem(KK, JSON.stringify(k)); }catch(e){} boardPage(); } } break;
   case 'exam': SFX.tap(); exIntro(); break;
   case 'exgo': SFX.tap(); exStart(); break;
+  case 'exany': SFX.tap(); exIntro(true); break;
   case 'exans': exAns(i); break;
   case 'exnx': SFX.tap(); exNext(); break;
-  case 'exend': if(EX && EX.es && EX.stage!=='model') exModel(); else exFinish(); break;
+  case 'exend': exEndTap(); break;
   case 'exmodel': SFX.tap(); exModel(); break;
   case 'exstep': exStep(i); break;
   case 'exdone': SFX.tap(); exFinish(); break;
@@ -2767,10 +2769,12 @@ function dayLink(){ if(!window.KDay) return ''; const u = new URLSearchParams(lo
  return `<a class="rbtn ghost" href="/statics/day/?${o.toString()}${/#(.*[&])?test\b/.test(location.hash) ? '#test' : ''}">📋 ${S.lang==='ar' ? 'ملخص مذاكرة النهارده' : 'Today’s study summary'}</a>`; }
 // Duolingo-style feedback (statics/kit/why.js): why THIS pick is wrong, then the one rule; a miss comes back as a similar question
 function qWhy(q){ const L = window.QWHY && q && window.QWHY[q.id]; if(!L || !q.z) return null; const e = L.find(x=>x.j===q.j); return e && e.k === String((q.z.q||{}).en||'').slice(0,24) ? e : null; }
-function whyBox(q, pickd){ const e = qWhy(q); if(!e) return ''; const l = q.l==='en' ? 'en' : 'ar', ar = S.lang==='ar';
- let w = null; if(pickd){ if(q.t==='tf') w = (e.w[l]||[])[0]; else if(pickd.j!=null) w = (e.w[l]||[])[pickd.j]; }
- const dir = q.l==='en' ? ' dir="ltr" class="en"' : '';
- return (w ? `<p class="rwhy"${dir}>🤔 ${bidi(w)}</p>` : '') + (e.r && e.r[l] ? `<p class="rrule"${dir}>📌 ${bidi(e.r[l])}</p>` : ''); }
+function whyBox(q, pickd){ const l = q.l==='en' ? 'en' : 'ar', dir = q.l==='en' ? ' dir="ltr" class="en"' : '';
+ const pj = pickd && pickd.j, mine = q.t==='tf' ? (pickd && pickd.txt) : (pj!=null && q.o ? q.o[pj] : null), pk = mine ? `<s>${bidi(mine)}</s> ` : '';
+ if(q.gen){ const k = q.why && pj!=null ? q.why[pj] : null, W = window.QGEN && window.QGEN.WHY, w = k && W && W[k] ? W[k][l] : ''; return w || pk ? `<p class="rwhy"${dir}>🤔 ${pk}${w ? '— '+bidi(w) : ''}</p>` : ''; }
+ const e = qWhy(q); if(!e) return pk ? `<p class="rwhy"${dir}>🤔 ${pk}</p>` : '';
+ let w = null; if(pickd){ if(q.t==='tf') w = (e.w[l]||[])[0]; else if(pj!=null) w = (e.w[l]||[])[pj]; }
+ return (w || pk ? `<p class="rwhy"${dir}>🤔 ${pk}${w ? '— '+bidi(w) : ''}</p>` : '') + (e.r && e.r[l] ? `<p class="rrule"${dir}>📌 ${bidi(e.r[l])}</p>` : ''); }
 function tfTxt(q, lane){ return q.l==='en' ? (lane<0 ? 'True' : 'False') : (lane<0 ? 'صح' : 'غلط'); }
 function rShowQ(){
  const g = R.gate, q = g.q, t = RT(), el = document.getElementById('rq'); g.shown = true; const en = q.l==='en';
@@ -2850,7 +2854,8 @@ function rGateHit(o){
  (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>${ok ? '' : `<p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}`}${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
  if(V2 && ok){ el.innerHTML = `<div class="rfb"><b>✓ ${t.ok}</b></div>`; el.classList.add('mini'); R.fbT = .9; }
  else if(V2){ // wrong: stop, show why, and wait for «فهمت» (a right answer keeps flowing)
-  el.innerHTML = `<div class="rfb"><b>✗ ${(S.lang==='ar' ? 'الإجابة الصح: ' : 'Right answer: ')+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b>${whyBox(q, pickd)}<p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p><p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}<button class="rbtn" data-ract="learnok">${t.learnOk}</button></div>`; R.fbT = 99; R.learn = true; }
+  { const wb = whyBox(q, pickd ? (q.t==='tf' ? {txt:tfTxt(q, pickd.lane)} : pickd) : null), ar = S.lang==='ar';
+  el.innerHTML = `<div class="rfb"><b class="rright">✓ ${(ar ? 'الإجابة الصح: ' : 'Right answer: ')+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b>${wb}<details class="rsol"${qWhy(q) ? '' : ' open'}><summary>${ar ? 'شوف الحل خطوة خطوة' : 'See the full solution'}</summary><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p><p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[ar?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}</details><button class="rbtn" data-ract="learnok">${t.learnOk}</button></div>`; } R.fbT = 99; R.learn = true; }
  else { R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true; }
  if(R.done>=R.nG){ R.gate = null; R.objs.push({k:'fin', z:o.z+R.vBase*5.5}); }
  else rSchedule(o.z);
@@ -4176,31 +4181,36 @@ const examOpen = () => true; // open now: the mid-year exam is on Jan 13 and stu
 const examNeed = () => allMode() ? [] : RQ.map((q,i)=>i).filter(i=>lessonStars(i) < 1); // lessons still without a star
 let EX = null;
 const exT = () => S.lang==='ar' ? {h:'امتحان نص السنة التجريبي', p1:'الجزء الأول: اختيار من متعدد', p2:'الجزء التاني: سؤال مقالي'} : {h:'Mid-year mock exam', p1:'Part 1: multiple choice', p2:'Part 2: written question'};
-function exIntro(){ const ar = S.lang==='ar', back = `<div class="rback"><button class="rlink" data-ract="home">${ar?'→ رجوع':'← Back'}</button></div>`, T = exT(); const rs = document.getElementById('rscr'); if(rs) rs.classList.remove('home');
- { const need = examNeed(); if(need.length){ const M = MISSIONS_(); rScr(`${back}<h3 class="rh">📝 ${T.h}</h3><p class="rp">${ar?'الامتحان بيفتح لما تجيب نجمة واحدة على الأقل في كل درس. لسه ناقصك:':'The exam opens once you have at least one star in every lesson. Still missing:'}</p><div class="rvo">${need.map(i=>`<button class="rvb" data-ract="play" data-i="${i}">☆ ${ar?'درس':'Lesson'} ${M[i].n} · ${escH(M[i].topic)}</button>`).join('')}</div><p class="rp small">${ar?`النجمة = ${num(STAR_AT(7)[0])} صح من ${num(7)} في الدرس`:`A star = ${STAR_AT(7)[0]} right of 7 in the lesson`}</p>`); return; } }
+function exIntro(any){ const ar = S.lang==='ar', back = `<div class="rback"><button class="rlink" data-ract="home">${ar?'→ رجوع':'← Back'}</button></div>`, T = exT(); const rs = document.getElementById('rscr'); if(rs) rs.classList.remove('home');
+ { const need = any ? [] : examNeed(); if(need.length){ const M = MISSIONS_(); rScr(`${back}<h3 class="rh">📝 ${T.h}</h3><p class="rp">${ar?'نصيحة: هات نجمة في كل درس الأول، هتفرق في درجتك. لسه ناقصك:':'Tip: get a star in every lesson first, it shows in your score. Still missing:'}</p><div class="rvo">${need.map(i=>`<button class="rvb" data-ract="play" data-i="${i}">☆ ${ar?'درس':'Lesson'} ${M[i].n} · ${escH(M[i].topic)}</button>`).join('')}</div><p class="rp small">${ar?`النجمة = ${num(STAR_AT(7)[0])} صح من ${num(7)} في الدرس`:`A star = ${STAR_AT(7)[0]} right of 7 in the lesson`}</p><button class="rbtn ghost" data-ract="exany">${ar?'ابدأ الامتحان برضه ▶':'Start the exam anyway ▶'}</button>`); return; } }
  const best = S.exam && S.exam.best != null && S.exam.of ? S.exam : null;
- rScr(`${back}<h3 class="rh">📝 ${T.h}</h3><p class="rp">${ar?'زي ورقة الوزارة، على الست دروس من ١-١ لـ ١-٦:':'Like the ministry paper, on all six lessons, 1-1 to 1-6:'}</p>
+ rScr(`${back}<h3 class="rh">📝 ${T.h}</h3><p class="rp">${ar?'زي جزء الاستاتيكا في ورقة الوزارة، على الست دروس من ١-١ لـ ١-٦، وكل مرة بأرقام جديدة:':'Like the statics part of the ministry paper, on all six lessons 1-1 to 1-6, with new numbers every time:'}</p>
   <div class="rlearn"><p>① ${T.p1}: <b>${ar?`${num(EX_N)} سؤال، كل سؤال بدرجة`:`${EX_N} questions, a mark each`}</b></p><p>② ${T.p2}: <b>${ar?'تحلّه في ورقة، وبعدين تصحّحه بنفسك على الحل النموذجي خطوة خطوة':'solve it on paper, then mark it yourself against the model answer, step by step'}</b></p><p>⏱️ ${ar?`الوقت ${num(EX_MIN)} دقيقة، من غير جري ولا مساعدة`:`${EX_MIN} minutes, no running, no help`}</p></div>
   ${best?`<p class="rp small">${ar?`أحسن درجة ليك: ${num(best.best)} من ${num(best.of)}`:`Your best: ${best.best}/${best.of}`}</p>`:''}<p class="rp small">${ar?'جهّز ورقة وقلم وآلة حاسبة 📄✏️':'Get paper, a pen and a calculator 📄✏️'}</p><button class="rbtn" data-ract="exgo">${ar?'ابدأ الامتحان ▶':'Start ▶'}</button>`); }
+function exGen(id, lv){ const G = window.QGEN, l = qL(); if(!G) return null; for(let k=0;k<10;k++){ const g = G.gen(id, lv); if(g && g.t==='mc' && g.o && g.o[l] && g.o[l].length>=3) return {gen:true, t:'mc', id, l, lv:g.lv, j:'g:'+g.key, q:g.q[l], o:g.o[l], why:g.o.why, exp:g.exp ? g.exp[l] : '', fig:g.fig ? G.figFor(g, l) : ''}; } return null; }
 function exStart(){ gInit(); const qs = [];
- RQ.forEach((r,si)=>{ const id = r.id, b = QB0[id]||1e9, mc = QB[id].map((z,j)=>({z,j})).filter(x=>x.z.t==='mc'), pr = shuffle(mc.filter(x=>x.j<b)), th = shuffle(mc.filter(x=>x.j>=b));
+ if(window.QGEN) RQ.forEach((r,si)=>{ [2,3].forEach(lv=>{ const q = exGen(r.id, lv); if(q){ q.si = si; qs.push(q); } }); });
+ if(qs.length < EX_N) RQ.forEach((r,si)=>{ if(qs.filter(q=>q.si===si).length>=2) return; const id = r.id, b = QB0[id]||1e9, mc = QB[id].map((z,j)=>({z,j})).filter(x=>x.z.t==='mc'), pr = shuffle(mc.filter(x=>x.j<b)), th = shuffle(mc.filter(x=>x.j>=b));
   const a = pr.find(x=>x.z.lv===2) || pr[0], c = (Math.random()<.25 && th[0]) || pr.find(x=>x!==a && x.z.lv===3) || pr.find(x=>x!==a);
-  [a,c].forEach(x=>{ if(x){ const q = qNorm(x.z, id, x.j); q.si = si; qs.push(q); } }); });
+  [a,c].slice(0, 2-qs.filter(q=>q.si===si).length).forEach(x=>{ if(x){ const q = qNorm(x.z, id, x.j); q.si = si; qs.push(q); } }); });
  // the written question: equilibrium or friction, like the papers' statics essay
  let es = null; try{ const id = pick(['m4','m5','m6']), q = window.QGEN && window.QGEN.steps(id); if(q && q.steps && q.steps.length) es = {q, id, si:RQ.findIndex(r=>r.id===id), tick:[]}; }catch(e){}
  EX = {qs:shuffle(qs).slice(0, EX_N), i:0, ans:[], picks:[], t0:Date.now(), end:Date.now()+EX_MIN*60e3, es}; ev('exam_start');
- window.clearInterval(exStart.tm); exStart.tm = window.setInterval(()=>{ if(!EX) return window.clearInterval(exStart.tm); const el = document.getElementById('extm'), left = Math.max(0, EX.end-Date.now()); if(el) el.textContent = exClock(left); if(left<=0) exFinish(); }, 1000); exQ(); }
+ window.clearInterval(exStart.tm); exStart.tm = window.setInterval(()=>{ if(!EX) return window.clearInterval(exStart.tm); const el = document.getElementById('extm'), left = Math.max(0, EX.end-Date.now()); if(el) el.textContent = exClock(left); if(left<=0){ if(EX.es && EX.stage!=='model'){ EX.timeUp = true; exModel(); } else exFinish(); } }, 1000); exQ(); }
 const exClock = ms => { const s = Math.ceil(ms/1000), m = Math.floor(s/60), ss = s%60; return num(m)+':'+(ss<10 ? num(0) : '')+num(ss); };
 const exHead = (txt) => `<div class="exh"><span>${txt}</span><b id="extm">${exClock(EX.end-Date.now())}</b></div>`;
 function exQ(){ const q = EX.qs[EX.i], ar = S.lang==='ar'; if(!q) return exEssay(); const opts = shuffle(q.o.map((h,j)=>({h:bidi(h), j}))); EX.opts = opts; EX.pick = null;
- rScr(`${exHead((EX.i===0 ? exT().p1+' · ' : '')+(ar?'سؤال':'Q')+' '+num(EX.i+1)+'/'+num(EX.qs.length))}<i class="exbar"><b style="transform:scaleX(${(EX.i/EX.qs.length).toFixed(2)})"></b></i><div class="rqt${q.l==='en'?' en':''}">${bidi(q.q)}</div><div class="rvo">${opts.map((o,k)=>`<button class="rvb" data-ract="exans" data-i="${k}">${o.h}</button>`).join('')}</div><button class="rbtn" data-ract="exnx" id="exnx" disabled>${EX.i+1<EX.qs.length ? (ar?'التالي ◀':'Next ▶') : (EX.es ? (ar?'للسؤال المقالي ◀':'To the written question ▶') : (ar?'سلّم الامتحان ✓':'Hand in ✓'))}</button><button class="rbtn ghost small" data-ract="exend">${ar?'سلّم دلوقتي':'Hand in now'}</button>`); }
+ rScr(`${exHead((EX.i===0 ? exT().p1+' · ' : '')+(ar?'سؤال':'Q')+' '+num(EX.i+1)+'/'+num(EX.qs.length))}<i class="exbar"><b style="transform:scaleX(${(EX.i/EX.qs.length).toFixed(2)})"></b></i><div class="rqt${q.l==='en'?' en':''}">${bidi(q.q)}</div>${q.fig ? `<div class="exfig">${q.fig}</div>` : ''}<div class="rvo">${opts.map((o,k)=>`<button class="rvb" data-ract="exans" data-i="${k}">${o.h}</button>`).join('')}</div><button class="rbtn" data-ract="exnx" id="exnx" disabled>${EX.i+1<EX.qs.length ? (ar?'التالي ◀':'Next ▶') : (EX.es ? (ar?'للسؤال المقالي ◀':'To the written question ▶') : (ar?'سلّم الامتحان ✓':'Hand in ✓'))}</button><button class="rbtn ghost small" data-ract="exend" id="exend">${ar?'سلّم دلوقتي':'Hand in now'}</button>`); }
+function exEndTap(){ if(!EX) return; const b = document.getElementById('exend'), ar = S.lang==='ar', left = EX.qs.length - EX.i;
+ if(b && !b.dataset.sure && EX.stage!=='essay' && left>0){ b.dataset.sure = '1'; b.textContent = ar ? `متأكد؟ لسه ${num(left)} سؤال · اضغط تاني` : `Sure? ${left} left · tap again`; setTimeout(()=>{ if(b && b.isConnected){ delete b.dataset.sure; b.textContent = ar?'سلّم دلوقتي':'Hand in now'; } }, 3500); return; }
+ if(EX.es && EX.stage!=='model') exModel(); else exFinish(); }
 function exAns(k){ if(!EX || !EX.opts || !EX.opts[k]) return; EX.pick = k; document.querySelectorAll('.rvb').forEach((b,i)=>b.classList.toggle('sel', i===k)); const nx = document.getElementById('exnx'); if(nx) nx.disabled = false; SFX.tap(); }
 function exNext(){ if(!EX || EX.pick==null) return; EX.ans[EX.i] = EX.opts[EX.pick].j===0; EX.picks[EX.i] = EX.opts[EX.pick].j; EX.i++; if(EX.i>=EX.qs.length) return exEssay(); exQ(); }
 // part 2: the written question, solved on paper
 function exEssay(){ if(!EX) return; const es = EX.es, ar = S.lang==='ar'; if(!es) return exFinish(); EX.stage = 'essay'; const q = es.q, l = ar ? 'ar' : 'en', fig = window.QGEN && window.QGEN.figFor ? window.QGEN.figFor(q, l) : '';
  rScr(`${exHead(exT().p2)}<div class="rqt${l==='en'?' en':''}">${q.q[l]}</div>${fig ? `<div class="exfig">${fig}</div>` : ''}<p class="rp small">${ar?`حلّه في الورقة زي ما بتكتب في الامتحان. السؤال ده عليه ${num(es.q.steps.length)} درجات، درجة لكل خطوة.`:`Solve it on paper as in the exam. It is worth ${es.q.steps.length} marks, one per step.`}</p><button class="rbtn" data-ract="exmodel">${ar?'خلّصت، وريني الحل النموذجي ✓':'Done, show me the model answer ✓'}</button>`); }
 function exModel(){ if(!EX || !EX.es) return exFinish(); EX.stage = 'model'; const es = EX.es, q = es.q, ar = S.lang==='ar', l = ar ? 'ar' : 'en'; window.clearInterval(exStart.tm);
- rScr(`<div class="exh"><span>${ar?'صحّح نفسك بأمانة':'Mark yourself honestly'}</span></div><div class="rqt${l==='en'?' en':''}">${q.q[l]}</div><p class="rp small">${ar?'علّم على كل خطوة كتبتها صح في ورقتك:':'Tick every step you wrote correctly:'}</p>
+ rScr(`<div class="exh"><span>${EX.timeUp ? (ar?'⏱️ الوقت خلص. صحّح اللي لحقت تكتبه':'⏱️ Time is up. Mark what you wrote') : (ar?'صحّح نفسك بأمانة':'Mark yourself honestly')}</span></div><div class="rqt${l==='en'?' en':''}">${q.q[l]}</div><p class="rp small">${ar?'علّم على كل خطوة كتبتها صح في ورقتك. لو حليت بطريقة تانية صح (لامي أو مثلث القوى) علّم على الخطوة اللي بتقابلها.':'Tick every step you wrote correctly. A different correct method (Lami, triangle of forces) earns the matching steps.'}</p>
   <div class="exsteps">${q.steps.map((s,k)=>`<button class="exstep${es.tick[k]?' on':''}" data-ract="exstep" data-i="${k}"><i>${es.tick[k]?'✓':num(k+1)}</i><span>${s.ok[l]}</span></button>`).join('')}</div>
   ${q.exp && q.exp[l] ? `<p class="rp small">${q.exp[l]}</p>` : ''}<button class="rbtn" data-ract="exdone">${ar?`سلّم الامتحان ✓ (${num(es.tick.filter(Boolean).length)}/${num(q.steps.length)} في المقالي)`:`Hand in ✓ (${es.tick.filter(Boolean).length}/${q.steps.length} written)`}</button>`); }
 function exStep(k){ if(!EX || !EX.es || EX.stage!=='model') return; EX.es.tick[k] = !EX.es.tick[k]; SFX.tap(); exModel(); }
@@ -4208,15 +4218,16 @@ function exFinish(){ if(!EX || EX.done) return; EX.done = true; window.clearInte
  const es = EX.es, eMax = es ? es.q.steps.length : 0, eOk = es && EX.stage==='model' ? es.tick.filter(Boolean).length : 0, tot = ok + eOk, of = all.length + eMax;
  const les = RQ.map((r,si)=>{ const L = all.map((q,i)=>({q,i})).filter(x=>x.q.si===si); return [L.filter(x=>EX.ans[x.i]).length, L.length]; });
  if(es && es.si >= 0){ les[es.si][0] += eOk; les[es.si][1] += eMax; }
- all.forEach((q,i)=>{ if(EX.ans[i]==null) return; dayLog(q, EX.ans[i]); gInit(); const x = S.ls[q.si] || (S.ls[q.si] = {ok:0,n:0}); x.n++; if(EX.ans[i]){ x.ok++; missDrop(q); dayRight(); } else missAdd(q); });
- S.exam = {ok:tot, n:of, of, at:Date.now(), best:Math.max(tot, (S.exam && S.exam.of===of && S.exam.best) || 0)}; gAdd(tot*5); save(); ev('exam_done'); ev('exam_s'+Math.min(16,tot));
+ all.forEach((q,i)=>{ if(EX.ans[i]==null) return; dayLog(q, EX.ans[i]); gInit(); const x = S.ls[q.si] || (S.ls[q.si] = {ok:0,n:0}); x.n++; const bank = typeof q.j==='number'; if(EX.ans[i]){ x.ok++; if(bank) missDrop(q); dayRight(); } else if(bank) missAdd(q); });
+ const first = S.exam && S.exam.first != null ? S.exam.first : tot; S.exam = {ok:tot, n:of, of, at:Date.now(), first, best:Math.max(tot, (S.exam && S.exam.of===of && S.exam.best) || 0)}; gAdd(tot*5); save(); ev('exam_done'); ev('exam_s'+Math.min(16,tot));
  const k = kitSt(); if(k.teacher && window.fetch && !(S.test && !/[#&?]send\b/.test(location.search+location.hash))){ try{ fetch('/api/sres', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'put', t:k.teacher, dev:S.dev, name:k.name||'', run:{id:'ex'+Date.now().toString(36), si:0, ok:tot, n:of, exam:{ok:tot, n:of, les, sec}}, lang:S.lang, streak:liveStreak()})}).catch(()=>{}); }catch(e){} }
  const M = MISSIONS_(), weak = les.map((x,si)=>({si, p:x[1]?x[0]/x[1]:1})).sort((a,b)=>a.p-b.p)[0], wrong = all.map((q,i)=>({q,i})).filter(x=>EX.ans[x.i]===false);
- const pc = Math.round(100*tot/Math.max(1,of)), msg = pc>=85 ? (ar?'ممتاز، إنت جاهز للامتحان 🏆':'Excellent, you are ready 🏆') : pc>=60 ? (ar?'كويس، راجع أضعف درس وهتقفل':'Good. Revise your weakest lesson') : (ar?'محتاج مراجعة، ابدأ بأضعف درس واعمل الامتحان تاني':'Needs revision. Start with your weakest lesson and retry');
- rScr(`<h3 class="rh">📝 ${ar?`درجتك: ${num(tot)} من ${num(of)}`:`Your score: ${tot}/${of}`}</h3><p class="rp">${msg} · ${ar?'الوقت':'Time'} ${exClock(sec*1000)}</p>
+ const pc = Math.round(100*tot/Math.max(1,of)), msg = pc>=85 ? (ar?'ممتاز، إنت جاهز في جزء الاستاتيكا 🏆':'Excellent, you are ready for the statics part 🏆') : pc>=60 ? (ar?'كويس، راجع أضعف درس وهتقفل':'Good. Revise your weakest lesson') : (ar?'محتاج مراجعة، ابدأ بأضعف درس واعمل الامتحان تاني':'Needs revision. Start with your weakest lesson and retry');
+ rScr(`<h3 class="rh">📝 ${ar?`درجتك: ${num(tot)} من ${num(of)}`:`Your score: ${tot}/${of}`}</h3><p class="rp">${msg} · ${ar?'الوقت':'Time'} ${exClock(sec*1000)}</p>${first!==tot ? `<p class="rp small">${ar?`أول محاولة ${num(first)} ← دلوقتي ${num(tot)}`:`First try ${first} → now ${tot}`}</p>` : ''}
+  ${weak && weak.p<1 ? `<button class="rbtn" data-ract="play" data-i="${weak.si}">${ar?`▶ راجع درس ${M[weak.si].n} في اللعبة`:`▶ Practise lesson ${M[weak.si].n}`}</button>` : ''}
   <div class="rlearn"><p>${exT().p1}: <b>${num(ok)}/${num(all.length)}</b></p>${es ? `<p>${exT().p2}: <b>${num(eOk)}/${num(eMax)}</b></p>` : ''}${les.map((x,si)=>x[1] ? `<p>${ar ? `درس ${M[si].n} «${escH(M[si].topic)}»` : `Lesson ${M[si].n} (${escH(M[si].topic)})`}: <b>${num(x[0])}/${num(x[1])}</b></p>` : '').join('')}${weak && weak.p<1 ? `<p>${ar?'👈 أضعف درس: ':'👈 Weakest: '}${M[weak.si].n}</p>` : ''}</div>
-  ${wrong.length ? `<div class="rrecap"><b>${ar?'✍️ الأسئلة اللي غلطت فيها':'✍️ Questions you missed'}</b>${wrong.map(x=>`<div><p>${bidi(x.q.q)}</p><span>✓ ${bidi(x.q.o[0])}</span>${whyBox(x.q, {j:EX.picks[x.i]})}<small>${bidi(x.q.exp)}</small></div>`).join('')}</div>` : ''}
-  ${weak && weak.p<1 ? `<button class="rbtn" data-ract="play" data-i="${weak.si}">${ar?`▶ راجع درس ${M[weak.si].n} في اللعبة`:`▶ Practise lesson ${M[weak.si].n}`}</button>` : ''}<button class="rbtn ghost" data-ract="exgo">${ar?'امتحان تاني بأسئلة جديدة':'Another exam'}</button><button class="rbtn ghost" data-ract="home">${ar?'رجوع':'Back'}</button>`); EX = null; }
+  ${wrong.length ? `<div class="rrecap"><b>${ar?'✍️ الأسئلة اللي غلطت فيها':'✍️ Questions you missed'}</b>${wrong.map(x=>`<div><p>${bidi(x.q.q)}</p><span>✓ ${bidi(x.q.o[0])}</span>${whyBox(x.q, {j:EX.picks[x.i]})}<details class="rsol"><summary>${ar?'الحل':'Solution'}</summary><small>${bidi(x.q.exp)}</small></details></div>`).join('')}</div>` : ''}
+  <button class="rbtn ghost" data-ract="exgo">${ar?'امتحان تاني بأسئلة جديدة':'Another exam'}</button><button class="rbtn ghost" data-ract="home">${ar?'رجوع':'Back'}</button>`); EX = null; }
 /* ---------- revive by answering a question (free) or with coins ---------- */
 const REV_COST = [80, 160, 320];
 function reviveNow(){ R.revived = true; R.hearts = 1; R.phase = 'run'; R.inv = 2.5; R.chaseT = 2; R.objs.forEach(o=>{ const z = o.z-R.dist; if(z>-1 && z<34 && o.k!=='coin' && o.k!=='gate' && o.k!=='fin') o.gone = true; }); R.safeZ = Math.max(R.safeZ||0, R.dist+40);
@@ -4302,7 +4313,7 @@ function gameBack(){ try{
  if(scr && !scr.hidden){ const b = scr.querySelector('[data-lk="cancelph"]') || scr.querySelector('.rback [data-ract], .rback [data-lk]'); if(b){ b.click(); return 'screen'; } }
  if(R && (R.phase==='over' || R.phase==='won')){ rideSoundStop(); R = null; rMenu(); return 'menu'; }
  if(!R && scr && !scr.hidden && !scr.querySelector('.hmrow') && !scr.querySelector('.lpick')){ // any other screen (shop, ...): back to the game's home; a timed exam in progress is left alone
-  if(scr.querySelector('[data-ract="exans"], [data-ract="exend"], [data-ract="exnx"]')) return 'stay';
+  if(scr.querySelector('[data-ract="exans"], [data-ract="exend"], [data-ract="exnx"], [data-ract="exmodel"], [data-ract="exstep"], [data-ract="exdone"]')) return 'stay';
   const b = scr.querySelector('[data-ract="home"], [data-ract="menu"], [data-ract="fixm"]'); if(b) b.click(); else rMenu(); return 'screen'; }
  return 'home';
 }catch(e){ return 'err'; } }

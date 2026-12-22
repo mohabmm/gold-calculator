@@ -690,7 +690,7 @@ function arSym(t, o){ if(typeof t!=='string') return t; o = o || {};
 // only the math inside <bdi> is converted; Arabic math reads right to left like the exam paper
 function arFix(h, id){ if(typeof h!=='string') return h; const o = {res:id==='m3', split:id==='m2', react:id==='m4'};
  return h.replace(/<bdi dir="ltr" class="m">\u2066([\s\S]*?)\u2069<\/bdi>/g, (m, x) => { if(/[A-Za-zθαβΣ]/.test(x) && !/^\s*[A-F]{2,}\s*$/.test(x)){ const y = arSym(x, o).replace(/(−\d[\d√.]*)/g, '\u2066$1\u2069'); return `<bdi dir="rtl" class="m ar">\u2067${y}\u2069</bdi>`; } return m; }); }
-function localise(q){ const id = q.id, f = x => arFix(x, id);
+function localise(q){ const id = q.id, f = x => typeof x === 'string' ? arFix(x, id).replace(/ , /g, ' ، ') : arFix(x, id); // Arabic pairs take the Arabic comma, like the paper
  if(q.q) q.q.ar = f(q.q.ar); if(q.exp) q.exp.ar = f(q.exp.ar); if(q.o) q.o.ar = q.o.ar.map(f);
  if(q.steps) q.steps.forEach(s=>{ s.ok = {...s.ok, ar:f(s.ok.ar)}; s.bad = s.bad.map(b=>({...b, ar:f(b.ar)})); });
  return q; }
