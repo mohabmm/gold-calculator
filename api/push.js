@@ -10,6 +10,13 @@ const goodTime = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(t || ""));
 module.exports = async (req, res) => {
   if (!storeReady()) return send(res, 200, { ready: false });
   try {
+    if (req.method === "GET" && req.query && req.query.a === "subs") {
+      // ملخص بس (من غير عناوين): عدد المشتركين حسب خدمة الإشعارات والساعة
+      const [all] = await run([["HGETALL", "push:subs"]]);
+      const out = []; const list = all || [];
+      for (let i = 0; i < list.length; i += 2) { try { const o = JSON.parse(list[i + 1]); out.push({ host: new URL(o.e).hostname, t: o.t || "", d: o.d || "", src: o.src || "", at: o.at || 0, last: o.r || "" }); } catch (e) {} }
+      return send(res, 200, { n: out.length, subs: out });
+    }
     if (req.method === "GET") return send(res, 200, { ready: true, key: vapid().pub });
     if (req.method !== "POST") return send(res, 405, { ok: false });
     const b = await body(req);
@@ -50,7 +57,7 @@ module.exports = async (req, res) => {
       if (!has) return send(res, 404, { ok: false });
       if (!free) return send(res, 429, { ok: false, wait: true });
       const st = await sendEmpty(String(b.endpoint));
-      return send(res, 200, { ok: st >= 200 && st < 300 });
+      return send(res, 200, { ok: st >= 200 && st < 300, st });
     }
     if (b.a === "unsub") {
       if (b.endpoint) await run([["HDEL", "push:subs", subKey(String(b.endpoint))]]);

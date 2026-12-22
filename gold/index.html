@@ -1203,12 +1203,12 @@ function pushDraw(st){
       [["09:00","9 الصبح"],["13:00","1 الضهر"],["20:00","8 بالليل"]].map(function(x){ return '<button class="chip' + (x[0] === t ? ' on' : '') + '" data-t="' + x[0] + '">' + x[1] + '</button>'; }).join("") +
       '<button class="chip" id="pushOther">وقت تاني</button></div>' +
       '<div class="hide" id="pushOtherBox" style="margin-top:8px"><input type="time" id="pushTime" value="' + t + '" style="font-size:1.3rem;padding:10px;border-radius:12px;border:2px solid #c9a24a;width:100%"><button class="btn alt" id="pushTimeSave" style="margin-top:8px">احفظ الوقت ده</button></div>' +
-      '<button class="btn alt" id="pushTest" style="margin-top:12px">جرّب دلوقتي (يوصلك إشعار حالا)</button>' +
+      (ME ? '<button class="btn alt" id="pushTest" style="margin-top:12px">جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)</button>' : '') +
       '<button class="lnk back1" id="pushOff" style="margin-top:8px">وقّف التذكير اليومي</button>';
     Array.prototype.forEach.call(box.querySelectorAll("#pushT .chip[data-t]"), function(c){ c.onclick = function(){ pushTime(c.getAttribute("data-t")); }; });
     $("pushOther").onclick = function(){ $("pushOtherBox").classList.remove("hide"); try{ $("pushTime").focus(); }catch(e){} };
     $("pushTimeSave").onclick = function(){ var v = $("pushTime").value; if (/^\d\d:\d\d$/.test(v)) pushTime(v); };
-    $("pushTest").onclick = pushTest;
+    if ($("pushTest")) $("pushTest").onclick = pushTest;
     $("pushOff").onclick = pushOff;
   } else if (st === "ios") {
     once("push_ask_ios", LS);
@@ -1239,7 +1239,7 @@ function pushTest(){
   }).then(function(r){
     bump("push_test");
     toast(r.status === 429 ? "استنى نص دقيقة وجرّب تاني" : r.ok ? "بعتنا الإشعار، بص على موبايلك" : "ما عرفناش نبعت، جرّب تاني");
-  }).catch(function(){ toast("ما عرفناش نبعت، جرّب تاني"); }).then(function(){ setTimeout(function(){ var b2 = $("pushTest"); if (b2) { b2.disabled = false; b2.textContent = "جرّب دلوقتي (يوصلك إشعار حالا)"; } }, 3000); });
+  }).catch(function(){ toast("ما عرفناش نبعت، جرّب تاني"); }).then(function(){ setTimeout(function(){ var b2 = $("pushTest"); if (b2) { b2.disabled = false; b2.textContent = "جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)"; } }, 3000); });
 }
 function pushOn(){
   var b = $("pushYes"); if (b) { b.disabled = true; b.textContent = "لحظة..."; }

@@ -17,9 +17,10 @@ module.exports = async (req, res) => {
       if (s.d === now.day || t > now.hm) continue;
       try {
         const st = await sendEmpty(s.e);
+        s.r = now.day + " " + now.hm + " " + st;
         if (st >= 200 && st < 300) { sent++; s.d = now.day; upd.push(list[i], JSON.stringify(s)); }
         else if (st === 404 || st === 410) gone.push(list[i]);
-        else fail++;
+        else { fail++; upd.push(list[i], JSON.stringify(s)); }
       } catch (e) { fail++; }
     }
     const cmds = [];
