@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <script>(function(){try{if(/zon=1/.test(location.search))localStorage.setItem("gold_zak",JSON.stringify({c:"h",m:9,d:1}));else localStorage.removeItem("gold_zak");localStorage.removeItem("gold_last");localStorage.removeItem("gold_calc");}catch(e){}var SNAP={"ok":true,"k24":{"sell":6440,"buy":6425},"k21":{"sell":5635,"buy":5620},"k18":{"sell":4830,"buy":4815},"srcTime":"الثلاثاء، 22 ديسمبر، 6:57 مساءً","hist":[],"stale":false};window.fetch=function(u){u=String(u||"");var body=u.indexOf("/api/gold")>-1?JSON.stringify(SNAP):u.indexOf("/api/push")>-1?'{"ready":true,"key":"x"}':"{}";return Promise.resolve(new Response(body,{status:200,headers:{"Content-Type":"application/json"}}));};})();</script>
+
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
 (function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=17"><\/script>');}}catch(e){}})();
@@ -487,9 +488,9 @@ button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{
 .zrem .lnk2{background:none;border:0;padding:12px 0;min-height:48px;color:var(--md-primary);text-decoration:underline;font:inherit;font-size:var(--t-body-m);cursor:pointer;margin-inline-end:var(--s4)}
 .zsrc{margin-top:var(--s3)!important}
 .zq{display:block;width:100%;background:none;border:0;padding:12px 0;min-height:48px;margin-top:var(--s1);color:var(--md-primary);text-decoration:underline;font-family:inherit;font-size:var(--t-body-m);font-weight:600;cursor:pointer;text-align:center}
-.zh{font-size:var(--t-title-m);font-weight:700;color:var(--md-on-surface);margin:var(--s4) 0 var(--s1);padding-top:var(--s3);border-top:1px solid var(--md-outline-variant)}
+.zh{font-size:1.0625rem;font-weight:700;color:var(--md-on-surface);margin:var(--s4) 0 var(--s1);padding-top:var(--s3);border-top:1px solid var(--md-outline-variant)}
 .zak>.zh:first-of-type{border-top:0;padding-top:0;margin-top:var(--s2)}
-.zrow.zm{flex-wrap:wrap;margin-top:var(--s3)}.zrow.zm label{flex:0 0 100%;margin-bottom:2px}
+.zrow.zm{flex-wrap:wrap;margin-top:var(--s3)}.zrow.zm label{flex:0 0 100%;margin-bottom:2px;font-weight:500}
 .zinfo{margin-top:var(--s4);border:1px solid var(--md-outline-variant);border-radius:var(--r-m);padding:0 var(--s3)}
 .zinfo>summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--md-on-surface);cursor:pointer}
 .zinfo p{margin:0 0 var(--s2)!important}
@@ -652,10 +653,14 @@ html[dir=ltr] .zout td:last-child{text-align:right}
     <div class="zrow" id="zR18"><label for="zG18">عيار 18</label><input type="text" id="zG18" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0"><span>جرام</span></div>
     <h3 class="zh">الفلوس</h3>
     <div class="zrow zm"><label for="zCash">كاش وفي البنك</label><input type="text" id="zCash" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
+    <p class="small zhelp">ومعاها الإيجار اللي حوّشته، وأي سلفة رجعتلك.</p>
     <div class="zrow zm"><label for="zCert">شهادات وودايع</label><input type="text" id="zCert" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
     <p class="small zhelp">في الشهادات اكتب أصلها، ومعاه العائد لو بتحوّشه. العائد اللي بتصرفه أول بأول مالوش زكاة.</p>
     <div class="zrow zm"><label for="zTrade">بضاعة تجارة</label><input type="text" id="zTrade" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
     <p class="small zhelp">لو عندك محل أو بتتاجر: البضاعة اللي لسه ما اتباعتش بسعر ما اشتريتها.</p>
+    <h3 class="zh">فلوس ليك عند ناس</h3>
+    <div class="zrow zm"><label for="zOwed">سلف لسه ما رجعتلكش</label><input type="text" id="zOwed" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
+    <p class="small zhelp">مالهاش زكاة دلوقتي. زكاتها مرة واحدة لما ترجعلك، وهنقولك قد إيه.</p>
     <h3 class="zh">الديون اللي عليك</h3>
     <div class="zrow zm"><label for="zDebt">ديون عليك</label><input type="text" id="zDebt" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
     <p class="small zhelp">سلف أو أقساط لازم تسدّها. بتتخصم من مالك قبل حساب الزكاة.</p>
@@ -663,7 +668,6 @@ html[dir=ltr] .zout td:last-child{text-align:right}
      <p class="small">البيت اللي ساكن فيه والعربية اللي بتركبها مالهمش زكاة، ومتكتبهمش هنا.</p>
      <p class="small">العقار اللي بتأجره مالوش زكاة، لكن الإيجار اللي بتحوّشه بيتحسب مع فلوسك.</p>
      <p class="small">الأرض أو الشقة اللي مستني تبيعها بسعر أحسن: زكاتها مرة واحدة على ثمنها لما تبيعها. لو بعتها وفلوسها لسه معاك، اكتبها في «كاش وفي البنك».</p>
-     <p class="small">فلوس سلّفتها لحد: زكاتها لما ترجعلك، مرة واحدة بس.</p>
     </details>
     <p class="hint" id="zHint"></p>
     <button class="btn" id="zGo" type="button">احسب الزكاة</button>
@@ -1708,7 +1712,7 @@ function zSpecLabel(z){ return z.d + " " + T((z.c === "h" ? H_M : G_M)[z.m - 1])
 function zSync(){
   try{
     if (!("caches" in window)) return;
-    var d = {daily: LS.getItem("gold_push_daily") !== "0", z: getJ("gold_zak") || null};
+    var d = {daily: LS.getItem("gold_push_daily") !== "0", z: getJ("gold_zak") || null, amt: Number(LS.getItem("gold_zak_amt") || 0)};
     caches.open("gold-zak").then(function(c){
       return c.match("/__zak").then(function(m){ return m ? m.json() : {}; }).catch(function(){ return {}; }).then(function(o){
         d.shown = (o && o.shown) || "";
@@ -1732,29 +1736,33 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
     bump("zak_from_res"); box.open = true;
     setTimeout(function(){ try{ box.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} try{ $("zG24").focus({preventScroll:true}); }catch(e){} }, 120);
   });
-  ["zCash","zCert","zTrade","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("blur", function(){ var n = zm(id); e.value = n ? fmt(n) : ""; }); });
-  ["zG24","zG21","zG18","zCash","zCert","zTrade","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); calcZ(); } }); });
+  ["zCash","zCert","zTrade","zOwed","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("blur", function(){ var n = zm(id); e.value = n ? fmt(n) : ""; }); });
+  ["zG24","zG21","zG18","zCash","zCert","zTrade","zOwed","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); calcZ(); } }); });
   $("zGo").addEventListener("click", calcZ);
   function calcZ(){
     show18();
     var g24 = zn("zG24"), g21 = zn("zG21"), g18 = k18ok() ? zn("zG18") : 0, hint = $("zHint");
-    var cash = zm("zCash"), cert = zm("zCert"), trade = zm("zTrade"), debt = zm("zDebt");
-    if (!(g24 + g21 + g18 + cash + cert + trade > 0)) { $("zOut").classList.add("hide"); hint.textContent = T("اكتب اللي عندك في خانة واحدة على الأقل"); try{ $("zG24").focus(); }catch(e){} return; }
+    var cash = zm("zCash"), cert = zm("zCert"), trade = zm("zTrade"), debt = zm("zDebt"), owed = zm("zOwed");
+    if (!(g24 + g21 + g18 + cash + cert + trade + owed > 0)) { $("zOut").classList.add("hide"); hint.textContent = T("اكتب اللي عندك في خانة واحدة على الأقل"); try{ $("zG24").focus(); }catch(e){} return; }
     if (!(P && P.k24 && P.k21)) { hint.textContent = T("لسه بنجيب سعر النهارده، جرّب كمان ثانية"); return; }
     hint.textContent = "";
     var gold = Math.round(g24 * P.k24.sell + g21 * P.k21.sell + (g18 ? g18 * P.k18.sell : 0));
     var total = gold + cash + cert + trade, net = Math.max(0, total - debt);
     var nis = 85 * P.k21.sell, out = $("zOut"), h = "", rows = "";
     function row(t, v, c){ return "<tr" + (c ? ' class="' + c + '"' : "") + "><td>" + t + "</td><td>" + v + "</td></tr>"; }
-    if (gold) rows += row(T("الدهب بسعر النهارده"), fmt(gold) + T(" جنيه"));
+    // كل عيار بسعره النهارده. والنصاب قيمة 85 جرام عيار 21، فبنوري الدهب كمان بما يساويه من عيار 21
+    if (gold) rows += row(T("الدهب بسعر النهارده (يساوي ") + g2(gold / P.k21.sell) + T(" جرام عيار 21)"), fmt(gold) + T(" جنيه"));
     if (cash) rows += row(T("كاش وفي البنك"), fmt(cash) + T(" جنيه"));
     if (cert) rows += row(T("شهادات وودايع"), fmt(cert) + T(" جنيه"));
     if (trade) rows += row(T("بضاعة تجارة"), fmt(trade) + T(" جنيه"));
-    if (debt) rows += row(T("ناقص الديون اللي عليك"), "- " + fmt(Math.min(debt, total)) + T(" جنيه"));
+    if (debt) rows += row(T("ناقص الديون اللي عليك"), fmt(Math.min(debt, total)) + T(" جنيه"));
     rows += row(T("المال اللي عليه زكاة"), fmt(net) + T(" جنيه"), "tot");
     rows += row(T("النصاب النهارده (85 جرام عيار 21)"), fmt(nis) + T(" جنيه"));
     bump("zak_calc"); once("zak_calc_dev", LS);
     if (cash || cert || trade || debt) bump("zak_calc_money");
+    var owedLine = owed ? T('<p class="small">والـ ') + fmt(owed) + T(" جنيه اللي ليك عند ناس: لما ترجعلك طلّع عنها ") + fmt(owed * 0.025) + T(" جنيه مرة واحدة.</p>") : "";
+    if (owed) bump("zak_owed");
+    try{ LS.setItem("gold_zak_amt", net >= nis ? String(Math.round(net * 0.025)) : "0"); }catch(e){}
     if (net >= nis) {
       bump("zak_due");
       h += T('<p class="zbig">عليك زكاة <b>') + fmt(net * 0.025) + T(' جنيه</b></p>');
@@ -1767,17 +1775,18 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
         h += T("<p>ولو حابب تطلعها دهب: ") + gl.join(" + ") + ".</p>";
       }
       h += "<table><tbody>" + rows + "</tbody></table>";
-      h += T('<p class="small">بتطلعها لما يعدّي على مالك سنة هجرية كاملة وهو فوق النصاب.</p>');
+      h += T('<p class="small">بتطلعها لما يعدّي على مالك سنة هجرية كاملة وهو فوق النصاب.</p>') + owedLine;
     } else {
       h += T('<p class="zbig"><b>مفيش عليك زكاة النهارده</b></p>');
       h += T("<p>مالك بعد الديون أقل من النصاب. فاضل ") + fmt(nis - net) + T(" جنيه ويوصل له.</p>");
-      h += "<table><tbody>" + rows + "</tbody></table>";
+      h += "<table><tbody>" + rows + "</tbody></table>" + owedLine;
     }
     out.innerHTML = h; out.classList.remove("hide");
+    zDue = net >= nis; zSync();
     zDraw(getJ("gold_zak") ? "on" : "ask");
     try{ out.scrollIntoView({behavior:"smooth", block:"nearest"}); }catch(e){}
   }
-  var pick = null;
+  var pick = null, zDue = Number(LS.getItem("gold_zak_amt") || 0) > 0;
   function fillSel(){
     var c = pick.c, dS = $("zD"), mS = $("zM"), names = c === "h" ? H_M : G_M, max = c === "h" ? 30 : 31, i, o = "";
     for (i = 1; i <= max; i++) o += '<option value="' + i + '"' + (i === pick.d ? " selected" : "") + ">" + i + "</option>";
@@ -1789,7 +1798,7 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
   }
   function nextLine(){
     var n = zNext(pick), e = $("zNext"); if (!e) return;
-    e.textContent = n ? (pick.c === "h" ? T("أقرب مرة: ") + hLabel(n) + T("، يوافق ") + gLabel(n) + "." : T("أقرب مرة: ") + gLabel(n) + T("، يوافق ") + hLabel(n) + ".") : "";
+    e.textContent = n ? (pick.c === "h" ? T("أقرب مرة: ") + hLabel(n) + T("، يوافق تقريبا ") + gLabel(n) + "." : T("أقرب مرة: ") + gLabel(n) + T("، يوافق تقريبا ") + hLabel(n) + ".") : "";
   }
   function defPick(c){
     if (c === "h") return {c:"h", m:9, d:1};
@@ -1801,11 +1810,12 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
       if (st === "ask") once("zak_rem_ask", LS);
       pick = getJ("gold_zak") || defPick(HOK ? "h" : "g");
       if (!HOK) pick = pick.c === "h" ? defPick("g") : pick;
-      r.innerHTML = T('<p><b>تحب نفكّرك بميعاد زكاتك كل سنة؟</b> هيوصلك إشعار في اليوم اللي تختاره يقولك «ادخل احسب زكاة مالك».</p>') +
+      r.innerHTML = (zDue ? T('<p><b>تحب تطلع زكاتك إمتى؟</b> اختار اليوم، وهنفكّرك فيه تطلعها. وكل سنة في نفس الميعاد هنفكّرك تحسبها تاني بسعر يومها.</p>')
+        : T('<p><b>تحب نفكّرك تحسب زكاتك كل سنة؟</b> اختار اليوم، وهيوصلك إشعار يقولك «ادخل احسب زكاة مالك».</p>')) +
         (HOK ? T('<div class="zseg" id="zCal" role="group" aria-label="التقويم"><button class="chip" type="button" data-c="h">بالهجري</button><button class="chip" type="button" data-c="g">بالميلادي</button></div>') : "") +
         T('<div class="zdate"><select id="zD" aria-label="اليوم"></select><select id="zM" aria-label="الشهر"></select></div>') +
         '<p class="small" id="zNext" style="margin:6px 0 0"></p>' +
-        T('<button class="btn alt" id="zRemGo" type="button">فكّرني بميعاد زكاتي</button>');
+        T('<button class="btn alt" id="zRemGo" type="button">فكّرني في اليوم ده</button>');
       Array.prototype.forEach.call(r.querySelectorAll("#zCal .chip"), function(b){ b.onclick = function(){ var c = b.getAttribute("data-c"); if (c !== pick.c) { pick = defPick(c); fillSel(); } }; });
       $("zD").onchange = function(){ pick.d = Number(this.value); nextLine(); };
       $("zM").onchange = function(){ pick.m = Number(this.value); nextLine(); };
@@ -1816,6 +1826,7 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
       var n = zNext(z), t = LS.getItem("gold_push_t") || "09:00";
       r.innerHTML = T("<p>✓ <b>تذكير الزكاة شغال.</b> هنفكّرك كل سنة يوم <b>") + zSpecLabel(z) + "</b>" +
         (n ? T("، وأقرب مرة ") + (z.c === "h" ? gLabel(n) : hLabel(n)) : "") + T("، الساعة ") + tLabel(t) + ".</p>" +
+        (zDue ? T('<p class="small">يومها هنفكّرك تطلع زكاتك، ونقولك تحسبها تاني بسعر يومها.</p>') : "") +
         T('<button class="lnk2" id="zRemEdit" type="button">غيّر الميعاد</button><button class="lnk2" id="zRemOff" type="button">وقّف تذكير الزكاة</button>');
       $("zRemEdit").onclick = function(){ zDraw("edit"); };
       $("zRemOff").onclick = zRemOff;
@@ -1860,7 +1871,7 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
     }).catch(function(e){
       if (e === "no") { bump("zak_rem_no"); return zDraw("no"); }
       if (e === "nosup") return zDraw("nosup");
-      bump("zak_rem_err"); var b2 = $("zRemGo"); if (b2) { b2.disabled = false; b2.textContent = T("فكّرني بميعاد زكاتي"); } toast(T("ما عرفناش نفعّل التذكير، جرّب تاني"));
+      bump("zak_rem_err"); var b2 = $("zRemGo"); if (b2) { b2.disabled = false; b2.textContent = T("فكّرني في اليوم ده"); } toast(T("ما عرفناش نفعّل التذكير، جرّب تاني"));
     });
   }
   function zRemOff(){
