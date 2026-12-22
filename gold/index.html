@@ -263,7 +263,7 @@ html[dir=ltr] .facts{padding:0 0 0 18px}
   <button class="langbtn" id="langBtn" type="button" lang="en">English</button>
   <h1>بفلوسك تجيب كام جرام سبايك دهب؟</h1>
   <div class="todayp" id="todayP">
-   <div class="tp" id="tp21box"><span id="tp21l">جرام عيار 21</span><b id="tp21">...</b></div>
+   <div class="tp" id="tp21box"><span id="tp21l">سبيكة 10 جرام</span><b id="tp21">...</b></div>
    <div class="tp"><span>جرام عيار 24</span><b id="tp24">...</b></div>
   </div>
   <p class="tpnote" id="tpNote">سعر الشرا النهارده من الصاغة<span id="tpTime"></span> <button class="tpmore" id="tpMore">تفاصيل السعر ↓</button></p>
@@ -579,8 +579,8 @@ function showPrice(){
   $("p24b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k24.buy);
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + T(" ج"); $("p21b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
-  // اللي جاي من إعلان جوجل بيدوّر على سعر السبيكة: نوريه سعر سبيكة 10 جرام مكان عيار 21
-  try{ if (DSRC === "gads" || params.get("src") === "gads" || params.get("gclid") || params.get("gbraid") || params.get("wbraid")) { $("tp21l").textContent = T("سبيكة 10 جرام"); $("tp21").textContent = fmt((P.k24.sell + b10[1]) * 10) + T(" جنيه"); } }catch(e){}
+  // كل الزوار (إعلان، فيسبوك، مباشر) بيشوفوا فوق سعر سبيكة 10 جرام وجرام عيار 24. عيار 21 في «تفاصيل السعر»
+  try{ { $("tp21l").textContent = T("سبيكة 10 جرام"); $("tp21").textContent = fmt((P.k24.sell + b10[1]) * 10) + T(" جنيه"); } }catch(e){}
   try{ var hm = (P.srcTime || "").match(/(\d{1,2}:\d{2})\s*(\S+)$/); $("tpTime").textContent = (live && hm) ? T("، آخر تحديث ") + hm[1] + " " + arD(hm[2]) : ""; }catch(e){}
   $("bar10").innerHTML = T("<span>سبيكة 10 جرام: تشتريها بـ <b>") + fmt((P.k24.sell + b10[1]) * 10) + T("</b></span><span>تبيعها بـ <b>") + fmt((P.k24.buy + b10[2]) * 10) + T("</b> (منهم كاش باك ") + fmt(b10[2] * 10) + ")</span>";
   var t = $("ptime");
