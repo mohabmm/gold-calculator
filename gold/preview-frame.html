@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width">
+<style>body{margin:0;background:#333}iframe{border:0;display:block;background:#fff}#lab{color:#fff;font:14px sans-serif;padding:4px}</style></head><body>
+<div id="lab"></div><iframe id="f"></iframe>
+<script>
+var q=new URLSearchParams(location.search),w=+q.get("w")||360,z=+q.get("z")||100,r=q.get("r"),st=q.get("s"),y=+q.get("y")||0;
+document.getElementById("lab").textContent=w+"px · خط "+z+"%"+(st?" · أرقام طويلة":"");
+var f=document.getElementById("f");f.style.width=w+"px";f.style.height="840px";
+f.src="preview-snap.html";
+f.onload=function(){setTimeout(function(){},10);setTimeout(function(){var d=f.contentDocument,W=f.contentWindow;
+ if(z!==100)d.documentElement.style.fontSize=z+"%";
+ if(st){d.getElementById("tp24").textContent="16,615 جنيه";d.getElementById("tpK21").textContent="14,650 جنيه";d.getElementById("tp21").textContent="166,150 جنيه";}
+ if(r){var a=d.getElementById("amt");a.value=r;a.dispatchEvent(new Event("input"));d.getElementById("go").click();setTimeout(function(){d.getElementById("res").scrollIntoView();W.scrollBy(0,-8+y);},400);}
+ else W.scrollTo(0,y);
+ if(q.get("o")){setTimeout(function(){var m=d.getElementById("rMore");if(m){m.open=true;m.scrollIntoView();W.scrollBy(0,-120);}},700);}
+ if(q.get("t")){var tb=d.getElementById("tools");if(tb){tb.scrollIntoView();W.scrollBy(0,-8);} if(q.get("t")==="2"){var fb=d.getElementById("faqBox");fb.open=true;var x=fb.querySelector("details");if(x)x.open=true;}}
+ var o=[];d.querySelectorAll("body *").forEach(function(e){if(e.offsetParent&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX!=="auto"&&e.clientWidth>0)o.push(e.tagName+"#"+e.id+"."+e.className);});
+ if(d.documentElement.scrollWidth>w)o.unshift("PAGE "+d.documentElement.scrollWidth);
+ document.getElementById("lab").textContent+=" · overflow: "+(o.length?o.slice(0,4).join(" | "):"none");
+},6000);};
+</script></body></html>
