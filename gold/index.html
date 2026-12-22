@@ -1187,7 +1187,7 @@ function pushOn(){
       return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC})});
     }).then(function(r){
       if (!r.ok) throw 0;
-      once("push_on_dev", LS); bump("push_on"); pushDraw("on"); toast("تمام، هيوصلك السعر كل يوم الصبح");
+      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast("تمام، هيوصلك السعر كل يوم الصبح");
     });
   }).catch(function(){ bump("push_err"); if (b) { b.disabled = false; b.textContent = "أيوه، فكّرني كل يوم"; } toast("ما عرفناش نفعّل التذكير، جرّب تاني"); });
 }
@@ -1199,6 +1199,27 @@ function pushOff(){
   }).then(function(){ bump("push_off"); pushDraw("ask"); toast("وقّفنا التذكير اليومي"); }).catch(function(){});
 }
 
+// المخزن ممكن يتمسح، فاللي فعّل التذكير بيتسجّل تاني مرة في اليوم لما يفتح الحاسبة (من غير ما نسأله تاني)
+function pushRefresh(){
+  if (!pushOK() || Notification.permission !== "granted") return;
+  if (LS.getItem("gold_push_day") === TODAY) return;
+  pushReady().then(function(ok){
+    if (!ok) return;
+    return navigator.serviceWorker.ready.then(function(r){
+      return r.pushManager.getSubscription().then(function(sub){
+        if (!sub) return null;
+        var k = sub.options && sub.options.applicationServerKey, same = true;
+        if (k) { var a = new Uint8Array(k), b = b64ToU8(PUSH.key); same = a.length === b.length; for (var i=0; same && i<a.length; i++) if (a[i] !== b[i]) same = false; }
+        if (same) return sub;
+        return sub.unsubscribe().then(function(){ return r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(PUSH.key)}); });
+      });
+    }).then(function(sub){
+      if (!sub) return;
+      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC})}).then(function(r){ if (r.ok) LS.setItem("gold_push_day", TODAY); });
+    });
+  }).catch(function(){});
+}
+setTimeout(pushRefresh, 2500);
 // زرار «نزّل الحاسبة» اللي فوق بيظهر للي جه قبل كده أو حسب مرة، مش من أول ثانية
 function showTopA2(){ var t = $("topA2"); if (t) t.classList.remove("hide"); }
 if (BACK || bars().length || getJ("gold_calc")) showTopA2();
