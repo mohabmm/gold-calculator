@@ -403,5 +403,9 @@ window.GOLD_EN = {
 "تمام، وصلنا طلبك. هنرد عليك على الواتساب لو نعرف محل كويس قريب من ": "Done, we got your request. We'll reply on WhatsApp if we know a good shop near ",
 ". لو عايز نرد عليك، اضغط تاني وسيب رقمك.": ". If you'd like a reply, tap again and leave your number.",
 "سيب رقمك ونرد عليك": "Leave your number and we'll reply",
-"رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نرد عليك. إحنا مش بنبيع دهب ولا بنحجز سعر.": "Your number won't be shown to anyone or sold; we'll only use it to reply to you. We don't sell gold or reserve prices."
+"رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نرد عليك. إحنا مش بنبيع دهب ولا بنحجز سعر.": "Your number won't be shown to anyone or sold; we'll only use it to reply to you. We don't sell gold or reserve prices.",
+"فلوسك تجيب كام جرام دهب النهارده؟": "How many grams of gold does your money buy today?",
+"حاجات تانية ممكن تفيدك": "More tools",
+"تفاصيل السعر": "Price details",
+"سعر البيع والشرا وآخر 10 أيام": "Buy and sell price, and the last 10 days",
 };

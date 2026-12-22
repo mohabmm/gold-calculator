@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=9"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=10"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -295,19 +295,111 @@ h1{font-size:1.45rem;line-height:1.4;margin:14px 0 12px;color:#2a1d08}
 footer .langbtn{margin:0 auto 12px;display:block}
 footer{text-align:center}
 html[dir=ltr] .cta{border:0}
+
+/* ===== نظام تصميم واحد: Material Design 3 (جوجل) — الألوان والمقاسات والمسافات من هنا وبس ===== */
+:root{
+  /* ألوان: لون أساسي واحد (دهبي) + أسطح محايدة */
+  --md-primary:#7a5900; --md-on-primary:#ffffff;
+  --md-primary-container:#ffdf9e; --md-on-primary-container:#261a00;
+  --md-secondary-container:#f3e1bf; --md-on-secondary-container:#251a04;
+  --md-surface:#fffbf5; --md-surface-low:#f8f1e6; --md-surface-card:#ffffff;
+  --md-on-surface:#1f1b13; --md-on-surface-variant:#4d4639;
+  --md-outline:#7f7667; --md-outline-variant:#e2d7c5;
+  --md-success:#146c2e;
+  /* أحجام الخط (مقياس M3) */
+  --t-headline:1.5rem; --t-title-l:1.375rem; --t-title-m:1rem; --t-body-l:1rem; --t-body-m:.875rem; --t-label-l:.9375rem;
+  /* مسافات على شبكة 8 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  /* الأركان */
+  --r-s:8px; --r-m:12px; --r-l:16px; --r-full:999px;
+  --touch:48px;
+  --elev1:0 1px 2px rgba(0,0,0,.08),0 1px 3px 1px rgba(0,0,0,.05);
+}
+body{background:var(--md-surface)!important;color:var(--md-on-surface)!important;overflow-wrap:break-word!important;font-size:var(--t-body-l)}
+.wrap{padding:0 var(--s4) var(--s6)!important;max-width:560px}
+header{text-align:start!important;margin:0!important}
+h1{font-size:var(--t-headline)!important;line-height:1.35!important;font-weight:800!important;color:var(--md-on-surface)!important;margin:var(--s5) 0 var(--s4)!important}
+h2{font-size:var(--t-title-l);color:var(--md-on-surface)}
+/* الأسعار: صفوف زي محوّل العملات، الرقم عمره ما يخرج من مكانه */
+.todayp{display:block!important;background:var(--md-surface-card);border-radius:var(--r-l);box-shadow:var(--elev1);padding:var(--s1) var(--s4);margin:0!important}
+.tp{display:flex!important;align-items:center;justify-content:space-between;gap:var(--s3);background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:var(--s3) 0!important;text-align:start!important;min-height:var(--touch)}
+.tp+.tp{border-top:1px solid var(--md-outline-variant)!important}
+.tp span{display:block!important;font-size:var(--t-body-l)!important;font-weight:500!important;color:var(--md-on-surface-variant)!important;min-width:0}
+.tp b{display:block!important;font-size:var(--t-title-l)!important;font-weight:800!important;color:var(--md-on-surface)!important;white-space:nowrap!important;overflow-wrap:normal!important;font-variant-numeric:tabular-nums;flex:0 0 auto;line-height:1.3!important}
+.tpnote{text-align:start!important;margin:var(--s2) var(--s1) 0!important;font-size:var(--t-body-m)!important;color:var(--md-on-surface-variant)!important}
+.tpref{display:inline-flex!important;align-items:center;min-height:var(--touch);padding:0 var(--s2)!important;margin:0!important;font-size:var(--t-body-m)!important;font-weight:700!important;color:var(--md-primary)!important;text-decoration:none!important;background:none;border:0;font-family:inherit;cursor:pointer;vertical-align:middle}
+/* كروت */
+.card{background:var(--md-surface-card)!important;border:0!important;border-radius:var(--r-l)!important;box-shadow:var(--elev1)!important;padding:var(--s4)!important;margin-top:var(--s4)!important;color:var(--md-on-surface)}
+#calcCard{box-shadow:var(--elev1)!important}
+label.big,#amtLabel{display:block;font-size:var(--t-title-l)!important;font-weight:800!important;color:var(--md-on-surface)!important;margin:0 0 var(--s3)!important}
+input[type=text],input[type=tel]{font-size:var(--t-title-l)!important;min-height:56px;padding:0 var(--s4)!important;border:1px solid var(--md-outline)!important;border-radius:var(--r-s)!important;background:var(--md-surface-card)!important;color:var(--md-on-surface)!important}
+input[type=text]:focus,input[type=tel]:focus{outline:none;border:2px solid var(--md-primary)!important}
+.hint{font-size:var(--t-body-m);color:var(--md-on-surface-variant)!important;margin:var(--s1) var(--s1) 0}
+/* زراير M3: واحد مليان للأكشن الأساسي، والباقي tonal أو outlined أو text */
+.btn{min-height:var(--touch);border-radius:var(--r-full)!important;padding:var(--s3) var(--s5)!important;font-size:var(--t-label-l)!important;font-weight:700!important;line-height:1.35;margin-top:var(--s4)!important;box-shadow:none!important;animation:none!important;background:var(--md-primary)!important;color:var(--md-on-primary)!important;border:0!important}
+#go,.btn.buy1{font-size:var(--t-body-l)!important;min-height:52px}
+.btn.alt,.pushbox .btn,.back .btn{background:var(--md-secondary-container)!important;color:var(--md-on-secondary-container)!important}
+.btn.wa{background:transparent!important;color:var(--md-primary)!important;border:1px solid var(--md-outline)!important;display:flex;align-items:center;justify-content:center;gap:var(--s2)}
+.btn.wa .waic{color:var(--md-success)!important;width:20px;height:20px}
+.btn.a2b{background:transparent!important;color:var(--md-primary)!important;border:0!important;justify-content:center;font-size:var(--t-label-l)!important}
+.btn.a2b svg{width:20px;height:20px}
+/* المبالغ الجاهزة: chips بمقاس ثابت، بتنزل سطرين لو الشاشة ضيقة بدل ما الكلام يخرج */
+.orpick{display:none!important}
+#calcCard .chips{display:flex!important;flex-wrap:wrap;gap:var(--s2)!important;margin-top:var(--s3)!important}
+#calcCard .chip,.chip{flex:1 1 0;min-width:max-content;min-height:40px;padding:0 var(--s3)!important;border-radius:var(--r-s)!important;border:1px solid var(--md-outline-variant)!important;background:var(--md-surface-card)!important;color:var(--md-on-surface)!important;font-size:var(--t-label-l)!important;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--md-secondary-container)!important;border-color:var(--md-secondary-container)!important}
+/* الحاجات الإضافية مركونة تحت */
+#lnkOwn,#lnkCert,.resmodes,#ctaRes,#calcSaved{display:none!important}
+.modelinks.quiet{margin-top:var(--s2)!important;justify-content:flex-start!important}
+#lnkBuy{color:var(--md-primary)!important;text-decoration:none!important;min-height:var(--touch)}
+/* النتيجة */
+.big-res{font-size:var(--t-title-l)!important;font-weight:700;line-height:1.4;margin:0!important;color:var(--md-on-surface)!important}
+.big-res em{font-style:normal;font-size:2.25rem;font-weight:800;color:var(--md-primary)!important;white-space:nowrap}
+.combo{font-size:var(--t-body-m)!important;color:var(--md-on-surface-variant)!important;margin:var(--s1) 0 0!important}
+.rshort{font-size:var(--t-body-l)!important;color:var(--md-on-surface)!important;margin:var(--s3) 0 0!important}
+.rshort b{white-space:nowrap}
+.buy{margin-top:var(--s2)}
+.rmore{margin-top:var(--s2)!important;border-top:0!important;padding:0!important}
+.rmore summary{min-height:var(--touch);display:flex;align-items:center;font-size:var(--t-label-l);font-weight:700;color:var(--md-primary)!important;padding:0!important;cursor:pointer}
+.note,.note.good,#rBrand,#certOut,.pushbox,.back{background:var(--md-surface-low)!important;border:0!important;border-radius:var(--r-m)!important;color:var(--md-on-surface)!important;padding:var(--s4)!important}
+.pushbox{margin-top:var(--s4)!important}
+.pushbox p{font-size:var(--t-body-l);line-height:1.5}
+.back{box-shadow:none!important}
+.back p{margin:0 0 var(--s1)}
+.small,.saved{color:var(--md-on-surface-variant)!important;font-size:var(--t-body-m)!important}
+.lines td{color:var(--md-on-surface)!important}
+/* «حاجات تانية»: قايمة بسيطة زي الإعدادات */
+.tools{margin-top:var(--s6)}
+.tools-h{font-size:var(--t-title-m)!important;font-weight:700;color:var(--md-on-surface-variant)!important;margin:0 var(--s1) var(--s2)!important}
+.tools .trow{display:block!important;width:100%;text-align:start;background:var(--md-surface-card)!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:56px;padding:var(--s3) var(--s4)!important;margin:0!important;color:var(--md-on-surface)!important;font-family:inherit;cursor:pointer;border-bottom:1px solid var(--md-outline-variant)!important}
+.tools .trow:first-of-type{border-radius:var(--r-l) var(--r-l) 0 0!important}
+.tools .trow:last-child{border-radius:0 0 var(--r-l) var(--r-l)!important;border-bottom:0!important}
+.tools button.trow b{display:block;font-size:var(--t-body-l)!important;font-weight:700!important;color:var(--md-on-surface)!important}
+.tools button.trow span{display:block!important;font-size:var(--t-body-m)!important;font-weight:400!important;color:var(--md-on-surface-variant)!important}
+.tools details.trow summary{font-size:var(--t-body-l);font-weight:700;color:var(--md-on-surface);cursor:pointer;list-style-position:inside}
+.tools details.trow details summary{font-weight:500}
+.tools details.trow[open]{cursor:auto}
+footer{color:var(--md-on-surface-variant)!important;font-size:var(--t-body-m)!important;margin-top:var(--s5)}
+footer .langbtn{min-height:var(--touch);padding:0 var(--s5);border-radius:var(--r-full);border:1px solid var(--md-outline);background:transparent;color:var(--md-primary);font-family:inherit;font-weight:700;font-size:var(--t-label-l)}
+#priceCard .pbox{background:var(--md-surface-low)!important;border:0!important;border-radius:var(--r-m)!important}
+#priceCard .pbox b{white-space:nowrap;overflow-wrap:normal}
+@media (max-width:359px){ .tp b{font-size:1.2rem!important} .big-res em{font-size:2rem} }
+details summary{color:var(--md-primary)}
+.tools details.trow summary{color:var(--md-on-surface)}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header>
-  <h1>اعرف فلوسك تجيب كام جرام دهب النهارده</h1>
+  <h1>فلوسك تجيب كام جرام دهب النهارده؟</h1>
   <div class="todayp" id="todayP">
-   <div class="tp" id="tp21box"><span id="tp21l">سبيكة 10 جرام</span><b id="tp21">...</b></div>
    <div class="tp"><span>جرام عيار 24</span><b id="tp24">...</b></div>
    <div class="tp"><span>جرام عيار 21</span><b id="tpK21">...</b></div>
+   <div class="tp" id="tp21box"><span id="tp21l">سبيكة 10 جرام</span><b id="tp21">...</b></div>
   </div>
-  <p class="tpnote" id="tpNote">سعر الصاغة النهارده<span id="tpTime"></span><br><button class="tpref" id="tpRef" type="button">حدّث السعر</button> · <button class="tpmore" id="tpMore">التفاصيل</button></p>
+  <p class="tpnote" id="tpNote">سعر الصاغة النهارده<span id="tpTime"></span> · <button class="tpref" id="tpRef" type="button">حدّث السعر</button></p>
  </header>
+<section class="card back hide" id="back"></section>
 
 
 
@@ -415,8 +507,7 @@ html[dir=ltr] .cta{border:0}
   <p class="small">العائد المتوقع مش مضمون، البنك بيحدد الربح الفعلي وقت التوزيع، وكل شهادة ليها شروطها. ده حساب تقريبي مش نصيحة استثمار.</p>
  </section>
 
- <section class="card back hide" id="back"></section>
-
+ 
  <section class="card hide" id="priceCard">
   <div class="price">
    <div class="pbox"><span>جرام عيار 24 تشتريه بـ</span><b id="p24s">...</b><span id="p24b"></span></div>
@@ -433,22 +524,23 @@ html[dir=ltr] .cta{border:0}
   <button class="btn wa" id="shPrice"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعت سعر النهارده على واتساب</button>
  </section>
 
- <section class="card">
-  <details id="tblBox">
+ <section class="tools" id="tools">
+  <h2 class="tools-h">حاجات تانية ممكن تفيدك</h2>
+  <button class="lnk trow" data-t="own"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></button>
+  <button class="lnk trow" data-t="cert"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></button>
+  <button class="lnk trow" id="tpMore" type="button"><b>تفاصيل السعر</b><span>سعر البيع والشرا وآخر 10 أيام</span></button>
+  <details class="trow" id="tblBox">
    <summary>سعر السبيكة النهارده بكل الأوزان (1 و5 و10 جرام وأكتر)</summary>
    <p class="small" style="margin:4px 0 0">الجدول ده للشركة اللي مختارها فوق.</p>
    <table class="tbl"><thead><tr><th>الوزن</th><th>تشتريها بـ</th><th>لو بعتها</th><th>كاش باك</th></tr></thead><tbody id="tblBody"></tbody></table>
    <p class="small">«لو بعتها» يعني السبيكة في غلافها المقفول، وده شامل الكاش باك. «كاش باك» هو اللي بيرجعلك من المصنعية على السبيكة كلها. المصنعية والكاش باك حسب جدول <span id="tblBrand">الشركة</span> يوم 21 ديسمبر 2026 على موقعين أسعار («سبايك مصر» و«دهبك»)، وممكن يختلفوا من محل لمحل. لو اشتريت من فرع الشركة نفسها، سعر الجرام عندها ممكن يبقى أعلى من سعر السوق.</p>
   </details>
- </section>
-
-
- <section class="card">
-  <h2>أسئلة بتتسأل كتير</h2>
+  <details class="trow" id="faqBox"><summary>أسئلة بتتسأل كتير</summary>
   <details><summary>ليه مصنعية السبيكة الكبيرة أقل؟</summary><p class="small">المصنعية بتتحسب على الجرام، وكل ما الوزن يكبر مصنعية الجرام بتقل. سبيكة 1 جرام مصنعيتها أعلى بكتير للجرام من سبيكة 10 جرام.</p></details>
   <details><summary>لو اشتريت سبيكة وبعتها بكرة هخسر كام؟</summary><p class="small">هتخسر الفرق بين سعر البيع والشرا، والمصنعية اللي مش بترجع غير جزء منها. الحاسبة بتحسبلك المبلغ ده بالظبط بسعر النهارده.</p></details>
   <details><summary>يعني إيه كاش باك السبيكة؟</summary><p class="small">جزء من المصنعية الشركة بترجعهولك لما تبيع السبيكة. في بي تي سي النهارده 28.5 جنيه للجرام في السبايك من 1 لحد 100 جرام، وحوالي 12 جنيه للجرام في 250 جرام والأكبر. بيرجع لو السبيكة في غلافها المقفول ومعاك الفاتورة، وبعتها لمحل بيتعامل مع الشركة. الحاسبة بتطرحه من المصنعية عشان تعرف بتدفع كام فعلا.</p></details>
   <details><summary>الحاسبة بتجيب سعر الدهب منين؟</summary><p class="small">السعر استرشادي من مواقع أسعار الصاغة وبيتحدث طول اليوم، والمصنعية والكاش باك حسب جدول الشركة اللي تختارها (بي تي سي، ماستر جولد، جولد ايرا، سويس جولد، نجم الدين، ذهب الأجيال)، والسعر في المحل ممكن يفرق شوية.</p></details>
+  </details>
  </section>
 
  <footer>
