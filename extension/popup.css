@@ -8,9 +8,9 @@ h1{font-size:1.3rem;margin:0;color:#5c3b00;font-weight:900;line-height:1.3}
 .pbox{flex:1;background:#fff;border:1.5px solid #e2c98a;border-radius:12px;padding:8px 10px}
 .pbox .k{display:block;font-size:.85rem;font-weight:700;color:#6b4500}
 .pbox b{display:block;font-size:1.45rem;color:#2a1d08}
-.small{font-size:.8rem;color:#5c4a28}
+.small{font-size:.85rem;color:#5c4a28}
 .day{font-size:.88rem;margin:8px 0 0}
-.ptime{font-size:.78rem;color:#5c4a28;margin:4px 0 0}
+.ptime{font-size:.85rem;color:#5c4a28;margin:4px 0 0}
 .ptime.old{color:#b3261e}
 .up{color:#1a7f3c}.down{color:#b3261e}
 .card{background:#fffdf7;border:1.5px solid #c9a24a;border-radius:14px;padding:12px;margin-top:10px}
@@ -35,5 +35,5 @@ select{font-family:inherit;font-size:.92rem;padding:4px 6px;border-radius:8px;bo
 .lines td:last-child{text-align:left;white-space:nowrap;font-weight:700}
 .lines .cb td{color:#1a7f3c}
 .lines .loss td{color:#b3261e}
-.foot{font-size:.72rem;color:#6b5a38;margin:8px 0 0;text-align:center}
+.foot{font-size:.85rem;color:#6b5a38;margin:8px 0 0;text-align:center}
 .hide{display:none}

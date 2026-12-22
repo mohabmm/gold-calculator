@@ -11,9 +11,9 @@ h1{font-size:1.3rem;margin:0;color:#5c3b00;font-weight:900;line-height:1.3}
 .pbox{flex:1;background:#fff;border:1.5px solid #e2c98a;border-radius:12px;padding:8px 10px}
 .pbox .k{display:block;font-size:.85rem;font-weight:700;color:#6b4500}
 .pbox b{display:block;font-size:1.45rem;color:#2a1d08}
-.small{font-size:.8rem;color:#5c4a28}
+.small{font-size:.85rem;color:#5c4a28}
 .day{font-size:.88rem;margin:8px 0 0}
-.ptime{font-size:.78rem;color:#5c4a28;margin:4px 0 0}
+.ptime{font-size:.85rem;color:#5c4a28;margin:4px 0 0}
 .ptime.old{color:#b3261e}
 .up{color:#1a7f3c}.down{color:#b3261e}
 .card{background:#fffdf7;border:1.5px solid #c9a24a;border-radius:14px;padding:12px;margin-top:10px}
@@ -38,7 +38,7 @@ select{font-family:inherit;font-size:.92rem;padding:4px 6px;border-radius:8px;bo
 .lines td:last-child{text-align:left;white-space:nowrap;font-weight:700}
 .lines .cb td{color:#1a7f3c}
 .lines .loss td{color:#b3261e}
-.foot{font-size:.72rem;color:#6b5a38;margin:8px 0 0;text-align:center}
+.foot{font-size:.85rem;color:#6b5a38;margin:8px 0 0;text-align:center}
 .hide{display:none}
 
 .stage{width:1280px;height:800px;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,#5c3b00 0,#2a1d08 60%);font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;color:#faf5ea}
@@ -157,6 +157,8 @@ function goldCleanBrands(j){
       if (w === null || m === null || c === null) return;
       bars.push([w, m, c]);
     }
+    bars.sort(function(x, y){ return x[0] - y[0]; });
+    if (bars[0][0] !== 1) return;
     out[k] = {n:goldStr(b.n, 30) || k, bars:bars}; n++;
   });
   return n ? out : null;
@@ -181,10 +183,11 @@ function goldBadge(P){
   try{
     var k = P && (P.k21 || P.k24); if (!k) return;
     var v = Math.round(k.sell), t = v < 10000 ? String(v) : (Math.round(v / 100) / 10) + "k";
+    var old = !P.got || P.stale || (Date.now() - P.got) > 3*3600e3;
     chrome.action.setBadgeText({text:t});
-    chrome.action.setBadgeBackgroundColor({color:"#7a4f00"});
+    chrome.action.setBadgeBackgroundColor({color: old ? "#777777" : "#7a4f00"});
     if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({color:"#ffffff"});
-    chrome.action.setTitle({title:(P.k21 ? "عيار 21" : "عيار 24") + " النهارده: " + v.toLocaleString("en-US") + " جنيه للجرام"});
+    chrome.action.setTitle({title:(old ? "آخر سعر معروف، " : "") + (P.k21 ? "عيار 21" : "عيار 24") + (old ? "" : " النهارده") + ": " + v.toLocaleString("en-US") + " جنيه للجرام"});
   }catch(e){}
 }
 </script><script>/* حاسبة السبايك جوه الإضافة. نفس طريقة حساب الحاسبة على eldahab.org */
@@ -196,7 +199,8 @@ var BRANDS = GOLD_BRANDS, BRAND = "btc", BARS = BRANDS[BRAND].bars;
 var P = GOLD_FALLBACK, last = null;
 
 var AR = "٠١٢٣٤٥٦٧٨٩";
-function toNum(s){ s = String(s||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[٫]/g,".").replace(/[,٬\s]/g,""); var n = Number(s); return isFinite(n) ? n : NaN; }
+var FA = "۰۱۲۳۴۵۶۷۸۹";
+function toNum(s){ s = String(s||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[۰-۹]/g,function(d){return FA.indexOf(d)}).replace(/[٫]/g,".").replace(/[^0-9.]/g,""); if (!s) return NaN; var n = Number(s); return isFinite(n) ? n : NaN; }
 function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
 function g1(n){ return (Math.round(n*10)/10).toLocaleString("en-US"); }
 function pct(n){ return (Math.round(n*1000)/10).toLocaleString("en-US") + "%"; }
@@ -292,6 +296,7 @@ function calc(amount, quiet){
   box.appendChild(line("يفضل معاك", null, fmt(left) + " ج"));
   box.appendChild(line("لو بعتها بكرة بنفس السعر هتخسر", "الفرق بين سعر البيع والشرا والمصنعية اللي ما بترجعش", fmt(loss) + " ج (" + pct(loss/cost) + ")", "loss"));
   save();
+  if (!quiet) setTimeout(function(){ try{ res.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} }, 30);
 }
 function save(){ try{ chrome.storage.local.set({calc:{amount: last ? last.amount : 0, brand:BRAND}}); }catch(e){} }
 
@@ -339,7 +344,7 @@ chrome.storage.local.get(["price","brands","calc"]).then(function(st){
   var recent = P.got && (Date.now() - P.got) < 10*60e3 && !P.stale;
   showPrice(!recent);
   if (st.calc && st.calc.amount > 0) { amt.value = String(st.calc.amount); calc(st.calc.amount, true); }
-  amt.focus();
+  amt.focus(); amt.select();
   if (recent) return;
   goldRefresh().then(function(r){
     if (r.brands) { BRANDS = r.brands; fillBrands(); }

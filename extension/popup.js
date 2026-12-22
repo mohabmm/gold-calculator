@@ -7,7 +7,8 @@ var BRANDS = GOLD_BRANDS, BRAND = "btc", BARS = BRANDS[BRAND].bars;
 var P = GOLD_FALLBACK, last = null;
 
 var AR = "٠١٢٣٤٥٦٧٨٩";
-function toNum(s){ s = String(s||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[٫]/g,".").replace(/[,٬\s]/g,""); var n = Number(s); return isFinite(n) ? n : NaN; }
+var FA = "۰۱۲۳۴۵۶۷۸۹";
+function toNum(s){ s = String(s||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[۰-۹]/g,function(d){return FA.indexOf(d)}).replace(/[٫]/g,".").replace(/[^0-9.]/g,""); if (!s) return NaN; var n = Number(s); return isFinite(n) ? n : NaN; }
 function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
 function g1(n){ return (Math.round(n*10)/10).toLocaleString("en-US"); }
 function pct(n){ return (Math.round(n*1000)/10).toLocaleString("en-US") + "%"; }
@@ -103,6 +104,7 @@ function calc(amount, quiet){
   box.appendChild(line("يفضل معاك", null, fmt(left) + " ج"));
   box.appendChild(line("لو بعتها بكرة بنفس السعر هتخسر", "الفرق بين سعر البيع والشرا والمصنعية اللي ما بترجعش", fmt(loss) + " ج (" + pct(loss/cost) + ")", "loss"));
   save();
+  if (!quiet) setTimeout(function(){ try{ res.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} }, 30);
 }
 function save(){ try{ chrome.storage.local.set({calc:{amount: last ? last.amount : 0, brand:BRAND}}); }catch(e){} }
 
@@ -150,7 +152,7 @@ chrome.storage.local.get(["price","brands","calc"]).then(function(st){
   var recent = P.got && (Date.now() - P.got) < 10*60e3 && !P.stale;
   showPrice(!recent);
   if (st.calc && st.calc.amount > 0) { amt.value = String(st.calc.amount); calc(st.calc.amount, true); }
-  amt.focus();
+  amt.focus(); amt.select();
   if (recent) return;
   goldRefresh().then(function(r){
     if (r.brands) { BRANDS = r.brands; fillBrands(); }

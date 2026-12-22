@@ -29,6 +29,8 @@ function goldCleanBrands(j){
       if (w === null || m === null || c === null) return;
       bars.push([w, m, c]);
     }
+    bars.sort(function(x, y){ return x[0] - y[0]; });
+    if (bars[0][0] !== 1) return;
     out[k] = {n:goldStr(b.n, 30) || k, bars:bars}; n++;
   });
   return n ? out : null;
@@ -53,9 +55,10 @@ function goldBadge(P){
   try{
     var k = P && (P.k21 || P.k24); if (!k) return;
     var v = Math.round(k.sell), t = v < 10000 ? String(v) : (Math.round(v / 100) / 10) + "k";
+    var old = !P.got || P.stale || (Date.now() - P.got) > 3*3600e3;
     chrome.action.setBadgeText({text:t});
-    chrome.action.setBadgeBackgroundColor({color:"#7a4f00"});
+    chrome.action.setBadgeBackgroundColor({color: old ? "#777777" : "#7a4f00"});
     if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({color:"#ffffff"});
-    chrome.action.setTitle({title:(P.k21 ? "عيار 21" : "عيار 24") + " النهارده: " + v.toLocaleString("en-US") + " جنيه للجرام"});
+    chrome.action.setTitle({title:(old ? "آخر سعر معروف، " : "") + (P.k21 ? "عيار 21" : "عيار 24") + (old ? "" : " النهارده") + ": " + v.toLocaleString("en-US") + " جنيه للجرام"});
   }catch(e){}
 }

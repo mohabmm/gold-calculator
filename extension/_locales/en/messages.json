@@ -1,6 +1,6 @@
 {
   "extName": { "message": "Gold Bar Calculator Egypt - Today's Gold Price" },
-  "extShort": { "message": "Gold Bar Calculator" },
+  "extShort": { "message": "Gold Calc" },
   "extDesc": { "message": "Today's 21k and 24k gold price in Egypt, and how many grams of gold bars your money buys, with making charges and cashback." },
   "actionTitle": { "message": "Today's gold price and gold bar calculator" }
 }
