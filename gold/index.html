@@ -580,7 +580,7 @@ function showPrice(){
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + T(" ج"); $("p21b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
   // اللي جاي من إعلان جوجل بيدوّر على سعر السبيكة: نوريه سعر سبيكة 10 جرام مكان عيار 21
-  try{ if (DSRC === "gads") { $("tp21l").textContent = T("سبيكة 10 جرام"); $("tp21").textContent = fmt((P.k24.sell + b10[1]) * 10) + T(" جنيه"); } }catch(e){}
+  try{ if (DSRC === "gads" || params.get("src") === "gads" || params.get("gclid") || params.get("gbraid") || params.get("wbraid")) { $("tp21l").textContent = T("سبيكة 10 جرام"); $("tp21").textContent = fmt((P.k24.sell + b10[1]) * 10) + T(" جنيه"); } }catch(e){}
   try{ var hm = (P.srcTime || "").match(/(\d{1,2}:\d{2})\s*(\S+)$/); $("tpTime").textContent = (live && hm) ? T("، آخر تحديث ") + hm[1] + " " + arD(hm[2]) : ""; }catch(e){}
   $("bar10").innerHTML = T("<span>سبيكة 10 جرام: تشتريها بـ <b>") + fmt((P.k24.sell + b10[1]) * 10) + T("</b></span><span>تبيعها بـ <b>") + fmt((P.k24.buy + b10[2]) * 10) + T("</b> (منهم كاش باك ") + fmt(b10[2] * 10) + ")</span>";
   var t = $("ptime");
