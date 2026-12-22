@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=13"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=14"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -407,6 +407,35 @@ details summary{color:var(--md-primary)}
 select{min-height:var(--touch);border:1px solid var(--md-outline)!important;border-radius:var(--r-s)!important;background:var(--md-surface-card)!important;color:var(--md-on-surface)!important;font-family:inherit}
 .cta b{font-weight:700}
 .btn.buy1{font-size:clamp(14px,4vw,16px)!important;padding:var(--s3)!important;min-height:52px;letter-spacing:0}
+
+/* ===== كل حاجة بتتفتح شكلها واضح (نمط معروف من تطبيقات جوجل وأبل): صف كامل + سهم لتحت بيلف لما يتفتح، وصفوف التنقل بسهم لقدام ===== */
+details>summary{list-style:none!important;display:flex!important;align-items:center;justify-content:space-between;gap:var(--s3);min-height:var(--touch);cursor:pointer;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details>summary::marker{content:""}
+details>summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease;margin-inline-start:var(--s2);color:var(--md-on-surface-variant)}
+details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.sumt{display:flex;flex-direction:column;min-width:0;text-align:start}
+.sumt b{font-size:var(--t-body-l);font-weight:700;color:var(--md-on-surface)}
+.sumt small{font-size:var(--t-body-m);font-weight:400;color:var(--md-on-surface-variant)}
+/* «تفاصيل الحسبة» تحت النتيجة: كارت صغير محدد بإطار، باين إنه بيتفتح */
+#rMore{border:1px solid var(--md-outline-variant)!important;border-radius:var(--r-m)!important;padding:0 var(--s4)!important;margin-top:var(--s4)!important;background:var(--md-surface-card)}
+#rMore>summary{padding:var(--s3) 0!important}
+#rMore[open]>summary{border-bottom:1px solid var(--md-outline-variant);margin-bottom:var(--s3)}
+#rMore[open]{padding-bottom:var(--s4)!important}
+/* صفوف «حاجات تانية»: الزرار اللي بيوديك مكان تاني بسهم لقدام */
+.tools button.trow{display:flex!important;align-items:center;justify-content:space-between;gap:var(--s3)}
+.tools button.trow::after{content:"";flex:0 0 auto;width:9px;height:9px;border-right:2.5px solid var(--md-on-surface-variant);border-bottom:2.5px solid var(--md-on-surface-variant);transform:rotate(135deg)}
+html[dir=ltr] .tools button.trow::after{transform:rotate(-45deg)}
+.tools button.trow>b,.tools button.trow>span{display:block}
+.tools button.trow{flex-wrap:nowrap}
+.tools button.trow .tt{display:flex;flex-direction:column;min-width:0;text-align:start}
+.tools details.trow>summary{padding:0!important}
+.tools details.trow[open]>summary{margin-bottom:var(--s2)}
+/* الأسئلة جوه القايمة */
+#faqBox details{border-top:1px solid var(--md-outline-variant)}
+#faqBox details>summary{font-size:var(--t-body-l);font-weight:500;color:var(--md-on-surface)!important}
+#faqBox details p{margin:0 0 var(--s3)}
+.hist>summary{font-size:var(--t-body-m)!important;font-weight:700;color:var(--md-primary)!important}
 </style>
 </head>
 <body>
@@ -486,7 +515,7 @@ select{min-height:var(--touch);border:1px solid var(--md-outline)!important;bord
   </div>
   <p class="cta" id="ctaRes"></p>
   <button class="btn wa" id="shWa"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعتها لأهلك على واتساب</button>
-  <details class="rmore" id="rMore"><summary>شوف التفاصيل: المصنعية والكاش باك والشركة</summary>
+  <details class="rmore" id="rMore"><summary><span class="sumt"><b>تفاصيل الحسبة</b><small>المصنعية والكاش باك وشركة السبيكة</small></span></summary>
   <div id="brandSlotCalc"></div>
   <table class="lines"><tbody id="rLines"></tbody></table>
   <div class="note" id="rLossNote"></div>
@@ -547,16 +576,16 @@ select{min-height:var(--touch);border:1px solid var(--md-outline)!important;bord
 
  <section class="tools" id="tools">
   <h2 class="tools-h">حاجات تانية ممكن تفيدك</h2>
-  <button class="lnk trow" data-t="own"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></button>
-  <button class="lnk trow" data-t="cert"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></button>
-  <button class="lnk trow" id="tpMore" type="button"><b>تفاصيل السعر</b><span>سعر البيع والشرا وآخر 10 أيام</span></button>
+  <button class="lnk trow" data-t="own"><span class="tt"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></span></button>
+  <button class="lnk trow" data-t="cert"><span class="tt"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></span></button>
+  <button class="lnk trow" id="tpMore" type="button"><span class="tt"><b>تفاصيل السعر</b><span>سعر البيع والشرا وآخر 10 أيام</span></span></button>
   <details class="trow" id="tblBox">
-   <summary>سعر السبيكة النهارده بكل الأوزان (1 و5 و10 جرام وأكتر)</summary>
+   <summary><span class="sumt"><b>سعر السبيكة بكل الأوزان</b><small>1 و5 و10 جرام وأكتر</small></span></summary>
    <p class="small" style="margin:4px 0 0">الجدول ده للشركة اللي مختارها فوق.</p>
    <table class="tbl"><thead><tr><th>الوزن</th><th>تشتريها بـ</th><th>لو بعتها</th><th>كاش باك</th></tr></thead><tbody id="tblBody"></tbody></table>
    <p class="small">«لو بعتها» يعني السبيكة في غلافها المقفول، وده شامل الكاش باك. «كاش باك» هو اللي بيرجعلك من المصنعية على السبيكة كلها. المصنعية والكاش باك حسب جدول <span id="tblBrand">الشركة</span> يوم 21 ديسمبر 2026 على موقعين أسعار («سبايك مصر» و«دهبك»)، وممكن يختلفوا من محل لمحل. لو اشتريت من فرع الشركة نفسها، سعر الجرام عندها ممكن يبقى أعلى من سعر السوق.</p>
   </details>
-  <details class="trow" id="faqBox"><summary>أسئلة بتتسأل كتير</summary>
+  <details class="trow" id="faqBox"><summary><span class="sumt"><b>أسئلة بتتسأل كتير</b><small>المصنعية والكاش باك والسعر جاي منين</small></span></summary>
   <details><summary>ليه مصنعية السبيكة الكبيرة أقل؟</summary><p class="small">المصنعية بتتحسب على الجرام، وكل ما الوزن يكبر مصنعية الجرام بتقل. سبيكة 1 جرام مصنعيتها أعلى بكتير للجرام من سبيكة 10 جرام.</p></details>
   <details><summary>لو اشتريت سبيكة وبعتها بكرة هخسر كام؟</summary><p class="small">هتخسر الفرق بين سعر البيع والشرا، والمصنعية اللي مش بترجع غير جزء منها. الحاسبة بتحسبلك المبلغ ده بالظبط بسعر النهارده.</p></details>
   <details><summary>يعني إيه كاش باك السبيكة؟</summary><p class="small">جزء من المصنعية الشركة بترجعهولك لما تبيع السبيكة. في بي تي سي النهارده 28.5 جنيه للجرام في السبايك من 1 لحد 100 جرام، وحوالي 12 جنيه للجرام في 250 جرام والأكبر. بيرجع لو السبيكة في غلافها المقفول ومعاك الفاتورة، وبعتها لمحل بيتعامل مع الشركة. الحاسبة بتطرحه من المصنعية عشان تعرف بتدفع كام فعلا.</p></details>
