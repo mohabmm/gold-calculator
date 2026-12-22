@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=2"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=3"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -237,6 +237,8 @@ footer{color:#6e5c3a}
 .tpnote{margin:4px 0 0;font-size:.88rem;color:#5c4a28;text-align:center}
 .tpmore{background:none;border:0;color:#7a4f00;font-family:inherit;font-size:.88rem;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 4px}
 .toast{background:#2a1d08;color:#fff}
+.bell{display:block;margin:10px auto 0;background:#fff6dc;color:#5a3d00;border:2px solid #e0a91f;border-radius:22px;padding:8px 16px;font:700 1rem/1.4 inherit;font-family:inherit;cursor:pointer}
+#pushTop .pushbox{text-align:start}
 .pushbox{margin-top:14px;background:#fff6dc;border:2px solid #e0a91f;border-radius:14px;padding:12px}
 .pushbox p{margin:0 0 4px}
 .cta{margin:14px 0 8px;padding:10px 12px;background:#e9f6ee;border-right:4px solid #1a9e4b;border-radius:10px;font-size:1.02rem;color:#1f2d14;line-height:1.6}
@@ -269,6 +271,8 @@ html[dir=ltr] .facts{padding:0 0 0 18px}
   </div>
   <p class="tpnote" id="tpNote">سعر الشرا النهارده من الصاغة <button class="tpmore" id="tpMore">تفاصيل السعر ↓</button></p>
   <div class="a2hsSlot top hide" id="topA2"></div>
+  <button class="bell hide" id="pushLnk" type="button">🔔 فكّرني بسعر الدهب كل يوم</button>
+  <div id="pushTop"></div>
  </header>
 
 
@@ -726,7 +730,8 @@ function calc(amount, quiet){
   if (b.capped) { tip.textContent = T("المبلغ كبير، حسبنا لحد 3 كيلو بس."); tip.classList.remove("hide"); }
   compareBrands(amount, loss);
   certCalc();
-  if (!quiet) { once("cta_seen_v" + CTAV, LS); setJ("gold_calc", {amount:amount, g:Math.round(g*10)/10, day:TODAY}); showTopA2(); try{ pushOffer(); }catch(e){} }
+  if (!quiet) { once("cta_seen_v" + CTAV, LS); setJ("gold_calc", {amount:amount, g:Math.round(g*10)/10, day:TODAY}); showTopA2(); }
+  try{ pushOffer(); }catch(e){}
   var sc = getJ("gold_calc"); $("calcSaved").classList.toggle("hide", !(sc && sc.amount === amount));
   if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); if (MODE === "cert") bump("calc_cert"); }
   if (!quiet) setTimeout(function(){ var el = MODE === "cert" ? $("cert") : $("res"); try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(); } }, 60);
@@ -1245,17 +1250,35 @@ function pushReady(){
   return fetch("/api/push?a=key", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){ PUSH.ready = !!(j && j.ready && j.key); PUSH.key = (j && j.key) || ""; return PUSH.ready; }).catch(function(){ PUSH.ready = false; return false; });
 }
 function pushSub(){ return navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription(); }); }
-function pushOffer(){
+function pushOffer(force){
   var box = $("pushBox"); if (!box) return;
   var iosNeedsHome = IOS_ANY && !STANDALONE;
-  if (!iosNeedsHome && !pushOK()) return;
-  if ("Notification" in window && Notification.permission === "denied") return;
+  if (!iosNeedsHome && !pushOK()) { if (force) pushDraw("nosup"); return; }
+  if ("Notification" in window && Notification.permission === "denied") { if (force || LS.getItem("gold_push_was")) pushDraw("denied"); return; }
   pushReady().then(function(ok){
-    if (!ok) return;
+    if (!ok) { if (force) pushDraw("nosup"); return; }
     if (iosNeedsHome) { pushDraw("ios"); return; }
-    pushSub().then(function(sub){ pushDraw(sub ? "on" : "ask"); }).catch(function(){ pushDraw("ask"); });
+    // لو المتصفح اتأخر يرد، نعرض الحالة اللي فاكرينها بدل ما الصندوق يفضل مستخبي
+    var done = false;
+    setTimeout(function(){ if (!done) { done = true; pushDraw(LS.getItem("gold_push_was") ? "on" : "ask"); } }, 4000);
+    pushSub().then(function(sub){ if (done && !sub) return; done = true; pushDraw(sub ? "on" : "ask"); }).catch(function(){ if (!done) { done = true; pushDraw("ask"); } });
   });
 }
+// زرار التذكير فوق: ظاهر على طول، ويفتح صندوق التذكير تحت السعر
+(function(){
+  var b = $("pushLnk"); if (!b) return;
+  if (!(pushOK() || IOS_ANY)) return;
+  b.classList.remove("hide");
+  if (LS.getItem("gold_push_was") && LS.getItem("gold_push_t")) b.textContent = T("🔔 التذكير اليومي شغال: غيّر الساعة أو وقّفه");
+  b.onclick = function(){
+    bump("push_top");
+    var box = $("pushBox"), top = $("pushTop");
+    if (box && top && box.parentNode !== top) top.appendChild(box);
+    b.classList.add("hide");
+    pushOffer(true);
+    setTimeout(function(){ try{ top.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){} }, 150);
+  };
+})();
 function pushDraw(st){
   var box = $("pushBox"); if (!box) return; box.classList.remove("hide");
   if (st === "ask") {
@@ -1263,6 +1286,7 @@ function pushDraw(st){
     box.innerHTML = T('<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p><button class="btn" id="pushYes">أيوه، فكّرني كل يوم</button>');
     $("pushYes").onclick = pushOn;
   } else if (st === "on") {
+    try{ LS.setItem("gold_push_was", "1"); }catch(e){}
     var t = LS.getItem("gold_push_t") || "09:00";
     box.innerHTML = T('<p>✓ <b>التذكير شغال.</b> هيوصلك سعر الدهب كل يوم الساعة <b>') + tLabel(t) + '</b>.</p>' +
       T('<p class="small" style="margin:8px 0 4px">تحب يوصلك إمتى؟</p><div class="chips" id="pushT">') +
@@ -1280,6 +1304,11 @@ function pushDraw(st){
     once("push_ask_ios", LS);
     box.innerHTML = T('<p><b>عايز سعر الدهب يوصلك كل يوم الصبح؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول، وبعدها افتحها من الأيقونة واحسب، وهنسألك.</p><div class="a2hsSlot"></div>');
     try{ if (typeof fillA2 === "function") fillA2(); }catch(e){}
+  } else if (st === "denied") {
+    box.innerHTML = ENV === "mac_safari" ? T('<p><b>الإشعارات مقفولة للموقع ده.</b> افتح من فوق «Safari» ← «الإعدادات» ← «المواقع» ← «الإشعارات»، وخلّي eldahab.org «سماح». وكمان من «إعدادات النظام» ← «الإشعارات» ← Safari خليها شغالة. بعدها ارجع هنا ودوس الزرار تاني.</p>')
+      : T('<p><b>الإشعارات مقفولة للموقع ده.</b> افتحها من إعدادات المتصفح للموقع ده، وبعدها ارجع هنا ودوس الزرار تاني.</p>');
+  } else if (st === "nosup") {
+    box.innerHTML = T('<p>المتصفح ده مش بيدعم تذكير السعر. جرّب من كروم أو سفاري، أو نزّل الحاسبة على جهازك.</p>');
   } else if (st === "no") {
     box.innerHTML = T('<p>مفيش مشكلة. لو غيرت رأيك، فعّل الإشعارات للموقع ده من إعدادات الموبايل.</p>');
   }
@@ -1327,7 +1356,7 @@ function pushOff(){
     if (!sub) return;
     var ep = sub.endpoint;
     return sub.unsubscribe().then(function(){ return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"unsub", endpoint:ep})}); });
-  }).then(function(){ bump("push_off"); pushDraw("ask"); toast(T("وقّفنا التذكير اليومي")); }).catch(function(){});
+  }).then(function(){ try{ LS.removeItem("gold_push_was"); }catch(e){} bump("push_off"); pushDraw("ask"); toast(T("وقّفنا التذكير اليومي")); }).catch(function(){});
 }
 
 // المخزن ممكن يتمسح، فاللي فعّل التذكير بيتسجّل تاني مرة في اليوم لما يفتح الحاسبة (من غير ما نسأله تاني)

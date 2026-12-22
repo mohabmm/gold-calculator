@@ -370,5 +370,10 @@ window.GOLD_EN = {
 "العائد المتوقع في السنة": "Expected return per year",
 "__title": "Gold bar price today, and how many grams your money buys (with making charge)",
 "بعتنا الإشعار، بص على جهازك": "Sent! Check your device",
-"جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)": "Try now (testing only, visitors don't see this)"
+"جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)": "Try now (testing only, visitors don't see this)",
+"🔔 فكّرني بسعر الدهب كل يوم": "🔔 Remind me of the gold price every day",
+"🔔 التذكير اليومي شغال: غيّر الساعة أو وقّفه": "🔔 Daily reminder is on: change the time or stop it",
+"<p><b>الإشعارات مقفولة للموقع ده.</b> افتح من فوق «Safari» ← «الإعدادات» ← «المواقع» ← «الإشعارات»، وخلّي eldahab.org «سماح». وكمان من «إعدادات النظام» ← «الإشعارات» ← Safari خليها شغالة. بعدها ارجع هنا ودوس الزرار تاني.</p>": "<p><b>Notifications are blocked for this site.</b> In the top menu open «Safari» → «Settings» → «Websites» → «Notifications», and set eldahab.org to «Allow». Also check «System Settings» → «Notifications» → Safari is turned on. Then come back here and tap the button again.</p>",
+"<p><b>الإشعارات مقفولة للموقع ده.</b> افتحها من إعدادات المتصفح للموقع ده، وبعدها ارجع هنا ودوس الزرار تاني.</p>": "<p><b>Notifications are blocked for this site.</b> Turn them on in your browser settings for this site, then come back here and tap the button again.</p>",
+"<p>المتصفح ده مش بيدعم تذكير السعر. جرّب من كروم أو سفاري، أو نزّل الحاسبة على جهازك.</p>": "<p>This browser doesn't support the price reminder. Try Chrome or Safari, or install the calculator on your device.</p>"
 };
