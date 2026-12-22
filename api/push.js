@@ -2,7 +2,7 @@
 // GET ?a=key  -> جاهز ولا لأ + المفتاح العام
 // POST {a:"sub", sub, src} / {a:"unsub", endpoint}
 const { body, send } = require("./_lib");
-const { storeReady, vapid, goodEndpoint, subKey, run } = require("./_push");
+const { storeReady, vapid, goodEndpoint, subKey, run, sendEmpty } = require("./_push");
 
 const ip = req => String(req.headers["x-forwarded-for"] || "x").split(",")[0].trim().slice(0, 60);
 
@@ -19,6 +19,8 @@ module.exports = async (req, res) => {
       const src = String(b.src || "").replace(/[^a-z]/g, "").slice(0, 6);
       const out = await run([["INCR", rl], ["EXPIRE", rl, 900], ["HSET", "push:subs", subKey(s.endpoint), JSON.stringify({ e: s.endpoint, src, at: Date.now() })]]);
       if (Number(out[0]) > 40) await run([["HDEL", "push:subs", subKey(s.endpoint)]]);
+      // أول مرة يفعّل: نبعتله إشعار سعر النهارده على طول، عشان يتأكد إنه شغال
+      else if (b.first === true && Number(out[2]) === 1) { try { await sendEmpty(s.endpoint); } catch (e) {} }
       return send(res, Number(out[0]) > 40 ? 429 : 200, { ok: Number(out[0]) <= 40 });
     }
     if (b.a === "unsub") {

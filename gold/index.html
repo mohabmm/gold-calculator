@@ -1179,15 +1179,16 @@ function pushDraw(st){
 }
 function pushOn(){
   var b = $("pushYes"); if (b) { b.disabled = true; b.textContent = "لحظة..."; }
+  setTimeout(function(){ var b2 = $("pushYes"); if (b2 && b2.disabled) { b2.disabled = false; b2.textContent = "أيوه، فكّرني كل يوم"; } }, 25000);
   Notification.requestPermission().then(function(p){
     if (p !== "granted") { bump("push_no"); pushDraw("no"); return; }
     return navigator.serviceWorker.ready.then(function(r){
       return r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(PUSH.key)});
     }).then(function(sub){
-      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC})});
+      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC, first:true})});
     }).then(function(r){
       if (!r.ok) throw 0;
-      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast("تمام، هيوصلك السعر كل يوم الصبح");
+      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast("تمام، هيوصلك السعر كل يوم الصبح، وبعتنالك أول إشعار دلوقتي");
     });
   }).catch(function(){ bump("push_err"); if (b) { b.disabled = false; b.textContent = "أيوه، فكّرني كل يوم"; } toast("ما عرفناش نفعّل التذكير، جرّب تاني"); });
 }
