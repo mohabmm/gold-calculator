@@ -375,7 +375,6 @@ window.GOLD_EN = {
 "<p><b>الإشعارات مقفولة للموقع ده.</b> افتح من فوق «Safari» ← «الإعدادات» ← «المواقع» ← «الإشعارات»، وخلّي eldahab.org «سماح». وكمان من «إعدادات النظام» ← «الإشعارات» ← Safari خليها شغالة. بعدها ارجع هنا ودوس الزرار تاني.</p>": "<p><b>Notifications are blocked for this site.</b> In the top menu open «Safari» → «Settings» → «Websites» → «Notifications», and set eldahab.org to «Allow». Also check «System Settings» → «Notifications» → Safari is turned on. Then come back here and tap the button again.</p>",
 "<p><b>الإشعارات مقفولة للموقع ده.</b> افتحها من إعدادات المتصفح للموقع ده، وبعدها ارجع هنا ودوس الزرار تاني.</p>": "<p><b>Notifications are blocked for this site.</b> Turn them on in your browser settings for this site, then come back here and tap the button again.</p>",
 "<p>المتصفح ده مش بيدعم تذكير السعر. جرّب من كروم أو سفاري، أو نزّل الحاسبة على جهازك.</p>": "<p>This browser doesn't support the price reminder. Try Chrome or Safari, or install the calculator on your device.</p>",
-"<p><b>عايز سعر الدهب يوصلك كل يوم؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول. بعدها افتحها من الأيقونة ودوس «🔔 فكّرني بسعر الدهب كل يوم».</p><div class=\"a2hsSlot\"></div>": "<p><b>Want the gold price every day?</b> On iPhone, add the calculator to your Home Screen first. Then open it from the icon and tap «🔔 Remind me of the gold price every day».</p><div class=\"a2hsSlot\"></div>",
 "سبيكة 10 جرام": "10 g bar",
 "، آخر تحديث ": ", updated ",
 "↻ حدّث السعر دلوقتي": "↻ Update the price now",
@@ -383,5 +382,6 @@ window.GOLD_EN = {
 "بنجيب أحدث سعر...": "Getting the latest price...",
 "ما عرفناش نجيب أحدث سعر دلوقتي، جرّب كمان شوية": "Couldn't get a newer price right now, try again shortly",
 "اتحدّث السعر": "Price updated",
-"ده آخر سعر لحد دلوقتي": "This is the latest price so far"
+"ده آخر سعر لحد دلوقتي": "This is the latest price so far",
+"<p><b>عايز سعر الدهب يوصلك كل يوم؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول. بعدها افتحها من الأيقونة واحسب، وهنسألك تحب يوصلك إمتى.</p><div class=\"a2hsSlot\"></div>": "<p><b>Want the gold price every day?</b> On iPhone, add the calculator to your Home Screen first. Then open it from the icon and calculate, and we'll ask you what time suits you.</p><div class=\"a2hsSlot\"></div>"
 };
