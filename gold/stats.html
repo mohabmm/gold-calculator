@@ -55,7 +55,7 @@ var box=document.getElementById("box"), h="";
 GROUPS.forEach(function(g){ h+="<h2>"+g[0]+"</h2><table>"; g[1].forEach(function(k){ h+="<tr><td>"+k[1]+"</td><td class='n' id='k_"+k[0]+"'>"+(k[0] in cache?cache[k[0]]:"؟")+"</td></tr>"; }); h+="</table>"; });
 box.innerHTML=h;
 Array.prototype.forEach.call(document.querySelectorAll("td.n"),function(td){ if(td.textContent!=="؟") td.classList.add("old"); });
-var keys=[]; GROUPS.forEach(function(g){ g[1].forEach(function(k){ keys.push(k[0]); }); });
+var keys=["visitor","calc_dev","buy_tap_dev","buy_send","buy_send_phone","share_wa","share_img","share_any","share_price","share_app","return_dev","own_dev","a2hs_tap_dev","dev_gads","dev_fbg","calc","visit"]; GROUPS.forEach(function(g){ g[1].forEach(function(k){ if(keys.indexOf(k[0])<0) keys.push(k[0]); }); });
 function get(k,tries){
  return fetch("https://abacus.jasoncameron.dev/get/"+NS+"/"+k,{cache:"no-store"}).then(function(r){ if(r.status===404) return 0; if(!r.ok) throw 0; return r.json().then(function(j){ return j.value||0; }); })
   .catch(function(){ if(tries>0) return new Promise(function(ok){ setTimeout(ok,1500*(4-tries)); }).then(function(){ return get(k,tries-1); }); return fresh(k); });
@@ -69,7 +69,7 @@ function pc(a,b){ return b>0 ? (Math.round(a*1000/b)/10)+"%" : "-"; }
 function camp(){
  var vis=num("visitor"), cd=num("calc_dev"), sh=num("share_wa")+num("share_img")+num("share_any")+num("share_price")+num("share_app"), bt=num("buy_tap_dev"), bs=num("buy_send"), bp=num("buy_send_phone");
  var sp=Number(document.getElementById("spend").value)||0;
- var rows=[["أجهزة فتحت الصفحة",vis],["منهم حسبوا",cd+" ("+pc(cd,vis)+")"],["ضغطوا «عايز تشتري؟»",bt+" ("+pc(bt,cd)+" من اللي حسبوا)"],["سابوا منطقتهم",bs+" ("+pc(bs,cd)+" من اللي حسبوا)"],["سابوا رقم",bp],["شير (كله)",sh],["أجهزة رجعت تاني",num("return_dev")+" ("+pc(num("return_dev"),vis)+")"],["حفظوا سبايكهم",num("own_dev")],["حطوها على الشاشة (ضغطوا)",num("a2hs_tap_dev")],["جايين من إعلان جوجل",num("src_gads")],["جايين من جروبات فيسبوك",num("src_fbgroups")]];
+ var rows=[["أجهزة فتحت الصفحة",vis],["منهم حسبوا",cd+" ("+pc(cd,vis)+")"],["ضغطوا «عايز تشتري؟»",bt+" ("+pc(bt,cd)+" من اللي حسبوا)"],["سابوا منطقتهم",bs+" ("+pc(bs,cd)+" من اللي حسبوا)"],["سابوا رقم",bp],["شير (كله)",sh],["أجهزة رجعت تاني",num("return_dev")+" ("+pc(num("return_dev"),vis)+")"],["حفظوا سبايكهم",num("own_dev")],["حطوها على الشاشة (ضغطوا)",num("a2hs_tap_dev")],["أجهزة جاية من إعلان جوجل",num("dev_gads")],["أجهزة جاية من جروبات فيسبوك",num("dev_fbg")]];
  if(sp>0){ rows.push(["تكلفة الجهاز اللي حسب", cd? Math.round(sp/cd)+" ج":"-"]); rows.push(["تكلفة اللي ساب منطقته", bs? Math.round(sp/bs)+" ج":"-"]); }
  document.getElementById("camp").innerHTML=rows.map(function(r){ return "<tr><td>"+r[0]+"</td><td style='text-align:left;font-weight:800'>"+r[1]+"</td></tr>"; }).join("");
 }
@@ -85,7 +85,7 @@ function load(){
  (function next(){
   var part=keys.slice(i,i+6); if(!part.length){ localStorage.setItem("gold_stats",JSON.stringify(cache)); verdict(); return; }
   i+=6;
-  Promise.all(part.map(function(k){ return get(k,1).then(function(v){ cache[k]=v; var td=document.getElementById("k_"+k); td.textContent=v; td.classList.remove("old"); },function(){}); }))
+  Promise.all(part.map(function(k){ return get(k,1).then(function(v){ cache[k]=v; var td=document.getElementById("k_"+k); if(td){ td.textContent=v; td.classList.remove("old"); } },function(){}); }))
    .then(function(){ verdict(); setTimeout(next,2500); });
  })();
 }
