@@ -383,5 +383,10 @@ window.GOLD_EN = {
 "ما عرفناش نجيب أحدث سعر دلوقتي، جرّب كمان شوية": "Couldn't get a newer price right now, try again shortly",
 "اتحدّث السعر": "Price updated",
 "ده آخر سعر لحد دلوقتي": "This is the latest price so far",
-"<p><b>عايز سعر الدهب يوصلك كل يوم؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول. بعدها افتحها من الأيقونة واحسب، وهنسألك تحب يوصلك إمتى.</p><div class=\"a2hsSlot\"></div>": "<p><b>Want the gold price every day?</b> On iPhone, add the calculator to your Home Screen first. Then open it from the icon and calculate, and we'll ask you what time suits you.</p><div class=\"a2hsSlot\"></div>"
+"<p><b>عايز سعر الدهب يوصلك كل يوم؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول. بعدها افتحها من الأيقونة واحسب، وهنسألك تحب يوصلك إمتى.</p><div class=\"a2hsSlot\"></div>": "<p><b>Want the gold price every day?</b> On iPhone, add the calculator to your Home Screen first. Then open it from the icon and calculate, and we'll ask you what time suits you.</p><div class=\"a2hsSlot\"></div>",
+"مش عارف الشركة؟ سيبها زي ما هي، الفرق بين الشركات في المصنعية والكاش باك بس.": "Not sure which company? Leave it as is. Companies differ only in making charge and cashback.",
+"<p><b>تحب نقولك كل يوم الـ ": "<p><b>Want us to tell you every day how many grams your ",
+" جنيه بتوعك بقت تجيب كام جرام؟</b> إشعار واحد في اليوم بسعر الدهب، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p>": " EGP buys now?</b> One notification a day with the gold price, at the time you choose, and you can stop it anytime.</p>",
+"<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p>": "<p><b>Want us to send you the gold price every day?</b> Just one notification a day, at the time you choose, and you can stop it anytime.</p>",
+"<button class=\"btn\" id=\"pushYes\">أيوه، فكّرني كل يوم</button>": "<button class=\"btn\" id=\"pushYes\">Yes, remind me every day</button>"
 };

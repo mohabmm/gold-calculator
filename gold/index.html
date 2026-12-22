@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=7"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=8"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -117,6 +117,7 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .barrow b{color:#fff}
 .brandrow{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:.98rem}
 .brandrow span{white-space:nowrap}
+.brandrow{flex-wrap:wrap}.bhint{flex-basis:100%;font-weight:400;font-size:.85rem;color:#6b5426;margin-top:2px}
 .brandrow select{flex:1;min-width:0;font-size:1.05rem;padding:8px 10px}
 .btn.sm{display:inline-block;width:auto;margin:8px 0 0;padding:8px 14px;font-size:.95rem}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.prow .ptime{margin:0}
@@ -274,7 +275,7 @@ html[dir=ltr] .facts{padding:0 0 0 18px}
 
 
 
- <label class="brandrow"><span>الحسبة على سبايك</span><select id="brand" aria-label="شركة السبيكة"></select></label>
+ <label class="brandrow"><span>الحسبة على سبايك</span><select id="brand" aria-label="شركة السبيكة"></select><small class="bhint">مش عارف الشركة؟ سيبها زي ما هي، الفرق بين الشركات في المصنعية والكاش باك بس.</small></label>
 
  <section class="card hide" id="ownCard">
   <h2>سبايكك تتباع بكام النهارده؟</h2>
@@ -954,6 +955,7 @@ function setMode(m, quiet){
   var br = document.querySelector(".brandrow"), slot = $(own ? "brandSlotOwn" : "brandSlotCalc");
   if (br && slot && br.parentNode !== slot) slot.appendChild(br);
   if (br) br.querySelector("span").textContent = own ? T("سبايك شركة") : T("الحسبة على سبايك");
+  try{ br.querySelector(".bhint").classList.toggle("hide", own); }catch(e){}
   $("lnkOwn").classList.toggle("hide", own);
   Array.prototype.forEach.call(document.querySelectorAll('.lnk[data-t="cert"]'), function(b){ b.classList.toggle("hide", m === "cert"); });
   $("lnkBuy").classList.toggle("hide", m !== "cert");
@@ -1303,7 +1305,10 @@ function pushDraw(st){
   var box = $("pushBox"); if (!box) return; box.classList.remove("hide");
   if (st === "ask") {
     once("push_ask", LS);
-    box.innerHTML = T('<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p><button class="btn" id="pushYes">أيوه، فكّرني كل يوم</button>');
+    // بنربط التذكير بحسبته هو: «فلوسك بقت تجيب كام» أقرب له من «سعر الدهب» وخلاص
+    var mine = last && !last.none && last.amount ? fmt(last.amount) : "";
+    box.innerHTML = (mine ? T('<p><b>تحب نقولك كل يوم الـ ') + mine + T(' جنيه بتوعك بقت تجيب كام جرام؟</b> إشعار واحد في اليوم بسعر الدهب، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p>')
+      : T('<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p>')) + T('<button class="btn" id="pushYes">أيوه، فكّرني كل يوم</button>');
     $("pushYes").onclick = pushOn;
   } else if (st === "on") {
     try{ LS.setItem("gold_push_was", "1"); }catch(e){}
