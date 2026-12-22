@@ -115,6 +115,10 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .brandrow span{white-space:nowrap}
 .brandrow select{flex:1;min-width:0;font-size:1.05rem;padding:8px 10px}
 .btn.sm{display:inline-block;width:auto;margin:8px 0 0;padding:8px 14px;font-size:.95rem}
+#shPrice{display:block;width:100%;margin-top:10px}
+.hist{margin-top:6px}.hist summary{font-size:.92rem;font-weight:700;color:#cdbb95}
+.brandrow{background:#231a0e;border:1px solid #4a3a1c;border-radius:14px;padding:8px 12px}
+#shWa{margin-top:0;margin-bottom:0}
 .day{font-size:1rem;font-weight:700;margin:8px 0 0}
 .spark{display:block;width:100%;height:54px;margin-top:6px}
 .back{border-color:#e0a91f;background:#2a1f0c}
@@ -169,8 +173,8 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
 <div class="wrap">
  <header>
   <h1>سعر سبيكة الدهب النهارده</h1>
-  <p class="sub">تشتري بكام، وسبايكك تتباع بكام، والدهب ولا الشهادة.</p>
-  <div class="a2hsSlot top"></div>
+  <p class="sub">بفلوسك تجيب كام جرام، وسبايكك تتباع بكام النهارده.</p>
+  <div class="a2hsSlot top hide" id="topA2"></div>
  </header>
 
  <section class="card back hide" id="back"></section>
@@ -180,12 +184,14 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <div class="pbox"><span>جرام عيار 24 تشتريه بـ</span><b id="p24s">...</b><span id="p24b"></span></div>
    <div class="pbox"><span>جرام عيار 21 تشتريه بـ</span><b id="p21s">...</b><span id="p21b"></span></div>
   </div>
-  <label class="brandrow"><span>سبايك شركة</span><select id="brand" aria-label="شركة السبيكة"></select></label>
   <div class="barrow" id="bar10"></div>
   <p class="day" id="day"></p>
-  <svg class="spark hide" id="spark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <p class="trend" id="trend"></p>
+  <details class="hist" id="histBox"><summary>السعر في آخر 10 أيام</summary>
+   <svg class="spark hide" id="spark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <p class="trend" id="trend"></p>
+  </details>
   <p class="ptime" id="ptime">بنجيب سعر النهارده...</p>
+  <button class="btn sm wa" id="shPrice">ابعت سعر النهارده لأهلك على واتساب</button>
  </section>
 
  <div class="tabs" role="tablist">
@@ -193,6 +199,8 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   <button class="tab" data-t="own" role="tab">عندي سبايك</button>
   <button class="tab" data-t="cert" role="tab">دهب ولا شهادة؟</button>
  </div>
+
+ <label class="brandrow"><span>سبايك شركة</span><select id="brand" aria-label="شركة السبيكة"></select></label>
 
  <section class="card hide" id="ownCard">
   <h2>سبايكك تتباع بكام النهارده؟</h2>
@@ -211,6 +219,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   </form>
   <p class="saved hide" id="ownSaved">سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك. ارجع أي يوم تلاقي قيمتها بسعر اليوم.</p>
   <div class="a2hsSlot"></div>
+  <button class="btn alt" id="shApp">ابعت الحاسبة لأهلك (من غير أرقامك)</button>
  </section>
 
  <section class="card" id="calcCard">
@@ -229,6 +238,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
  </section>
 
  <section class="card hide" id="res">
+  <p class="note good hide" id="sharedNote" style="margin:0 0 10px"></p>
   <p class="big-res" id="rBig"></p>
   <p class="combo" id="rCombo"></p>
   <div class="buy" id="buyBox">
@@ -243,15 +253,15 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    </form>
    <p class="note good hide" id="bDone"></p>
   </div>
+  <button class="btn wa" id="shWa">ابعتها لأهلك على واتساب</button>
+  <div class="row2">
+   <button class="btn alt" id="shImg">صورة النتيجة</button>
+   <button class="btn alt" id="shAny">شير في أي حتة</button>
+  </div>
   <table class="lines"><tbody id="rLines"></tbody></table>
   <div class="note" id="rLossNote"></div>
   <div class="note good hide" id="rTip"></div>
   <div class="note hide" id="rBrand" style="background:#2d2212"></div>
-  <div class="row2">
-   <button class="btn wa" id="shWa">ابعتها واتساب</button>
-   <button class="btn alt" id="shImg">صورة النتيجة</button>
-  </div>
-  <button class="btn alt" id="shAny">شير في أي حتة</button>
   <p class="saved" id="calcSaved">حفظنا الحسبة دي على موبايلك. لما ترجع، نقولك نفس الفلوس بقت تجيب كام جرام.</p>
   <div class="a2hsSlot"></div>
  </section>
@@ -340,6 +350,7 @@ var ME = PROBE || LS.getItem("gold_me") === "1" || !/(\.vercel\.app|(^|\.)eldaha
 // تاريخ النهارده بتوقيت الموبايل نفسه (مش جرينتش)
 function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
 var TODAY = dayKey(), SRC = "-";
+var IOS_ANY = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 var STANDALONE = false; try{ STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }catch(e){}
 function getJ(k){ try{ return JSON.parse(LS.getItem(k)||"null"); }catch(e){ return null; } }
 function setJ(k,v){ try{ LS.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -425,7 +436,7 @@ function showPrice(){
   $("p24b").textContent = "تبيعه للصاغة بـ " + fmt(P.k24.buy);
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "تبيعه للصاغة بـ " + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
-  $("bar10").innerHTML = "<span>سبيكة 10 جرام: تشتريها بـ <b>" + fmt((P.k24.sell + b10[1]) * 10) + "</b></span><span>تبيعها بـ <b>" + fmt((P.k24.buy + b10[2]) * 10) + "</b> (منهم كاش باك " + fmt(b10[2] * 10) + ")</span><span class=\"small\" style=\"flex-basis:100%\">مصنعية الجرام " + g1(b10[1]) + " ج، والكاش باك " + g1(b10[2]) + " ج للجرام</span>";
+  $("bar10").innerHTML = "<span>سبيكة 10 جرام: تشتريها بـ <b>" + fmt((P.k24.sell + b10[1]) * 10) + "</b></span><span>تبيعها بـ <b>" + fmt((P.k24.buy + b10[2]) * 10) + "</b> (منهم كاش باك " + fmt(b10[2] * 10) + ")</span>";
   var t = $("ptime");
   t.textContent = loading ? "بنجيب سعر النهارده..." : live ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
   t.className = "ptime" + (live || loading ? "" : " old");
@@ -539,7 +550,7 @@ function calc(amount, quiet){
     $("rCombo").textContent = "ناقصك حوالي " + fmt(need) + " جنيه، سبيكة الجرام النهارده بـ " + fmt(s + BARS[0][1]) + " جنيه بالمصنعية.";
     $("rLines").innerHTML = ""; $("rLossNote").classList.add("hide"); $("rTip").classList.add("hide"); $("certOut").textContent = "";
     $("cert").classList.add("hide"); $("rBrand").classList.add("hide"); $("shImg").classList.add("hide"); $("buyBox").classList.add("hide");
-    last = {amount:amount, none:true}; return;
+    last = {amount:amount, none:true}; $("calcSaved").classList.add("hide"); return;
   }
   $("shImg").classList.remove("hide"); $("buyBox").classList.remove("hide");
   var g=0, mk=0, cb=0, parts=[];
@@ -576,7 +587,8 @@ function calc(amount, quiet){
   if (b.capped) { tip.textContent = "المبلغ كبير، حسبنا لحد 3 كيلو بس."; tip.classList.remove("hide"); }
   compareBrands(amount, loss);
   certCalc();
-  if (!quiet) setJ("gold_calc", {amount:amount, g:Math.round(g*10)/10, day:TODAY});
+  if (!quiet) { setJ("gold_calc", {amount:amount, g:Math.round(g*10)/10, day:TODAY}); showTopA2(); }
+  var sc = getJ("gold_calc"); $("calcSaved").classList.toggle("hide", !(sc && sc.amount === amount));
   if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); if (MODE === "cert") bump("calc_cert"); }
   if (!quiet) setTimeout(function(){ var el = MODE === "cert" ? $("cert") : $("res"); try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(); } }, 60);
 }
@@ -632,16 +644,35 @@ $("rchips").addEventListener("click", function(e){
 $("tblBox").addEventListener("toggle", function(){ if ($("tblBox").open) once("table"); });
 
 /* ===== المشاركة ===== */
-function shareText(){
-  if (!last || last.none) return "احسب بفلوسك تجيب سبيكة دهب كام جرام، وتخسر كام لو بعت بكرة: " + SITE + "?src=wa";
-  return "معايا " + fmt(last.amount) + " جنيه: أجيب " + g1(last.g) + " جرام دهب سبايك " + bName() + "، مصنعيتهم " + fmt(last.mk) +
-    " جنيه وبيرجعلي منها " + fmt(last.cb) + " كاش باك لما أبيع، ولو بعت بكرة هخسر " + fmt(last.loss) + " جنيه.\nاحسبها لنفسك: " + SITE + "?m=" + Math.round(last.amount) + "&src=wa";
+function shareLink(src, withCalc){
+  var u = SITE + "?";
+  if (withCalc && last && !last.none) u += "m=" + Math.round(last.amount) + "&b=" + BRAND + "&";
+  return u + "src=" + src;
 }
-$("shWa").addEventListener("click", function(){ bump("share_wa"); location.href = "https://wa.me/?text=" + encodeURIComponent(shareText()); });
+// نص المشاركة: قصير، من غير «معايا»، والرقم بيتقال كمثال مش كفلوس اللي بيبعت
+function shareText(src){
+  src = src || "share";
+  if (!last || last.none) return "شوف سعر سبيكة الدهب النهارده، واحسب فلوسك تجيب كام جرام بالمصنعية:\n" + shareLink(src, false);
+  return "النهارده الـ " + fmt(last.amount) + " جنيه تجيب " + g1(last.g) + " جرام سبايك " + bName() + " بالمصنعية. احسبها بفلوسك:\n" + shareLink(src, true);
+}
+function priceText(){
+  var b10 = BARS[wIdx(10)] || BARS[3];
+  return "سعر جرام الدهب 24 النهارده " + fmt(P.k24.sell) + " جنيه، وسبيكة 10 جرام " + bName() + " بـ " + fmt((P.k24.sell + b10[1]) * 10) + " بالمصنعية.\nتابع السعر كل يوم:\n" + shareLink("wa_price", false);
+}
+function openWa(t){
+  var u = "https://wa.me/?text=" + encodeURIComponent(t), w = null;
+  try{ w = window.open(u, "_blank"); }catch(e){}
+  if (!w) location.href = u;
+}
+function nativeShare(t, fallbackWa){
+  if (navigator.share) { navigator.share({text:t}).catch(function(e){ if (e && e.name !== "AbortError") { if (fallbackWa) openWa(t); else copy(t); } }); return; }
+  if (fallbackWa) openWa(t); else copy(t);
+}
+$("shPrice").addEventListener("click", function(){ bump("share_price"); openWa(priceText()); });
+$("shApp").addEventListener("click", function(){ bump("share_app"); nativeShare("حاسبة سبايك الدهب: سعر السبيكة النهارده، وبفلوسك تجيب كام جرام، وسبايكك تتباع بكام:\n" + shareLink("wa_app", false), true); });
+$("shWa").addEventListener("click", function(){ bump("share_wa"); openWa(shareText("wa")); });
 $("shAny").addEventListener("click", function(){
-  bump("share_any"); var t = shareText();
-  if (navigator.share) { navigator.share({text:t}).catch(function(){}); return; }
-  copy(t);
+  bump("share_any"); nativeShare(shareText("share"), false);
 });
 function copy(t){
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ toast("اتنسخ، الزقه في أي حتة"); }, function(){ window.prompt("انسخ الكلام ده:", t); });
@@ -658,27 +689,33 @@ $("shImg").addEventListener("click", function(){
   x.direction = "rtl"; x.textAlign = "right";
   var F = 'system-ui, "Noto Sans Arabic", Tahoma, sans-serif';
   function line(t, y, size, color, weight){ x.font = (weight||"700") + " " + size + "px " + F; x.fillStyle = color; x.fillText(t, 1020, y); }
-  line("معايا " + fmt(last.amount) + " جنيه", 180, 62, "#f5efe3");
+  line("الـ " + fmt(last.amount) + " جنيه النهارده", 180, 62, "#f5efe3");
   line("أجيب " + g1(last.g) + " جرام دهب عيار 24", 290, 70, "#f6d77a", "800");
   line("المصنعية: " + fmt(last.mk) + " جنيه، والكاش باك: " + fmt(last.cb), 420, 48, "#f5efe3", "600");
-  line("لو بعت بكرة هخسر: " + fmt(last.loss) + " جنيه", 510, 52, "#ffb4a2", "600");
-  line("الدهب لازم يطلع " + pct(last.even) + " عشان أرجّع فلوسي", 600, 46, "#d9ccb3", "600");
-  line("سعر جرام 24 النهارده: " + fmt(P.k24.sell) + " جنيه", 720, 44, "#d9ccb3", "500");
+  line("لو اتباعت بكرة بنفس السعر: تخسر " + fmt(last.loss) + " جنيه", 510, 50, "#ffb4a2", "600");
+  line("سبايك " + bName() + "، والدهب لازم يطلع " + pct(last.even) + " عشان ترجع الفلوس", 600, 42, "#d9ccb3", "600");
+  var dd = new Date(); line("سعر جرام 24 يوم " + dd.getDate() + " " + AR_M[dd.getMonth()] + ": " + fmt(P.k24.sell) + " جنيه", 720, 44, "#d9ccb3", "500");
   x.fillStyle = "#e3b341"; x.fillRect(60,830,960,6);
   line("احسبها لنفسك:", 920, 44, "#f5efe3", "700");
   x.textAlign = "left"; x.direction = "ltr"; x.font = "600 38px " + F; x.fillStyle = "#f6d77a"; x.fillText("eldahab.org", 60, 990);
-  c.toBlob(function(blob){
+  // بنعمل الصورة في نفس الضغطة (مش بعدها)، عشان سفاري يسمح بالمشاركة
+  var blob = null;
+  try{ var du = c.toDataURL("image/png"), bin = atob(du.split(",")[1]), arr = new Uint8Array(bin.length); for (var q=0;q<bin.length;q++) arr[q] = bin.charCodeAt(q); blob = new Blob([arr], {type:"image/png"}); }catch(e){}
+  (function(blob){
     if (!blob) { toast("مقدرناش نعمل الصورة، جرّب زرار الواتساب"); return; }
     if (params.get("preview") === "1" && ME) { var im = new Image(); im.src = URL.createObjectURL(blob); im.style.width = "100%"; $("res").appendChild(im); return; }
     var file = null; try{ file = new File([blob], "dahab.png", {type:"image/png"}); }catch(e){}
     if (file && navigator.canShare && navigator.canShare({files:[file]})) {
-      navigator.share({files:[file], text: shareText()}).catch(function(){});
+      navigator.share({files:[file], text: shareText("img")}).catch(function(e){ if (e && e.name !== "AbortError") openWa(shareText("img")); });
+    } else if (IOS_ANY) {
+      var w = window.open(URL.createObjectURL(blob), "_blank");
+      toast(w ? "اضغط على الصورة مطوّل واحفظها" : "مقدرناش نفتح الصورة، جرّب زرار الواتساب");
     } else {
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dahab.png";
       document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
       toast("الصورة اتحفظت عندك");
     }
-  }, "image/png");
+  })(blob);
 });
 
 /* ===== أدوات الموبايل ===== */
@@ -806,9 +843,9 @@ function dayLabel(k){
 }
 var backShown = false;
 function renderBack(){
-  if (!loading) setJ("gold_last", {day:TODAY, s:P.k24.sell, b:P.k24.buy});
+  if (live) setJ("gold_last", {day:TODAY, s:P.k24.sell, b:P.k24.buy});
   var box = $("back"); if (!box) return;
-  if (!BACK) { box.classList.add("hide"); return; }
+  if (!BACK) { if (!box.getAttribute("data-keep")) box.classList.add("hide"); return; }
   var t = ownTotals(), C = getJ("gold_calc"), h = "";
   h += "<p><b>أهلا بيك تاني.</b> من آخر زيارة (" + dayLabel(BACK.day) + ") الجرام 24 " + changeTxt(P.k24.sell - BACK.s, " ج") + ".</p>";
   if (t.g > 0) {
@@ -940,6 +977,7 @@ function openIOS(){
   h += '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a2t"><h3 id="a2t">نزّل الحاسبة على الآيفون</h3>';
   h += '<p class="why">الآيفون مش بيسمح بالتنزيل بضغطة واحدة، بس هي ' + (steps.length === 2 ? "خطوتين" : steps.length + " خطوات") + " بس:</p>";
   h += '<ol class="steps">' + steps.map(function(t,i){ return '<li><span class="num">' + (i+1) + '</span><span style="flex:1;min-width:0">' + t + "</span></li>"; }).join("") + "</ol>";
+  if (bars().length) h += '<p class="sm"><b>مهم:</b> بعد ما تنزلها افتحها من الأيقونة، وضيف سبايكك هناك مرة واحدة. الآيفون بيحفظ الأيقونة لوحدها.</p>';
   h += '<p class="sm">لو الشريط اللي تحت مش ظاهر، دوس على آخر الشاشة تحت يظهر. ولو مش لاقي «' + A + '»، يبقى اللينك مفتوح من جوه تطبيق: دوس على أيقونة البوصلة عشان يفتح في سفاري.</p>';
   h += '<button class="btn alt" id="a2ok">قفل</button></div>';
   // في سفاري 26 العلامة جوه خانة اللينك، قريبة من طرفها (حوالي 71% من عرض الشاشة، أو 29% لو الموبايل عربي)
@@ -973,7 +1011,28 @@ renderOwn(); renderBack();
 
 // لينك فيه مبلغ (?m=50000) بيحسب على طول
 var m0 = toNum(params.get("m"));
-if (m0 > 0 && m0 <= 50000000) { setMode("buy", true); amt.value = String(Math.round(m0)); amt.dispatchEvent(new Event("input")); calc(Math.round(m0), true); }
+if (m0 > 0 && m0 <= 50000000) {
+  // لينك متبعت من حد: بنحسبها بنفس الشركة، ونوديه على النتيجة، ونقوله إنها حسبة اتبعتتله
+  var b0 = (params.get("b")||"").toLowerCase();
+  if (BRANDS[b0] && b0 !== BRAND) { BRAND = b0; BARS = BRANDS[b0].bars; var sb = $("brand"); if (sb) sb.value = b0; var os0 = $("oW"); if (os0) os0.innerHTML = ""; showPrice(); }
+  setMode("buy", true); amt.value = String(Math.round(m0)); amt.dispatchEvent(new Event("input")); calc(Math.round(m0), true);
+  if (last && !last.none) {
+    setJ("gold_calc", {amount:last.amount, g:Math.round(last.g*10)/10, day:TODAY}); $("calcSaved").classList.remove("hide");
+    var sn = $("sharedNote"); sn.innerHTML = "دي الحسبة اللي اتبعتتلك: " + fmt(last.amount) + " جنيه = " + g1(last.g) + " جرام سبايك " + bName() + " بسعر النهارده. <b>جرّب بفلوسك انت ↓</b>";
+    sn.classList.remove("hide"); sn.style.cursor = "pointer";
+    sn.onclick = function(){ try{ $("calcCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} setTimeout(function(){ try{ amt.focus(); amt.select(); }catch(e){} }, 400); };
+    once("link_open"); once("link_open_dev", LS);
+    setTimeout(function(){ try{ $("res").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }, 300);
+  }
+}
+// زرار «نزّل الحاسبة» اللي فوق بيظهر للي جه قبل كده أو حسب مرة، مش من أول ثانية
+function showTopA2(){ var t = $("topA2"); if (t) t.classList.remove("hide"); }
+if (BACK || bars().length || getJ("gold_calc")) showTopA2();
+// على الآيفون الأيقونة ليها حفظ لوحدها، فلو فتحها فاضية نقوله يضيف سبايكه تاني مرة واحدة
+if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem("gold_ios_hint")) {
+  LS.setItem("gold_ios_hint", "1");
+  var bk = $("back"); bk.innerHTML = "<p><b>أهلا بيك في الحاسبة.</b> لو كنت حافظ سبايكك في سفاري، ضيفها هنا مرة واحدة من «عندي سبايك»، عشان الأيقونة ليها حفظ لوحدها.</p>"; bk.setAttribute("data-keep", "1"); bk.classList.remove("hide");
+}
 })();
 </script>
 </body>
