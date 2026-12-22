@@ -170,8 +170,11 @@ select{width:100%;font-size:1.15rem;padding:11px;border-radius:12px;border:2px s
 footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
 .orpick{margin:14px 2px 0;font-size:.92rem;color:#cdbb95}
 .orpick+.chips{margin-top:6px}
-.modelinks{display:flex;flex-direction:column;gap:2px;margin-top:12px;border-top:1px solid #3a2e16;padding-top:8px}
-.lnk{background:none;border:0;color:#f6d77a;font-family:inherit;font-size:.95rem;font-weight:700;text-align:right;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.modelinks{display:flex;gap:8px;margin-top:14px}
+.lnk{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#2d2212;color:#f6d77a;border:1.5px solid #b8913a;border-radius:14px;padding:12px 6px;font-family:inherit;cursor:pointer;text-align:center;line-height:1.3}
+.lnk b{font-size:1.02rem;font-weight:800}
+.lnk span{font-size:.84rem;color:#d9ccb3;font-weight:600}
+.lnk.back1{flex-direction:row;font-size:1rem;font-weight:800}
 #calcCard .brandrow{font-size:.88rem;font-weight:600;color:#cdbb95;margin-top:12px}
 #calcCard .brandrow select{font-size:.92rem;padding:6px 8px;flex:0 1 auto}
 #calcCard{border-color:#b8913a}
@@ -208,7 +211,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   <p class="saved hide" id="ownSaved">سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك. ارجع أي يوم تلاقي قيمتها بسعر اليوم.</p>
   <div class="a2hsSlot"></div>
   <button class="btn alt" id="shApp">ابعت الحاسبة لأهلك (من غير أرقامك)</button>
-  <div class="modelinks"><button class="lnk" data-t="buy">← ارجع احسب بفلوسك</button></div>
+  <div class="modelinks"><button class="lnk back1" data-t="buy">← ارجع احسب بفلوسك</button></div>
  </section>
 
  <section class="card" id="calcCard">
@@ -227,9 +230,9 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   </div>
   <div id="brandSlotCalc"></div>
   <div class="modelinks">
-   <button class="lnk" data-t="own" id="lnkOwn">عندك سبايك؟ اعرف تتباع بكام النهارده ←</button>
-   <button class="lnk" data-t="cert" id="lnkCert">محتار بين الدهب والشهادة؟ قارن ←</button>
-   <button class="lnk hide" data-t="buy" id="lnkBuy">← ارجع احسب بفلوسك</button>
+   <button class="lnk" data-t="own" id="lnkOwn"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></button>
+   <button class="lnk" data-t="cert" id="lnkCert"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></button>
+   <button class="lnk back1 hide" data-t="buy" id="lnkBuy">← ارجع احسب بفلوسك</button>
   </div>
  </section>
 
@@ -258,6 +261,10 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   <div class="note" id="rLossNote"></div>
   <div class="note good hide" id="rTip"></div>
   <div class="note hide" id="rBrand" style="background:#2d2212"></div>
+  <div class="modelinks resmodes">
+   <button class="lnk" data-t="own"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></button>
+   <button class="lnk" data-t="cert"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></button>
+  </div>
   <p class="saved" id="calcSaved">حفظنا الحسبة دي على موبايلك. لما ترجع، نقولك نفس الفلوس بقت تجيب كام جرام.</p>
   <div class="a2hsSlot"></div>
  </section>
@@ -790,7 +797,7 @@ function setMode(m, quiet){
   if (br && slot && br.parentNode !== slot) slot.appendChild(br);
   if (br) br.querySelector("span").textContent = own ? "سبايك شركة" : "الحسبة على سبايك";
   $("lnkOwn").classList.toggle("hide", own);
-  $("lnkCert").classList.toggle("hide", m === "cert");
+  Array.prototype.forEach.call(document.querySelectorAll('.lnk[data-t="cert"]'), function(b){ b.classList.toggle("hide", m === "cert"); });
   $("lnkBuy").classList.toggle("hide", m !== "cert");
   if (!quiet && m !== "buy") once("tab_" + m);
   if (m === "cert" && has && !quiet) setTimeout(function(){ try{ $("cert").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }, 60);
