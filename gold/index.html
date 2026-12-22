@@ -444,6 +444,19 @@ details>summary::after{margin-inline-end:2px}
 #rMore .lines td .small{font-size:.8125rem;color:var(--md-on-surface-variant)!important;margin-top:2px}
 #rMore .brandrow select{flex:1 1 140px!important;min-width:140px!important}
 #rMore .bhint{color:var(--md-on-surface-variant)!important;font-size:var(--t-body-m)!important}
+
+/* ===== قايمة «حاجات تانية»: كل الصفوف بنفس السهم لتحت، واللي مفتوح بس سهمه لفوق ولونه مختلف (أكورديون واحد مفتوح في المرة) ===== */
+.tools button.trow::after{transform:translateY(-3px) rotate(45deg)!important;transition:transform .2s ease}
+html[dir=ltr] .tools button.trow::after{transform:translateY(-3px) rotate(45deg)!important}
+.tools .trow.on,.tools details.trow[open]{background:var(--md-primary-container)!important;box-shadow:inset -4px 0 0 var(--md-primary)!important}
+html[dir=ltr] .tools .trow.on,html[dir=ltr] .tools details.trow[open]{box-shadow:inset 4px 0 0 var(--md-primary)!important}
+.tools .trow.on b,.tools details.trow[open]>summary .sumt b{color:var(--md-on-primary-container)!important}
+.tools button.trow.on::after{transform:translateY(2px) rotate(225deg)!important;border-color:var(--md-on-primary-container)!important}
+.tools details.trow[open]>summary::after{color:var(--md-on-primary-container)}
+#faqBox details[open]>summary{color:var(--md-primary)!important;font-weight:700}
+#rMore[open]{border-color:var(--md-primary)!important}
+#rMore[open]>summary .sumt b{color:var(--md-primary)}
+.tools button.trow.hide{display:flex!important}
 </style>
 </head>
 <body>
@@ -1592,6 +1605,44 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   LS.setItem("gold_ios_hint", "1");
   var bk = $("back"); bk.innerHTML = T("<p><b>أهلا بيك في الحاسبة.</b> لو كنت حافظ سبايكك في سفاري، ضيفها هنا مرة واحدة من «عندي سبايك»، عشان الأيقونة ليها حفظ لوحدها.</p>"); bk.setAttribute("data-keep", "1"); bk.classList.remove("hide");
 }
+})();
+</script>
+<script>
+/* أكورديون «حاجات تانية»: صف واحد مفتوح في المرة، واللي مفتوح متعلّم */
+(function(){
+  var tools=document.getElementById("tools"); if(!tools) return;
+  var rows=function(){ return tools.querySelectorAll(".trow"); };
+  function clear(except){
+    Array.prototype.forEach.call(rows(), function(r){
+      if (r===except) return;
+      if (r.tagName==="DETAILS") { if (r.open) r.open=false; }
+      else r.classList.remove("on");
+    });
+  }
+  function closeBtn(b){
+    b.classList.remove("on");
+    if (b.id==="tpMore") { var pc=document.getElementById("priceCard"); if (pc) pc.classList.add("hide"); return; }
+    var back=document.querySelector('.lnk[data-t="buy"]'); if (back) back.click();
+  }
+  // في الالتقاط: لو الصف مفتوح، الضغطة تقفله بدل ما تفتحه تاني
+  tools.addEventListener("click", function(e){
+    var b=e.target.closest("button.trow"); if(!b) return;
+    if (b.classList.contains("on")) { e.stopImmediatePropagation(); e.preventDefault(); closeBtn(b); return; }
+    clear(b); b.classList.add("on");
+  }, true);
+  Array.prototype.forEach.call(tools.querySelectorAll("details.trow"), function(d){
+    d.addEventListener("toggle", function(){ if (d.open) { clear(d); var pc=document.getElementById("priceCard"); var tm=document.getElementById("tpMore"); if (tm && tm.classList.contains("on")) {} } });
+  });
+  // لما يرجع يحسب بفلوسه، مفيش صف مفتوح
+  document.addEventListener("click", function(e){
+    var l=e.target.closest('.lnk[data-t="buy"]'); if (!l) return;
+    Array.prototype.forEach.call(tools.querySelectorAll("button.trow"), function(r){ if (r.id!=="tpMore") r.classList.remove("on"); });
+  });
+  // الأسئلة جوه: سؤال واحد مفتوح في المرة
+  var faq=document.getElementById("faqBox");
+  if (faq) Array.prototype.forEach.call(faq.querySelectorAll("details details"), function(d){
+    d.addEventListener("toggle", function(){ if (!d.open) return; Array.prototype.forEach.call(faq.querySelectorAll("details details"), function(o){ if (o!==d && o.open) o.open=false; }); });
+  });
 })();
 </script>
 </body>
