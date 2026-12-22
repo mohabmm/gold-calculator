@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=8"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=14"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -258,19 +258,204 @@ html[dir=ltr] .tbl td.n,html[dir=ltr] .tbl th:not(:first-child){text-align:right
 html[dir=ltr] .buy form input[type=text]{direction:ltr}
 html[dir=ltr] .cta{border-right:0;border-left:4px solid #1a9e4b}
 html[dir=ltr] .facts{padding:0 0 0 18px}
+/* ===== تبسيط (22 ديسمبر، رأي أول زبون): لون أساسي واحد + محايد، حدود أقل، مسافات أوسع ===== */
+body{background:#faf7f1}
+.wrap{padding-bottom:28px}
+header{text-align:center;margin-bottom:6px}
+h1{font-size:1.45rem;line-height:1.4;margin:14px 0 12px;color:#2a1d08}
+.card{border:0;box-shadow:0 1px 6px rgba(60,40,0,.07);margin-top:16px}
+#calcCard{border:0;box-shadow:0 2px 10px rgba(60,40,0,.10)}
+.todayp{gap:8px}
+.tp{border:0;background:#fff;box-shadow:0 1px 4px rgba(60,40,0,.08);padding:10px 4px}
+.tp span{font-size:.82rem;font-weight:600;color:#6b5a3a}
+.tp b{font-size:1.18rem}
+.tpnote{margin:8px 0 0;font-size:.88rem;color:#6b5a3a}
+.tpref,.tpmore{display:inline;margin:0;padding:6px 2px;font-size:.88rem;font-weight:700;color:#7a4f00;text-decoration:underline;background:none;border:0;font-family:inherit;cursor:pointer}
+.orpick{margin:14px 0 6px;color:#6b5a3a}
+.chip{background:#fff;border:1.5px solid #d9c49a}
+#calcCard .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#calcCard .chip{padding:10px 2px;font-size:1rem;white-space:nowrap}
+.chip.on{background:#d4a73a;border-color:#d4a73a;color:#2a1d08}
+.modelinks.quiet{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.modelinks.quiet .lnk{background:none;border:0;min-height:0;padding:6px 2px;flex:0 0 auto;width:auto;color:#7a4f00;text-decoration:underline}
+.modelinks.quiet .lnk b{font-size:1rem;font-weight:700}
+.modelinks.quiet .lnk span{display:none}
+.rshort{font-size:1.1rem;margin:6px 0 0;color:#2a1d08}
+.big-res em{color:#8a5a00}
+.note,.note.good,#rBrand,#certOut,.pushbox,.back{background:#f6f2ea!important;border:0!important;color:#2a1d08}
+.cta{background:none;border:0;padding:0;margin:16px 0 8px;font-size:.98rem;color:#4a3a1c}
+.lines tr.cb td{color:inherit}
+.lines tr.loss td{color:#2a1d08;font-weight:800}
+.btn.wa{background:#fff;color:#2a1d08;border:2px solid #1a9e4b}
+.btn.wa .waic{color:#1a9e4b}
+.btn.alt{background:#fff;border:1.5px solid #d9c49a}
+.rmore{margin-top:14px;border-top:1px solid #eee5d3;padding-top:4px}
+.rmore summary{font-weight:700;color:#7a4f00;padding:10px 0;cursor:pointer}
+.saved{font-size:.88rem}
+footer .langbtn{margin:0 auto 12px;display:block}
+footer{text-align:center}
+html[dir=ltr] .cta{border:0}
+
+/* ===== نظام تصميم واحد: Material Design 3 (جوجل) — الألوان والمقاسات والمسافات من هنا وبس ===== */
+:root{
+  /* ألوان: لون أساسي واحد (دهبي) + أسطح محايدة */
+  --md-primary:#7a5900; --md-on-primary:#ffffff;
+  --md-primary-container:#ffdf9e; --md-on-primary-container:#261a00;
+  --md-secondary-container:#f3e1bf; --md-on-secondary-container:#251a04;
+  --md-surface:#fffbf5; --md-surface-low:#f8f1e6; --md-surface-card:#ffffff;
+  --md-on-surface:#1f1b13; --md-on-surface-variant:#4d4639;
+  --md-outline:#7f7667; --md-outline-variant:#e2d7c5;
+  --md-success:#146c2e;
+  /* أحجام الخط (مقياس M3) */
+  --t-headline:1.5rem; --t-title-l:1.375rem; --t-title-m:1rem; --t-body-l:1rem; --t-body-m:.875rem; --t-label-l:.9375rem;
+  /* مسافات على شبكة 8 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  /* الأركان */
+  --r-s:8px; --r-m:12px; --r-l:16px; --r-full:999px;
+  --touch:48px;
+  --elev1:0 1px 2px rgba(0,0,0,.08),0 1px 3px 1px rgba(0,0,0,.05);
+}
+body{background:var(--md-surface)!important;color:var(--md-on-surface)!important;overflow-wrap:break-word!important;font-size:var(--t-body-l)}
+.wrap{padding:0 var(--s4) var(--s6)!important;max-width:560px}
+header{text-align:start!important;margin:0!important}
+h1{font-size:var(--t-headline)!important;line-height:1.35!important;font-weight:800!important;color:var(--md-on-surface)!important;margin:var(--s5) 0 var(--s4)!important}
+h2{font-size:var(--t-title-l);color:var(--md-on-surface)}
+/* الأسعار: صفوف زي محوّل العملات، الرقم عمره ما يخرج من مكانه */
+.todayp{display:block!important;background:var(--md-surface-card);border-radius:var(--r-l);box-shadow:var(--elev1);padding:var(--s1) var(--s4);margin:0!important}
+.tp{display:flex!important;align-items:center;justify-content:space-between;gap:var(--s3);background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:var(--s3) 0!important;text-align:start!important;min-height:var(--touch)}
+.tp+.tp{border-top:1px solid var(--md-outline-variant)!important}
+.tp span{display:block!important;font-size:var(--t-body-l)!important;font-weight:500!important;color:var(--md-on-surface-variant)!important;min-width:0}
+.tp b{display:block!important;font-size:var(--t-title-l)!important;font-weight:800!important;color:var(--md-on-surface)!important;white-space:nowrap!important;overflow-wrap:normal!important;font-variant-numeric:tabular-nums;flex:0 0 auto;line-height:1.3!important}
+.tpnote{text-align:start!important;margin:var(--s2) var(--s1) 0!important;font-size:var(--t-body-m)!important;color:var(--md-on-surface-variant)!important}
+.tpref{display:inline-flex!important;align-items:center;min-height:var(--touch);padding:0 var(--s2)!important;margin:0!important;font-size:var(--t-body-m)!important;font-weight:700!important;color:var(--md-primary)!important;text-decoration:none!important;background:none;border:0;font-family:inherit;cursor:pointer;vertical-align:middle}
+/* كروت */
+.card{background:var(--md-surface-card)!important;border:0!important;border-radius:var(--r-l)!important;box-shadow:var(--elev1)!important;padding:var(--s4)!important;margin-top:var(--s4)!important;color:var(--md-on-surface)}
+#calcCard{box-shadow:var(--elev1)!important}
+label.big,#amtLabel{display:block;font-size:var(--t-title-l)!important;font-weight:800!important;color:var(--md-on-surface)!important;margin:0 0 var(--s3)!important}
+input[type=text],input[type=tel]{font-size:var(--t-title-l)!important;min-height:56px;padding:0 var(--s4)!important;border:1px solid var(--md-outline)!important;border-radius:var(--r-s)!important;background:var(--md-surface-card)!important;color:var(--md-on-surface)!important}
+input[type=text]:focus,input[type=tel]:focus{outline:none;border:2px solid var(--md-primary)!important}
+.hint{font-size:var(--t-body-m);color:var(--md-on-surface-variant)!important;margin:var(--s1) var(--s1) 0}
+/* زراير M3: واحد مليان للأكشن الأساسي، والباقي tonal أو outlined أو text */
+.btn{min-height:var(--touch);border-radius:var(--r-full)!important;padding:var(--s3) var(--s5)!important;font-size:var(--t-label-l)!important;font-weight:700!important;line-height:1.35;margin-top:var(--s4)!important;box-shadow:none!important;animation:none!important;background:var(--md-primary)!important;color:var(--md-on-primary)!important;border:0!important}
+#go,.btn.buy1{font-size:var(--t-body-l)!important;min-height:52px}
+.btn.alt,.pushbox .btn,.back .btn{background:var(--md-secondary-container)!important;color:var(--md-on-secondary-container)!important}
+.btn.wa{background:transparent!important;color:var(--md-primary)!important;border:1px solid var(--md-outline)!important;display:flex;align-items:center;justify-content:center;gap:var(--s2)}
+.btn.wa .waic{color:var(--md-success)!important;width:20px;height:20px}
+.btn.a2b{background:transparent!important;color:var(--md-primary)!important;border:0!important;justify-content:center;font-size:var(--t-label-l)!important}
+.btn.a2b svg{width:20px;height:20px}
+/* المبالغ الجاهزة: chips بمقاس ثابت، بتنزل سطرين لو الشاشة ضيقة بدل ما الكلام يخرج */
+.orpick{display:none!important}
+#calcCard .chips{display:flex!important;flex-wrap:wrap;gap:var(--s2)!important;margin-top:var(--s3)!important}
+#calcCard .chip,.chip{flex:1 1 0;min-width:max-content;min-height:40px;padding:0 var(--s3)!important;border-radius:var(--r-s)!important;border:1px solid var(--md-outline-variant)!important;background:var(--md-surface-card)!important;color:var(--md-on-surface)!important;font-size:var(--t-label-l)!important;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--md-secondary-container)!important;border-color:var(--md-secondary-container)!important}
+/* الحاجات الإضافية مركونة تحت */
+#lnkOwn,#lnkCert,.resmodes,#ctaRes,#calcSaved{display:none!important}
+.modelinks.quiet{margin-top:var(--s2)!important;justify-content:flex-start!important}
+#lnkBuy{color:var(--md-primary)!important;text-decoration:none!important;min-height:var(--touch)}
+/* النتيجة */
+.big-res{font-size:var(--t-title-l)!important;font-weight:700;line-height:1.4;margin:0!important;color:var(--md-on-surface)!important}
+.big-res em{font-style:normal;font-size:2.25rem;font-weight:800;color:var(--md-primary)!important;white-space:nowrap}
+.combo{font-size:var(--t-body-m)!important;color:var(--md-on-surface-variant)!important;margin:var(--s1) 0 0!important}
+.rshort{font-size:var(--t-body-l)!important;color:var(--md-on-surface)!important;margin:var(--s3) 0 0!important}
+.rshort b{white-space:nowrap}
+.buy{margin-top:var(--s2)}
+.rmore{margin-top:var(--s2)!important;border-top:0!important;padding:0!important}
+.rmore summary{min-height:var(--touch);display:flex;align-items:center;font-size:var(--t-label-l);font-weight:700;color:var(--md-primary)!important;padding:0!important;cursor:pointer}
+.note,.note.good,#rBrand,#certOut,.pushbox,.back{background:var(--md-surface-low)!important;border:0!important;border-radius:var(--r-m)!important;color:var(--md-on-surface)!important;padding:var(--s4)!important}
+.pushbox{margin-top:var(--s4)!important}
+.pushbox p{font-size:var(--t-body-l);line-height:1.5}
+.back{box-shadow:none!important}
+.back p{margin:0 0 var(--s1)}
+.small,.saved{color:var(--md-on-surface-variant)!important;font-size:var(--t-body-m)!important}
+.lines td{color:var(--md-on-surface)!important}
+/* «حاجات تانية»: قايمة بسيطة زي الإعدادات */
+.tools{margin-top:var(--s6)}
+.tools-h{font-size:var(--t-title-m)!important;font-weight:700;color:var(--md-on-surface-variant)!important;margin:0 var(--s1) var(--s2)!important}
+.tools .trow{display:block!important;width:100%;text-align:start;background:var(--md-surface-card)!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:56px;padding:var(--s3) var(--s4)!important;margin:0!important;color:var(--md-on-surface)!important;font-family:inherit;cursor:pointer;border-bottom:1px solid var(--md-outline-variant)!important}
+.tools .trow:first-of-type{border-radius:var(--r-l) var(--r-l) 0 0!important}
+.tools .trow:last-child{border-radius:0 0 var(--r-l) var(--r-l)!important;border-bottom:0!important}
+.tools button.trow b{display:block;font-size:var(--t-body-l)!important;font-weight:700!important;color:var(--md-on-surface)!important}
+.tools button.trow span{display:block!important;font-size:var(--t-body-m)!important;font-weight:400!important;color:var(--md-on-surface-variant)!important}
+.tools details.trow summary{font-size:var(--t-body-l);font-weight:700;color:var(--md-on-surface);cursor:pointer;list-style-position:inside}
+.tools details.trow details summary{font-weight:500}
+.tools details.trow[open]{cursor:auto}
+footer{color:var(--md-on-surface-variant)!important;font-size:var(--t-body-m)!important;margin-top:var(--s5)}
+footer .langbtn{min-height:var(--touch);padding:0 var(--s5);border-radius:var(--r-full);border:1px solid var(--md-outline);background:transparent;color:var(--md-primary);font-family:inherit;font-weight:700;font-size:var(--t-label-l)}
+#priceCard .pbox{background:var(--md-surface-low)!important;border:0!important;border-radius:var(--r-m)!important}
+#priceCard .pbox b{white-space:nowrap;overflow-wrap:normal}
+@media (max-width:359px){ .tp b{font-size:1.2rem!important} .big-res em{font-size:2rem} }
+details summary{color:var(--md-primary)}
+.tools details.trow summary{color:var(--md-on-surface)}
+#tpTime{white-space:nowrap}
+#amtHint{min-height:20px;margin:var(--s1) var(--s1) 0}
+#res:not(.hide)~#back{display:none!important}
+.back{margin-top:var(--s4)!important}
+.tp{flex-wrap:wrap;row-gap:0}
+.tp span{white-space:nowrap}
+.tp b{margin-inline-start:auto}
+.btn.wa{padding:var(--s3) var(--s4)!important}
+#calcCard .chips{display:grid!important;grid-template-columns:1fr 1fr}
+#calcCard .chip{min-width:0}
+.btn.buy1,#go{padding:var(--s3) var(--s4)!important}
+.tpnote{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:var(--s2)}
+.tpref{margin-inline-start:auto!important}
+#go{margin-top:var(--s2)!important}
+.tools .trow.hide{display:none!important}
+.barrow{background:var(--md-surface-low)!important;border:0!important;border-radius:var(--r-m)!important;color:var(--md-on-surface)!important}
+.lnk.back1{background:transparent!important;border:0!important;min-height:var(--touch)!important;padding:0 var(--s2)!important;color:var(--md-primary)!important;text-decoration:none!important;width:auto!important;flex:0 0 auto!important}
+.modelinks{justify-content:flex-start!important}
+select{min-height:var(--touch);border:1px solid var(--md-outline)!important;border-radius:var(--r-s)!important;background:var(--md-surface-card)!important;color:var(--md-on-surface)!important;font-family:inherit}
+.cta b{font-weight:700}
+.btn.buy1{font-size:clamp(14px,4vw,16px)!important;padding:var(--s3)!important;min-height:52px;letter-spacing:0}
+
+/* ===== كل حاجة بتتفتح شكلها واضح (نمط معروف من تطبيقات جوجل وأبل): صف كامل + سهم لتحت بيلف لما يتفتح، وصفوف التنقل بسهم لقدام ===== */
+details>summary{list-style:none!important;display:flex!important;align-items:center;justify-content:space-between;gap:var(--s3);min-height:var(--touch);cursor:pointer;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details>summary::marker{content:""}
+details>summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease;margin-inline-start:var(--s2);color:var(--md-on-surface-variant)}
+details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.sumt{display:flex;flex-direction:column;min-width:0;text-align:start}
+.sumt b{font-size:var(--t-body-l);font-weight:700;color:var(--md-on-surface)}
+.sumt small{font-size:var(--t-body-m);font-weight:400;color:var(--md-on-surface-variant)}
+/* «تفاصيل الحسبة» تحت النتيجة: كارت صغير محدد بإطار، باين إنه بيتفتح */
+#rMore{border:1px solid var(--md-outline-variant)!important;border-radius:var(--r-m)!important;padding:0 var(--s4)!important;margin-top:var(--s4)!important;background:var(--md-surface-card)}
+#rMore>summary{padding:var(--s3) 0!important}
+#rMore[open]>summary{border-bottom:1px solid var(--md-outline-variant);margin-bottom:var(--s3)}
+#rMore[open]{padding-bottom:var(--s4)!important}
+/* صفوف «حاجات تانية»: الزرار اللي بيوديك مكان تاني بسهم لقدام */
+.tools button.trow{display:flex!important;align-items:center;justify-content:space-between;gap:var(--s3)}
+.tools button.trow::after{content:"";flex:0 0 auto;width:9px;height:9px;border-right:2.5px solid var(--md-on-surface-variant);border-bottom:2.5px solid var(--md-on-surface-variant);transform:rotate(135deg)}
+html[dir=ltr] .tools button.trow::after{transform:rotate(-45deg)}
+.tools button.trow>b,.tools button.trow>span{display:block}
+.tools button.trow{flex-wrap:nowrap}
+.tools button.trow .tt{display:flex;flex-direction:column;min-width:0;text-align:start}
+.tools details.trow>summary{padding:0!important}
+.tools details.trow[open]>summary{margin-bottom:var(--s2)}
+/* الأسئلة جوه القايمة */
+#faqBox details{border-top:1px solid var(--md-outline-variant)}
+#faqBox details>summary{font-size:var(--t-body-l);font-weight:500;color:var(--md-on-surface)!important}
+#faqBox details p{margin:0 0 var(--s3)}
+.hist>summary{font-size:var(--t-body-m)!important;font-weight:700;color:var(--md-primary)!important}
+.tools button.trow{flex-direction:row!important;justify-content:space-between!important;align-items:center!important;text-align:start}
+details>summary::after{margin-inline-end:2px}
+#rMore .lines{font-size:var(--t-body-m)!important}
+#rMore .lines td{padding:var(--s2) 0!important;border-top:1px solid var(--md-outline-variant)!important}
+#rMore .lines td:first-child{padding-inline-end:var(--s3)!important}
+#rMore .lines td:last-child{white-space:normal!important;width:38%}
+#rMore .lines td .small{font-size:.8125rem;color:var(--md-on-surface-variant)!important;margin-top:2px}
+#rMore .brandrow select{flex:1 1 140px!important;min-width:140px!important}
+#rMore .bhint{color:var(--md-on-surface-variant)!important;font-size:var(--t-body-m)!important}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header>
-  <button class="langbtn" id="langBtn" type="button" lang="en">English</button>
-  <h1>بفلوسك تجيب كام جرام سبايك دهب؟</h1>
+  <h1>فلوسك تجيب كام جرام دهب النهارده؟</h1>
   <div class="todayp" id="todayP">
-   <div class="tp" id="tp21box"><span id="tp21l">سبيكة 10 جرام</span><b id="tp21">...</b></div>
    <div class="tp"><span>جرام عيار 24</span><b id="tp24">...</b></div>
+   <div class="tp"><span>جرام عيار 21</span><b id="tpK21">...</b></div>
+   <div class="tp" id="tp21box"><span id="tp21l">سبيكة 10 جرام</span><b id="tp21">...</b></div>
   </div>
-  <p class="tpnote" id="tpNote">سعر الشرا النهارده من الصاغة<span id="tpTime"></span> <button class="tpmore" id="tpMore">تفاصيل السعر ↓</button></p>
-  <button class="tpref" id="tpRef" type="button">↻ حدّث السعر دلوقتي</button>
+  <p class="tpnote" id="tpNote"><span>سعر الصاغة<span id="tpTime"></span></span><button class="tpref" id="tpRef" type="button">↻ حدّث</button></p>
  </header>
 
 
@@ -305,17 +490,14 @@ html[dir=ltr] .facts{padding:0 0 0 18px}
   <input type="text" id="amt" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="اكتب المبلغ هنا" maxlength="14">
   <p class="hint" id="amtHint"></p>
   <button class="btn" id="go">احسب</button>
-  <p class="orpick">أو دوس على مبلغ وهنحسبهولك على طول:</p>
+  <p class="orpick">أو اختار مبلغ:</p>
   <div class="chips" id="chips">
-   <button class="chip" data-v="10000">10 آلاف</button>
    <button class="chip" data-v="50000">50 ألف</button>
    <button class="chip" data-v="100000">100 ألف</button>
-   <button class="chip" data-v="150000">150 ألف</button>
    <button class="chip" data-v="250000">250 ألف</button>
    <button class="chip" data-v="500000">نص مليون</button>
   </div>
-  <div id="brandSlotCalc"></div>
-  <div class="modelinks">
+  <div class="modelinks quiet">
    <button class="lnk" data-t="own" id="lnkOwn"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></button>
    <button class="lnk" data-t="cert" id="lnkCert"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></button>
    <button class="lnk back1 hide" data-t="buy" id="lnkBuy">← ارجع احسب بفلوسك</button>
@@ -326,37 +508,42 @@ html[dir=ltr] .facts{padding:0 0 0 18px}
   <p class="note good hide" id="sharedNote" style="margin:0 0 10px"></p>
   <p class="big-res" id="rBig"></p>
   <p class="combo" id="rCombo"></p>
+  <p class="rshort" id="rShort"></p>
   <div class="buy" id="buyBox">
-   <button class="btn buy1" id="buyGo">عايز تشتري؟ اعرف أقرب محل ليك ←</button>
+   <button class="btn buy1" id="buyGo">عايز تشتري؟ سيب منطقتك ونرد عليك</button>
    <form id="buyForm" class="hide" novalidate>
-    <p class="small" style="margin:0 0 6px">قولنا انت فين، ونعرّفك على محل دهب قريب منك.</p>
+    <p class="small" style="margin:0 0 6px">قولنا انت فين، وهنرد عليك على الواتساب لو نعرف محل كويس قريب منك.</p>
     <input type="text" id="bArea" maxlength="40" autocomplete="address-level2" placeholder="منطقتك، مثلا مدينة نصر" aria-label="المنطقة">
     <input type="tel" id="bPhone" inputmode="tel" maxlength="14" placeholder="رقم الواتساب (لو حابب)" aria-label="رقم الواتساب">
     <p class="hint" id="bHint"></p>
-    <p class="small" style="margin:0">رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نبعتلك اسم المحل على الواتساب. إحنا مش بنبيع دهب ولا بنحجز سعر.</p>
+    <p class="small" style="margin:0">رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نرد عليك. إحنا مش بنبيع دهب ولا بنحجز سعر.</p>
     <button class="btn" type="submit" id="bSend">ابعت</button>
    </form>
    <p class="note good hide" id="bDone"></p>
   </div>
   <p class="cta" id="ctaRes"></p>
-  <button class="btn wa" id="shWa"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعت الحسبة لأهلك على واتساب</button>
+  <button class="btn wa" id="shWa"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعتها لأهلك على واتساب</button>
+  <details class="rmore" id="rMore"><summary><span class="sumt"><b>تفاصيل الحسبة</b><small>المصنعية والكاش باك وشركة السبيكة</small></span></summary>
+  <div id="brandSlotCalc"></div>
+  <table class="lines"><tbody id="rLines"></tbody></table>
+  <div class="note" id="rLossNote"></div>
+  <div class="note good hide" id="rTip"></div>
+  <div class="note hide" id="rBrand"></div>
   <div class="row2">
    <button class="btn alt" id="shImg">صورة النتيجة</button>
    <button class="btn alt" id="shAny">شير في أي حتة</button>
   </div>
-  <table class="lines"><tbody id="rLines"></tbody></table>
-  <div class="note" id="rLossNote"></div>
-  <div class="note good hide" id="rTip"></div>
-  <div class="note hide" id="rBrand" style="background:#2d2212"></div>
-  <div class="modelinks resmodes">
+  </details>
+  <div class="modelinks resmodes quiet">
    <button class="lnk" data-t="own"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></button>
    <button class="lnk" data-t="cert"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></button>
   </div>
   <div class="pushbox hide" id="pushBox"></div>
-  <p class="saved" id="calcSaved">حفظنا الحسبة دي على موبايلك. لما ترجع، نقولك نفس الفلوس بقت تجيب كام جرام.</p>
+  <p class="saved" id="calcSaved">حفظنا الحسبة على موبايلك، ولما ترجع نقولك بقت تجيب كام.</p>
   <div class="a2hsSlot"></div>
  </section>
 
+<section class="card back hide" id="back"></section>
  <section class="card hide" id="cert">
   <h2>الدهب ولا الشهادة الإسلامية؟</h2>
   <p class="small" style="margin:0">الشهادات والصكوك الإسلامية مالهاش فايدة ثابتة. ليها عائد متوقع من أرباح البنك، وممكن الربح الفعلي يزيد أو يقل. اكتب العائد المتوقع للشهادة اللي في بالك:</p>
@@ -378,9 +565,8 @@ html[dir=ltr] .facts{padding:0 0 0 18px}
   <p class="small">العائد المتوقع مش مضمون، البنك بيحدد الربح الفعلي وقت التوزيع، وكل شهادة ليها شروطها. ده حساب تقريبي مش نصيحة استثمار.</p>
  </section>
 
- <section class="card back hide" id="back"></section>
-
- <section class="card" id="priceCard">
+ 
+ <section class="card hide" id="priceCard">
   <div class="price">
    <div class="pbox"><span>جرام عيار 24 تشتريه بـ</span><b id="p24s">...</b><span id="p24b"></span></div>
    <div class="pbox"><span>جرام عيار 21 تشتريه بـ</span><b id="p21s">...</b><span id="p21b"></span></div>
@@ -396,25 +582,27 @@ html[dir=ltr] .facts{padding:0 0 0 18px}
   <button class="btn wa" id="shPrice"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعت سعر النهارده على واتساب</button>
  </section>
 
- <section class="card">
-  <details id="tblBox">
-   <summary>سعر السبيكة النهارده بكل الأوزان (1 و5 و10 جرام وأكتر)</summary>
+ <section class="tools" id="tools">
+  <h2 class="tools-h">حاجات تانية ممكن تفيدك</h2>
+  <button class="lnk trow" data-t="own"><span class="tt"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></span></button>
+  <button class="lnk trow" data-t="cert"><span class="tt"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></span></button>
+  <button class="lnk trow" id="tpMore" type="button"><span class="tt"><b>تفاصيل السعر</b><span>سعر البيع والشرا وآخر 10 أيام</span></span></button>
+  <details class="trow" id="tblBox">
+   <summary><span class="sumt"><b>سعر السبيكة بكل الأوزان</b><small>1 و5 و10 جرام وأكتر</small></span></summary>
    <p class="small" style="margin:4px 0 0">الجدول ده للشركة اللي مختارها فوق.</p>
    <table class="tbl"><thead><tr><th>الوزن</th><th>تشتريها بـ</th><th>لو بعتها</th><th>كاش باك</th></tr></thead><tbody id="tblBody"></tbody></table>
    <p class="small">«لو بعتها» يعني السبيكة في غلافها المقفول، وده شامل الكاش باك. «كاش باك» هو اللي بيرجعلك من المصنعية على السبيكة كلها. المصنعية والكاش باك حسب جدول <span id="tblBrand">الشركة</span> يوم 21 ديسمبر 2026 على موقعين أسعار («سبايك مصر» و«دهبك»)، وممكن يختلفوا من محل لمحل. لو اشتريت من فرع الشركة نفسها، سعر الجرام عندها ممكن يبقى أعلى من سعر السوق.</p>
   </details>
- </section>
-
-
- <section class="card">
-  <h2>أسئلة بتتسأل كتير</h2>
+  <details class="trow" id="faqBox"><summary><span class="sumt"><b>أسئلة بتتسأل كتير</b><small>المصنعية والكاش باك والسعر جاي منين</small></span></summary>
   <details><summary>ليه مصنعية السبيكة الكبيرة أقل؟</summary><p class="small">المصنعية بتتحسب على الجرام، وكل ما الوزن يكبر مصنعية الجرام بتقل. سبيكة 1 جرام مصنعيتها أعلى بكتير للجرام من سبيكة 10 جرام.</p></details>
   <details><summary>لو اشتريت سبيكة وبعتها بكرة هخسر كام؟</summary><p class="small">هتخسر الفرق بين سعر البيع والشرا، والمصنعية اللي مش بترجع غير جزء منها. الحاسبة بتحسبلك المبلغ ده بالظبط بسعر النهارده.</p></details>
   <details><summary>يعني إيه كاش باك السبيكة؟</summary><p class="small">جزء من المصنعية الشركة بترجعهولك لما تبيع السبيكة. في بي تي سي النهارده 28.5 جنيه للجرام في السبايك من 1 لحد 100 جرام، وحوالي 12 جنيه للجرام في 250 جرام والأكبر. بيرجع لو السبيكة في غلافها المقفول ومعاك الفاتورة، وبعتها لمحل بيتعامل مع الشركة. الحاسبة بتطرحه من المصنعية عشان تعرف بتدفع كام فعلا.</p></details>
   <details><summary>الحاسبة بتجيب سعر الدهب منين؟</summary><p class="small">السعر استرشادي من مواقع أسعار الصاغة وبيتحدث طول اليوم، والمصنعية والكاش باك حسب جدول الشركة اللي تختارها (بي تي سي، ماستر جولد، جولد ايرا، سويس جولد، نجم الدين، ذهب الأجيال)، والسعر في المحل ممكن يفرق شوية.</p></details>
+  </details>
  </section>
 
  <footer>
+  <button class="langbtn" id="langBtn" type="button" lang="en">English</button>
   الأسعار استرشادية من مواقع أسعار الصاغة وبتتحدث طول اليوم، والسعر في المحل ممكن يفرق شوية.<br>
   الحاسبة دي للمعرفة بس ومش نصيحة استثمار.
  </footer>
@@ -581,6 +769,7 @@ function showPrice(){
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + T(" ج"); $("p21b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
   // كل الزوار (إعلان، فيسبوك، مباشر) بيشوفوا فوق سعر سبيكة 10 جرام وجرام عيار 24. عيار 21 في «تفاصيل السعر»
+  try{ if (P.k21) $("tpK21").textContent = fmt(P.k21.sell) + T(" جنيه"); }catch(e){}
   try{ { $("tp21l").textContent = T("سبيكة 10 جرام"); $("tp21").textContent = fmt((P.k24.sell + b10[1]) * 10) + T(" جنيه"); } }catch(e){}
   try{ var hm = (P.srcTime || "").match(/(\d{1,2}:\d{2})\s*(\S+)$/); $("tpTime").textContent = (live && hm) ? T("، آخر تحديث ") + hm[1] + " " + arD(hm[2]) : ""; }catch(e){}
   $("bar10").innerHTML = T("<span>سبيكة 10 جرام: تشتريها بـ <b>") + fmt((P.k24.sell + b10[1]) * 10) + T("</b></span><span>تبيعها بـ <b>") + fmt((P.k24.buy + b10[2]) * 10) + T("</b> (منهم كاش باك ") + fmt(b10[2] * 10) + ")</span>";
@@ -706,13 +895,13 @@ function setBrand(k){
 var last = null, lastCounted = 0;
 function calc(amount, quiet){
   var b = best(amount);
-  $("res").classList.remove("hide"); $("cert").classList.remove("hide");
+  $("res").classList.remove("hide"); $("cert").classList.toggle("hide", MODE !== "cert");
   var s = P.k24.sell, buy = P.k24.buy;
   if (!b) {
     var need = (s + BARS[0][1]) - amount;
     $("rBig").innerHTML = T("الفلوس دي ما تكفيش أصغر سبيكة (1 جرام).");
     $("rCombo").textContent = T("ناقصك حوالي ") + fmt(need) + T(" جنيه، سبيكة الجرام النهارده بـ ") + fmt(s + BARS[0][1]) + T(" جنيه بالمصنعية.");
-    $("rLines").innerHTML = ""; $("rLossNote").classList.add("hide"); $("rTip").classList.add("hide"); $("certOut").textContent = "";
+    $("rShort").textContent = ""; $("rLines").innerHTML = ""; $("rLossNote").classList.add("hide"); $("rTip").classList.add("hide"); $("certOut").textContent = "";
     $("cert").classList.add("hide"); $("rBrand").classList.add("hide"); $("shImg").classList.add("hide"); $("buyBox").classList.add("hide");
     last = {amount:amount, none:true}; $("calcSaved").classList.add("hide"); return;
   }
@@ -727,6 +916,7 @@ function calc(amount, quiet){
   last = {amount:amount, g:g, mk:mk, cb:cb, cost:cost, loss:loss, even:even, left:left};
   $("rBig").innerHTML = T("تقدر تجيب <em>") + g1(g) + T(" جرام</em> دهب عيار 24");
   $("rCombo").textContent = parts.join(" + ") + T(" من ") + bName();
+  $("rShort").innerHTML = T("هتدفع <b>") + fmt(cost) + T(" جنيه</b>، ويفضل معاك ") + fmt(left) + T(" جنيه.");
   $("rLines").innerHTML =
     T("<tr><td>هتدفع</td><td>") + ej(cost) + "</td></tr>" +
     T("<tr><td>منهم تمن الدهب<span class=\"small\">") + g1(g) + T(" جرام × ") + fmt(s) + T(" ج سعر الجرام النهارده</span></td><td>") + ej(gold) + " (" + pct(gold/cost) + ")</td></tr>" +
@@ -846,7 +1036,8 @@ function nativeShare(t, fallbackWa){
   if (navigator.share) { navigator.share({text:t}).catch(function(e){ if (e && e.name !== "AbortError") { if (fallbackWa) openWa(t); else copy(t); } }); return; }
   if (fallbackWa) openWa(t); else copy(t);
 }
-$("tpMore").addEventListener("click", function(){ once("tp_more"); try{ $("priceCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} });
+try{ $("rMore").addEventListener("toggle", function(){ if ($("rMore").open) once("res_more"); }); }catch(e){}
+$("tpMore").addEventListener("click", function(){ once("tp_more"); $("priceCard").classList.remove("hide"); try{ $("priceCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} });
 $("shPrice").addEventListener("click", function(){ bump("share_price"); openWa(priceText()); });
 $("shApp").addEventListener("click", function(){ bump("share_app"); nativeShare(T("حاسبة سبايك الدهب: سعر السبيكة النهارده، وبفلوسك تجيب كام جرام، وسبايكك تتباع بكام:\n") + shareLink("wa_app", false), true); });
 $("shWa").addEventListener("click", function(){ bump("share_wa"); bump("share_wa_v" + CTAV); openWa(shareText("wa")); });
@@ -933,10 +1124,10 @@ $("buyForm").addEventListener("submit", function(e){
   }
   $("buyForm").classList.add("hide");
   var d = $("bDone"); d.classList.remove("hide");
-  d.textContent = p ? T("تمام، وصلنا طلبك. هنبعتلك على الواتساب اسم محل قريب من ") + area + "."
-    : T("تمام، وصلنا إنك في ") + area + T(". لو عايز نبعتلك اسم محل قريب منك، اضغط تاني وسيب رقمك.");
+  d.textContent = p ? T("تمام، وصلنا طلبك. هنرد عليك على الواتساب لو نعرف محل كويس قريب من ") + area + "."
+    : T("تمام، وصلنا إنك في ") + area + T(". لو عايز نرد عليك، اضغط تاني وسيب رقمك.");
   d.innerHTML = d.textContent.replace(/</g,"&lt;") + T('<br><br><b>قبل ما تشتري:</b><br>• اتأكد إن السبيكة في غلافها المقفول ومعاها فاتورة.<br>• اسأل المحل هيشتريها منك تاني بكام، وهيرجعلك كام من المصنعية.<br>• قارن سعر الجرام اللي في المحل بالسعر اللي فوق.');
-  if (!p) { $("buyGo").textContent = T("سيب رقمك ونبعتلك اسم المحل"); $("buyGo").classList.remove("hide"); }
+  if (!p) { $("buyGo").textContent = T("سيب رقمك ونرد عليك"); $("buyGo").classList.remove("hide"); }
   LS.setItem("gold_buy","1");
 });
 
@@ -949,7 +1140,7 @@ function setMode(m, quiet){
   $("calcCard").classList.toggle("hide", own);
   var has = last && !last.none;
   $("res").classList.toggle("hide", own || !last);
-  $("cert").classList.toggle("hide", own || !has);
+  $("cert").classList.toggle("hide", own || !has || m !== "cert");
   $("amtLabel").textContent = m === "cert" ? T("عايز تقارن بمبلغ كام؟") : T("معاك كام جنيه؟");
   $("go").textContent = m === "cert" ? T("قارن") : T("احسب");
   var br = document.querySelector(".brandrow"), slot = $(own ? "brandSlotOwn" : "brandSlotCalc");
