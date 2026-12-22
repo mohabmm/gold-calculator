@@ -115,9 +115,10 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .brandrow span{white-space:nowrap}
 .brandrow select{flex:1;min-width:0;font-size:1.05rem;padding:8px 10px}
 .btn.sm{display:inline-block;width:auto;margin:8px 0 0;padding:8px 14px;font-size:.95rem}
-#shPrice{display:block;width:100%;margin-top:10px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.prow .ptime{margin:0}
+.pshare{flex:0 0 auto;border:1px solid #1fa855;background:transparent;color:#7ee2a0;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
 .hist{margin-top:6px}.hist summary{font-size:.92rem;font-weight:700;color:#cdbb95}
-.brandrow{background:#231a0e;border:1px solid #4a3a1c;border-radius:14px;padding:8px 12px}
+.card .brandrow{margin:10px 0 0}
 #shWa{margin-top:0;margin-bottom:0}
 .day{font-size:1rem;font-weight:700;margin:8px 0 0}
 .spark{display:block;width:100%;height:54px;margin-top:6px}
@@ -190,8 +191,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <svg class="spark hide" id="spark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
    <p class="trend" id="trend"></p>
   </details>
-  <p class="ptime" id="ptime">بنجيب سعر النهارده...</p>
-  <button class="btn sm wa" id="shPrice">ابعت سعر النهارده لأهلك على واتساب</button>
+  <div class="prow"><p class="ptime" id="ptime">بنجيب سعر النهارده...</p><button class="pshare" id="shPrice">ابعت السعر واتساب</button></div>
  </section>
 
  <div class="tabs" role="tablist">
@@ -204,6 +204,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
 
  <section class="card hide" id="ownCard">
   <h2>سبايكك تتباع بكام النهارده؟</h2>
+  <div id="brandSlotOwn"></div>
   <div class="ownout hide" id="ownOut"></div>
   <ul class="ownlist" id="ownList"></ul>
   <p class="small hide" id="ownAddT" style="margin:10px 0 0;font-weight:700">عندك سبيكة تانية؟ ضيفها:</p>
@@ -234,6 +235,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <button class="chip" data-v="250000">250 ألف</button>
    <button class="chip" data-v="500000">نص مليون</button>
   </div>
+  <div id="brandSlotCalc"></div>
   <button class="btn" id="go">احسب</button>
  </section>
 
@@ -772,6 +774,8 @@ function setMode(m, quiet){
   $("cert").classList.toggle("hide", own || !has);
   $("amtLabel").textContent = m === "cert" ? "عايز تقارن بمبلغ كام؟" : "معاك كام جنيه؟";
   $("go").textContent = m === "cert" ? "قارن" : "احسب";
+  var br = document.querySelector(".brandrow"), slot = $(own ? "brandSlotOwn" : "brandSlotCalc");
+  if (br && slot && br.parentNode !== slot) slot.appendChild(br);
   if (!quiet && m !== "buy") once("tab_" + m);
   if (m === "cert" && has && !quiet) setTimeout(function(){ try{ $("cert").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }, 60);
 }
