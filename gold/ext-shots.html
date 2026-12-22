@@ -1,0 +1,366 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>صور الإضافة</title><style>
+html,body{margin:0;background:#2a1d08}
+*{box-sizing:border-box}
+html{font-size:16px}
+.pop{width:390px;margin:0;padding:12px 14px 14px;font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:#faf5ea;color:#2a1d08;line-height:1.55}
+header{display:flex;align-items:center;gap:10px}
+h1{font-size:1.3rem;margin:0;color:#5c3b00;font-weight:900;line-height:1.3}
+.sub{margin:0;font-size:.85rem;color:#5c4a28}
+.prices{display:flex;gap:8px;margin-top:10px}
+.pbox{flex:1;background:#fff;border:1.5px solid #e2c98a;border-radius:12px;padding:8px 10px}
+.pbox .k{display:block;font-size:.85rem;font-weight:700;color:#6b4500}
+.pbox b{display:block;font-size:1.45rem;color:#2a1d08;direction:ltr;text-align:right}
+.small{font-size:.8rem;color:#5c4a28}
+.day{font-size:.88rem;margin:8px 0 0}
+.ptime{font-size:.78rem;color:#5c4a28;margin:4px 0 0}
+.ptime.old{color:#b3261e}
+.up{color:#1a7f3c}.down{color:#b3261e}
+.card{background:#fffdf7;border:1.5px solid #c9a24a;border-radius:14px;padding:12px;margin-top:10px}
+label.big{display:block;font-weight:800;font-size:1.08rem;margin-bottom:6px}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;font-size:1.25rem;padding:9px 10px;border-radius:10px;border:2px solid #c9a24a;background:#fff;color:#1b1408;font-family:inherit;direction:ltr;text-align:right}
+input:focus{outline:none;border-color:#8a5a00;box-shadow:0 0 0 3px rgba(212,167,58,.3)}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-size:1.1rem;font-weight:800;font-family:inherit;cursor:pointer;background:linear-gradient(180deg,#f6d77a,#d9a52b);color:#1b1408}
+.btn.alt{display:block;width:100%;margin-top:10px;background:#fff8e6;color:#5c3b00;border:1.5px solid #c9a24a;font-size:1rem}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#fbf3df;border:1.5px solid #c9a24a;color:#2a1d08;border-radius:999px;padding:5px 11px;font-size:.92rem;font-weight:700;font-family:inherit;cursor:pointer}
+.hint{min-height:1.2em;font-size:.82rem;color:#5c4a28;margin:4px 2px 0}
+.hint.err{color:#b3261e}
+.brandrow{display:block;font-size:.88rem;color:#4a3a1c;margin-top:4px}
+select{font-family:inherit;font-size:.92rem;padding:4px 6px;border-radius:8px;border:1.5px solid #c9a24a;background:#fff;color:#1b1408}
+.big-res{font-size:1.15rem;font-weight:800;margin:0}
+.big-res em{font-style:normal;color:#8a5a00;font-size:1.7rem}
+.combo{font-size:.88rem;color:#4a3a1c;margin:2px 0 6px}
+.lines{width:100%;border-collapse:collapse;font-size:.9rem}
+.lines td{padding:5px 2px;border-top:1px solid #eadbb5;vertical-align:top}
+.lines td:last-child{text-align:left;white-space:nowrap;font-weight:700}
+.lines .cb td{color:#1a7f3c}
+.lines .loss td{color:#b3261e}
+.foot{font-size:.72rem;color:#6b5a38;margin:8px 0 0;text-align:center}
+.hide{display:none}
+
+.stage{width:1280px;height:800px;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,#5c3b00 0,#2a1d08 60%);font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;color:#faf5ea}
+.copy{position:absolute;right:70px;top:150px;width:560px}
+.copy h2{font-size:52px;line-height:1.35;margin:0 0 18px;color:#f6d77a;font-weight:900}
+.copy p{font-size:28px;line-height:1.6;margin:0;color:#f3e6c8}
+.copy .site{margin-top:26px;font-size:22px;color:#d9b85a}
+.win{position:absolute;left:70px;top:40px;width:560px;height:720px;background:#f1f3f4;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden}
+.bar{height:52px;background:#dee1e6;display:flex;align-items:center;gap:10px;padding:0 12px;direction:ltr}
+.url{flex:1;height:32px;border-radius:16px;background:#fff;color:#555;font:15px system-ui;display:flex;align-items:center;padding:0 14px}
+.ico{position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#c8ccd2}
+.ico img{width:22px;height:22px}
+.badge{position:absolute;bottom:-4px;right:-10px;background:#7a4f00;color:#fff;font:bold 11px system-ui;border-radius:4px;padding:1px 3px}
+.popwrap{position:absolute;right:14px;top:58px;background:#faf5ea;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.3);max-height:650px;overflow:hidden;direction:rtl}
+.dots{width:22px;text-align:center;color:#555;font:bold 18px system-ui}
+.tile{width:880px;height:560px;background:radial-gradient(circle at 75% 25%,#6b4500 0,#2a1d08 65%);display:flex;align-items:center;gap:44px;padding:0 70px;box-sizing:border-box;font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+.tile img{width:220px;height:220px}
+.tile h2{color:#f6d77a;font-size:64px;margin:0;line-height:1.3;font-weight:900}
+.tile p{color:#f3e6c8;font-size:34px;margin:10px 0 0}
+.hide2{display:none}
+</style></head><body>
+<div id="stage" class="stage">
+ <div class="win"><div class="bar"><span class="dots">⋮</span><div class="url">eldahab.org</div><span class="ico"><img src="data:image/png;base64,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" alt=""><span class="badge">…</span></span></div>
+  <div class="popwrap"><div class="pop">
+<header>
+ <img src="data:image/png;base64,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" alt="" width="32" height="32">
+ <div>
+  <h1>سعر الدهب النهارده</h1>
+  <p class="sub">في مصر، للجرام</p>
+ </div>
+</header>
+
+<section class="prices">
+ <div class="pbox"><span class="k">عيار 21</span><b id="p21s">…</b><span id="p21b" class="small"></span></div>
+ <div class="pbox"><span class="k">عيار 24</span><b id="p24s">…</b><span id="p24b" class="small"></span></div>
+</section>
+<p id="day" class="day"></p>
+<p id="ptime" class="ptime">بنجيب سعر النهارده...</p>
+
+<section class="card" id="calcCard">
+ <label class="big" for="amt">بفلوسك تجيب كام جرام سبايك؟</label>
+ <div class="row">
+  <input id="amt" type="text" inputmode="numeric" placeholder="اكتب المبلغ بالجنيه" autocomplete="off">
+  <button id="go" class="btn">احسب</button>
+ </div>
+ <div class="chips" id="chips">
+  <button class="chip" data-v="10000">10 آلاف</button>
+  <button class="chip" data-v="50000">50 ألف</button>
+  <button class="chip" data-v="100000">100 ألف</button>
+  <button class="chip" data-v="250000">250 ألف</button>
+ </div>
+ <p class="hint" id="hint"></p>
+ <label class="brandrow" for="brand">شركة السبايك: <select id="brand"></select></label>
+</section>
+
+<section class="card hide" id="res">
+ <p class="big-res" id="rBig"></p>
+ <p class="combo" id="rCombo"></p>
+ <table class="lines"><tbody id="rLines"></tbody></table>
+</section>
+
+<button id="open" class="btn alt">افتح الحاسبة كاملة على الموقع</button>
+<p class="foot">الأسعار استرشادية من مواقع أسعار الصاغة، والسعر في المحل ممكن يفرق شوية. الحاسبة للمعرفة بس ومش نصيحة استثمار.</p>
+
+</div></div></div>
+ <div class="copy"><h2 id="h"></h2><p id="t"></p><p class="site">eldahab.org</p></div>
+</div>
+<div id="tile" class="tile hide2"><img src="data:image/png;base64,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" alt=""><div><h2>حاسبة السبايك</h2><p>سعر الدهب النهارده في مصر،<br>وبفلوسك تجيب كام جرام</p></div></div>
+<script>
+var __st = {calc:{amount:100000, brand:"btc"}};
+var chrome = {storage:{local:{get:function(){return Promise.resolve(JSON.parse(JSON.stringify(__st)))},set:function(o){Object.assign(__st,o);return Promise.resolve()}}},
+ action:{setBadgeText:function(o){document.querySelectorAll('.badge').forEach(function(b){b.textContent=o.text})},setBadgeBackgroundColor:function(){},setBadgeTextColor:function(){},setTitle:function(){}},
+ tabs:{create:function(){}}, runtime:{sendMessage:function(){return Promise.resolve()}}};
+window.close = function(){};
+</script>
+<script>/* بيانات الحاسبة (أرقام بس، مش كود). نسخة احتياطية لو ما قدرناش نجيب أحدث نسخة من eldahab.org/gold/brands.json */
+/* لكل وزن: [الوزن بالجرام، مصنعية الجرام، الكاش باك للجرام لما تبيعها مقفولة] — نفس جدول الحاسبة على الموقع (21 ديسمبر 2026) */
+var GOLD_BRANDS = {
+  btc:{n:"بي تي سي", bars:[[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]]},
+  master:{n:"ماستر جولد", bars:[[1,100,24],[2.5,75,24],[5,60,24],[10,58,24],[20,57,24],[31.1,55.5,24],[50,54.5,24]]},
+  era:{n:"جولد ايرا", bars:[[1,175,28],[2.5,105,28],[5,77,28],[10,75,28],[20,70,28],[25,70,28],[31.1,70,28],[50,66,28],[100,64,28],[250,30.5,12],[500,28.5,12],[1000,26.5,12]]},
+  swiss:{n:"سويس جولد", bars:[[1,165,26],[2.5,95,26],[5,54,14],[10,65,26],[20,62,27],[31.1,60,27],[50,58,27],[100,58,27],[250,28,16],[500,26,15],[1000,25,15]]},
+  nagm:{n:"نجم الدين", bars:[[1,130,65],[2.5,120,60],[5,110,55],[10,60,30],[20,100,50],[31.1,100,50],[50,100,50],[100,100,50],[250,50,25],[500,40,20],[1000,30,15]]},
+  agyal:{n:"ذهب الأجيال", bars:[[1,146,26],[2.5,101,26],[5,68,26],[10,67,26],[20,65,26],[31.1,63,26],[50,61,26],[100,60,26]]}
+};
+/* آخر سعر معروف لو الإضافة ما قدرتش تجيب السعر خالص */
+var GOLD_FALLBACK = {k24:{sell:6630,buy:6585},k21:{sell:5800,buy:5760},srcTime:"السبت 19 ديسمبر، 2:36 مساءً",at:"2026-12-19T12:36:00Z",hist:[],stale:true,got:0};
+</script><script>/* بيجيب سعر الدهب وجدول الشركات من eldahab.org ويحفظهم على الجهاز. بيقرا أرقام بس، وما بيبعتش أي حاجة عن المستخدم */
+var GOLD_API = "https://eldahab.org/api/gold";
+var GOLD_BRANDS_URL = "https://eldahab.org/gold/brands.json";
+
+function goldNum(x, lo, hi){ var n = Number(x); return isFinite(n) && n >= lo && n <= hi ? n : null; }
+function goldStr(x, max){ return String(x == null ? "" : x).replace(/[<>]/g, "").slice(0, max); }
+
+/* بنقبل الرد بس لو أرقامه منطقية، وبناخد منه أرقام ونصوص قصيرة بس */
+function goldCleanPrice(j){
+  if (!j || !j.ok || !j.k24) return null;
+  var s24 = goldNum(j.k24.sell, 1000, 100000), b24 = goldNum(j.k24.buy, 1000, 100000);
+  if (!s24 || !b24 || b24 > s24) return null;
+  var k21 = null;
+  if (j.k21) { var s21 = goldNum(j.k21.sell, 1000, 100000), b21 = goldNum(j.k21.buy, 1000, 100000); if (s21 && b21 && b21 <= s21) k21 = {sell:s21, buy:b21}; }
+  var hist = [];
+  (Array.isArray(j.hist) ? j.hist : []).slice(0, 12).forEach(function(h){
+    var v = h && goldNum(h.k24, 1000, 100000); if (v) hist.push({d:goldStr(h.d, 20), k24:v});
+  });
+  return {k24:{sell:s24, buy:b24}, k21:k21, srcTime:goldStr(j.srcTime, 60), at:goldStr(j.at, 30), hist:hist, stale:!!j.stale, got:Date.now()};
+}
+function goldCleanBrands(j){
+  if (!j || typeof j !== "object") return null;
+  var out = {}, n = 0;
+  Object.keys(j).slice(0, 20).forEach(function(k){
+    var b = j[k]; if (!/^[a-z]{2,12}$/.test(k) || !b || !Array.isArray(b.bars) || !b.bars.length) return;
+    var bars = [];
+    for (var i = 0; i < b.bars.length && i < 30; i++) {
+      var r = b.bars[i], w = r && goldNum(r[0], 0.1, 5000), m = r && goldNum(r[1], 0, 2000), c = r && goldNum(r[2], 0, 2000);
+      if (w === null || m === null || c === null) return;
+      bars.push([w, m, c]);
+    }
+    out[k] = {n:goldStr(b.n, 30) || k, bars:bars}; n++;
+  });
+  return n ? out : null;
+}
+function goldFetchJSON(url){
+  var ctl = new AbortController(), t = setTimeout(function(){ ctl.abort(); }, 9000);
+  return fetch(url, {cache:"no-store", signal:ctl.signal, credentials:"omit"}).then(function(r){ clearTimeout(t); return r.json(); });
+}
+/* بيرجّع {price, brands} اللي اتجابوا (أو null لو فشل)، وبيحفظهم */
+function goldRefresh(){
+  var p = goldFetchJSON(GOLD_API).then(goldCleanPrice).catch(function(){ return null; });
+  var b = goldFetchJSON(GOLD_BRANDS_URL).then(goldCleanBrands).catch(function(){ return null; });
+  return Promise.all([p, b]).then(function(r){
+    var save = {};
+    if (r[0]) save.price = r[0];
+    if (r[1]) save.brands = r[1];
+    return (Object.keys(save).length ? chrome.storage.local.set(save) : Promise.resolve()).then(function(){ return {price:r[0], brands:r[1]}; });
+  });
+}
+/* الرقم الصغير على أيقونة الإضافة = سعر جرام عيار 21 النهارده */
+function goldBadge(P){
+  try{
+    var k = P && (P.k21 || P.k24); if (!k) return;
+    var v = Math.round(k.sell), t = v < 10000 ? String(v) : (Math.round(v / 100) / 10) + "k";
+    chrome.action.setBadgeText({text:t});
+    chrome.action.setBadgeBackgroundColor({color:"#7a4f00"});
+    if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({color:"#ffffff"});
+    chrome.action.setTitle({title:(P.k21 ? "عيار 21" : "عيار 24") + " النهارده: " + v.toLocaleString("en-US") + " جنيه للجرام"});
+  }catch(e){}
+}
+</script><script>/* حاسبة السبايك جوه الإضافة. نفس طريقة حساب الحاسبة على eldahab.org */
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var SITE = "https://eldahab.org/";
+var BRANDS = GOLD_BRANDS, BRAND = "btc", BARS = BRANDS[BRAND].bars;
+var P = GOLD_FALLBACK, last = null;
+
+var AR = "٠١٢٣٤٥٦٧٨٩";
+function toNum(s){ s = String(s||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[٫]/g,".").replace(/[,٬\s]/g,""); var n = Number(s); return isFinite(n) ? n : NaN; }
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function g1(n){ return (Math.round(n*10)/10).toLocaleString("en-US"); }
+function pct(n){ return (Math.round(n*1000)/10).toLocaleString("en-US") + "%"; }
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
+
+/* ===== السعر ===== */
+var MONTHS = ["يناير","فبراير","مارس","ابريل","مايو","يونيو","يوليو","اغسطس","سبتمبر","اكتوبر","نوفمبر","ديسمبر"];
+function normA(t){ return String(t||"").replace(/[إأآ]/g,"ا").trim(); }
+function histDate(d){
+  var m = String(d||"").match(/(\d{1,2})\s+(\S+)/); if (!m) return null;
+  var mi = MONTHS.indexOf(normA(m[2])); if (mi < 0) return null;
+  var now = new Date(), dt = new Date(now.getFullYear(), mi, +m[1]);
+  if (dt - now > 2*864e5) dt = new Date(now.getFullYear()-1, mi, +m[1]);
+  return dt;
+}
+function prevDay(){
+  var h = P.hist || [], today = dayKey();
+  for (var i=0;i<h.length;i++){ var dt = histDate(h[i].d); if (!dt || !(h[i].k24 > 1000)) continue; if (dayKey(dt) === today) continue;
+    if (new Date() - dt > 5*864e5) return null;
+    var y = new Date(); y.setDate(y.getDate()-1);
+    return {d:h[i].d, k24:h[i].k24, yest: dayKey(dt) === dayKey(y)}; }
+  return null;
+}
+function fresh(){ return P.got && !P.stale && (Date.now() - P.got) < 3*3600e3; }
+function showPrice(loading){
+  $("p24s").textContent = fmt(P.k24.sell) + " ج";
+  $("p24b").textContent = "تبيعه للصاغة بـ " + fmt(P.k24.buy);
+  if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "تبيعه للصاغة بـ " + fmt(P.k21.buy); }
+  var t = $("ptime");
+  t.textContent = loading ? "بنجيب سعر النهارده..." : fresh() ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
+  t.className = "ptime" + (loading || fresh() ? "" : " old");
+  var day = $("day"); day.textContent = "";
+  var pd = prevDay();
+  if (pd) {
+    var ch = P.k24.sell - pd.k24;
+    day.appendChild(document.createTextNode("عيار 24 مقارنة بآخر سعر " + (pd.yest ? "امبارح" : "يوم " + pd.d) + ": "));
+    if (Math.abs(ch) < 0.5) day.appendChild(document.createTextNode("ما اتغيرش"));
+    else day.appendChild(el("b", ch < 0 ? "down" : "up", (ch < 0 ? "نزل " : "زاد ") + fmt(Math.abs(ch)) + " ج (" + pct(Math.abs(ch)/pd.k24) + ")"));
+  }
+}
+
+/* ===== الحساب: أكبر عدد جرامات بالفلوس دي، وبأقل مصنعية (بالـ 0.1 جرام) ===== */
+function best(budget, bars){
+  bars = bars || BARS;
+  var s = P.k24.sell, units = bars.map(function(b){ return Math.round(b[0]*10); });
+  var costs = bars.map(function(b){ return (s + b[1]) * b[0]; });
+  var minMk = Math.min.apply(null, bars.map(function(b){ return b[1]; }));
+  var maxU = Math.min(Math.floor(budget / (s + minMk) * 10), 30000);
+  if (maxU < 10) return null;
+  var cost = new Float64Array(maxU+1), pick = new Int8Array(maxU+1);
+  for (var u=1; u<=maxU; u++){ cost[u] = Infinity; pick[u] = -1;
+    for (var i=0;i<units.length;i++){ var w=units[i]; if (w<=u && cost[u-w]+costs[i] < cost[u]) { cost[u]=cost[u-w]+costs[i]; pick[u]=i; } } }
+  for (var u2=maxU; u2>=10; u2--) if (cost[u2] <= budget + 0.001) {
+    var cnt = bars.map(function(){return 0}), x=u2; while (x>0){ cnt[pick[x]]++; x -= units[pick[x]]; }
+    return {cnt:cnt, cost:cost[u2], capped: maxU === 30000};
+  }
+  return null;
+}
+function cbTxt(cnt){
+  var r = []; cnt.forEach(function(n,i){ if (n && r.indexOf(BARS[i][2]) < 0) r.push(BARS[i][2]); });
+  return r.length === 1 ? (g1(r[0]) + " ج للجرام") : (r.map(g1).join(" و") + " ج للجرام حسب الوزن");
+}
+function line(label, note, val, cls){
+  var tr = el("tr", cls || ""), a = el("td"), b = el("td");
+  a.appendChild(document.createTextNode(label));
+  if (note) { a.appendChild(document.createElement("br")); a.appendChild(el("span", "small", note)); }
+  b.textContent = val; b.dir = "ltr";
+  tr.appendChild(a); tr.appendChild(b); return tr;
+}
+function calc(amount, quiet){
+  var res = $("res"), box = $("rLines"), big = $("rBig");
+  res.classList.remove("hide"); box.textContent = ""; big.textContent = "";
+  var s = P.k24.sell, buy = P.k24.buy, b = best(amount);
+  if (!b) {
+    big.textContent = "الفلوس دي ما تكفيش أصغر سبيكة (1 جرام).";
+    $("rCombo").textContent = "ناقصك حوالي " + fmt((s + BARS[0][1]) - amount) + " جنيه، سبيكة الجرام النهارده بـ " + fmt(s + BARS[0][1]) + " جنيه بالمصنعية.";
+    last = {amount:amount, none:true}; save(); return;
+  }
+  var g=0, mk=0, cb=0, parts=[];
+  b.cnt.forEach(function(n,i){ if(!n) return; var w=BARS[i][0]; g+=n*w; mk+=n*w*BARS[i][1]; cb+=n*w*BARS[i][2]; parts.push((n>1? n+" × ":"") + "سبيكة " + g1(w) + " جرام"); });
+  var cost = Math.round(b.cost); mk = Math.round(mk); cb = Math.round(cb);
+  var resale = Math.round(buy*g + b.cnt.reduce(function(a,n,i){ return a + n*BARS[i][0]*BARS[i][2]; }, 0));
+  var loss = cost - resale, left = Math.round(amount) - cost;
+  last = {amount:amount, g:g};
+  big.appendChild(document.createTextNode("تقدر تجيب "));
+  big.appendChild(el("em", "", g1(g) + " جرام"));
+  big.appendChild(document.createTextNode(" دهب عيار 24"));
+  $("rCombo").textContent = parts.join(" + ") + " من " + BRANDS[BRAND].n + (b.capped ? " (حسبنا لحد 3 كيلو بس)" : "");
+  box.appendChild(line("هتدفع", null, fmt(cost) + " ج"));
+  box.appendChild(line("منهم مصنعية", "متوسط " + fmt(mk/g) + " ج للجرام", fmt(mk) + " ج"));
+  box.appendChild(line("الكاش باك لما تبيعها", cbTxt(b.cnt) + "، والسبيكة في غلافها المقفول ومعاك الفاتورة", fmt(cb) + " ج", "cb"));
+  box.appendChild(line("يفضل معاك", null, fmt(left) + " ج"));
+  box.appendChild(line("لو بعتها بكرة بنفس السعر هتخسر", "الفرق بين سعر البيع والشرا والمصنعية اللي ما بترجعش", fmt(loss) + " ج (" + pct(loss/cost) + ")", "loss"));
+  save();
+}
+function save(){ try{ chrome.storage.local.set({calc:{amount: last ? last.amount : 0, brand:BRAND}}); }catch(e){} }
+
+/* ===== الإدخال ===== */
+var amt = $("amt"), hint = $("hint");
+function go(v){
+  var n = toNum(v != null ? v : amt.value);
+  if (!(n > 0)) { hint.textContent = "اكتب المبلغ بالأرقام، مثلا 50000"; hint.className = "hint err"; amt.focus(); return; }
+  if (n > 50000000) { hint.textContent = "المبلغ كبير قوي، جرّب مبلغ أقل من 50 مليون."; hint.className = "hint err"; return; }
+  hint.textContent = ""; hint.className = "hint";
+  calc(Math.round(n));
+}
+amt.addEventListener("input", function(){
+  var n = toNum(amt.value);
+  hint.className = "hint"; hint.textContent = n > 0 ? fmt(n) + " جنيه" : "";
+});
+amt.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+$("go").addEventListener("click", function(){ go(); });
+Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){
+  c.addEventListener("click", function(){ amt.value = c.getAttribute("data-v"); hint.textContent = fmt(+amt.value) + " جنيه"; go(amt.value); });
+});
+function fillBrands(){
+  var sel = $("brand"); sel.textContent = "";
+  Object.keys(BRANDS).forEach(function(k){ var o = el("option", "", BRANDS[k].n); o.value = k; sel.appendChild(o); });
+  if (!BRANDS[BRAND]) BRAND = Object.keys(BRANDS)[0];
+  BARS = BRANDS[BRAND].bars; sel.value = BRAND;
+}
+$("brand").addEventListener("change", function(){
+  BRAND = $("brand").value; BARS = BRANDS[BRAND].bars;
+  if (last) calc(last.amount); else save();
+});
+$("open").addEventListener("click", function(){
+  var u = SITE + "?src=ext";
+  if (last && last.amount && !last.none) u += "&m=" + last.amount + "&b=" + BRAND;
+  chrome.tabs.create({url:u});
+  window.close();
+});
+
+/* ===== البداية: آخر سعر محفوظ على الجهاز، وبعدين نجيب أحدث سعر ===== */
+chrome.storage.local.get(["price","brands","calc"]).then(function(st){
+  if (st.brands) BRANDS = st.brands;
+  if (st.calc && st.calc.brand && BRANDS[st.calc.brand]) BRAND = st.calc.brand;
+  fillBrands();
+  if (st.price && st.price.k24) P = st.price;
+  var recent = P.got && (Date.now() - P.got) < 10*60e3 && !P.stale;
+  showPrice(!recent);
+  if (st.calc && st.calc.amount > 0) { amt.value = String(st.calc.amount); calc(st.calc.amount, true); }
+  amt.focus();
+  if (recent) return;
+  goldRefresh().then(function(r){
+    if (r.brands) { BRANDS = r.brands; fillBrands(); }
+    if (r.price) { P = r.price; goldBadge(P); }
+    showPrice(false);
+    if (last) calc(last.amount, true);
+  });
+});
+})();
+</script>
+<script>
+var s = new URLSearchParams(location.search).get("s") || "1";
+var C = {
+ "1":["سعر الدهب النهارده<br>بضغطة واحدة","عيار 21 و24 في مصر، وبفلوسك تجيب كام جرام سبايك بالمصنعية والكاش باك."],
+ "2":["اعرف هتدفع كام<br>قبل ما تنزل المحل","المصنعية، والكاش باك لما تبيع، والفرق لو بعت بكرة. كل ده بسعر النهارده."],
+ "3":["السعر على الأيقونة<br>طول اليوم","الرقم الصغير على أيقونة الإضافة هو سعر جرام عيار 21، وبيتحدث كل نص ساعة."]
+};
+if (s === "tile") { document.getElementById("stage").classList.add("hide2"); document.getElementById("tile").classList.remove("hide2"); }
+else { document.getElementById("h").innerHTML = C[s][0]; document.getElementById("t").textContent = C[s][1];
+  if (s === "2") { __st.calc = {amount:250000, brand:"btc"}; }
+  if (s === "3") { __st.calc = {amount:0, brand:"btc"}; }
+}
+setTimeout(function(){ if (s==="2") { var r=document.getElementById("res"); if (r) document.querySelector(".popwrap").scrollTop = 0; document.querySelector(".prices").style.display="none"; document.getElementById("day").style.display="none"; document.getElementById("ptime").style.display="none"; } }, 1500);
+</script></body></html>
