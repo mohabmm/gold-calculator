@@ -35,7 +35,7 @@ async function sendEmpty(endpoint) {
   const head = b64u(JSON.stringify({ typ: "JWT", alg: "ES256" }));
   const claims = b64u(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: "https://eldahab.org" }));
   const sig = b64u(crypto.sign("sha256", Buffer.from(head + "." + claims), { key: v.key, dsaEncoding: "ieee-p1363" }));
-  const r = await fetch(endpoint, { method: "POST", headers: { TTL: "43200", Urgency: "normal", "Content-Length": "0", Authorization: "vapid t=" + head + "." + claims + "." + sig + ", k=" + v.pub } });
+  const r = await fetch(endpoint, { method: "POST", body: "", headers: { TTL: "43200", Urgency: "high", Authorization: "vapid t=" + head + "." + claims + "." + sig + ", k=" + v.pub } });
   return r.status;
 }
 

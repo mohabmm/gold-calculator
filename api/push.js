@@ -36,7 +36,10 @@ module.exports = async (req, res) => {
       const now = cairoNow();
       const d = o.d || (b.first === true && t <= now.hm ? now.day : "");
       await run([["HSET", "push:subs", k, JSON.stringify({ e: s.endpoint, src, t, d, at: o.at || Date.now() })]]);
-      if (b.first === true && !old) { try { await sendEmpty(s.endpoint); } catch (e) {} }
+      if (b.first === true && !old) {
+        let st = "err"; try { st = await sendEmpty(s.endpoint); } catch (e) {}
+        try { const o2 = JSON.parse((await run([["HGET", "push:subs", k]]))[0]); const n2 = cairoNow(); o2.r = n2.day + " " + n2.hm + " first " + st; await run([["HSET", "push:subs", k, JSON.stringify(o2)]]); } catch (e) {}
+      }
       return send(res, 200, { ok: true, t });
     }
     if (b.a === "time") {
@@ -57,6 +60,7 @@ module.exports = async (req, res) => {
       if (!has) return send(res, 404, { ok: false });
       if (!free) return send(res, 429, { ok: false, wait: true });
       const st = await sendEmpty(String(b.endpoint));
+      try { const [cur] = await run([["HGET", "push:subs", k]]); const o = JSON.parse(cur); const n = cairoNow(); o.r = n.day + " " + n.hm + " test " + st; await run([["HSET", "push:subs", k, JSON.stringify(o)]]); } catch (e) {}
       return send(res, 200, { ok: st >= 200 && st < 300, st });
     }
     if (b.a === "unsub") {

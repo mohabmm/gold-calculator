@@ -1238,7 +1238,7 @@ function pushTest(){
     return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"test", endpoint:sub.endpoint})});
   }).then(function(r){
     bump("push_test");
-    toast(r.status === 429 ? "استنى نص دقيقة وجرّب تاني" : r.ok ? "بعتنا الإشعار، بص على موبايلك" : "ما عرفناش نبعت، جرّب تاني");
+    r.json().catch(function(){ return {}; }).then(function(j){ toast((r.status === 429 ? "استنى نص دقيقة وجرّب تاني" : r.ok && j.ok ? "بعتنا الإشعار، بص على جهازك" : "ما عرفناش نبعت، جرّب تاني") + (j && j.st ? " (" + j.st + ")" : "")); });
   }).catch(function(){ toast("ما عرفناش نبعت، جرّب تاني"); }).then(function(){ setTimeout(function(){ var b2 = $("pushTest"); if (b2) { b2.disabled = false; b2.textContent = "جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)"; } }, 3000); });
 }
 function pushOn(){
