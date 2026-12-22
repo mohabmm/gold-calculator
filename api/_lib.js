@@ -7,8 +7,8 @@ const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // من غير O 0 I 1 L عشا
 function env() {
   const e = process.env;
   return {
-    url: e.KV_REST_API_URL || e.UPSTASH_REDIS_REST_URL || "",
-    token: e.KV_REST_API_TOKEN || e.UPSTASH_REDIS_REST_TOKEN || "",
+    url: e.KV_REST_API_URL || e.UPSTASH_KV_REST_API_URL || e.UPSTASH_REDIS_REST_URL || e.UPSTASH_UPSTASH_REDIS_REST_URL || "",
+    token: e.KV_REST_API_TOKEN || e.UPSTASH_KV_REST_API_TOKEN || e.UPSTASH_REDIS_REST_TOKEN || e.UPSTASH_UPSTASH_REDIS_REST_TOKEN || "",
     admin: e.ADMIN_KEY || "",
   };
 }
