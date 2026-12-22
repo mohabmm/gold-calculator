@@ -608,13 +608,13 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
-<script src="/statics/kit/theory.js?b=12221855"></script>
-<script src="/statics/kit/friction.js?b=12221855"></script>
-<script src="/statics/kit/why.js?b=12221855" defer></script>
-<script src="/statics/kit/bank.js?b=12221855" defer></script>
+<script src="/statics/kit/theory.js?b=12222000"></script>
+<script src="/statics/kit/friction.js?b=12222000"></script>
+<script src="/statics/kit/why.js?b=12222000" defer></script>
+<script src="/statics/kit/bank.js?b=12222000" defer></script>
 <script src="/statics/kit/day.js?b=12202203" defer></script>
 <script>
-const BUILD='12221855';
+const BUILD='12222000';
 {
 /* =========================================================
    Settings
@@ -2874,7 +2874,7 @@ function tfMaybe(){
  if(!R.solDone && R.done>=3 && window.QGEN) return;
  if(R.t - (R.ansT||0) < 3) return; // a breath after the gate, and by then a reward ride has shown itself
  if(R.y > .01 || R.objs.some(o=>!o.gone && o.t && o.t!=='heart' && o.t!=='magnet' && o.z > R.dist-1)) return; // a ride prize is still ahead: the statement waits, so a ride never wipes it mid-read
- const z = R.dist + Math.max(72, R.vBase*5.2); // about 6 seconds to read it at the reading pace
+ const base = Math.max(72, R.vBase*5.2), z = R.dist + Math.max(base, Math.min(93, base + Math.max(0, R.v - R.vBase*.86))); // about 6 seconds to read it at the reading pace; a fast runner gets the wall a bit further, so the slow-down can be gentle
  { const d = (z + 22) - (g.at - g.lead); if(d > 0){ g.at += d; g.z += d; const go = R.objs.find(x=>x.k==='gate' && x.g===g); if(go) go.z += d; } } // the next question waits until the wall is behind (same way a ride makes room)
  const all = QB[R.id].map((x,j)=>({x,j})).filter(o=>o.x.t==='tf' && !R.used.has(o.j)); R.tfGap = R.done; if(!all.length) return;
  const miss = (S.miss && S.miss[R.id]) || [], again = all.filter(o=>miss.includes(o.j)), p = pick(again.length ? again : all); R.used.add(p.j);
@@ -2894,6 +2894,7 @@ function tfHit(w){
  else { dayLog(q, ok); if(ok){ R.tfOk = (R.tfOk||0)+1; missDrop(q); dqRight(); gAdd(3); sGateOk(); R.boost = Math.max(R.boost||0, .9); r3Win(); } else { lessonLog(false); missAdd(q); SFX.bad(); R.shake = Math.max(R.shake||0, .25); } save(); }
  if(el){ el.className = 'rtf '+(ok ? 'good' : 'bad'); el.innerHTML = ok ? `<b>✓ ${ar ? 'صح عليك' : 'Correct'}  +${num(3)} 🪙</b>` : `<small>${picked===null ? (ar ? 'عدّيت من النص من غير ما تختار.' : 'You ran through the middle without choosing.') : (ar ? '✗ مش كده.' : '✗ Not quite.')} ${ar ? (q.a ? 'العبارة صح ✓' : 'العبارة غلط ✗') : (q.a ? 'The statement is true ✓' : 'The statement is false ✗')}</small><b${q.l==='en'?' dir="ltr"':''}>${bidi(q.exp)}</b>`; el.hidden = false; }
  R.tfT = ok ? 1.2 : 4.5;
+ if(!ok){ const clr = R.dist + 8 + Math.max(R.v, R.vBase*1.5)*4.5; R.objs.forEach(o=>{ if(!o.gone && !o.g && !o.w && !o.t && o.k!=='coin' && o.k!=='gate' && o.k!=='fin' && o.k.slice(0,2)!=='pw' && o.z > R.dist+2 && o.z < clr) o.gone = true; }); R.spawnZ = Math.max(R.spawnZ, clr); } // a wrong answer: the road stays empty while the explanation is up, so reading it never costs a heart
 }
 function tfDrop(){ const w = R && R.tfw; if(!w) return; R.tfw = null; R.tfHold = false; R.used.delete(w.q.j); R.tfGap = null; R.objs.forEach(o=>{ if(o.w===w) o.gone = true; }); const el = document.getElementById('rtf'); if(el) el.hidden = true; }
 function tfTick(dt){ if(!R) return; const w = R.tfw;
@@ -3004,7 +3005,7 @@ function rStep(dt){
  if(R.frozen) tgt = 0;
  if(R.tfw && !R.frozen && !R.learn) tgt = R.tfHold ? 0 : Math.min(tgt, R.vBase*.86);
  if(V2 && R.pick!=null && g && g.shown && !g.hit){ tgt = R.vBase*.8; R.lane = R.pick; }
- R.v += (tgt-R.v)*Math.min(1, dt*((R.hold||R.learn||R.frozen||R.tfHold) ? 6 : 1.6)); if((R.frozen||R.tfHold) && R.v<.25) R.v = 0;
+ R.v += (tgt-R.v)*Math.min(1, dt*((R.hold||R.learn||R.frozen||R.tfHold) ? 6 : (R.tfw && tgt < R.v) ? 1 : 1.6)); // easing into a true/false wall is gentler than braking if((R.frozen||R.tfHold) && R.v<.25) R.v = 0;
  R.dist += R.v*dt; R.ph += dt*(4+R.v*.55);
  // lateral and vertical
  R.x += (R.lane-R.x)*Math.min(1, dt*13); R.lean += ((R.lane-R.x)*.5 - R.lean)*Math.min(1,dt*10);
