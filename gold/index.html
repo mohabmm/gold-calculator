@@ -445,7 +445,7 @@ function showPrice(){
   var pd = prevDay(), day = $("day"), sp = $("spark"), tr = $("trend");
   if (pd) {
     var ch = P.k24.sell - pd.k24;
-    day.innerHTML = "النهارده مقارنة ب" + (pd.yest ? "امبارح" : "يوم " + pd.d) + ": الجرام " + changeTxt(ch, " ج") + (Math.abs(ch) >= 0.5 ? " (" + pct(Math.abs(ch)/pd.k24) + ")" : "");
+    day.innerHTML = "النهارده مقارنة بآخر سعر " + (pd.yest ? "امبارح" : "يوم " + pd.d) + ": الجرام " + changeTxt(ch, " ج") + (Math.abs(ch) >= 0.5 ? " (" + pct(Math.abs(ch)/pd.k24) + ")" : "");
     var hs = (P.hist || []).filter(function(x){ var dt = histDate(x.d); return dt && dayKey(dt) !== TODAY && x.k24 > 1000; }).slice(0,10).reverse();
     var pts = hs.map(function(x){ return x.k24; });
     pts.push(P.k24.sell);
