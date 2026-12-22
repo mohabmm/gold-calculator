@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=1"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=2"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -436,7 +436,7 @@ function arD(s){
   var D = {"السبت":"Saturday","الأحد":"Sunday","الاحد":"Sunday","الإثنين":"Monday","الاثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الاربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday",
     "يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","ابريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","اغسطس":"August","سبتمبر":"September","أكتوبر":"October","اكتوبر":"October","نوفمبر":"November","ديسمبر":"December",
     "صباحًا":"AM","صباحا":"AM","مساءً":"PM","مساء":"PM","النهارده":"today","امبارح":"yesterday"};
-  return String(s).replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[\u0600-\u06FF]+/g, function(w){ return D[w] || w; }).replace(/،/g, ",");
+  return String(s).replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[\u0621-\u0652]+/g, function(w){ return D[w] || w; }).replace(/،/g, ",");
 }
 if (EN) {
   try{ if (EN.__title) document.title = EN.__title; }catch(e){}
