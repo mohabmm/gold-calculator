@@ -589,7 +589,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .rcity.lock{opacity:.5}.rcity.did{background:#ecfbf3;box-shadow:0 4px 0 #c9efd9}
 .rcity.here{background:#fff7d6;box-shadow:0 4px 0 #f0d070,0 0 0 3px #FFD23F;animation:wrunP 2.2s ease-in-out infinite}
 .rpin{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:19px;color:#fff;background:#2E5BFF;box-shadow:0 3px 0 rgba(0,0,0,.2)}
-.rcity.c1 .rpin{background:#A855F7}.rcity.c2 .rpin{background:#FF7A1A}.rcity.c3 .rpin{background:#141622;color:#FFD23F}.rcity.lock .rpin{background:#c9cede}.rcity.did .rpin{background:#22C77F;color:#fff}
+.rcity.c1 .rpin{background:#A855F7}.rcity.c2 .rpin{background:#FF7A1A}.rcity.c3 .rpin{background:#141622;color:#FFD23F}.rcity.c4 .rpin{background:#0EA5E9}.rcity.c5 .rpin{background:#7C3AED}.rcity.lock .rpin{background:#c9cede}.rcity.did .rpin{background:#22C77F;color:#fff}
 .rsx em.go{display:block;align-self:flex-start;max-width:100%;white-space:nowrap;padding:2px 8px;margin-top:3px;border-radius:999px;background:#FFD23F;color:#141622;font-size:12px;border:0;box-shadow:none;width:auto;height:auto}
 .rroad{display:block;width:4px;height:18px;margin:2px auto;border-radius:4px;background:repeating-linear-gradient(180deg,#c9cede 0 5px,transparent 5px 9px)}
 .rsoon{margin-top:10px;text-align:center;font-size:12.5px;color:#6b7089;background:#f6f7fc;border-radius:12px;padding:8px}
@@ -603,8 +603,9 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
-<script src="/statics/kit/theory.js?b=12200700"></script>
-<script src="/statics/kit/bank.js?b=12202203" defer></script>
+<script src="/statics/kit/theory.js?b=12221400"></script>
+<script src="/statics/kit/friction.js?b=12221400"></script>
+<script src="/statics/kit/bank.js?b=12221400" defer></script>
 <script src="/statics/kit/day.js?b=12202203" defer></script>
 <script>
 const BUILD='12202203';
@@ -801,6 +802,7 @@ const EXPLAIN_AR = {
 /* $…$ → a left-to-right island inside Arabic text */
 const bidi = s => typeof s==='string' ? s.replace(/\$([^$]+)\$/g, (m,x)=>/[\u0600-\u06FF]/.test(x) ? '<bdi dir="rtl" class="m ar">\u2067'+x+'\u2069</bdi>' : '<bdi dir="ltr" class="m">\u2066'+x+'\u2069</bdi>') : s;
 function deepBidi(o){ if(Array.isArray(o)) return o.map(deepBidi); if(o && typeof o==='object'){ const r = {}; for(const k in o) r[k] = typeof o[k]==='function' ? o[k] : deepBidi(o[k]); return r; } return bidi(o); }
+if(window.SFR){ MISSIONS_EN.push(SFR.m5.LEARN.en, SFR.m6.LEARN.en); MISSIONS_AR_RAW.push(SFR.m5.LEARN.ar, SFR.m6.LEARN.ar); EXPLAIN_EN.m5 = SFR.m5.EXPLAIN.en; EXPLAIN_EN.m6 = SFR.m6.EXPLAIN.en; EXPLAIN_AR.m5 = SFR.m5.EXPLAIN.ar; EXPLAIN_AR.m6 = SFR.m6.EXPLAIN.ar; }
 const MISSIONS_AR = MISSIONS_EN.map((m,i)=>{
  const a = deepBidi(MISSIONS_AR_RAW[i]);
  return {...m, n:a.n, title:a.title, topic:a.topic, q:m.q.map((q,j)=>({...q, ...a.q[j]}))};
@@ -1318,7 +1320,17 @@ const QB_MORE = {
   {lv:2,t:'mc',q:{en:'A weight of 20 N hangs from a string and is pulled by a horizontal force P. At rest the string makes 45° with the vertical. P =',ar:'ثقل 20 نيوتن معلق في خيط ويُشد بقوة أفقية P، فيتزن والخيط يميل على الرأسي بزاوية $45°$. P ='},o:{en:['20 N','20√2 N','10 N','10√2 N'],ar:['20 نيوتن','$20√2$ نيوتن','10 نيوتن','$10√2$ نيوتن']},exp:{en:'tan 45° = P / W, so P = 20 N (and the tension T = 20√2 N).',ar:'$tan 45° = P / W$، إذن $P = 20$ نيوتن، والشد $T = 20√2$ نيوتن.'}}
  ]
 };
+// items for what the real January 2026 papers asked and the bank lacked: unit vectors, greatest:least ratio, N to kg.wt, an incline given by length and height, 6-8-10 strings
+QB_MORE.m1.push({"lv": 2, "t": "mc", "q": {"en": "The ratio of the greatest to the least magnitude of the resultant of two forces is 7 : 3, then the ratio of the two forces = ........", "ar": "إذا كانت النسبة بين أكبر مقدار وأصغر مقدار لمحصلة قوتين $7 : 3$ فإن النسبة بين مقداري القوتين = ........"}, "o": {"en": ["5 : 2", "7 : 3", "5 : 3", "10 : 7"], "ar": ["$5 : 2$", "$7 : 3$", "$5 : 3$", "$10 : 7$"]}, "exp": {"en": "(F₁ + F₂) / (F₁ − F₂) = 7/3, so 3F₁ + 3F₂ = 7F₁ − 7F₂, 4F₁ = 10F₂, F₁ : F₂ = 5 : 2.", "ar": "$(F₁ + F₂) / (F₁ − F₂) = 7/3$، إذن $3F₁ + 3F₂ = 7F₁ − 7F₂$، أي $4F₁ = 10F₂$، إذن $F₁ : F₂ = 5 : 2$."}});
+QB_MORE.m1.push({"lv": 3, "t": "mc", "q": {"en": "The ratio of the greatest to the least resultant of two forces is 7 : 3, and when they are perpendicular their resultant is 2√29 N. The two forces = ........ N", "ar": "النسبة بين أكبر وأصغر مقدار لمحصلة قوتين $7 : 3$، وإذا كانت القوتان متعامدتين كان مقدار محصلتهما $2√29$ نيوتن فإن مقداري القوتين = ........ نيوتن"}, "o": {"en": ["10, 4", "5, 2", "14, 6", "20, 8"], "ar": ["10 ، 4", "5 ، 2", "14 ، 6", "20 ، 8"]}, "exp": {"en": "From 7 : 3 the forces are 5k and 2k. Perpendicular: √(25k² + 4k²) = k√29 = 2√29, so k = 2: the forces are 10 N and 4 N.", "ar": "من النسبة $7 : 3$ تكون القوتان 5 م و2 م (م ثابت). وهما متعامدتان: $√(25 م² + 4 م²) = √29 م = 2√29$ إذن م = 2، والقوتان 10 و4 نيوتن."}});
+QB_MORE.m1.push({"lv": 1, "t": "mc", "q": {"en": "49 N = ........ kg.wt", "ar": "49 نيوتن = ........ ث كجم"}, "o": {"en": ["5", "480.2", "49", "4.9"], "ar": ["5", "480.2", "49", "4.9"]}, "exp": {"en": "1 kg.wt = 9.8 N, so 49 N = 49 ÷ 9.8 = 5 kg.wt.", "ar": "1 ث كجم = $9.8$ نيوتن، إذن 49 نيوتن = $49 ÷ 9.8 = 5$ ث كجم."}});
+QB_MORE.m2.push({"lv": 2, "t": "mc", "q": {"en": "A body of weight 40 N rests on a smooth inclined plane of length 2 m and height 1 m, then the component of its weight along the line of greatest slope = ........ N", "ar": "جسم وزنه 40 نيوتن موضوع على مستوى أملس مائل طوله 2 متر وارتفاعه 1 متر فإن مركبة وزنه في اتجاه خط أكبر ميل للمستوى = ........ نيوتن"}, "o": {"en": ["20", "20√3", "40", "80"], "ar": ["20", "$20√3$", "40", "80"]}, "exp": {"en": "sin θ = height / length = 1/2, so θ = 30° and the component along the plane = W sin θ = 40 × 1/2 = 20 N.", "ar": "$sin θ$ = الارتفاع ÷ الطول = $1/2$ إذن $θ = 30°$، والمركبة في اتجاه المستوى $= W sin θ = 40 × 1/2 = 20$ نيوتن."}});
+QB_MORE.m2.push({"lv": 3, "t": "mc", "q": {"en": "A body of weight 50 N rests on a smooth inclined plane of length 5 m and height 3 m, then the component of its weight perpendicular to the plane = ........ N", "ar": "جسم وزنه 50 نيوتن موضوع على مستوى أملس مائل طوله 5 أمتار وارتفاعه 3 أمتار فإن مركبة وزنه في الاتجاه العمودي على المستوى = ........ نيوتن"}, "o": {"en": ["40", "30", "50", "62.5"], "ar": ["40", "30", "50", "62.5"]}, "exp": {"en": "sin θ = 3/5, so the base is 4 m and cos θ = 4/5. Perpendicular component = W cos θ = 50 × 4/5 = 40 N (along the plane: 50 × 3/5 = 30 N).", "ar": "$sin θ = 3/5$ فالقاعدة 4 أمتار و$cos θ = 4/5$. المركبة العمودية $= W cos θ = 50 × 4/5 = 40$ نيوتن، والمركبة في اتجاه المستوى $= 50 × 3/5 = 30$ نيوتن."}});
+QB_MORE.m3.push({"lv": 2, "t": "mc", "q": {"en": "If F₁ = 2i + 3j and F₂ = 4i + 5j are two forces acting at a point, then the magnitude of their resultant = ........ N", "ar": "إذا كانت $F₁ = 2 سَ + 3 صَ$ ، $F₂ = 4 سَ + 5 صَ$ قوتين تؤثران في نقطة مادية فإن مقدار محصلتهما = ........ نيوتن"}, "o": {"en": ["10", "14", "100", "2√2"], "ar": ["10", "14", "100", "$2√2$"]}, "exp": {"en": "R = F₁ + F₂ = 6i + 8j, so R = √(6² + 8²) = √100 = 10 N. Add the i parts and the j parts first, then take the root.", "ar": "$R = F₁ + F₂ = 6 سَ + 8 صَ$، إذن $R = √(6² + 8²) = √100 = 10$ نيوتن. اجمع معاملات سَ ومعاملات صَ أولًا ثم خذ الجذر."}});
+QB_MORE.m3.push({"lv": 3, "t": "mc", "q": {"en": "If F₁ = a i + 2j and F₂ = 3i + b j act at a point and their resultant is R = 5i − j, then a, b = ........", "ar": "إذا كانت $F₁ = أ سَ + 2 صَ$ ، $F₂ = 3 سَ + ب صَ$ تؤثران في نقطة مادية ومحصلتهما $R = 5 سَ − صَ$ فإن أ ، ب = ........"}, "o": {"en": ["2, −3", "−2, 3", "8, 1", "2, 3"], "ar": ["2 ، $−3$", "$−2$ ، 3", "8 ، 1", "2 ، 3"]}, "exp": {"en": "Compare parts: a + 3 = 5, so a = 2; 2 + b = −1, so b = −3.", "ar": "بمقارنة المعاملات: أ + 3 = 5 إذن أ = 2، و2 + ب = $−1$ إذن ب = $−3$."}});
+QB_MORE.m4.push({"lv": 3, "t": "mc", "q": {"en": "A weight of 20 N hangs from two strings of lengths 6 cm and 8 cm whose other ends are fixed at two points on the same horizontal line 10 cm apart, then the tension in the 8 cm string = ........ N", "ar": "ثقل مقداره 20 نيوتن معلق بخيطين طولاهما 6 سم ، 8 سم، طرفاهما الآخران مثبتان في نقطتين على خط أفقي واحد البعد بينهما 10 سم فإن مقدار الشد في الخيط الذي طوله 8 سم = ........ نيوتن"}, "o": {"en": ["12", "16", "10", "20"], "ar": ["12", "16", "10", "20"]}, "exp": {"en": "6² + 8² = 10², so the strings meet at 90°. Lami: T(8 cm) = 20 × 6/10 = 12 N and T(6 cm) = 20 × 8/10 = 16 N. The shorter string is nearer the vertical and pulls harder.", "ar": "$6² + 8² = 10²$ فالزاوية بين الخيطين قائمة. بقاعدة لامي: الشد في الخيط 8 سم $= 20 × 6/10 = 12$ نيوتن، وفي الخيط 6 سم $= 20 × 8/10 = 16$ نيوتن. الخيط الأقصر أقرب للرأسي فشده أكبر."}});
 for(const k in QB_MORE) QB[k].push(...QB_MORE[k]);
+if(window.SFR){ QB.m5 = SFR.m5.QB.slice(); QB.m6 = SFR.m6.QB.slice(); } // lessons 1-5 and 1-6: friction (statics/kit/friction.js)
 // theory half of the exam (definitions, rules, reasons, true/false), shared with the other modes: statics/kit/theory.js
 const QB0 = {}; for(const k in QB) QB0[k] = QB[k].length; // items from here on are theory (statics/kit/theory.js)
 if(window.STX) for(const k in window.STX) if(QB[k]) QB[k].push(...window.STX[k]);
@@ -1400,6 +1412,7 @@ const QUESTS = [
  {id:'m3', npc:'moody', x:192, y:720,  gate:570,  scenes:['buoy','buoy2']},
  {id:'m4', npc:'fathy', x:512, y:448,  gate:222,  scenes:['hang','swing']}
 ];
+const RQ = QUESTS.concat([{id:'m5'}, {id:'m6'}]); // the runner's lessons: 1-1 to 1-6 (the street keeps its four)
 const FERRY = {x:192, y:132};
 const LOOK = {
  you:  {body:'#2E5BFF', legs:'#1F2A44', skin:'#D9A27A', hair:'#2A1C12', style:'short', pack:'#FFD23F'},
@@ -2346,6 +2359,7 @@ const RST = [
  {v:17.5, gap:11, sw:.45, sea:true, sky:['#3a3f8f','#ff7a59','#ffc46b'], sun:'#ffd27a', nile:false, night:false, tint:'rgba(255,120,60,.10)'},
  {v:18.3, gap:11.2, sw:.38, nubian:true, sky:['#070b22','#18215a','#3a2f6e'], sun:'#f4f1ff', nile:true,  night:true,  tint:'rgba(20,30,90,.18)'}
 ];
+RST.push(RST[2], RST[3]); // cities 5 (Port Said) and 6 (Luxor) share the sea and the Nile-at-night looks: same object, so every look keyed by RST.indexOf stays the same
 const LW = 2.2, XB = 6.4, CB = 5.6, FAR = 95, BL = 11;
 let R = null, rcv = null, rcx = null, rW = 400, rH = 800, rRAF = 0, rLast = 0, rTouch = null;
 const rnd = (a,b) => a+Math.random()*(b-a);
@@ -2353,11 +2367,11 @@ const hsh = n => { const x = Math.sin(n*127.1+311.7)*43758.5453; return x-Math.f
 const V2 = /\/v2\/?/.test(location.pathname);
 const stripM = s => String(s).replace(/\$([^$]+)\$/g,'\u2066$1\u2069');
 function CH(){ const c = (typeof WEEK!=='undefined' && WEEK && WEEK.chaser) || null; return {kind:c?c.kind:'blob', color:c&&c.color||'#7C5CFF', name:c&&c.name&&c.name[S.lang] || RT().defCh}; }
-function runDone(i){ return !!(S.run && S.run[QUESTS[i].id]); }
+function runDone(i){ return !!(S.run && S.run[RQ[i].id]); }
 function runOpen(i){ return true; } // every lesson is open from the start: someone revising before the exam goes straight to the weak lesson
-function lessonStars(i){ const b = (S.run||{})[QUESTS[i].id]; return b ? (b.stars||0) : 0; }
+function lessonStars(i){ const b = (S.run||{})[RQ[i].id]; return b ? (b.stars||0) : 0; }
 // the suggested next lesson (locks nothing): the first one not finished yet, then the one with the fewest stars
-function nextLesson(){ let k = QUESTS.findIndex((q,i)=>!runDone(i)); if(k>=0) return k; let best = 0; QUESTS.forEach((q,i)=>{ if(lessonStars(i) < lessonStars(best)) best = i; }); return lessonStars(best) >= 3 ? -1 : best; }
+function nextLesson(){ let k = RQ.findIndex((q,i)=>!runDone(i)); if(k>=0) return k; let best = 0; RQ.forEach((q,i)=>{ if(lessonStars(i) < lessonStars(best)) best = i; }); return lessonStars(best) >= 3 ? -1 : best; }
 // stars for a lesson: 60% right = 1, 80% = 2, all right = 3 (of 7 questions: 5, 6, 7)
 const STAR_AT = n => [Math.ceil(n*.6 - 1e-9), Math.ceil(n*.8 - 1e-9), n];
 
@@ -2451,9 +2465,9 @@ function rMenu(){
   const cd = document.querySelector('#rscr .rcard'); if(cd) cd.classList.add('glass'); document.getElementById('rscr').classList.add('home');
   if(share) setTimeout(storyPrep, 400); return; }
  document.getElementById('rscr').classList.remove('home');
- const cards = `<div class="rback"><button class="rlink" data-ract="home">${S.lang==='ar'?'→ رجوع':'← Back'}</button></div><div class="rmap">` + QUESTS.map((q,i)=>{ const open = runOpen(i), b = (S.run||{})[q.id], here = i===nextLesson(), st = lessonStars(i);
+ const cards = `<div class="rback"><button class="rlink" data-ract="home">${S.lang==='ar'?'→ رجوع':'← Back'}</button></div><div class="rmap">` + RQ.map((q,i)=>{ const open = runOpen(i), b = (S.run||{})[q.id], here = i===nextLesson(), st = lessonStars(i);
   return `<button class="rcity c${i}${open?'':' lock'}${b?' did':''}${here?' here':''}" data-ract="${open?'play':'lock'}" data-i="${i}">
-   <span class="rpin">${open ? (b ? '★' : num(i+1)) : '🔒'}</span><span class="rsx"><b>${GT().cities[i]}</b><small>${t.lessonT(M[i].n)} · ${M[i].topic}</small><em>${'★'.repeat(st)}${'☆'.repeat(3-st)}</em>${here?`<em class="go">${S.lang==='ar' ? '👈 المقترح دلوقتي' : '👈 Suggested next'}</em>`:''}${mastOf(i)!=null?`<span class="rmast"><i style="width:${Math.max(4,mastOf(i)*.6)}px"></i><b>${GT().mast(num(mastOf(i)))}</b></span>`:''}</span></button>`; }).join('<i class="rroad"></i>') + `<div class="rsoon">🔜 ${GT().soon}</div></div>`;
+   <span class="rpin">${open ? (b ? '★' : num(i+1)) : '🔒'}</span><span class="rsx"><b>${GT().cities[i]}</b><small>${t.lessonT(M[i].n)} · ${M[i].topic}</small><em>${'★'.repeat(st)}${'☆'.repeat(3-st)}</em>${here?`<em class="go">${S.lang==='ar' ? '👈 المقترح دلوقتي' : '👈 Suggested next'}</em>`:''}${mastOf(i)!=null?`<span class="rmast"><i style="width:${Math.max(4,mastOf(i)*.6)}px"></i><b>${GT().mast(num(mastOf(i)))}</b></span>`:''}</span></button>`; }).join('<i class="rroad"></i>') + (GT().soon ? `<div class="rsoon">🔜 ${GT().soon}</div>` : '')+`</div>`;
  rScr(`<div class="rtop"><span class="rlogo">🏃</span><div><h2>${t.title}</h2><p>${t.sub}</p>${V2?v2Teacher():''}</div></div>
   ${V2 ? menuExtras(true) : menuExtras()}${cards}
   <div class="rrow">${V2?'':`<button class="rbtn ghost" data-ract="street">🏙️ ${t.street}</button>`}${WEEK && !V2?`<button class="rbtn ghost" data-ract="week">🔥 ${t.week}</button>`:''}</div>
@@ -2529,7 +2543,7 @@ function runClick(e){
   case 'resume': SFX.tap(); rScrHide(); if(R){ R.paused = false; if(R.riding) rideSound(R.riding); } break;
   case 'menu': SFX.tap(); rideSoundStop(); R = null; rMenu(); break;
   case 'retry': SFX.tap(); rideSoundStop(); rStart(i); break;
-  case 'next': SFX.tap(); if(i<4) rStart(i); else rMenu(); break;
+  case 'next': SFX.tap(); if(i<RQ.length) rStart(i); else rMenu(); break;
   case 'harder': SFX.tap(); rStart(i, 2); break;
   case 'final': SFX.tap(); closeRun(); setTimeout(finale, 200); break;
  }
@@ -2568,10 +2582,10 @@ const PLATFORM = {ar:'جري الاستاتيكا · مراجعة تانية ث�
 function tBrand(t){ const k = String(t||'').replace(/^(مستر|ميس|مس|أستاذ|استاذ|أ\.|د\.|Mr\.?|Ms\.?|Mrs\.?|Miss|Dr\.?)\s*/i,'').trim(), b = TEACHERS[k] || {}; return {photo: /^[\w\-.]+\.(jpe?g|png|webp)$/i.test(b.photo||'') ? '/statics/teachers/'+b.photo : '', color: /^#[0-9a-f]{6}$/i.test(b.color||'') ? b.color : '#2E5BFF', ini: (k || '?').charAt(0)}; }
 const HELP_WA = '201123116565'; // teacher's WhatsApp for "need help" (country code, no + or 0)
 const BOOK = {ar:'كتاب تطبيقات الرياضيات · تانية ثانوي · الترم الأول', en:'Applied Mathematics book · Grade 11 · Term 1'};
-const BOOK_PAGES = {m1:'', m2:'', m3:'', m4:''}; // fill with the printed page numbers once checked in the ministry book
+const BOOK_PAGES = {m1:'', m2:'', m3:'', m4:'', m5:'', m6:''}; // fill with the printed page numbers once checked in the ministry book
 /* ===================================== */
 // where to study: the lesson of the question in the ministry book (unit 1, statics)
-function qRef(q){ const i = ['m1','m2','m3','m4'].indexOf(q && q.id); if(i<0) return ''; const M = MISSIONS_()[i], ar = S.lang==='ar', pg = BOOK_PAGES[q.id]; return (ar ? 'درس ' : 'Lesson ')+M.n+' · '+M.topic+(pg ? (ar ? ' · صفحة '+pg : ' · page '+pg) : ''); }
+function qRef(q){ const i = RQ.map(x=>x.id).indexOf(q && q.id); if(i<0) return ''; const M = MISSIONS_()[i], ar = S.lang==='ar', pg = BOOK_PAGES[q.id]; return (ar ? 'درس ' : 'Lesson ')+M.n+' · '+M.topic+(pg ? (ar ? ' · صفحة '+pg : ' · page '+pg) : ''); }
 // WhatsApp to the teacher with the question already written
 function helpUrl(q, picked){ const ar = S.lang==='ar', k = kitSt(); const lines = [ar ? 'محتاج مساعدة في سؤال من لعبة الاستاتيكا 🙏' : 'I need help with a question from the Statics game 🙏'];
  if(k.name) lines.push((ar ? 'اسمي: ' : 'Name: ')+k.name); if(q){ lines.push((ar ? 'الدرس: ' : 'Lesson: ')+qRef(q)); lines.push((ar ? 'السؤال: ' : 'Question: ')+stripM(q.q)); if(picked!=null) lines.push((ar ? 'إجابتي: ' : 'My answer: ')+stripM(String(picked))); }
@@ -2583,12 +2597,13 @@ function joinUrl(){ const k = kitSt(), ar = S.lang==='ar', own = k.teacher ? tWa
  return 'https://wa.me/'+(own || HELP_WA)+'?text='+encodeURIComponent(msg); }
 function helpBtn(q, picked){ return `<a class="rhelp" href="${escH(helpUrl(q, picked))}" target="_blank" rel="noopener" data-ract="help">💬 ${GT().helpBtn}</a>`; }
 function reviewRefs(){ const seen = []; (R && R.missed || []).forEach(q=>{ const r = qRef(q); if(r && !seen.includes(r)) seen.push(r); }); return seen; }
-const FORM = {
+const FORM = { // 1-5 and 1-6 are added from statics/kit/friction.js below
  m1:{ar:['$R² = F₁² + F₂² + 2F₁F₂ cos θ$','$tan α = F₂ sin θ / (F₁ + F₂ cos θ)$','أكبر محصلة $F₁ + F₂$ وأصغر محصلة $F₁ − F₂$','قوتان متساويتان: $R = 2F cos(θ/2)$'], en:['R² = F₁² + F₂² + 2F₁F₂ cos θ','tan α = F₂ sin θ / (F₁ + F₂ cos θ)','Greatest R = F₁ + F₂, least R = F₁ − F₂','Equal forces: R = 2F cos(θ/2)']},
  m2:{ar:['$X = F cos θ$ و$Y = F sin θ$','$F = √(X² + Y²)$','مركبتان غير متعامدتين: $F₁ = F sin β / sin(α + β)$'], en:['X = F cos θ, Y = F sin θ','F = √(X² + Y²)','Non-perpendicular: F₁ = F sin β / sin(α + β)']},
  m3:{ar:['$ΣX$ مجموع المركبات السينية و$ΣY$ مجموع المركبات الصادية','$R = √((ΣX)² + (ΣY)²)$','$tan θ = ΣY / ΣX$ وحدد الربع من إشارتي $ΣX$ و$ΣY$'], en:['ΣX = sum of x-components, ΣY = sum of y-components','R = √((ΣX)² + (ΣY)²)','tan θ = ΣY / ΣX, the signs give the quadrant']},
  m4:{ar:['قوتان متزنتان: متساويتان مقدارًا ومتضادتان اتجاهًا','ثلاث قوى (لامي): $F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃$','أو حلّل: $ΣX = 0$ و$ΣY = 0$'], en:['Two forces in equilibrium: equal and opposite','Three forces (Lami): F₁ / sin θ₁ = F₂ / sin θ₂ = F₃ / sin θ₃','Or resolve: ΣX = 0 and ΣY = 0']}
-};
+};if(window.SFR){ FORM.m5 = SFR.m5.FORM; FORM.m6 = SFR.m6.FORM; }
+
 function formBox(id){ const f = FORM[id]; if(!f) return ''; const ar = S.lang==='ar'; return `<details class="rform"><summary>📋 ${ar ? 'قوانين الدرس' : 'Lesson formulas'}</summary>${(ar ? f.ar : f.en).map(x=>`<p>${ar ? bidi(arSym(x, {split:id==='m2', res:id==='m3'})) : escH(x)}</p>`).join('')}</details>`; }
 function missU(){ const seen = {}, out = []; (R && R.missed || []).forEach(q=>{ const k = q.id+'/'+q.j; if(!seen[k] && q.z){ seen[k] = 1; out.push(q); } }); return out; }
 function qRight(q){ return q.t==='tf' ? (q.a ? RT().T : RT().F) : bidi(q.o[0]); }
@@ -2603,12 +2618,14 @@ function fixAns(k){ const o = R.fixOpts && R.fixOpts[k]; if(!o || R.fixLock===R.
  if(o.ok){ sGateOk(); R.fixOk++; gAdd(10); missDrop(q); dqRight(); } else { SFX.bad(); lessonLog(false); }
  document.querySelector('.rvo').insertAdjacentHTML('afterend', `<div class="rfb ${o.ok?'good':'bad'}"><b>${o.ok ? (ar ? 'صح ✓ +١٠ 🪙' : 'Right ✓ +10 🪙') : (ar ? 'لسه، شوف الحل:' : 'Not yet, here is how:')}</b><p>${bidi(q.exp)}</p></div><button class="rbtn" data-ract="fixnx">${ar ? 'التالي ◀' : 'Next ▶'}</button>`); }
 function fixEnd(){ const ar = S.lang==='ar', n = R.fixL.length; ev('fix_done'); save();
- rScr(`<h3 class="rh">${ar ? `صحّحت ${num(R.fixOk)} من ${num(n)} 👏` : `You fixed ${R.fixOk} of ${n} 👏`}</h3><p class="rp">${ar ? 'اللي لسه غلط هيرجعلك في الجولة الجاية.' : 'The ones still wrong come back next round.'}</p><button class="rbtn" data-ract="retry" data-i="${R.si}">${RT().retry}</button>${R.si<3 && runDone(R.si) ? `<button class="rbtn ghost" data-ract="next" data-i="${R.si+1}">${GT().moveOn(GT().cities[R.si+1])}</button>` : ''}<button class="rbtn ghost" data-ract="menu">${RT().stagesB}</button>`); }
+ rScr(`<h3 class="rh">${ar ? `صحّحت ${num(R.fixOk)} من ${num(n)} 👏` : `You fixed ${R.fixOk} of ${n} 👏`}</h3><p class="rp">${ar ? 'اللي لسه غلط هيرجعلك في الجولة الجاية.' : 'The ones still wrong come back next round.'}</p><button class="rbtn" data-ract="retry" data-i="${R.si}">${RT().retry}</button>${R.si<RQ.length-1 && runDone(R.si) ? `<button class="rbtn ghost" data-ract="next" data-i="${R.si+1}">${GT().moveOn(GT().cities[R.si+1])}</button>` : ''}<button class="rbtn ghost" data-ract="menu">${RT().stagesB}</button>`); }
 function learnBox(){ if(!R) return ''; const ar = S.lang==='ar', M = MISSIONS_()[R.si], ms = mastOf(R.si), miss = missU().length, ok = R.ok, n = Math.max(R.done, ok+miss);
  return `<div class="rlearn"><b>${ar ? '📚 الجولة دي' : '📚 This round'}</b><p>${ar ? `${num(ok)} صح من ${num(n)} في درس ${M.n} «${escH(M.topic)}»` : `${ok} right of ${n} in lesson ${M.n} (${escH(M.topic)})`}</p>${ms!=null ? `<p>${ar ? `إتقانك للدرس: ${num(ms)}٪` : `Lesson mastery: ${ms}%`}</p>` : ''}<p>${miss ? (ar ? 'راجع غلطاتك تحت قبل الجولة الجاية 👇' : 'Review your mistakes below before the next round 👇') : (ar ? 'ولا غلطة 👏 جرّب الأصعب أو المدينة الجاية' : 'No mistakes 👏 try harder or the next city')}</p></div>`; }
 function reviewBox(){ const lb = learnBox(), rc = recapBox(), r = reviewRefs(); if(!r.length) return lb + rc; return lb + `<div class="rrev"><b>📖 ${GT().studyTitle}</b><small>${escH(BOOK[S.lang==='ar'?'ar':'en'])}</small>${r.map(x=>`<span>${escH(x)}</span>`).join('')}${helpBtn((R.missed||[])[R.missed.length-1], null)}</div>` + rc; }
 /* ---------- 3 clear missions in every city, always on screen ---------- */
-const MSN = [[['streak',2,20],['coins',60,20],['dodge',10,20]], [['streak',3,25],['coins',80,25],['dodge',12,25]], [['streak',3,30],['coins',100,30],['dodge',15,30]], [['streak',3,40],['coins',110,40],['dodge',16,40]]];
+const MSN = [ // per city; cities 5 and 6 get the last city's missions
+[['streak',2,20],['coins',60,20],['dodge',10,20]], [['streak',3,25],['coins',80,25],['dodge',12,25]], [['streak',3,30],['coins',100,30],['dodge',15,30]], [['streak',3,40],['coins',110,40],['dodge',16,40]]];
+MSN.push(MSN[3], MSN[3]);
 const MSN_IC = {streak:'🔥', coins:'🪙', dodge:'🚗'};
 function msnTxt(k, n){ const ar = S.lang==='ar'; return k==='streak' ? (ar ? `جاوب ${num(n)} صح ورا بعض` : `${n} right in a row`) : k==='coins' ? (ar ? `لمّ ${num(n)} عملة من الطريق` : `Grab ${n} road coins`) : (ar ? `اتفادى ${num(n)} ${n>10 ? 'عربية' : 'عربيات'}` : `Dodge ${n} cars`); }
 function msnInit(){ if(!R) return; R.msn = (MSN[R.si]||MSN[0]).map(([k,n,rw])=>({k, n, rw, v:0, b:0, done:false})); R.msn2 = false; R.mc = 0; R.md = 0; msnDraw(); }
@@ -2637,11 +2654,13 @@ function rPick(id,lv){
  if(R.done===0 || R.reaskAt===R.done){ const j = miss.find(j=>!R.used.has(j) && QB[id][j]); if(j!=null){ R.used.add(j); R.reaskAt = -1; const q = qNorm(QB[id][j], id, j); q.again = true; return q; } }
  const all = QB[id].map((z,j)=>({z,j})).filter(x=>x.z.lv===lv);
  let pool = all.filter(x=>!R.used.has(x.j)); if(!pool.length) pool = QB[id].map((z,j)=>({z,j})).filter(x=>!R.used.has(x.j)); if(!pool.length) pool = all;
+ // about 1 in 4 gates is theory (the true/false walls add more): the real mid-year papers are mostly problems
+ { const th = pool.filter(x=>x.j >= (QB0[id]||1e9)), pr = pool.filter(x=>x.j < (QB0[id]||1e9)); if(th.length && pr.length) pool = Math.random() < .25 ? th : pr; }
  const x = pick(pool); R.used.add(x.j); return qNorm(x.z, id, x.j);
 }
 function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) sp.classList.remove('on'); }
  rScrHide(); streakTick(); ev('start_c'+si); evOnce('start_dev_c'+si, true); const st = RST[si]; if(G3){ G3.fpsN = 0; G3.fpsT = 0; }
- R = {lv0:lv0||(si>=2 ? 2 : 1), hard:lv0>1, si, id:QUESTS[si].id, st, dist:0, v:st.v*.5, vBase:st.v*(lv0>1 ? 1.12 : 1)*1.05, t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
+ R = {lv0:lv0||(si>=2 ? 2 : 1), hard:lv0>1, si, id:RQ[si].id, st, dist:0, v:st.v*.5, vBase:st.v*(lv0>1 ? 1.12 : 1)*1.05, t:0, lane:0, x:0, y:0, vy:0, slide:0, ph:0, hearts:3, inv:0, shield:0, boost:0,
   fol:0, ok:0, done:0, nG:7, lv:1, used:new Set(), objs:[], parts:[], spawnZ:30, phase:'run', paused:false, shake:0, flash:0, combo:0, gate:null, q:null, fbT:0, camX:0, lean:0, won:false, chase:2.6, chaseT:3.2, ride:null, riding:null, earned:0, missed:[], log:{ok:0,n:0}, streakQ:0};
  R.lv = R.lv0; R.first = !(S.run||{})[R.id]; R.hurt = false; gInit(); applyBoosts(); rideSoundStop(); autoStep.t = 0; { const ks = [S.ride||'scooter','plane','jet','car','sand','surf'].filter(k=>!RBUF[k]), idle = window.requestIdleCallback || (f=>setTimeout(f,300)); const one = () => { const k = ks.shift(); if(!k) return; try{ if(acx()) rideBuf(k); }catch(e){} idle(one, {timeout:2000}); }; setTimeout(()=>idle(one, {timeout:2000}), 600); }
  { const tr = S.test && (location.search+location.hash).match(/[?&#]ride=(scooter|skate|bike|hover|sand|surf|car|jet|plane)\b/); if(tr){ R.ride = {kind:tr[1], from:22, to:22+rideLen(tr[1]), on:false}; R.tut = null; } } // test only: start with a ride
@@ -2701,6 +2720,7 @@ const RIDE_SEC = {jet:12, plane:15, sand:16, surf:16, car:15, scooter:15, skate:
 const rideLen = k => V2 && R ? Math.round((RIDE_SEC[k]||15) * R.vBase * (k==='plane' ? 1.6 : 1.5)) : RIDE_LEN[k];
 function rideMakeRoom(){ const g = R.gate, rd = R.ride; if(!g || g.hit || !rd) return; const d = (rd.to + 40) - (g.at - g.lead); if(d <= 0) return; g.at += d; g.z += d; const o = R.objs.find(x=>x.k==='gate' && x.g===g); if(o) o.z += d; }
 const CITY_RIDES = [['car','own','plane'], ['own','car','plane'], ['surf','car','plane'], ['sand','car','plane']];
+CITY_RIDES.push(CITY_RIDES[2], CITY_RIDES[3]); // Port Said by the canal (sea look), Luxor at night (Nile night look)
 const nextRide = () => { const l = CITY_RIDES[R ? R.si : 0] || ['own','plane']; const k = l[(R && R.rides||0) % l.length]; return k==='own' ? (S.ride||'scooter') : k; };
 // one ride prize per stretch between gates (sand board, then plane, alternating), plus the odd heart or magnet
 function rPrize(z){
@@ -2908,7 +2928,7 @@ function rWin(){
  if(!S.done[id]) S.done[id] = {at:Date.now(), ok:R.ok};
  save(); try{ addXP(R.fol); }catch(e){ S.xp = (S.xp||0)+R.fol; save(); }
  SFX.win(); confetti(40); if(V2) missionPassed();
- const allNow = QUESTS.every((q,i)=>runDone(i)), fresh = first && allNow;
+ const allNow = RQ.every((q,i)=>runDone(i)), fresh = first && allNow;
  setTimeout(()=>{ if(!R || R.phase!=='won') return; document.getElementById('rq').hidden = true;
   rScr(`<h3 class="rh">${t.doneH}</h3><div class="rstars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div>
    <div class="rstat"><b>${t.gates(num(R.ok),num(R.nG))}</b><span>🪙 +${num(R.earned||0)}</span></div>
@@ -2917,7 +2937,7 @@ function rWin(){
    ${V2 ? reviewBox() : ''}${v2SendBtn()}${V2 ? dayLink() : ''}${!V2 && !fresh && !S.contact ? `<button class="rbtn soft" data-ract="final">${t.signSoft}</button>` : ''}<button class="rbtn ghost" data-ract="retry" data-i="${si}">${t.retry}</button><button class="rbtn ghost" data-ract="menu">${t.stagesB}</button>`); showRank(); }, V2 ? 2100 : 1100);
 }
 // after a stage: strong students choose to stay with harder questions or move to the next lesson; weak ones are offered the same lesson again, easier
-function adaptBox(si, fresh){ const t = RT(), g = GT(), nx = si<3 ? g.cities[si+1] : '';
+function adaptBox(si, fresh){ const t = RT(), g = GT(), nx = si<RQ.length-1 ? g.cities[si+1] : '';
  if(R.ok>=4) return `<div class="radapt"><b>${g.goodH}</b><p>${si<3 ? g.goodP(nx) : ''}</p>${si<3 ? `<button class="rbtn" data-ract="next" data-i="${si+1}">${g.moveOn(nx)}</button>` : ''}<button class="rbtn ${si<3?'ghost':''}" data-ract="harder" data-i="${si}">${g.harder}</button></div>${fresh ? `<p class="rp">${t.allDone}</p><button class="rbtn ghost" data-ract="final">${t.whatNext}</button>` : ''}`;
  if(R.ok<=2) return `<div class="radapt weak"><p>${g.weakP}</p><button class="rbtn" data-ract="retry" data-i="${si}">${g.again}</button>${si<3 ? `<button class="rbtn ghost" data-ract="next" data-i="${si+1}">${g.moveOn(nx)}</button>` : ''}</div>`;
  return fresh ? `<p class="rp">${t.allDone}</p><button class="rbtn" data-ract="final">${t.whatNext}</button>` : si<3 ? `<button class="rbtn" data-ract="next" data-i="${si+1}">${g.moveOn(nx)}</button>` : '';
@@ -3939,7 +3959,7 @@ const GTX = {
   gift:(n,d)=>`🎁 هدية النهارده: +${n} 🪙${d>1?` · ${d} أيام ورا بعض 🔥`:''}`, take:'خد الهدية', took:'اتضافت ✓',
   dq:(a,b,l)=>`تحدي النهارده: ${b} إجابات صح في درس ${l} (${a}/${b})`, dqDone:'تحدي النهارده خلص ✓ +٦٠ 🪙',
   name:'اكتب اسمك الأول علشان المستر يشوف تقدمك', nameBtn:'حفظ', hi:n=>`أهلًا ${n} 👋`,
-  runCoins:n=>`+${n} 🪙`, cities:['القاهرة · كورنيش النيل','طنطا · شارع الورش','إسكندرية · على البحر','أسوان · بالليل'], mast:n=>`إتقان ${n}٪`, streak:n=>`🔥 ${n} ${n==1?'يوم':'أيام'} ورا بعض`, startHere:'▶ ابدأ هنا', soon:'جاي قريب: ١-٥ و١-٦ (الاحتكاك)', goodH:'إنت جامد في الدرس ده 👏', goodP:n=>`تكمّل هنا بأسئلة أصعب، ولا تنقل لـ ${n}؟`, harder:'أكمّل هنا بأصعب 🔥', moveOn:n=>`انقل لـ ${n} ▶`, weakP:'الدرس ده محتاج شوية كمان. نعيده ونبدأ أسهل؟', again:'أعيد الدرس ده', prize:n=>`إجابتك صح = جايزة ${n} قدامك 🎁`, rank:(a,b,t)=>`🏆 ترتيبك ${a} من ${b} في طلبة مستر ${t}`, x2:'٣ صح ورا بعض: العملات بالضعف 🔥', wallet:'محفظتك', mute:'الصوت', stageBonus:'+٢٠ 🪙 علشان خلّصت المرحلة'
+  runCoins:n=>`+${n} 🪙`, cities:['القاهرة · كورنيش النيل','طنطا · شارع الورش','إسكندرية · على البحر','أسوان · بالليل','بورسعيد · على القنال','الأقصر · بالليل'], mast:n=>`إتقان ${n}٪`, streak:n=>`🔥 ${n} ${n==1?'يوم':'أيام'} ورا بعض`, startHere:'▶ ابدأ هنا', soon:'', goodH:'إنت جامد في الدرس ده 👏', goodP:n=>`تكمّل هنا بأسئلة أصعب، ولا تنقل لـ ${n}؟`, harder:'أكمّل هنا بأصعب 🔥', moveOn:n=>`انقل لـ ${n} ▶`, weakP:'الدرس ده محتاج شوية كمان. نعيده ونبدأ أسهل؟', again:'أعيد الدرس ده', prize:n=>`إجابتك صح = جايزة ${n} قدامك 🎁`, rank:(a,b,t)=>`🏆 ترتيبك ${a} من ${b} في طلبة مستر ${t}`, x2:'٣ صح ورا بعض: العملات بالضعف 🔥', wallet:'محفظتك', mute:'الصوت', stageBonus:'+٢٠ 🪙 علشان خلّصت المرحلة'
  },
  en:{ coins:'Coins', shop:'Shop', shopSub:'Spend your coins. Right answers earn the most.', tRides:'Rides', tLooks:'Looks', tBoost:'Before the run',
   buy:'Buy', use:'Use', using:'Using ✓', have:n=>`You have ${n}`, need:n=>`${n} 🪙 short`, bought:'Bought ✓', back:'Back',
@@ -3954,7 +3974,7 @@ const GTX = {
   gift:(n,d)=>`🎁 Today's gift: +${n} 🪙${d>1?` · ${d} days in a row 🔥`:''}`, take:'Take it', took:'Added ✓',
   dq:(a,b,l)=>`Today's challenge: ${b} right in lesson ${l} (${a}/${b})`, dqDone:"Today's challenge done ✓ +60 🪙",
   name:'Type your first name so your teacher sees your progress', nameBtn:'Save', hi:n=>`Hi ${n} 👋`,
-  runCoins:n=>`+${n} 🪙`, cities:['Cairo · Nile Corniche','Tanta · Workshop street','Alexandria · By the sea','Aswan · At night'], mast:n=>`Mastery ${n}%`, streak:n=>`🔥 ${n}-day streak`, startHere:'▶ Start here', soon:'Coming soon: 1-5 and 1-6 (friction)', goodH:'You are strong in this lesson 👏', goodP:n=>`Keep going here with harder questions, or move on to ${n}?`, harder:'Stay here, harder 🔥', moveOn:n=>`Move on to ${n} ▶`, weakP:'This lesson needs a bit more. Run it again, starting easier?', again:'Run this lesson again', prize:n=>`Right answer = a ${n} prize ahead 🎁`, rank:(a,b,t)=>`🏆 You are #${a} of ${b} in ${t}'s class`, x2:'3 right in a row: double coins 🔥', wallet:'Wallet', mute:'Sound', stageBonus:'+20 🪙 for clearing the stage'
+  runCoins:n=>`+${n} 🪙`, cities:['Cairo · Nile Corniche','Tanta · Workshop street','Alexandria · By the sea','Aswan · At night','Port Said · By the canal','Luxor · At night'], mast:n=>`Mastery ${n}%`, streak:n=>`🔥 ${n}-day streak`, startHere:'▶ Start here', soon:'', goodH:'You are strong in this lesson 👏', goodP:n=>`Keep going here with harder questions, or move on to ${n}?`, harder:'Stay here, harder 🔥', moveOn:n=>`Move on to ${n} ▶`, weakP:'This lesson needs a bit more. Run it again, starting easier?', again:'Run this lesson again', prize:n=>`Right answer = a ${n} prize ahead 🎁`, rank:(a,b,t)=>`🏆 You are #${a} of ${b} in ${t}'s class`, x2:'3 right in a row: double coins 🔥', wallet:'Wallet', mute:'Sound', stageBonus:'+20 🪙 for clearing the stage'
  }
 };
 const GT = () => GTX[S.lang];
@@ -3964,7 +3984,7 @@ const BOOSTS = [{id:'shield', price:60, ic:'🛡️'}, {id:'heart', price:90, ic
 const GROUND = ['scooter','skate','bike','hover'];
 const DQ_N = 10;
 // the lesson you get wrong most (from this phone), or the first one you have not tried
-function weakLesson(){ const ls = S.ls||{}; let best = 0, bp = 2; for(let i=0;i<4;i++){ const x = ls[i]||{ok:0,n:0}; const p = x.n ? x.ok/x.n : (i===0?1.5:1.9); if(p < bp){ bp = p; best = i; } } return best; }
+function weakLesson(){ const ls = S.ls||{}; let best = 0, bp = 2; for(let i=0;i<RQ.length;i++){ const x = ls[i]||{ok:0,n:0}; const p = x.n ? x.ok/x.n : (i===0?1.5:1.9); if(p < bp){ bp = p; best = i; } } return best; }
 function gInit(){
  if(typeof S.coins!=='number' || !isFinite(S.coins)) S.coins = 0;
  S.own = S.own || {}; S.own.rides = S.own.rides || ['scooter']; S.own.looks = S.own.looks || ['blue'];
@@ -4078,7 +4098,7 @@ function storyPrep(){ try{ const sig = [S.lang, Object.keys(S.run||{}).length, S
  g.fillStyle = '#FFD23F'; g.font = F(200); g.fillText(n ? num(pc)+(ar?'٪':'%') : '🔥', 540, 640, 860);
  g.fillStyle = '#fff'; g.font = F(60); g.fillText(n ? (ar ? 'من إجاباتي صح' : 'of my answers are right') : (ar ? 'لسه بادئ' : 'Just started'), 540, 740, 860);
  g.font = F(54); g.fillStyle = 'rgba(255,255,255,.92)';
- g.fillText((ar ? `خلّصت ${num(done)} من ${num(4)} مدن` : `${done} of 4 cities done`)+'  '+'★'.repeat(Math.min(12,stars)), 540, 880, 860);
+ g.fillText((ar ? `خلّصت ${num(done)} من ${num(RQ.length)} مدن` : `${done} of ${RQ.length} cities done`)+'  '+'★'.repeat(Math.min(12,stars)), 540, 880, 860);
  g.fillText(`🪙 ${num(S.coins||0)}`+(S.streak ? `   🔥 ${num(S.streak)} ${ar ? (S.streak==1?'يوم':'أيام') : 'days'}` : ''), 540, 980, 860);
  g.fillStyle = 'rgba(20,22,34,.85)'; rr(170,1060,740,130,65); g.fill(); g.fillStyle = '#FFD23F'; g.font = F(64); g.fillText(ar ? 'القاهرة ← طنطا ← إسكندرية ← أسوان' : 'Cairo → Tanta → Alex → Aswan', 540, 1145, 680);
  // the teacher, big
@@ -4136,7 +4156,7 @@ async function boardPage(){ const ar = S.lang==='ar', k = kitSt(), back = `<div 
 /* ---------- exam before the exam: 12 ministry-style questions, 20 minutes, no running ---------- */
 const EXAM_OPEN = '2027-01-02', EX_N = 12, EX_MIN = 20; // opens a week before the term exams (from Jan 9)
 const examOpen = () => S.test || /[?&#]exam\b/.test(location.search+location.hash) || today() >= EXAM_OPEN;
-const examNeed = () => allMode() ? [] : QUESTS.map((q,i)=>i).filter(i=>lessonStars(i) < 1); // lessons still without a star
+const examNeed = () => allMode() ? [] : RQ.map((q,i)=>i).filter(i=>lessonStars(i) < 1); // lessons still without a star
 let EX = null;
 function exIntro(){ const ar = S.lang==='ar', back = `<div class="rback"><button class="rlink" data-ract="home">${ar?'→ رجوع':'← Back'}</button></div>`; const rs = document.getElementById('rscr'); if(rs) rs.classList.remove('home');
  if(!examOpen()){ rScr(`${back}<h3 class="rh">📝 ${ar?'امتحان قبل الامتحان':'Exam before the exam'}</h3><p class="rp">${ar?'هيتفتح يوم ٢ يناير، قبل امتحانات الترم بأسبوع. وهتحتاج نجمة واحدة على الأقل في كل درس، فالعب المدن وجمّع نجومك 💪':'Opens on 2 January, a week before the term exams. You will need at least one star in every lesson, so play the cities and collect your stars 💪'}</p>`); return; }

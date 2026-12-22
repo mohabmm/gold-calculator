@@ -1,5 +1,5 @@
 /* Statics question generator: templates whose numbers change every time, in the ministry exam's wording.
-   Lessons 1-1 to 1-4 (unit 1). Every question: {id, key, lv, t:'mc'|'tf'|'steps', q:{ar,en}, o:{ar:[right,...],en:[...]}, exp:{ar,en}, fig}
+   Lessons 1-1 to 1-6 (unit 1, friction included). Every question: {id, key, lv, t:'mc'|'tf'|'steps', q:{ar,en}, o:{ar:[right,...],en:[...]}, exp:{ar,en}, fig}
    Choice 0 is always the right one; the screen shuffles them. 'steps' questions build a written solution line by line. */
 (function(){
 'use strict';
@@ -132,9 +132,9 @@ const L1 = [
    exp:T(`${M(`${c[0]}F² = F² + 4F² + 4F² cos θ`)} إذن ${M(`cos θ = ${c[0]===7?'1/2':c[0]===3?'−1/2':'0'}`)} و ${M(`θ = ${c[1]}°`)}.`, `${c[0]}F² = F² + 4F² + 4F² cos θ, so cos θ = ${c[0]===7?'1/2':c[0]===3?'−1/2':'0'} and θ = ${c[1]}°.`)}; },
  // units
  lv=>{ const n = pick([2,3,5]), c = pick([
-   [T(`${M(n)} ث كجم = ........ نيوتن`, `${n} kg.wt = ........ N`), (9.8*n).toFixed(1).replace(/\.0$/,''), [n, 9.8, 98*n], T(`${M('1 ث كجم = 9.8')} نيوتن.`, `1 kg.wt = 9.8 N.`)],
-   [T(`${M(n)} نيوتن = ........ داين`, `${n} N = ........ dyne`), `${n} × 10⁵`, [`${n} × 10³`, `${n} × 10⁷`, `${n} × 980`], T(`${M('1 نيوتن = 10⁵')} داين.`, `1 N = 10⁵ dyne.`)],
-   [T(`${M(n)} ث جم = ........ داين`, `${n} gm.wt = ........ dyne`), String(980*n), [n*9.8, n*1000, n*98], T(`${M('1 ث جم = 980')} داين.`, `1 gm.wt = 980 dyne.`)]]);
+   [T(`${M(n)} ث كجم = ........ نيوتن`, `${n} kg.wt = ........ N`), (9.8*n).toFixed(1).replace(/\.0$/,''), [n, 9.8, 98*n], T(`${M('1 ث كجم = 9.8')} نيوتن، إذن ${M(n+' × 9.8 = '+(9.8*n).toFixed(1).replace(/\.0$/,''))} نيوتن.`, `1 kg.wt = 9.8 N, so ${n} × 9.8 = ${(9.8*n).toFixed(1).replace(/\.0$/,'')} N.`)],
+   [T(`${M(n)} نيوتن = ........ داين`, `${n} N = ........ dyne`), `${n} × 10⁵`, [`${n} × 10³`, `${n} × 10⁷`, `${n} × 980`], T(`${M('1 نيوتن = 10⁵')} داين، إذن ${M(n+' نيوتن = '+n+' × 10⁵')} داين.`, `1 N = 10⁵ dyne, so ${n} N = ${n} × 10⁵ dyne.`)],
+   [T(`${M(n)} ث جم = ........ داين`, `${n} gm.wt = ........ dyne`), String(980*n), [+(n*9.8).toFixed(1), n*1000, n*98], T(`${M('1 ث جم = 980')} داين، إذن ${M(n+' × 980 = '+980*n)} داين.`, `1 gm.wt = 980 dyne, so ${n} × 980 = ${980*n} dyne.`)]]);
   return {lv:1, t:'mc', q:c[0], o:opts(c[1], c[2]), exp:c[3]}; },
  // true / false
  lv=>{ const c = pick([
@@ -196,7 +196,7 @@ const L3 = [
  // forces along the four directions
  lv=>{ const [x,y,r] = pick([[3,4,5],[6,8,10],[5,12,13],[4,3,5],[8,6,10],[12,5,13]]), w = ri(1,6), s = ri(1,6), E = x+w, Nn = y+s;
   return {lv:2, t:'mc', q:T(`قوى مقاديرها ${M(E)} ، ${M(Nn)} ، ${M(w)} ، ${M(s)} نيوتن تؤثر في نقطة مادية في اتجاهات الشرق والشمال والغرب والجنوب على الترتيب فإن مقدار محصلتها = ........ نيوتن`, `Forces of ${E}, ${Nn}, ${w} and ${s} N act at a particle towards east, north, west and south. The magnitude of their resultant = ........ N`),
-   o:opts(String(r), [E+Nn+w+s, x+y, E+Nn-w-s, root(E*E+Nn*Nn)]),
+   o:opts(String(r), [E+Nn+w+s, x+y, E+Nn, root(E*E+Nn*Nn)]),
    exp:T(`${M(`X = ${E} − ${w} = ${x}`)} و ${M(`Y = ${Nn} − ${s} = ${y}`)}، إذن ${M(`R = √(${x}² + ${y}²) = ${r}`)} نيوتن.`, `X = ${E} − ${w} = ${x}, Y = ${Nn} − ${s} = ${y}, so R = √(${x}² + ${y}²) = ${r} N.`),
    fig:figForces([{a:0,l:.85,t:E+''},{a:90,l:.85,t:Nn+''},{a:180,l:.55,t:w+''},{a:270,l:.55,t:s+''}],[],true)}; },
  // ΣX, ΣY with signs: magnitude and direction
@@ -262,7 +262,7 @@ const L4 = [
   const T30 = S(W/2,3), T60 = String(W/2);
   return {lv:3, t:'mc', q:T(`ثقل مقداره ${M(W)} نيوتن معلق بخيطين على جانبي الرأسي يميلان عليه بزاويتين قياساهما ${M('30°')} ، ${M('60°')} فإن مقدار الشد في الخيط المائل على الرأسي بزاوية ${M(ask+'°')} = ........ نيوتن`, `A weight of ${W} N hangs from two strings on either side of the vertical at 30° and 60° to it. The tension in the string at ${ask}° = ........ N`),
    o:opts(ask===30?T30:T60, [ask===30?T60:T30, w(String(W),'weight'), S(W,3), String(W/4)]),
-   exp:T(`بلامي: الزاوية بين الخيطين ${M('90°')}، و ${M(`T₁ / sin 120° = T₂ / sin 150° = ${W} / sin 90°`)}. الخيط الأقرب للرأسي شدّه أكبر.`, `Lami: the strings meet at 90°, and T₁ / sin 120° = T₂ / sin 150° = ${W} / sin 90°. The string nearer the vertical pulls harder.`),
+   exp:T(`بلامي: الزاوية بين الخيطين ${M('90°')}، و ${M(`T₁ / sin 120° = T₂ / sin 150° = ${W} / sin 90°`)}. إذن الشد في الخيط المائل بزاوية ${M('30°')} = ${M(T30)} نيوتن، وفي المائل بزاوية ${M('60°')} = ${M(T60)} نيوتن. الخيط الأقرب للرأسي شدّه أكبر.`, `Lami: the strings meet at 90°, and T₁ / sin 120° = T₂ / sin 150° = ${W} / sin 90°, so the 30° string has ${T30} N and the 60° string ${T60} N. The string nearer the vertical pulls harder.`),
    fig:figHang(30, 60, W+' N')}; },
  // 3-4-5 strings
  lv=>{ const W = pick([25,50,75,100]), ask = pick([30,40]);
@@ -275,7 +275,7 @@ const L4 = [
   const Tn = th===45 ? S(W,2) : th===60 ? String(2*W) : S(2*W/3,3), R = th===45 ? String(W) : th===60 ? S(W,3) : S(W/3,3);
   return {lv:3, t:'mc', q:T(`كرة ملساء وزنها ${M(W)} نيوتن معلقة بخيط مثبت في حائط رأسي أملس وتستند على الحائط، والخيط يميل على الحائط بزاوية قياسها ${M(th+'°')} فإن ${ask==='T'?'الشد في الخيط':'رد فعل الحائط'} = ........ نيوتن`, `A smooth sphere of weight ${W} N hangs by a string from a smooth vertical wall and rests on it; the string makes ${th}° with the wall. ${ask==='T'?'The tension':'The reaction of the wall'} = ........ N`),
    o:opts(ask==='T'?Tn:R, ask==='T'?[R, String(W), String(W/2)]:[Tn, String(W), String(W/2)]),
-   exp:T(`${M(`T cos ${th}° = W`)} و ${M(`R = T sin ${th}° = W tan ${th}°`)}، يعني ${M(`T = ${Tn}`)} و ${M(`R = ${R}`)}.`, `T cos ${th}° = W and R = T sin ${th}° = W tan ${th}°, so T = ${Tn} N and R = ${R} N.`)}; },
+   exp:T(`${M(`T cos ${th}° = W`)} ، ${M(`R = T sin ${th}° = W tan ${th}°`)}، إذن ${M(`T = ${Tn}`)} ، ${M(`R = ${R}`)}.`, `T cos ${th}° = W and R = T sin ${th}° = W tan ${th}°, so T = ${Tn} N and R = ${R} N.`)}; },
  lv=>{ const c = pick([
    [T('قاعدة لامي: إذا اتزنت ثلاث قوى متلاقية في نقطة فإن كل قوة تتناسب مع جيب الزاوية المحصورة بين القوتين الأخريين','Lami: for three forces in equilibrium at a point, each force is proportional to the sine of the angle between the other two'), true, T('دي نص القاعدة.', "That is Lami's rule exactly.")],
    [T('إذا اتزنت ثلاث قوى ورُسمت متتابعة فإنها تكوّن مثلثًا مغلقًا','Three forces in equilibrium drawn head to tail form a closed triangle'), true, T('دي قاعدة مثلث القوى.', 'That is the triangle of forces.')],
@@ -363,6 +363,322 @@ const STEPS_B = {
     {ok:T(`الشد ${M(Tv)} نيوتن و ${M(`P = ${Pv}`)} نيوتن`, `T = ${Tv} N and P = ${Pv} N`), bad:[T(`الشد ${M(Pv)} نيوتن و ${M(`P = ${Tv}`)} نيوتن`, `T = ${Pv} N and P = ${Tv} N`), T(`الشد = الوزن = ${M(W)} نيوتن`, `T = W = ${W} N`)]}],
    exp:T('تلات قوى متزنة: حلّل رأسي وأفقي، وكل اتجاه مجموعه صفر.', 'Three forces in equilibrium: resolve vertically and horizontally; each direction sums to zero.')}; }
 };
+/* ===== Lessons 1-5 and 1-6: friction on a rough horizontal plane and on a rough inclined plane ===== */
+const M5 = {
+ util:{
+  gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ [a, b] = [b, a % b]; } return a; },
+  // reduced fraction as text: fr(8,20) = '2/5', fr(20,4) = '5'
+  fr(n, d){ const g = M5.util.gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : n + '/' + d; },
+  // the unit used in a question: kg.wt or N, with the words for the text and the option maker for opts()
+  unit(k){ k = k || pick(['kw','n']); return k === 'kw' ? {ar:'ث كجم', en:'kg.wt', o:KW} : {ar:'نيوتن', en:'N', o:N}; },
+  // block on a rough table, light string over a smooth pulley at the edge, hanging weight
+  figTable(blockLab, hangLab){
+   const ink = '#17140F', s = (x, y, t, c) => `<text x="${x}" y="${y}" fill="${c||ink}" font-size="13" font-weight="700" font-family="Readex Pro,system-ui" text-anchor="middle" dominant-baseline="middle" direction="ltr">${t}</text>`;
+   let g = `<rect x="14" y="70" width="168" height="12" fill="#C9A86A" stroke="${ink}" stroke-width="2"/><path d="M30 82V160M166 82V160" stroke="${ink}" stroke-width="3"/>`;
+   g += `<path d="M14 82H182" stroke="#5C5345" stroke-width="1" stroke-dasharray="3 3"/>`;
+   g += `<rect x="58" y="38" width="48" height="32" rx="3" fill="#F5B301" stroke="${ink}" stroke-width="2.2"/>` + s(82, 54, blockLab);
+   g += `<path d="M106 54H190" stroke="#5C5345" stroke-width="2"/><circle cx="190" cy="64" r="10" fill="#fff" stroke="${ink}" stroke-width="2.2"/><circle cx="190" cy="64" r="2.5" fill="${ink}"/>`;
+   g += `<path d="M182 76L176 70" stroke="${ink}" stroke-width="2.2"/><path d="M200 64V118" stroke="#5C5345" stroke-width="2"/>`;
+   g += `<rect x="186" y="118" width="28" height="26" rx="3" fill="#E4412E" stroke="${ink}" stroke-width="2.2"/>` + s(200, 155, hangLab, '#E4412E');
+   return `<svg viewBox="0 0 240 168" class="qfig" role="img">${g}</svg>`;
+  },
+  // block on a rough horizontal plane, a force at th degrees above (up=true, pulling) or below (up=false, pushing) the horizontal
+  figPull(th, up, pLab, wLab){
+   const ink = '#17140F', a = th * Math.PI / 180, s = (x, y, t, c) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c||ink}" font-size="13" font-weight="700" font-family="Readex Pro,system-ui" text-anchor="middle" dominant-baseline="middle" direction="ltr">${t}</text>`;
+   const ar = (x1, y1, x2, y2, c) => { const t = Math.atan2(y2-y1, x2-x1), h = 9; return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M${x2.toFixed(1)} ${y2.toFixed(1)}L${(x2-h*Math.cos(t-.42)).toFixed(1)} ${(y2-h*Math.sin(t-.42)).toFixed(1)}L${(x2-h*Math.cos(t+.42)).toFixed(1)} ${(y2-h*Math.sin(t+.42)).toFixed(1)}Z" fill="${c}"/>`; };
+   let g = `<path d="M10 120H230" stroke="${ink}" stroke-width="3"/>`;
+   for(let x = 18; x < 230; x += 14) g += `<path d="M${x} 120L${x-8} 130" stroke="#5C5345" stroke-width="1.4"/>`;
+   g += `<rect x="96" y="84" width="48" height="36" rx="3" fill="#F5B301" stroke="${ink}" stroke-width="2.2"/>`;
+   g += ar(120, 102, 120, 152, '#E4412E') + s(140, 156, wLab, '#E4412E');
+   const L = 70; let x0, y0, x1, y1;
+   if(up){ x0 = 144; y0 = 102; x1 = x0 + L*Math.cos(a); y1 = y0 - L*Math.sin(a); }
+   else { x1 = 96; y1 = 90; x0 = x1 - L*Math.cos(a); y0 = y1 - L*Math.sin(a); }
+   g += ar(x0, y0, x1, y1, '#2747E8') + s(up ? x1 + 6 : x0 - 4, (up ? y1 : y0) - 10, pLab, '#2747E8');
+   const cx = up ? x0 : x1, cy = up ? y0 : y1, r = 26, ex = cx + (up ? 1 : -1) * r * Math.cos(a), ey = cy - (up ? 1 : -1) * r * Math.sin(a);
+   g += `<path d="M${cx + (up ? r : -r)} ${cy}H${cx + (up ? r + 30 : -r - 30)}" stroke="#5C5345" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+   g += `<path d="M${cx + (up ? r : -r)} ${cy}A${r} ${r} 0 0 ${up ? 0 : 1} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#5C5345" stroke-width="1.6"/>` + s(cx + (up ? 1 : -1) * (r + 12) * Math.cos(a/2), cy - (r + 12) * Math.sin(a/2), 'θ', '#5C5345');
+   return `<svg viewBox="0 0 240 168" class="qfig" role="img">${g}</svg>`;
+  }
+ },
+
+ META:{n:{ar:'١-٥',en:'1-5'}, topic:{ar:'الاحتكاك على مستوى أفقي',en:'Friction on a horizontal plane'}},
+
+ /* ================= runner bank (statics/v2 QB.m5) ================= */
+ 
+
+ /* ================= learning mission (MISSIONS_EN / MISSIONS_AR_RAW) ================= */
+ 
+
+ /* ================= 3 swipe cards (EXPLAIN_EN.m5 / EXPLAIN_AR.m5) ================= */
+ 
+
+ /* ================= formulas box (FORM.m5) ================= */
+ 
+
+ /* ================= theory items (STX.m5 in kit/theory.js) ================= */
+ 
+
+ /* ================= new wrong-choice explanations for w(v,key) ================= */
+ WHY_ADD:{
+  inv:{ar:'قلبت النسبة. م س = قوة الاحتكاك النهائي ÷ رد الفعل العمودي، مش العكس.', en:'You flipped the ratio. μs = limiting friction / normal reaction, not the other way round.'},
+  wonly:{ar:'ده الوزن نفسه. القوة اللي تخلي الجسم على وشك الحركة = م س × ر.', en:'That is the weight itself. The force on the point of moving is μs × R.'},
+  divmu:{ar:'قسمت على م س. المفروض تضرب: قوة الاحتكاك النهائي = م س × ر.', en:'You divided by μs. Multiply instead: limiting friction = μs × R.'},
+  limit:{ar:'ده الاحتكاك النهائي. الجسم مش على وشك الحركة، فالاحتكاك = القوة المؤثرة بس.', en:'That is the limiting friction. The body is not on the point of moving, so friction equals the applied force.'},
+  novert:{ar:'نسيت المركبة الرأسية للقوة المايلة. ر مش بيساوي الوزن هنا: ر = و ∓ ق جا هـ.', en:'You forgot the vertical part of the slanted force. Here R is not W: R = W ∓ P sin θ.'},
+  vsign:{ar:'إشارة المركبة الرأسية غلط. الشد لفوق بيقلل ر، والزق لتحت بيزوّد ر.', en:'Wrong sign on the vertical part. Pulling up makes R smaller, pushing down makes R bigger.'},
+  tanonly:{ar:'م س = ظا ل، مش جا ل ولا جتا ل.', en:'μs = tan λ, not sin λ or cos λ.'}
+ },
+
+ /* ================= generator templates (kit/bank.js L5) ================= */
+ GEN:[
+  // 0. μs from the weight and the limiting horizontal force
+  lv=>{ const {fr, unit} = M5.util, [a,b] = pick([[1,2],[1,3],[1,4],[2,5],[3,4],[3,5],[2,3],[1,5]]), W = b*pick([2,4,5,10]), F = W*a/b, u = unit(), mu = fr(a,b);
+   return {lv:1, t:'mc', q:T(`جسم وزنه ${M(W)} ${u.ar} موضوع على مستوى أفقي خشن، وكان على وشك الحركة تحت تأثير قوة أفقية مقدارها ${M(F)} ${u.ar} فإن معامل الاحتكاك السكوني م س = ........`, `A body of weight ${M(W)} ${u.en} rests on a rough horizontal plane and is on the point of moving under a horizontal force of ${M(F)} ${u.en}. The coefficient of static friction μs = ........`),
+    o:opts(mu, [w(fr(b,a),'inv'), fr(a,a+b), fr(b-a,b), String(F)]),
+    exp:T(`ر = و = ${M(W)}، وعلى وشك الحركة قوة الاحتكاك النهائي = القوة الأفقية = ${M(F)}، إذن م س = ${M(F)} ÷ ${M(W)} = ${M(mu)}.`, `R = W = ${M(W)} and on the point of moving the limiting friction = the horizontal force = ${M(F)}, so ${M(`μs = ${F} / ${W} = ${mu}`)}.`)}; },
+  // 1. the horizontal force that puts the body on the point of moving
+  lv=>{ const {fr, unit} = M5.util, [a,b] = pick([[1,2],[1,3],[1,4],[2,5],[3,4],[3,5],[1,5]]), W = b*a*pick([2,3,4,5,6,10]), F = W*a/b, u = unit();
+   return {lv:1, t:'mc', q:T(`جسم وزنه ${M(W)} ${u.ar} موضوع على مستوى أفقي خشن، م س = ${M(fr(a,b))} فإن مقدار القوة الأفقية التي تجعله على وشك الحركة = ........ ${u.ar}`, `A body of weight ${M(W)} ${u.en} rests on a rough horizontal plane with μs = ${M(fr(a,b))}. The horizontal force that puts it on the point of moving = ........ ${u.en}`),
+    o:opts(String(F), [w(String(W),'wonly'), w(String(W*b/a),'divmu'), String(W-F), String(W+F)], u.o),
+    exp:T(`ر = و = ${M(W)}، وعلى وشك الحركة: القوة = م س × ر = ${M(fr(a,b))} × ${M(W)} = ${M(F)} ${u.ar}.`, `R = W = ${M(W)}. On the point of moving: force = μs R = ${M(`${fr(a,b)} × ${W} = ${F}`)} ${u.en}.`)}; },
+  // 2. table and pulley: find the hanging weight, μs or the body's weight
+  lv=>{ const {fr, figTable} = M5.util, [W,h] = pick([[80,60],[50,20],[60,20],[40,10],[90,30],[100,40],[75,30],[60,40],[120,30],[45,15]]), mu = fr(h,W), ask = pick(['h','mu','W']);
+   const sAr = (b, hl) => `جسم ${b} موضوع على نضد أفقي خشن، ومربوط بخيط خفيف يمر على بكرة ملساء عند حافة النضد ويتدلى من طرفه الآخر ثقل ${hl}، وكانت المجموعة على وشك الحركة`;
+   const sEn = (b, hl) => `A body ${b} on a rough horizontal table is tied to a light string over a smooth pulley at the edge, with a hanging weight ${hl}. The system is on the point of moving`;
+   let q, o;
+   if(ask==='h'){ q = T(sAr(`وزنه ${M(W)} ث كجم`, 'و')+` وكان م س = ${M(mu)} فإن و = ........ ث كجم`, sEn(`of weight ${M(W)} kg.wt`, 'w')+` and μs = ${M(mu)}. w = ........ kg.wt`);
+    o = opts(String(h), [w(String(W),'wonly'), String(W-h), String(W+h), String(2*h)], KW); }
+   else if(ask==='mu'){ q = T(sAr(`وزنه ${M(W)} ث كجم`, `مقداره ${M(h)} ث كجم`)+` فإن م س = ........`, sEn(`of weight ${M(W)} kg.wt`, `of ${M(h)} kg.wt`)+`. μs = ........`);
+    o = opts(mu, [w(fr(W,h),'inv'), fr(h,W+h), fr(W-h,W), fr(h,W-h)]); }
+   else { q = T(sAr('', `مقداره ${M(h)} ث كجم`).replace('جسم  موضوع','جسم موضوع')+` وكان م س = ${M(mu)} فإن وزن الجسم = ........ ث كجم`, sEn('', `of ${M(h)} kg.wt`).replace('A body  on','A body on')+` and μs = ${M(mu)}. The weight of the body = ........ kg.wt`);
+    o = opts(String(W), [String(h), String(W+h), String(W-h), String(2*W)], KW); }
+   const ex = T(`الثقل المعلق متزن فالشد = الثقل المعلق = ${M(h)}، والجسم على النضد ر = وزنه = ${M(W)}. على وشك الحركة: الشد = م س × ر، يعني ${M(h)} = ${M(mu)} × ${M(W)}.`, `The hanging weight is at rest, so the tension = ${M(h)}. On the table R = the body's weight = ${M(W)}. On the point of moving tension = μs R: ${M(`${h} = ${mu} × ${W}`)}.`);
+   return {lv:2, t:'mc', q, o, exp:ex, fig:figTable(ask==='W' ? '?' : W+' kg.wt', ask==='h' ? '?' : h+' kg.wt')}; },
+  // 3. friction when the body is NOT on the point of moving
+  lv=>{ const {fr, unit} = M5.util, [a,b] = pick([[1,2],[1,3],[1,4],[2,5],[3,5]]), W = b*pick([4,5,6,8,10]), L = W*a/b, P = ri(1, L-1), u = unit();
+   return {lv:2, t:'mc', q:T(`جسم وزنه ${M(W)} ${u.ar} موضوع على مستوى أفقي خشن، م س = ${M(fr(a,b))}، أثرت عليه قوة أفقية مقدارها ${M(P)} ${u.ar} فإن مقدار قوة الاحتكاك = ........ ${u.ar}`, `A body of weight ${M(W)} ${u.en} rests on a rough horizontal plane, μs = ${M(fr(a,b))}. A horizontal force of ${M(P)} ${u.en} acts on it. The friction = ........ ${u.en}`),
+    o:opts(String(P), [w(String(L),'limit'), '0', String(L-P), String(W)], u.o),
+    exp:T(`قوة الاحتكاك النهائي = م س × ر = ${M(fr(a,b))} × ${M(W)} = ${M(L)}، والقوة ${M(P)} أقل منها، إذن الجسم يظل ساكنًا وقوة الاحتكاك = القوة المؤثرة = ${M(P)} ${u.ar}.`, `Limiting friction = μs R = ${M(`${fr(a,b)} × ${W} = ${L}`)}. The force ${M(P)} is smaller, so the body stays at rest and friction = the force = ${M(P)} ${u.en}.`)}; },
+  // 4. angle of friction: from μs, from the forces, or μs from the angle
+  lv=>{ const c = pick([[30,'1/√3','1/2','√3/2','√3'],[45,'1','√2/2','√2/2','1'],[60,'√3','√3/2','1/2','1/√3']]), l = c[0], k = ri(1,6), ask = pick(['mu','force','angle']);
+   const D = v => ({ar:M(v+'°'), en:M(v+'°')});
+   if(ask==='angle') return {lv:2, t:'mc', q:T(`إذا كان قياس زاوية الاحتكاك بين جسم ومستوى أفقي خشن ${M(l+'°')} فإن معامل الاحتكاك السكوني م س = ........`, `If the angle of friction between a body and a rough horizontal plane is ${M(l+'°')}, the coefficient of static friction μs = ........`),
+    o:opts(c[1], [w(c[2],'tanonly'), w(c[3],'tanonly'), w(c[4],'inv'), '0', '1/2', '√2']), exp:T(`م س = ظا ل = ظا ${M(l+'°')} = ${M(c[1])}.`, `${M(`μs = tan λ = tan ${l}° = ${c[1]}`)}.`)};
+   let q, ex;
+   if(ask==='mu'){ q = T(`إذا كان معامل الاحتكاك السكوني بين جسم ومستوى أفقي خشن = ${M(c[1])} فإن قياس زاوية الاحتكاك = ........`, `If the coefficient of static friction between a body and a rough horizontal plane is ${M(c[1])}, the angle of friction = ........`); ex = T(`ظا ل = م س = ${M(c[1])}، إذن ل = ${M(l+'°')}.`, `${M(`tan λ = μs = ${c[1]}`)}, so ${M(`λ = ${l}°`)}.`); }
+   else { const W = l===30 ? String(3*k) : l===45 ? String(2*k) : String(k), F = l===30 ? S(k,3) : l===45 ? String(2*k) : S(k,3);
+    q = T(`جسم وزنه ${M(W)} نيوتن موضوع على مستوى أفقي خشن، وكان على وشك الحركة تحت تأثير قوة أفقية مقدارها ${M(F)} نيوتن فإن قياس زاوية الاحتكاك = ........`, `A body of weight ${M(W)} N on a rough horizontal plane is on the point of moving under a horizontal force of ${M(F)} N. The angle of friction = ........`);
+    ex = T(`ظا ل = قوة الاحتكاك النهائي ÷ ر = ${M(F)} ÷ ${M(W)} = ${M(c[1])}، إذن ل = ${M(l+'°')}.`, `${M(`tan λ = ${F} / ${W} = ${c[1]}`)}, so ${M(`λ = ${l}°`)}.`); }
+   return {lv:2, t:'mc', q, o:opts(String(l), [w(String(90-l),'inv'), '30', '45', '60', '90', '15'], D), exp:ex}; },
+  // 5. resultant reaction on the point of moving
+  lv=>{ const {unit} = M5.util, [a,b,c] = pick([[4,3,5],[12,5,13],[15,8,17]]), k = a===4 ? pick([2,4,5,10,20]) : a===12 ? pick([1,2,4]) : pick([1,2]), W = a*k, F = b*k, Rr = c*k, u = unit();
+   return {lv:2, t:'mc', q:T(`جسم وزنه ${M(W)} ${u.ar} موضوع على مستوى أفقي خشن، وكان على وشك الحركة تحت تأثير قوة أفقية مقدارها ${M(F)} ${u.ar} فإن مقدار رد الفعل المحصل = ........ ${u.ar}`, `A body of weight ${M(W)} ${u.en} on a rough horizontal plane is on the point of moving under a horizontal force of ${M(F)} ${u.en}. The resultant reaction = ........ ${u.en}`),
+    o:opts(String(Rr), [w(String(W+F),'compsum'), w(String(W),'wonly'), String(W-F), w(String(W*W+F*F),'nosqrt')], u.o),
+    exp:T(`ر = ${M(W)} وقوة الاحتكاك النهائي = ${M(F)} متعامدتان، إذن رد الفعل المحصل = ${M(`√(${W}² + ${F}²)`)} = ${M(Rr)} ${u.ar}.`, `R = ${M(W)} and the limiting friction ${M(F)} are perpendicular, so the resultant reaction = ${M(`√(${W}² + ${F}²) = ${Rr}`)} ${u.en}.`)}; },
+  // 6. force inclined at θ with tan θ = 3/4, up (pull) or down (push): find μs or R
+  lv=>{ const {fr, figPull} = M5.util, up = pick([true,false]), [k,W] = pick(up ? [[5,55],[5,95],[5,45],[2,22],[2,38],[4,44],[4,36],[3,33]] : [[5,25],[5,65],[2,10],[2,26],[4,20],[4,12],[3,15]]), P = 5*k, H = 4*k, V = 3*k, R = up ? W-V : W+V, Rw = up ? W+V : W-V, ask = pick(['mu','R']);
+   const mu = fr(H,R), dir = up ? T('لأعلى','above') : T('لأسفل','below'), dir2 = up ? 'pulled' : 'pushed';
+   const q = T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى أفقي خشن، أثرت عليه قوة مقدارها ${M(P)} ث كجم تميل على الأفقي ${dir.ar} بزاوية قياسها هـ حيث ظا هـ = ${M('3/4')} فجعلته على وشك الحركة فإن ${ask==='mu' ? 'م س' : 'رد الفعل العمودي ر'} = ........${ask==='R' ? ' ث كجم' : ''}`, `A body of weight ${M(W)} kg.wt on a rough horizontal plane is ${dir2} by a force of ${M(P)} kg.wt inclined ${dir.en} the horizontal at θ where ${M('tan θ = 3/4')}, and is on the point of moving. ${ask==='mu' ? 'μs' : 'The normal reaction R'} = ........${ask==='R' ? ' kg.wt' : ''}`);
+   const o = ask==='mu' ? opts(mu, [w(fr(H,W),'novert'), w(fr(H,Rw),'vsign'), w(fr(V,R),'swap'), w(fr(R,H),'inv')]) : opts(String(R), [w(String(W),'novert'), w(String(Rw),'vsign'), w(String(up ? W-H : W+H),'swap'), String(P)], KW);
+   const ex = T(`ظا هـ = ${M('3/4')} إذن جا هـ = ${M('3/5')} ، جتا هـ = ${M('4/5')}. رأسيًا: ر = و ${up ? '−' : '+'} ق جا هـ = ${M(W)} ${up ? '−' : '+'} ${M(V)} = ${M(R)}. أفقيًا: قوة الاحتكاك = ق جتا هـ = ${M(H)}. إذن م س = ${M(H)} ÷ ${M(R)} = ${M(mu)}.`, `${M('tan θ = 3/4')} gives ${M('sin θ = 3/5')}, ${M('cos θ = 4/5')}. Vertically: ${M(`R = W ${up ? '−' : '+'} P sin θ = ${W} ${up ? '−' : '+'} ${V} = ${R}`)}. Horizontally: friction = ${M(`P cos θ = ${H}`)}. So ${M(`μs = ${H} / ${R} = ${mu}`)}.`);
+   return {lv:3, t:'mc', q, o, exp:ex, fig:figPull(37, up, P+' kg.wt', W+' kg.wt')}; },
+  // 7. force at 30°, μs = 1/√3: find the weight
+  lv=>{ const {unit, figPull} = M5.util, up = pick([true,false]), P = pick([10,20,30,40,50,60]), Wr = up ? 2*P : P, u = unit();
+   return {lv:3, t:'mc', q:T(`جسم موضوع على مستوى أفقي خشن، م س = ${M('1/√3')}، أثرت عليه قوة مقدارها ${M(P)} ${u.ar} تميل على الأفقي ${up ? 'لأعلى' : 'لأسفل'} بزاوية قياسها ${M('30°')} فجعلته على وشك الحركة فإن وزن الجسم = ........ ${u.ar}`, `A body on a rough horizontal plane, μs = ${M('1/√3')}, is ${up ? 'pulled' : 'pushed'} by a force of ${M(P)} ${u.en} inclined ${up ? 'above' : 'below'} the horizontal at ${M('30°')}, and is on the point of moving. The weight of the body = ........ ${u.en}`),
+    o:opts(String(Wr), [w(String(3*P/2),'novert'), w(String(up ? P : 2*P),'vsign'), S(P,3), String(P/2)], u.o),
+    exp:T(`أفقيًا: قوة الاحتكاك = ${M(P)} جتا ${M('30°')} = ${M(S(P/2,3))}، وهي = م س × ر، إذن ر = ${M(S(P/2,3))} × ${M('√3')} = ${M(3*P/2)}. رأسيًا: و = ر ${up ? '+' : '−'} ق جا ${M('30°')} = ${M(3*P/2)} ${up ? '+' : '−'} ${M(P/2)} = ${M(Wr)} ${u.ar}.`, `Horizontally: friction = ${M(`${P} cos 30° = ${S(P/2,3)}`)} = μs R, so ${M(`R = ${S(P/2,3)} × √3 = ${3*P/2}`)}. Vertically: ${M(`W = R ${up ? '+' : '−'} P sin 30° = ${3*P/2} ${up ? '+' : '−'} ${P/2} = ${Wr}`)} ${u.en}.`),
+    fig:figPull(30, up, P+(u.en==='N' ? ' N' : ' kg.wt'), 'W')}; },
+  // 8. true/false with numbers: is the body on the point of moving?
+  lv=>{ const {fr, unit} = M5.util, [a,b] = pick([[1,2],[1,3],[1,4],[2,5],[3,4]]), W = b*pick([2,4,5]), L = W*a/b, at = pick([true,false]), P = at ? L : ri(1, L-1), u = unit();
+   return {lv:1, t:'tf', a:at, q:T(`جسم وزنه ${M(W)} ${u.ar} على مستوى أفقي خشن، م س = ${M(fr(a,b))}، أثرت عليه قوة أفقية ${M(P)} ${u.ar}، فيكون الجسم على وشك الحركة`, `A body of weight ${M(W)} ${u.en} on a rough horizontal plane, μs = ${M(fr(a,b))}, under a horizontal force of ${M(P)} ${u.en} is on the point of moving`),
+    exp:at ? T(`صح: الاحتكاك النهائي = ${M(fr(a,b))} × ${M(W)} = ${M(L)} = القوة المؤثرة.`, `True: limiting friction = ${M(`${fr(a,b)} × ${W} = ${L}`)} = the force.`) : T(`غلط: الاحتكاك النهائي = ${M(fr(a,b))} × ${M(W)} = ${M(L)} أكبر من ${M(P)}، فالجسم ساكن ومش على وشك الحركة، والاحتكاك = ${M(P)}.`, `False: limiting friction = ${M(`${fr(a,b)} × ${W} = ${L}`)} is more than ${M(P)}, so the body is at rest, not about to move, and friction = ${M(P)}.`)}; },
+  // 9. true/false: the rules of friction
+  lv=>{ const c = pick([
+    [T('معامل الاحتكاك السكوني لا يتوقف على مساحة سطحي التلامس','The coefficient of static friction does not depend on the area of contact'), true, T('صح: بيتوقف على طبيعة السطحين بس.', 'True: it depends only on the nature of the two surfaces.')],
+    [T('قوة الاحتكاك تعمل في نفس الاتجاه الذي يميل الجسم للحركة فيه','Friction acts in the direction the body tends to move'), false, T('غلط: الاحتكاك دايمًا عكس الاتجاه اللي الجسم عايز يتحرك فيه.', 'False: friction always acts against the way the body tends to move.')],
+    [T('ظا زاوية الاحتكاك = معامل الاحتكاك السكوني','tan of the angle of friction = the coefficient of static friction'), true, T('صح: ظا ل = م س.', 'True: tan λ = μs.')],
+    [T('إذا شُد جسم على مستوى أفقي بقوة تميل على الأفقي لأعلى فإن رد الفعل العمودي = وزن الجسم','If a body on a horizontal plane is pulled by a force inclined above the horizontal, R = its weight'), false, T('غلط: ر = و − ق جا هـ، يعني أقل من الوزن.', 'False: R = W − P sin θ, less than the weight.')]]);
+   return {lv:1, t:'tf', a:c[1], q:c[0], exp:c[2]}; }
+ ],
+
+ /* ================= written solutions (STEPS.m5 / STEPS_B.m5) ================= */
+ STEPS:()=>{ const {fr, figPull} = M5.util, [k,W] = pick([[5,55],[5,95],[2,22],[2,38],[4,44],[4,36],[3,33]]), P = 5*k, H = 4*k, V = 3*k, R = W-V, mu = fr(H,R);
+  return {lv:3, t:'steps', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى أفقي خشن، أثرت عليه قوة مقدارها ${M(P)} ث كجم تميل على الأفقي لأعلى بزاوية قياسها هـ حيث ظا هـ = ${M('3/4')} فجعلته على وشك الحركة. أوجد معامل الاحتكاك السكوني.`, `A body of weight ${M(W)} kg.wt on a rough horizontal plane is pulled by a force of ${M(P)} kg.wt inclined above the horizontal at θ where ${M('tan θ = 3/4')}, and is on the point of moving. Find the coefficient of static friction.`),
+   fig:figPull(37, true, P+' kg.wt', W+' kg.wt'),
+   steps:[
+    {ok:T('رأسيًا: ر + ق جا هـ = و', 'Vertically: '+M('R + P sin θ = W')), bad:[T('رأسيًا: ر = و', 'Vertically: '+M('R = W')), T('رأسيًا: ر = و + ق جا هـ', 'Vertically: '+M('R = W + P sin θ'))]},
+    {ok:T(`ر = ${M(W)} − ${M(P)} × ${M('3/5')} = ${M(R)}`, M(`R = ${W} − ${P} × 3/5 = ${R}`)), bad:[T(`ر = ${M(W)}`, M(`R = ${W}`)), T(`ر = ${M(W)} + ${M(V)} = ${M(W+V)}`, M(`R = ${W} + ${V} = ${W+V}`))]},
+    {ok:T(`أفقيًا: قوة الاحتكاك = ق جتا هـ = ${M(P)} × ${M('4/5')} = ${M(H)}`, 'Horizontally: friction = '+M(`P cos θ = ${P} × 4/5 = ${H}`)), bad:[T(`قوة الاحتكاك = ق جا هـ = ${M(V)}`, 'friction = '+M(`P sin θ = ${V}`)), T(`قوة الاحتكاك = ق = ${M(P)}`, 'friction = '+M(`P = ${P}`))]},
+    {ok:T(`م س = ${M(H)} ÷ ${M(R)} = ${M(mu)}`, M(`μs = ${H} / ${R} = ${mu}`)), bad:[T(`م س = ${M(R)} ÷ ${M(H)} = ${M(fr(R,H))}`, M(`μs = ${R} / ${H} = ${fr(R,H)}`)), T(`م س = ${M(H)} ÷ ${M(W)} = ${M(fr(H,W))}`, M(`μs = ${H} / ${W} = ${fr(H,W)}`))]}],
+   exp:T('ده الحل زي ما بيتكتب: رأسي الأول علشان ر، وبعدين أفقي علشان الاحتكاك، وبعدين م س = الاحتكاك ÷ ر.', 'That is the written solution: vertical first for R, then horizontal for the friction, then μs = friction / R.')}; },
+ STEPS_B:()=>{ const {fr, figTable} = M5.util, [W,h] = pick([[80,60],[50,20],[60,20],[40,10],[90,30],[100,40],[75,30]]), mu = fr(h,W);
+  return {lv:3, t:'steps', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على نضد أفقي خشن، ومربوط بخيط خفيف يمر على بكرة ملساء عند حافة النضد ويتدلى من طرفه الآخر ثقل ${M(h)} ث كجم، فكانت المجموعة على وشك الحركة. أوجد معامل الاحتكاك السكوني.`, `A body of weight ${M(W)} kg.wt on a rough horizontal table is tied to a light string over a smooth pulley at the edge, carrying a hanging weight of ${M(h)} kg.wt. The system is on the point of moving. Find the coefficient of static friction.`),
+   fig:figTable(W+' kg.wt', h+' kg.wt'),
+   steps:[
+    {ok:T(`الثقل المعلق متزن: الشد = ${M(h)}`, 'Hanging weight at rest: tension = '+M(h)), bad:[T(`الشد = ${M(W)}`, 'tension = '+M(W)), T(`الشد = ${M(W)} − ${M(h)} = ${M(W-h)}`, 'tension = '+M(`${W} − ${h} = ${W-h}`))]},
+    {ok:T(`الجسم على النضد: ر = ${M(W)}`, 'Body on the table: '+M(`R = ${W}`)), bad:[T(`ر = ${M(W)} − ${M(h)} = ${M(W-h)}`, M(`R = ${W} − ${h} = ${W-h}`)), T(`ر = ${M(W)} + ${M(h)} = ${M(W+h)}`, M(`R = ${W} + ${h} = ${W+h}`))]},
+    {ok:T('على وشك الحركة: الشد = قوة الاحتكاك النهائي = م س × ر', 'On the point of moving: tension = limiting friction = '+M('μs R')), bad:[T('الشد = ر', 'tension = '+M('R')), T('الشد = م س ÷ ر', 'tension = '+M('μs / R'))]},
+    {ok:T(`م س = ${M(h)} ÷ ${M(W)} = ${M(mu)}`, M(`μs = ${h} / ${W} = ${mu}`)), bad:[T(`م س = ${M(W)} ÷ ${M(h)} = ${M(fr(W,h))}`, M(`μs = ${W} / ${h} = ${fr(W,h)}`)), T(`م س = ${M(h)} ÷ ${M(W+h)} = ${M(fr(h,W+h))}`, M(`μs = ${h} / ${W+h} = ${fr(h,W+h)}`))]}],
+   exp:T('البكرة الملساء بتنقل الشد زي ما هو: الثقل المعلق = الشد = م س × ر للجسم اللي على النضد.', 'A smooth pulley passes the tension on unchanged: hanging weight = tension = μs R of the body on the table.')}; }
+};;
+const M6 = {
+ META: {n:{ar:'١-٦',en:'1-6'},topic:{ar:'الاحتكاك على مستوى مائل',en:'Friction on an inclined plane'}},
+ // runner bank (statics/v2 QB.m6)
+ 
+ // learning mission: en goes in MISSIONS_EN, ar in MISSIONS_AR_RAW (same order; ar items carry no t / a)
+ 
+ // 3 swipe cards: EXPLAIN_EN.m6 / EXPLAIN_AR.m6
+ 
+ // lesson formulas box: FORM.m6
+ 
+ // theory items: window.STX.m6
+ 
+ // new wrong-choice reasons: merge into WHY in kit/bank.js
+ WHY_ADD: {
+  musin:{ar:'استخدمت جا هـ. على وشك الانزلاق: و جا هـ = م س و جتا هـ، يعني م س = ظا هـ.',en:'You used sin θ. About to slide: W sin θ = μs W cos θ, so μs = tan θ.'},
+  mucos:{ar:'ده جتا هـ. معامل الاحتكاك عند الانزلاق = ظا هـ = جا هـ ÷ جتا هـ.',en:'That is cos θ. About to slide, μs = tan θ = sin θ / cos θ.'},
+  muinv:{ar:'قلبت الكسر. م س = ظا هـ (المقابل على المجاور)، مش المجاور على المقابل.',en:'You flipped it. μs = tan θ (opposite over adjacent), not adjacent over opposite.'},
+  angcomp:{ar:'دي الزاوية المتممة. ظا ل = م س، فدوّر على الزاوية اللي ظلها يساوي م س.',en:'That is the complementary angle. tan λ = μs, so find the angle whose tangent is μs.'},
+  fdir:{ar:'اتجاه الاحتكاك اتعكس. الاحتكاك دايمًا عكس الحركة المتوقعة: على وشك يطلع يبقى الاحتكاك لتحت، على وشك ينزل يبقى لفوق.',en:'Friction is the wrong way round. It always opposes the motion the body tends to have: about to move up means friction down, about to slide means friction up.'},
+  nofric:{ar:'نسيت الاحتكاك. ده جواب المستوى الأملس، والمستوى هنا خشن.',en:'You left out friction. That is the smooth-plane answer, and this plane is rough.'},
+  muR:{ar:'الجسم مش على وشك الحركة، فالاحتكاك بيساوي اللي محتاجه بس (و جا هـ)، مش م س × ر.',en:'The body is not about to move, so friction is only what it needs (W sin θ), not μs × R.'},
+  unit:{ar:'ده بالثقل الكيلوجرامي. المطلوب بالنيوتن: اضرب في \u20669.8\u2069.',en:'That is in kg.wt. The answer is in newtons: multiply by 9.8.'},
+  normonly:{ar:'ده رد الفعل العمودي ر بس. رد الفعل المحصل هو محصلة ر وقوة الاحتكاك، وبيساوي الوزن هنا.',en:'That is only the normal reaction R. The resultant reaction combines R and friction, and here it equals the weight.'}
+ },
+ // generator templates, same shape as L4 in kit/bank.js. Uses bank.js helpers: M, T, KW, opts, w, pick, S, fsin, fcos, figIncline.
+ // Arabic math with Arabic symbols goes in MA(): a right-to-left island, with each number like 10√3, 1/√3 or 30° kept left to right.
+ GEN: (()=>{
+  const ISO = s => String(s).replace(/[\d√](?:[\d√\/°²]|\.(?=\d))*/g, m => /\D/.test(m) ? '\u2066'+m+'\u2069' : m);
+  const MA = s => `<bdi dir="rtl" class="m ar">\u2067${ISO(s)}\u2069</bdi>`;
+  const DG = v => ({ar:M(v+'°'), en:M(v+'°')});
+  const tanW = (W, a) => a===0 ? '0' : a===30 ? S(W/3,3) : a===45 ? String(W) : a===60 ? S(W,3) : null; // W tan a
+  const keep = a => a.filter(x => x!=null && !(typeof x==='object' && x.v==null));
+  return [
+  // 0. on the point of sliding: μs = tan θ
+  lv=>{ const c = pick([[30,'1/√3',[w('1/2','musin'), w('√3/2','mucos'), w('√3','muinv')]],[45,'1',[w('1/√2','musin'),'√2','1/2']],[60,'√3',[w('√3/2','musin'), w('1/2','mucos'), w('1/√3','muinv')]]]);
+   return {lv:1, t:'mc', q:T(`وُضع جسم على مستوى مائل خشن فكان على وشك الانزلاق لأسفل عندما كان المستوى يميل على الأفقي بزاوية قياسها ${M(c[0]+'°')} فإن معامل الاحتكاك السكوني = ........`, `A body on a rough inclined plane is on the point of sliding down when the plane is inclined at ${c[0]}° to the horizontal. The coefficient of static friction μs = ........`),
+    o:opts(c[1], c[2]), exp:T(`على وشك الانزلاق تحت تأثير وزنه فقط: ${MA('و جا هـ = م س و جتا هـ')}، إذن ${MA(`م س = ظا هـ = ظا ${c[0]}° = ${c[1]}`)}.`, `About to slide under its weight only: W sin θ = μs W cos θ, so μs = tan θ = tan ${c[0]}° = ${c[1]}.`),
+    fig:figIncline(c[0], 'W')}; },
+  // 1. from μs to the angle of friction (and the greatest angle for rest)
+  lv=>{ const c = pick([['1/√3',30],['1',45],['√3',60]]), ask = pick(['lam','max']);
+   return {lv:1, t:'mc', q: ask==='lam' ? T(`إذا كان معامل الاحتكاك السكوني بين جسم ومستوى خشن ${M(c[0])} فإن قياس زاوية الاحتكاك = ........`, `If the coefficient of static friction between a body and a rough plane is ${c[0]}, the angle of friction = ........`)
+     : T(`إذا كان معامل الاحتكاك السكوني بين جسم ومستوى مائل خشن ${M(c[0])} فإن أكبر قياس لزاوية ميل المستوى يظل عندها الجسم متزنًا تحت تأثير وزنه فقط = ........`, `The coefficient of static friction between a body and a rough inclined plane is ${c[0]}. The greatest angle of the plane at which the body stays at rest under its weight only = ........`),
+    o:opts(String(c[1]), [c[1]!==45 ? w(String(90-c[1]),'angcomp') : '60', ...[30,45,60,90].filter(x=>x!==c[1] && x!==90-c[1]).map(String)], DG),
+    exp:T(`${MA(`ظا ل = م س = ${c[0]}`)}، إذن ${MA(`ل = ${c[1]}°`)}${ask==='max' ? '. وأكبر زاوية ميل يتزن عندها الجسم تحت تأثير وزنه فقط هي زاوية الاحتكاك نفسها.' : '.'}`, `tan λ = μs = ${c[0]}, so λ = ${c[1]}°${ask==='max' ? '. The greatest angle for rest under the weight only is the angle of friction itself.' : '.'}`)}; },
+  // 2. plane given by its length and height
+  lv=>{ const c = pick([[2,1,'√3','1/√3',['1/2','√3/2','√3']],[4,2,'2√3','1/√3',['1/2','√3/2','√3']],[5,3,'4','3/4',['3/5','4/5','4/3']],[10,6,'8','3/4',['3/5','4/5','4/3']],[13,5,'12','5/12',['5/13','12/13','12/5']]]);
+   return {lv:c[1]*2===c[0] ? 1 : 2, t:'mc', q:T(`مستوى مائل خشن طوله ${M(c[0])} متر وارتفاعه ${M(c[1])} متر، وُضع عليه جسم فكان على وشك الانزلاق، فإن معامل الاحتكاك السكوني = ........`, `A rough inclined plane is ${c[0]} m long and ${c[1]} m high. A body placed on it is on the point of sliding down. μs = ........`),
+    o:opts(c[3], [w(c[4][0],'musin'), w(c[4][1],'mucos'), w(c[4][2],'muinv')]),
+    exp:T(`${MA(`قاعدة المستوى = √(${c[0]}² − ${c[1]}²) = ${c[2]}`)}، إذن ${MA(`م س = ظا هـ = ${c[1]}/${c[2]}` + (`${c[1]}/${c[2]}` === c[3] ? '' : ` = ${c[3]}`))}. أما ${M(c[4][0])} فهي ${MA('جا هـ')}.`, `The base is √(${c[0]}² − ${c[1]}²) = ${c[2]}, so μs = tan θ = ${c[1]}/${c[2]}${`${c[1]}/${c[2]}` === c[3] ? '' : ` = ${c[3]}`}. (${c[4][0]} is sin θ.)`),
+    ...(c[1]*2===c[0] ? {fig:figIncline(30, 'W')} : {})}; },
+  // 3. normal reaction or friction when the body is on the point of sliding
+  lv=>{ const W = pick([10,20,30,40,50,60]), th = pick([30,45,60]), ask = pick(['R','F']);
+   const Rv = fcos(W,th), Fv = fsin(W,th), right = ask==='R' ? Rv : Fv, other = ask==='R' ? Fv : Rv;
+   return {lv:th===45 ? 2 : 1, t:'mc', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى خشن يميل على الأفقي بزاوية قياسها ${M(th+'°')} وكان على وشك الانزلاق، فإن مقدار ${ask==='R' ? 'رد الفعل العمودي' : 'قوة الاحتكاك'} = ........ ث كجم`, `A body of weight ${W} kg.wt is on the point of sliding down a rough plane inclined at ${th}°. The ${ask==='R' ? 'normal reaction' : 'friction force'} = ........ kg.wt`),
+    o:opts(right, [w(other,'incline'), w(String(W),'whole'), String(2*W), S(W,3), S(W,2), String(W/2)]),
+    exp:ask==='R' ? T(`${MA(`ر = و جتا هـ = ${W} جتا ${th}° = ${Rv}`)} ث كجم.`, `R = W cos θ = ${W} cos ${th}° = ${Rv} kg.wt.`)
+     : T(`على وشك الانزلاق: قوة الاحتكاك تساوي مركبة الوزن في اتجاه خط أكبر ميل: ${MA(`و جا هـ = ${W} جا ${th}° = ${Fv}`)} ث كجم.`, `On the point of sliding, friction equals the weight component along the plane: W sin θ = ${W} sin ${th}° = ${Fv} kg.wt.`),
+    fig:figIncline(th, W+' kg.wt')}; },
+  // 4. at rest but NOT on the point of moving: friction is W sin θ, not μs R
+  lv=>{ const W = pick([20,40,60]), mu = pick([0.7,0.8,0.9]), lim = S(Math.round(mu*W*5)/10, 3);
+   return {lv:3, t:'mc', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى خشن يميل على الأفقي بزاوية قياسها ${M('30°')}، ومعامل الاحتكاك السكوني بينهما ${M(mu)}، فإن مقدار قوة الاحتكاك = ........ ث كجم`, `A body of weight ${W} kg.wt rests on a rough plane inclined at 30°, and μs = ${mu}. The friction force = ........ kg.wt`),
+    o:opts(String(W/2), [w(lim,'muR'), String(Math.round(mu*W*10)/10), w(fcos(W,30),'incline'), w(String(W),'whole')]),
+    exp:T(`${MA('ظا 30° ≈ 0.58')} أصغر من ${M(mu)}، إذن الجسم ساكن وليس على وشك الحركة، فقوة الاحتكاك تساوي مركبة الوزن في اتجاه خط أكبر ميل فقط: ${MA(`${W} جا 30° = ${W/2}`)} ث كجم. أما ${M(lim)} فهي الاحتكاك النهائي ${MA('م س ر')} ولا تُستخدم هنا.`, `tan 30° ≈ 0.58 is less than ${mu}, so the body is at rest and not on the point of moving. Friction only balances the weight component: ${W} sin 30° = ${W/2} kg.wt. (${lim} is the limiting friction μs R, not used here.)`),
+    fig:figIncline(30, W+' kg.wt')}; },
+  // 5. force along the line of greatest slope: about to move up (+) or least force to hold it (−)
+  lv=>{ const P = pick([
+     {th:30, mu:'√3/5', Ws:[10,20,30,40,50], R:W=>S(W/2,3), fr:W=>String(3*W/10), ws:W=>String(W/2), mx:W=>String(4*W/5), mn:W=>String(W/5)},
+     {th:30, mu:'√3/6', Ws:[20,40,60,80], R:W=>S(W/2,3), fr:W=>String(W/4), ws:W=>String(W/2), mx:W=>String(3*W/4), mn:W=>String(W/4)},
+     {th:60, mu:'1/√3', Ws:[6,12,18,24,30], R:W=>String(W/2), fr:W=>S(W/6,3), ws:W=>S(W/2,3), mx:W=>S(2*W/3,3), mn:W=>S(W/3,3)},
+     {th:60, mu:'√3/2', Ws:[20,40,60,80], R:W=>String(W/2), fr:W=>S(W/4,3), ws:W=>S(W/2,3), mx:W=>S(3*W/4,3), mn:W=>S(W/4,3)},
+     {th:45, mu:'1/2', Ws:[20,40,60,80], R:W=>S(W/2,2), fr:W=>S(W/4,2), ws:W=>S(W/2,2), mx:W=>S(3*W/4,2), mn:W=>S(W/4,2)},
+     {sn:'3/5', cs:'4/5', mu:'1/4', Ws:[10,20,30,40,50], R:W=>String(4*W/5), fr:W=>String(W/5), ws:W=>String(3*W/5), mx:W=>String(4*W/5), mn:W=>String(2*W/5)},
+     {sn:'3/5', cs:'4/5', mu:'1/2', Ws:[10,20,30,40,50], R:W=>String(4*W/5), fr:W=>String(2*W/5), ws:W=>String(3*W/5), mx:W=>String(W), mn:W=>String(W/5)}]);
+   const W = pick(P.Ws), up = pick([true,false]), right = up ? P.mx(W) : P.mn(W), other = up ? P.mn(W) : P.mx(W);
+   const angAr = P.th ? `بزاوية قياسها ${M(P.th+'°')}` : `بزاوية جيبها ${M(P.sn)}`, angEn = P.th ? `inclined at ${P.th}°` : `inclined at an angle θ where sin θ = ${P.sn}`;
+   const cosAr = P.th ? `${W} جتا ${P.th}°` : `${W} × ${P.cs}`, cosEn = P.th ? `${W} cos ${P.th}°` : `${W} × ${P.cs}`;
+   return {lv:P.th===30 ? 2 : 3, t:'mc', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى خشن يميل على الأفقي ${angAr} ومعامل الاحتكاك السكوني ${M(P.mu)}، ${up ? 'أثرت عليه قوة في اتجاه خط أكبر ميل لأعلى فجعلته على وشك الحركة لأعلى المستوى، فإن مقدار القوة' : 'فإن مقدار أقل قوة تؤثر في اتجاه خط أكبر ميل لأعلى وتحفظ الجسم من الانزلاق'} = ........ ث كجم`,
+     `A body of weight ${W} kg.wt rests on a rough plane ${angEn}, with μs = ${P.mu}. ${up ? 'A force along the line of greatest slope, upwards, makes it on the point of moving up the plane. The force' : 'The least force along the line of greatest slope, upwards, that keeps it from sliding'} = ........ kg.wt`),
+    o:opts(right, [w(other,'fdir'), w(P.ws(W),'nofric'), P.fr(W), w(String(W),'whole'), String(2*W)]),
+    exp:T(`${MA(`ر = و جتا هـ = ${cosAr} = ${P.R(W)}`)}، والاحتكاك النهائي ${MA(`= م س ر = ${P.fr(W)}`)}. ${up ? 'الجسم على وشك الحركة لأعلى فالاحتكاك لأسفل المستوى: '+MA(`ق = و جا هـ + م س ر = ${P.ws(W)} + ${P.fr(W)} = ${right}`) : 'الجسم يميل للانزلاق لأسفل فالاحتكاك لأعلى المستوى: '+MA(`ق = و جا هـ − م س ر = ${P.ws(W)} − ${P.fr(W)} = ${right}`)} ث كجم.`,
+     `R = W cos θ = ${cosEn} = ${P.R(W)} and limiting friction = μs R = ${P.fr(W)}. ${up ? `About to move up, so friction acts down the plane: F = W sin θ + μs R = ${P.ws(W)} + ${P.fr(W)} = ${right}` : `It tends to slide down, so friction acts up the plane: F = W sin θ − μs R = ${P.ws(W)} − ${P.fr(W)} = ${right}`} kg.wt.`),
+    ...(P.th ? {fig:figIncline(P.th, W+' kg.wt')} : {})}; },
+  // 6. horizontal force: F = W tan(θ ± λ)
+  lv=>{ const c = pick([[30,15,true],[45,15,true],[30,30,true],[45,15,false],[60,15,false],[60,30,false]]), th = c[0], lam = c[1], up = c[2];
+   const a = up ? th+lam : th-lam, b = up ? th-lam : th+lam, W = pick([6,12,18,24,30,36]), right = tanW(W,a);
+   return {lv:3, t:'mc', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى خشن يميل على الأفقي بزاوية قياسها ${M(th+'°')} وقياس زاوية الاحتكاك ${M(lam+'°')}، ${up ? 'أثرت عليه قوة أفقية في المستوى الرأسي المار بخط أكبر ميل فجعلته على وشك الحركة لأعلى المستوى، فإن مقدار القوة' : 'فإن مقدار أقل قوة أفقية في المستوى الرأسي المار بخط أكبر ميل تحفظ الجسم من الانزلاق'} = ........ ث كجم`,
+     `A body of weight ${W} kg.wt rests on a rough plane inclined at ${th}°, and the angle of friction is ${lam}°. ${up ? 'A horizontal force in the vertical plane through the line of greatest slope makes it on the point of moving up the plane. The force' : 'The least horizontal force in the vertical plane through the line of greatest slope that keeps it from sliding'} = ........ kg.wt`),
+    o:opts(right, keep([w(tanW(W,th),'nofric'), b>0 && tanW(W,b) ? w(tanW(W,b),'fdir') : null, w(String(W),'whole'), fsin(W,a), String(2*W), S(W,2)])),
+    exp:T(`رد الفعل المحصل يميل على العمودي على المستوى بزاوية ${MA('ل')}، والجسم متزن تحت تأثير ثلاث قوى: الوزن والقوة الأفقية ورد الفعل المحصل، إذن ${MA(`ق = و ظا(هـ ${up ? '+' : '−'} ل) = ${W} ظا ${a}° = ${right}`)} ث كجم.`,
+     `The resultant reaction makes λ with the normal, and the body is in equilibrium under three forces (weight, horizontal force, resultant reaction), so F = W tan(θ ${up ? '+' : '−'} λ) = ${W} tan ${a}° = ${right} kg.wt.`),
+    fig:figIncline(th, W+' kg.wt')}; },
+  // 7. when is it at rest / when does it slide
+  lv=>{ const byMu = Math.random() < .35, base = byMu ? pick([['1/√3',30],['1',45],['√3',60]]) : [null, pick([20,25,30,35,40])], lam = base[1], slide = Math.random() < .4;
+   const right = slide ? lam + pick([5,10]) : lam - pick([0,5,10]), wr = (slide ? [lam, lam-5, lam-10] : [lam+5, lam+10, lam+15]).map(String);
+   return {lv:byMu ? 2 : 1, t:'mc', q:T(`جسم موضوع على مستوى مائل خشن ${byMu ? 'ومعامل الاحتكاك السكوني بينهما '+M(base[0]) : 'وقياس زاوية الاحتكاك '+M(lam+'°')}، فإن الجسم ${slide ? 'ينزلق تحت تأثير وزنه فقط' : 'يظل متزنًا تحت تأثير وزنه فقط'} إذا كان قياس زاوية ميل المستوى = ........`,
+     `A body is placed on a rough inclined plane ${byMu ? 'with μs = '+base[0] : 'and the angle of friction is '+lam+'°'}. The body ${slide ? 'slides down' : 'stays at rest'} under its weight only if the angle of the plane = ........`),
+    o:opts(String(right), wr, DG),
+    exp:T(`${byMu ? MA(`ظا ل = ${base[0]}`)+' إذن '+MA(`ل = ${lam}°`)+'. ' : ''}الجسم يتزن تحت تأثير وزنه فقط ما دامت ${MA('هـ ≤ ل')}، ويكون على وشك الانزلاق عند ${MA('هـ = ل')}، وينزلق إذا كانت ${MA('هـ > ل')}.`,
+     `${byMu ? `tan λ = ${base[0]}, so λ = ${lam}°. ` : ''}The body rests under its weight only while θ ≤ λ, is on the point of sliding at θ = λ, and slides when θ > λ.`)}; },
+  // 8. the resultant reaction
+  lv=>{ const W = pick([10,12,20,30,40,50]), th = pick([30,45,60]), ask = pick(['mag','ang']);
+   const stem = T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى خشن يميل على الأفقي بزاوية قياسها ${M(th+'°')} وكان على وشك الانزلاق تحت تأثير وزنه فقط، فإن `, `A body of weight ${W} kg.wt is on the point of sliding down a rough plane inclined at ${th}° under its weight only. `);
+   return ask==='mag' ? {lv:2, t:'mc', q:T(stem.ar+'مقدار رد الفعل المحصل = ........ ث كجم', stem.en+'The resultant reaction = ........ kg.wt'),
+     o:opts(String(W), [w(fcos(W,th),'normonly'), fsin(W,th), String(2*W), S(W,2), S(W,3)]),
+     exp:T(`الجسم متزن تحت تأثير قوتين فقط: الوزن ورد الفعل المحصل، فهما متساويتان مقدارًا ومتضادتان اتجاهًا: رد الفعل المحصل ${MA(`= ${W}`)} ث كجم رأسيًا لأعلى. أما ${MA(`ر = ${fcos(W,th)}`)} فهو رد الفعل العمودي فقط.`, `The body is in equilibrium under two forces only, its weight and the resultant reaction, so they are equal and opposite: ${W} kg.wt vertically up. R = ${fcos(W,th)} is only the normal reaction.`), fig:figIncline(th, W+' kg.wt')}
+    : {lv:2, t:'mc', q:T(stem.ar+'قياس الزاوية بين رد الفعل المحصل والعمودي على المستوى = ........', stem.en+'The angle between the resultant reaction and the normal to the plane = ........'),
+     o:opts(String(th), [90-th, 90, 2*th, th/2, 180-th].map(String), DG),
+     exp:T(`على وشك الانزلاق: الزاوية بين رد الفعل المحصل والعمودي هي زاوية الاحتكاك ${MA('ل')}، وتحت تأثير الوزن فقط ${MA(`ل = هـ = ${th}°`)}.`, `On the point of sliding, the angle between the resultant reaction and the normal is the angle of friction λ, and under the weight only λ = θ = ${th}°.`), fig:figIncline(th, W+' kg.wt')}; },
+  // 9. the same answer in newtons
+  lv=>{ const W = pick([10,20,30,40,50]), ask = pick(['F','R']), th = ask==='F' ? 30 : 60, n = Math.round(49*W)/10;
+   return {lv:2, t:'mc', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى خشن يميل على الأفقي بزاوية قياسها ${M(th+'°')} وكان على وشك الانزلاق، فإن مقدار ${ask==='F' ? 'قوة الاحتكاك' : 'رد الفعل العمودي'} = ........ نيوتن`, `A body of weight ${W} kg.wt is on the point of sliding down a rough plane inclined at ${th}°. The ${ask==='F' ? 'friction force' : 'normal reaction'} = ........ N`),
+    o:opts(String(n), [w(String(W/2),'unit'), String(Math.round(98*W)/10), S(n,3), w(String(W),'whole')]),
+    exp:T(`${MA(`${ask==='F' ? 'قوة الاحتكاك = و جا' : 'ر = و جتا'} ${th}° = ${W} × 1/2 = ${W/2}`)} ث كجم ${MA(`= ${W/2} × 9.8 = ${n}`)} نيوتن.`, `${ask==='F' ? 'Friction = W sin' : 'R = W cos'} ${th}° = ${W} × 1/2 = ${W/2} kg.wt = ${W/2} × 9.8 = ${n} N.`),
+    fig:figIncline(th, W+' kg.wt')}; }
+  ]; })(),
+
+ // written solution: force along the plane that makes the body about to move up
+ STEPS: (()=>{
+  const ISO = s => String(s).replace(/[\d√](?:[\d√\/°²]|\.(?=\d))*/g, m => /\D/.test(m) ? '\u2066'+m+'\u2069' : m);
+  const MA = s => `<bdi dir="rtl" class="m ar">\u2067${ISO(s)}\u2069</bdi>`;
+  const D = (ar, en) => ({ar:MA(ar), en:M(en)}), DK = (ar, en) => ({ar:MA(ar)+' ث كجم', en:M(en+' kg.wt')});
+  return ()=>{ const P = pick([
+    {th:30, mu:'√3/5', Ws:[10,20,30,40,50], R:W=>S(W/2,3), Rb:W=>String(W/2), fr:W=>String(3*W/10), muW:W=>S(W/5,3), ws:W=>String(W/2), mx:W=>String(4*W/5), mn:W=>String(W/5)},
+    {th:60, mu:'1/√3', Ws:[6,12,18,24], R:W=>String(W/2), Rb:W=>S(W/2,3), fr:W=>S(W/6,3), muW:W=>S(W/3,3), ws:W=>S(W/2,3), mx:W=>S(2*W/3,3), mn:W=>S(W/3,3)}]);
+   const W = pick(P.Ws), th = P.th, R = P.R(W), fr = P.fr(W), ws = P.ws(W), mx = P.mx(W), mn = P.mn(W);
+   return {lv:3, t:'steps', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى خشن يميل على الأفقي بزاوية قياسها ${M(th+'°')}، ومعامل الاحتكاك السكوني ${M(P.mu)}. أوجد مقدار القوة التي تؤثر في اتجاه خط أكبر ميل لأعلى وتجعل الجسم على وشك الحركة لأعلى المستوى.`,
+     `A body of weight ${W} kg.wt rests on a rough plane inclined at ${th}°, with μs = ${P.mu}. Find the force along the line of greatest slope, upwards, that makes it on the point of moving up the plane.`),
+    fig:figIncline(th, W+' kg.wt'),
+    steps:[
+     {ok:D(`ر = و جتا هـ = ${W} جتا ${th}° = ${R}`, `R = W cos θ = ${W} cos ${th}° = ${R}`), bad:[D(`ر = و جا هـ = ${W} جا ${th}° = ${P.Rb(W)}`, `R = W sin θ = ${W} sin ${th}° = ${P.Rb(W)}`), D(`ر = و = ${W}`, `R = W = ${W}`)]},
+     {ok:D(`قوة الاحتكاك = م س ر = ${P.mu} × ${R} = ${fr}`, `friction = μs R = ${P.mu} × ${R} = ${fr}`), bad:[D(`قوة الاحتكاك = م س و = ${P.mu} × ${W} = ${P.muW(W)}`, `friction = μs W = ${P.mu} × ${W} = ${P.muW(W)}`), D(`قوة الاحتكاك = و جا هـ = ${ws}`, `friction = W sin θ = ${ws}`)]},
+     {ok:T(`على وشك الحركة لأعلى، فالاحتكاك لأسفل المستوى: ${MA('ق = و جا هـ + م س ر')}`, `About to move up, so friction acts down the plane: ${M('F = W sin θ + μs R')}`), bad:[T(`الاحتكاك لأعلى المستوى: ${MA('ق = و جا هـ − م س ر')}`, `Friction acts up the plane: ${M('F = W sin θ − μs R')}`), T(`نهمل الاحتكاك: ${MA('ق = و جا هـ')}`, `Ignore friction: ${M('F = W sin θ')}`)]},
+     {ok:DK(`ق = ${ws} + ${fr} = ${mx}`, `F = ${ws} + ${fr} = ${mx}`), bad:[DK(`ق = ${ws} − ${fr} = ${mn}`, `F = ${ws} − ${fr} = ${mn}`), DK(`ق = ${fr}`, `F = ${fr}`)]}],
+    exp:T('ابدأ برد الفعل العمودي، وبعدين الاحتكاك النهائي م س ر واتجاهه دايمًا عكس الحركة المتوقعة، وبعدين حلّل في اتجاه المستوى.', 'Normal reaction first, then limiting friction μs R, pointing against the motion the body tends to have, then resolve along the plane.')}; }; })(),
+
+ // second written solution: horizontal force, about to move up, solved by resolving along and across the plane
+ STEPS_B: (()=>{
+  const ISO = s => String(s).replace(/[\d√](?:[\d√\/°²]|\.(?=\d))*/g, m => /\D/.test(m) ? '\u2066'+m+'\u2069' : m);
+  const MA = s => `<bdi dir="rtl" class="m ar">\u2067${ISO(s)}\u2069</bdi>`;
+  const D = (ar, en) => ({ar:MA(ar), en:M(en)}), DK = (ar, en) => ({ar:MA(ar)+' ث كجم', en:M(en+' kg.wt')});
+  return ()=>{ const A = Math.random() < .5, W = A ? pick([6,12,18,24,30]) : pick([20,40,60]);
+   const angAr = A ? `بزاوية قياسها ${M('30°')}` : `بزاوية جيبها ${M('3/5')}`, angEn = A ? 'inclined at 30°' : 'inclined at an angle θ where sin θ = 3/5', mu = A ? '1/√3' : '1/2';
+   const s3 = A ? {ok:[`ق (√3/2 − √3/6) = ${W/2} + ${W/2}`, `P (√3/2 − √3/6) = ${W/2} + ${W/2}`], b1:[`ق (√3/2 + √3/6) = ${W/2} + ${W/2}`, `P (√3/2 + √3/6) = ${W/2} + ${W/2}`], b2:[`ق × √3/2 = ${W/2}`, `P × √3/2 = ${W/2}`]}
+     : {ok:[`ق (4/5 − 3/10) = ${3*W/5} + ${2*W/5}`, `P (4/5 − 3/10) = ${3*W/5} + ${2*W/5}`], b1:[`ق (4/5 + 3/10) = ${3*W/5} + ${2*W/5}`, `P (4/5 + 3/10) = ${3*W/5} + ${2*W/5}`], b2:[`ق × 4/5 = ${3*W/5}`, `P × 4/5 = ${3*W/5}`]};
+   const ans = A ? S(W,3) : String(2*W), b1 = A ? S(W/3,3) : String(3*W/4), b2 = String(W);
+   return {lv:3, t:'steps', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى خشن يميل على الأفقي ${angAr} ومعامل الاحتكاك السكوني ${M(mu)}، أثرت عليه قوة أفقية ${MA('ق')} في المستوى الرأسي المار بخط أكبر ميل فجعلته على وشك الحركة لأعلى المستوى. أوجد مقدار ${MA('ق')}.`,
+     `A body of weight ${W} kg.wt rests on a rough plane ${angEn}, with μs = ${mu}. A horizontal force P in the vertical plane through the line of greatest slope makes it on the point of moving up the plane. Find P.`),
+    ...(A ? {fig:figIncline(30, W+' kg.wt')} : {}),
+    steps:[
+     {ok:D('ر = و جتا هـ + ق جا هـ', 'R = W cos θ + P sin θ'), bad:[D('ر = و جتا هـ', 'R = W cos θ'), D('ر = و جا هـ + ق جتا هـ', 'R = W sin θ + P cos θ')]},
+     {ok:D('ق جتا هـ = و جا هـ + م س ر', 'P cos θ = W sin θ + μs R'), bad:[D('ق جتا هـ + م س ر = و جا هـ', 'P cos θ + μs R = W sin θ'), D('ق = و جا هـ + م س ر', 'P = W sin θ + μs R')]},
+     {ok:D(s3.ok[0], s3.ok[1]), bad:[D(s3.b1[0], s3.b1[1]), D(s3.b2[0], s3.b2[1])]},
+     {ok:DK(`ق = ${ans}`, `P = ${ans}`), bad:[DK(`ق = ${b1}`, `P = ${b1}`), DK(`ق = ${b2}`, `P = ${b2}`)]}],
+    exp:T(`القوة الأفقية ليها مركبة بتضغط على المستوى (${MA('ق جا هـ')})، فبتزوّد ${MA('ر')} وبالتالي الاحتكاك. ${A ? 'وتقدر تتأكد: ' + MA(`ق = و ظا(هـ + ل) = ${W} ظا 60° = ${ans}`) + '.' : ''}`,
+     `The horizontal force also presses on the plane (P sin θ), so it raises R and with it the friction.${A ? ` Check: P = W tan(θ + λ) = ${W} tan 60° = ${ans}.` : ''}`)}; }; })()
+};;
+STEPS.m5 = M5.STEPS; STEPS_B.m5 = M5.STEPS_B; STEPS.m6 = M6.STEPS; STEPS_B.m6 = M6.STEPS_B;
+Object.assign(WHY, M5.WHY_ADD, M6.WHY_ADD);
 for(const k in STEPS_B){ const a1 = STEPS[k], b1 = STEPS_B[k]; STEPS[k] = () => (Math.random() < .5 ? a1 : b1)(); }
 
 function arSym(t, o){ if(typeof t!=='string') return t; o = o || {};
@@ -380,13 +696,15 @@ function localise(q){ const id = q.id, f = x => arFix(x, id);
  return q; }
 function figFor(q, lang){ if(!q || !q.fig) return ''; if(lang!=='ar') return q.fig; const o = {res:q.id==='m3', split:q.id==='m2', react:q.id==='m4'};
  return q.fig.replace(/>([^<>]+)<\/text>/g, (m, x) => '>' + arSym(x.replace(/ kg\.wt/,' ث كجم').replace(/ N$/,' نيوتن'), o) + '</text>'); }
-const LESSONS = {m1:L1, m2:L2, m3:L3, m4:L4};
-const IDS = ['m1','m2','m3','m4'];
+const LESSONS = {m1:L1, m2:L2, m3:L3, m4:L4, m5:M5.GEN, m6:M6.GEN};
+const IDS = ['m1','m2','m3','m4','m5','m6'];
 const META = {
  m1:{n:{ar:'١-١',en:'1-1'}, topic:{ar:'محصلة قوتين',en:'Resultant of two forces'}},
  m2:{n:{ar:'١-٢',en:'1-2'}, topic:{ar:'تحليل القوى',en:'Resolution of forces'}},
  m3:{n:{ar:'١-٣',en:'1-3'}, topic:{ar:'محصلة قوى متلاقية',en:'Forces meeting at a point'}},
- m4:{n:{ar:'١-٤',en:'1-4'}, topic:{ar:'الاتزان',en:'Equilibrium'}}
+ m4:{n:{ar:'١-٤',en:'1-4'}, topic:{ar:'الاتزان',en:'Equilibrium'}},
+ m5:M5.META,
+ m6:M6.META
 };
 // gen(id, lv): a fresh question; avoids repeating the same template back to back
 const lastT = {};
@@ -404,8 +722,8 @@ function gen(id, lv, opt){
  if(opt.steps) { const q = STEPS[id](); q.id = id; q.key = id+':s'; return localise(q); }
  if(typeof opt.t === 'string' && /^th\d+$/.test(opt.t)){ const q = theoryQ(id, +opt.t.slice(2)); if(q){ q.again = true; return q; } }
  if(opt.t!=null && L[opt.t]){ const q = L[opt.t](lv||2); q.id = id; q.key = id+':'+opt.t; q.twin = true; return localise(q); }
- // the theory half of the exam: about 4 in 10 questions are definitions, rules, reasons and true/false
- if(!opt.calc && thList(id).length && Math.random() < .4){ const q = theoryQ(id, null, lv); if(q) return q; }
+ // theory (definitions, rules, reasons, true/false): about 1 in 4, because the real mid-year papers are mostly problems
+ if(!opt.calc && thList(id).length && Math.random() < .25){ const q = theoryQ(id, null, lv); if(q) return q; }
  for(let tries=0; tries<12; tries++){
   const i = Math.floor(Math.random()*L.length); if(L.length>1 && i===lastT[id]) continue;
   const q = L[i](lv||1); if(lv && Math.abs((q.lv||1)-lv)>1 && tries<8) continue;

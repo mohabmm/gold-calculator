@@ -96,7 +96,7 @@ function start(){
  P.playedMode('dice');
  const pl = setup.mode==='solo' ? [{n:K.st.name || (ar()?'إنت':'You'), human:true}, ...BOTN[K.L()].map(b=>({n:b, human:false}))]
   : Array.from({length:setup.n}, (_,i)=>({n:(setup.names[i]||'').trim() || (ar()?`لاعب ${num(i+1)}`:`Player ${i+1}`), human:true}));
- S = {pl:pl.map((p,i)=>({...p, c:COLS[i], at:0, draw:0, ok:0, qn:0, ls:[0,0,0,0], lsn:[0,0,0,0]})), turn:0, busy:false, lv:{}, done:false, last:''};
+ S = {pl:pl.map((p,i)=>({...p, c:COLS[i], at:0, draw:0, ok:0, qn:0, ls:G.IDS.map(()=>0), lsn:G.IDS.map(()=>0)})), turn:0, busy:false, lv:{}, done:false, last:''};
  S.pl.forEach(p=>p.draw = 0);
  render(); passIfNeeded();
 }
@@ -206,7 +206,7 @@ function win(p){ S.done = true; K.sfx.win(); K.confetti(130); K.buzz([40,40,80])
   <div class="stack"><button class="btn" data-x="again">${W().again}</button>${setup.mode==='solo'?`<button class="btn teal" data-x="send">${W().send}</button>`:''}${P.dayBtn()}<button class="btn ghost" data-x="home">${W().home}</button></div></div>`, true);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-x]'); if(!b) return; const a = b.dataset.x;
    if(a==='again'){ ov.remove(); start(); } else if(a==='home') location.href = '/statics/play/' + location.search + K.th;
-   else if(a==='send'){ const ls = [0,1,2,3].map(i=>[i, me.ls[i], me.lsn[i]]); K.askName(()=>K.sendReport({v:'dice', score:me.ok, of:Math.max(1, me.qn), ls})); } });
+   else if(a==='send'){ const ls = G.IDS.map((_,i)=>[i, me.ls[i], me.lsn[i]]); K.askName(()=>K.sendReport({v:'dice', score:me.ok, of:Math.max(1, me.qn), ls})); } });
   if(P.breakDue()) P.breakCard(); }, 900); }
 home();
 })();

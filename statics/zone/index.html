@@ -94,7 +94,7 @@ function start(){
  const sk = (K.st.moto && [{c:'#2747E8',h:'#F5B301'},{c:'#17140F',h:'#E4412E'},{c:'#0E7C72',h:'#FFFBF1'},{c:'#EE7FA6',h:'#17140F'},{c:'#F5B301',h:'#17140F'},{c:'#9B5DE5',h:'#2BD9FE'}][K.st.moto.skin||0]) || {c:'#2747E8',h:'#F5B301'};
  const me = {x:WS/2 + (Math.random()-.5)*600, y:WS/2 + (Math.random()-.5)*600, hp:100, me:true, c:sk.c, h:sk.h, n:W().you, alive:true, sh:0, vx:0, vy:0};
  const bots = NAMES[K.L()].map((n,i)=>({x:WS/2 + (Math.random()-.5)*1400, y:WS/2 + (Math.random()-.5)*1400, hp:100, c:COLS[i], h:'#FFFBF1', n, alive:true, tx:0, ty:0, t:0, skill:.55+Math.random()*.35, sh:0}));
- Z = {t:0, me, all:[me, ...bots], cx:WS/2, cy:WS/2, r:1100, nx:WS/2, ny:WS/2, nr:PH[0].r, ph:0, pt:0, shrinking:false, crates:[], ok:0, n:0, ls:[0,0,0,0], lsn:[0,0,0,0], frozen:false, done:false, joy:null, feed:[], fx:[], shake:0, compass:0, lv:1, outs:[], place:0};
+ Z = {t:0, me, all:[me, ...bots], cx:WS/2, cy:WS/2, r:1100, nx:WS/2, ny:WS/2, nr:PH[0].r, ph:0, pt:0, shrinking:false, crates:[], ok:0, n:0, ls:G.IDS.map(()=>0), lsn:G.IDS.map(()=>0), frozen:false, done:false, joy:null, feed:[], fx:[], shake:0, compass:0, lv:1, outs:[], place:0};
  pickNext(); for(let i=0;i<4;i++) spawnCrate();
  document.body.classList.remove('home'); app.innerHTML = ''; stage.classList.add('on'); resize(); buildHud(); tip(W().stick);
  last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
@@ -243,7 +243,7 @@ function end(){ const z = Z; z.done = true; z.frozen = true; const pl = z.place 
   <div class="stack"><button class="btn" data-a="again">${W().again}</button><button class="btn teal" data-a="send">${W().send}</button>${P.dayBtn()}<button class="btn ghost" data-a="home">${W().home}</button></div></div>`, true);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a;
    if(a==='again'){ ov.remove(); start(); } else if(a==='home'){ location.href = '/statics/play/' + location.search + K.th; }
-   else if(a==='send'){ const ls = [0,1,2,3].map(i=>[i, z.ls[i], z.lsn[i]]); K.askName(()=>K.sendReport({v:'zone', score:z.ok, of:Math.max(1, z.n), ls})); } });
+   else if(a==='send'){ const ls = G.IDS.map((_,i)=>[i, z.ls[i], z.lsn[i]]); K.askName(()=>K.sendReport({v:'zone', score:z.ok, of:Math.max(1, z.n), ls})); } });
   if(P.breakDue()) P.breakCard(); }, 700);
 }
 

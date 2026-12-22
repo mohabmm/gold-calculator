@@ -78,7 +78,7 @@ const TX = {
   thStreak:'Day streak', thExam:'Exam', weekH:"This week's challenge (since Saturday)", weekNone:'Nobody has played this week yet.', weekR:n=>`${n} right`, examH:'Exam before the exam', examP:(a,b,c)=>`${a} students took it · average ${b} of ${c}`,
   ago:m=> m<1 ? 'just now' : m<60 ? `${m} min ago` : m<1440 ? `${Math.round(m/60)} h ago` : `${Math.round(m/1440)} d ago`, plays:n=>`${n} runs`}
 };
-const LES = {ar:['١-١ محصلة قوتين','١-٢ تحليل القوى','١-٣ محصلة عدة قوى','١-٤ الاتزان'], en:['1-1 Resultant of two forces','1-2 Resolving forces','1-3 Resultant of several forces','1-4 Equilibrium']};
+const LES = {ar:['١-١ محصلة قوتين','١-٢ تحليل القوى','١-٣ محصلة عدة قوى','١-٤ الاتزان','١-٥ احتكاك أفقي','١-٦ احتكاك مائل'], en:['1-1 Resultant of two forces','1-2 Resolving forces','1-3 Resultant of several forces','1-4 Equilibrium','1-5 Friction, horizontal','1-6 Friction, inclined']};
 const app = document.getElementById('app'), T = () => TX[lang];
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n => lang==='ar' ? Number(n).toLocaleString('ar-EG') : String(n);
@@ -119,14 +119,14 @@ function wireCopy(){ const b = document.getElementById('cp'); if(!b) return; b.o
 const cls = p => p < 50 ? 'weak' : p < 75 ? 'mid' : '';
 function render(){
  head(); const S = data || [], now = Date.now(), WS = (()=>{ const c = 2*3600e3, t = now + c, d = new Date(t), since = (d.getUTCDay()+1)%7; return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - since*86400e3 - c; })();
- const rows = S.map(s=>{ const runs = Object.values(s.runs||{}); const les = [0,1,2,3].map(()=>({ok:0,n:0})); const stars = [0,0,0,0];
+ const rows = S.map(s=>{ const runs = Object.values(s.runs||{}); const les = LES.en.map(()=>({ok:0,n:0})); const stars = LES.en.map(()=>0);
   runs.forEach(r=>{ const [si,ok,n,won] = r; if(les[si]){ les[si].ok += ok; les[si].n += n; if(won) stars[si] = Math.max(stars[si], ok>=5?3:ok>=3?2:1); } });
   const ok = les.reduce((a,b)=>a+b.ok,0), n = les.reduce((a,b)=>a+b.n,0), weak = les.map((x,i)=>({i, p:x.n?x.ok/x.n:1, n:x.n})).filter(x=>x.n>=2).sort((a,b)=>a.p-b.p)[0];
   if(s.exam && s.exam.les) s.exam.les.forEach((v,i)=>{ if(les[i] && v){ les[i].ok += v[0]||0; les[i].n += v[1]||0; } });
   const wk = runs.reduce((a,r)=>a+((r[4]||0)>=WS ? (r[1]||0) : 0), 0) + (s.exam && s.exam.at>=WS ? (s.exam.ok||0) : 0);
   return {name:s.name, dev:s.dev, last:s.last||0, runs:runs.length, ok, n, pct:n?Math.round(ok/n*100):0, les, stars, weak: weak && weak.p<.75 ? weak : null, streak:s.streak||0, exam:s.exam||null, wk}; }).sort((a,b)=>b.last-a.last);
  const tot = rows.reduce((a,r)=>({ok:a.ok+r.ok, n:a.n+r.n}), {ok:0,n:0});
- const cl = [0,1,2,3].map(i=>{ const x = rows.reduce((a,r)=>({ok:a.ok+r.les[i].ok, n:a.n+r.les[i].n}), {ok:0,n:0}); return {i, ok:x.ok, n:x.n, p:x.n?Math.round(x.ok/x.n*100):null}; });
+ const cl = LES.en.map((_,i)=>{ const x = rows.reduce((a,r)=>({ok:a.ok+r.les[i].ok, n:a.n+r.les[i].n}), {ok:0,n:0}); return {i, ok:x.ok, n:x.n, p:x.n?Math.round(x.ok/x.n*100):null}; });
  const weakest = cl.filter(x=>x.n>=3).sort((a,b)=>a.p-b.p)[0];
  let h = `<div class="tiles"><div class="tile"><b>${num(rows.length)}</b><span>${T().kids}</span></div><div class="tile"><b>${num(tot.n)}</b><span>${T().qs}</span></div><div class="tile"><b>${tot.n?num(Math.round(tot.ok/tot.n*100))+(lang==='ar'?'٪':'%'):'–'}</b><span>${T().right}</span></div></div>`;
  if(!rows.length){ h += `<div class="card"><p class="empty">${T().none}</p>${linkBox()}</div>`; app.innerHTML = h; wireCopy(); return; }
