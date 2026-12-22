@@ -490,7 +490,7 @@ var ME = PROBE || LS.getItem("gold_me") === "1" || !/(\.vercel\.app|(^|\.)eldaha
 // تاريخ النهارده بتوقيت الموبايل نفسه (مش جرينتش)
 function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
 var TODAY = dayKey(), SRC = "-";
-var IOS_ANY = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+var IOS_ANY = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) || (ME && /^ios/.test(params.get("ua")||""));
 var STANDALONE = false; try{ STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }catch(e){}
 function getJ(k){ try{ return JSON.parse(LS.getItem(k)||"null"); }catch(e){ return null; } }
 function setJ(k,v){ try{ LS.setItem(k, JSON.stringify(v)); }catch(e){} }
