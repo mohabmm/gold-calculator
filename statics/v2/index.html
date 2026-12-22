@@ -608,13 +608,13 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
-<script src="/statics/kit/theory.js?b=12221840"></script>
-<script src="/statics/kit/friction.js?b=12221840"></script>
-<script src="/statics/kit/why.js?b=12221840" defer></script>
-<script src="/statics/kit/bank.js?b=12221840" defer></script>
+<script src="/statics/kit/theory.js?b=12221855"></script>
+<script src="/statics/kit/friction.js?b=12221855"></script>
+<script src="/statics/kit/why.js?b=12221855" defer></script>
+<script src="/statics/kit/bank.js?b=12221855" defer></script>
 <script src="/statics/kit/day.js?b=12202203" defer></script>
 <script>
-const BUILD='12221840';
+const BUILD='12221855';
 {
 /* =========================================================
    Settings
@@ -4219,7 +4219,7 @@ const exMkTag = m => `<span class="exmk">${S.lang==='ar' ? (m===1 ? 'درجة' :
 function exQ(){ const q = EX.qs[EX.i], ar = S.lang==='ar'; if(!q) return exEssay(0); EX.stage = 'mcq'; const opts = shuffle(q.o.map((h,j)=>({h:bidi(h), j}))); EX.opts = opts; EX.pick = null;
  rScr(`${exHead((EX.i===0 ? exT().p1+' · ' : '')+(ar?'بند':'Item')+' '+num(EX.i+1)+'/'+num(EX.qs.length))}<i class="exbar"><b style="transform:scaleX(${(EX.i/(EX.qs.length+EX.es.length)).toFixed(2)})"></b></i><div class="rqt${q.l==='en'?' en':''}">${exMkTag(q.mk)}${bidi(q.q)}</div>${q.fig ? `<div class="exfig">${q.fig}</div>` : ''}<div class="rvo">${opts.map((o,k)=>`<button class="rvb" data-ract="exans" data-i="${k}">${o.h}</button>`).join('')}</div><button class="rbtn" data-ract="exnx" id="exnx" disabled>${EX.i+1<EX.qs.length ? (ar?'التالي ◀':'Next ▶') : (EX.es.length ? (ar?'للأسئلة المقالية ◀':'To the written questions ▶') : (ar?'سلّم الامتحان ✓':'Hand in ✓'))}</button><button class="rbtn ghost small" data-ract="exend" id="exend">${ar?'سلّم دلوقتي':'Hand in now'}</button>`); }
 function exEndTap(){ if(!EX) return; const b = document.getElementById('exend'), ar = S.lang==='ar', left = EX.qs.length - EX.i + (EX.stage==='essay' ? EX.es.length-(EX.ei||0)-1 : EX.es.length);
- if(b && !b.dataset.sure && left>0){ b.dataset.sure = '1'; b.textContent = ar ? `متأكد؟ لسه ${num(left)} سؤال · اضغط تاني` : `Sure? ${left} left · tap again`; setTimeout(()=>{ if(b && b.isConnected){ delete b.dataset.sure; b.textContent = ar?'سلّم دلوقتي':'Hand in now'; } }, 3500); return; }
+ if(b && !b.dataset.sure && left>0){ b.dataset.sure = '1'; b.textContent = ar ? `متأكد؟ لسه ${left===1 ? 'سؤال' : left===2 ? 'سؤالين' : left<=10 ? num(left)+' أسئلة' : num(left)+' سؤال'} · اضغط تاني` : `Sure? ${left} left · tap again`; setTimeout(()=>{ if(b && b.isConnected){ delete b.dataset.sure; b.textContent = ar?'سلّم دلوقتي':'Hand in now'; } }, 3500); return; }
  if(EX.es.length && EX.stage!=='model') exModel(0); else exFinish(); }
 function exAns(k){ if(!EX || !EX.opts || !EX.opts[k]) return; EX.pick = k; document.querySelectorAll('.rvb').forEach((b,i)=>b.classList.toggle('sel', i===k)); const nx = document.getElementById('exnx'); if(nx) nx.disabled = false; SFX.tap(); }
 function exNext(){ if(!EX || EX.pick==null) return; EX.ans[EX.i] = EX.opts[EX.pick].j===0; EX.picks[EX.i] = EX.opts[EX.pick].j; EX.i++; if(EX.i>=EX.qs.length) return exEssay(0); exQ(); }
@@ -4230,7 +4230,7 @@ function exEssay(k){ if(!EX) return; const ar = S.lang==='ar'; k = k|0; const es
 const exEsMk = es => es.q.steps.reduce((a,s,k)=>a+(es.tick[k] ? exStepMk(es.q.steps.length, k) : 0), 0);
 function exModel(k){ if(!EX || !EX.es.length) return exFinish(); k = k|0; const es = EX.es[k]; if(!es) return exFinish(); EX.stage = 'model'; EX.mi = k; window.clearInterval(exStart.tm); const q = es.q, ar = S.lang==='ar', l = ar ? 'ar' : 'en', n = q.steps.length, last = k===EX.es.length-1;
  rScr(`<div class="exh"><span>${EX.timeUp && k===0 ? (ar?'⏱️ الوقت خلص. صحّح اللي لحقت تكتبه':'⏱️ Time is up. Mark what you wrote') : (ar?`صحّح السؤال ${exOrd(k+1)} بأمانة`:`Mark question ${k+2} honestly`)}</span><b>${exMk(exEsMk(es))}/${exMk(2.5)}</b></div><div class="rqt${l==='en'?' en':''}">${q.q[l]}</div><p class="rp small">${ar?'علّم على كل خطوة كتبتها صح في ورقتك. لو حليت بطريقة تانية صح علّم على الخطوة اللي بتقابلها.':'Tick every step you wrote correctly. A different correct method earns the matching steps.'}</p>
-  <div class="exsteps">${q.steps.map((s,j)=>`<button class="exstep${es.tick[j]?' on':''}" data-ract="exstep" data-i="${j}"><i>${es.tick[j]?'✓':num(j+1)}</i><span>${s.ok[l]}</span><em>${exMk(exStepMk(n,j))}</em></button>`).join('')}</div>
+  <div class="exsteps">${q.steps.map((s,j)=>`<button class="exstep${es.tick[j]?' on':''}" data-ract="exstep" data-i="${j}"><i>${es.tick[j]?'✓':num(j+1)}</i><span>${s.ok[l]}</span><em>${exStepMk(n,j)===.5 ? '½' : exMk(exStepMk(n,j))}</em></button>`).join('')}</div>
   ${q.exp && q.exp[l] ? `<p class="rp small">${q.exp[l]}</p>` : ''}${last ? `<button class="rbtn" data-ract="exdone">${ar?'سلّم الامتحان وشوف درجتك ✓':'Hand in and see your score ✓'}</button>` : `<button class="rbtn" data-ract="exmodel" data-i="${k+1}">${ar?'صحّح السؤال اللي بعده ◀':'Mark the next question ▶'}</button>`}${k>0 ? `<button class="rbtn ghost small" data-ract="exmodel" data-i="${k-1}">${ar?'→ السؤال اللي قبله':'← Previous question'}</button>` : ''}`); }
 function exStep(j){ if(!EX || EX.stage!=='model') return; const es = EX.es[EX.mi|0]; if(!es) return; es.tick[j] = !es.tick[j]; SFX.tap(); exModel(EX.mi|0); }
 function exFinish(){ if(!EX || EX.done) return; EX.done = true; window.clearInterval(exStart.tm); const ar = S.lang==='ar', all = EX.qs, sec = Math.round((Date.now()-EX.t0)/1000), marked = EX.stage==='model';
