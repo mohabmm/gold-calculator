@@ -48,7 +48,15 @@ function parse(html) {
       if (!hist.some(h => h.d === d)) hist.push({ d, k24: a, k21: b });
     }
   }
-  return { k24, k21, k18, srcTime, hist };
+  // الدولار: سعر البنك و«دولار الصاغة» (الدولار المحسوب جوه سعر الدهب)، والأونصة بالدولار
+  let usd = null, oz = null;
+  const mu = t.match(/دولار الصاغة\s+([\d,.]+)\s*جنيه\s+مقابل\s+([\d,.]+)\s*جنيه\s+في البنك/);
+  if (mu) { const g = num(mu[1]), b = num(mu[2]); if (g > 10 && g < 500 && b > 10 && b < 500) usd = { gold: g, bank: b }; }
+  const mo = t.match(/الأونصة بالدولار\s+([\d,.]+)\s*دولار/);
+  if (mo) { const v = num(mo[1]); if (v > 500 && v < 50000) oz = v; }
+  // لو الموقع ما كتبش دولار الصاغة، نحسبه من سعر الأونصة بالجنيه والدولار
+  if (usd && !usd.gold && oz) usd.gold = Math.round(k24.sell * 31.1035 / oz * 100) / 100;
+  return { k24, k21, k18, usd, oz, srcTime, hist };
 }
 
 module.exports = async (req, res) => {

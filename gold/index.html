@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=17"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=18"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -496,6 +496,11 @@ button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{
 .zout td:last-child{text-align:left;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 html[dir=ltr] .zout td:last-child{text-align:right}
 .zout tr.tot td{font-weight:800;color:var(--md-on-surface)}
+.usd{padding-top:var(--s1)}
+.urow{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:10px 0;border-bottom:1px solid var(--md-outline-variant)}
+.urow span{color:var(--md-on-surface-variant);font-size:var(--t-body-l)}
+.urow b{font-size:var(--t-title-m);font-weight:800;color:var(--md-on-surface);white-space:nowrap;font-variant-numeric:tabular-nums}
+#uNote{margin:var(--s2) 0 0!important}
 </style>
 </head>
 <body>
@@ -640,40 +645,57 @@ html[dir=ltr] .zout td:last-child{text-align:right}
   <button class="lnk trow" data-t="own"><span class="tt"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></span></button>
   <button class="lnk trow" data-t="cert"><span class="tt"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></span></button>
   <details class="trow" id="zakBox">
-   <summary><span class="sumt"><b>زكاة مالك</b><small>الدهب والفلوس والشهادات والديون، بسعر النهارده</small></span></summary>
+   <summary><span class="sumt"><b>زكاة مالك</b><small>الدهب والفلوس والتجارة والديون، بسعر النهارده</small></span></summary>
    <div class="zak">
     <p class="small zhelp">اكتب اللي عندك النهارده، وسيب اللي مش عندك فاضي.</p>
-    <h3 class="zh">الدهب</h3>
-    <p class="small zhelp">الدهب اللي شايله للادخار: سبايك، جنيهات دهب، أو دهب مش بتلبسه. الدهب اللي بيتلبس للزينة مالوش زكاة.</p>
+    <h3 class="zh">الدهب والفضة</h3>
+    <p class="small zhelp">الدهب اللي شايله للادخار: سبايك، جنيهات دهب، أو دهب مش بتلبسه. الدهب اللي بيتلبس للزينة في حدود العادة مالوش زكاة.</p>
     <div class="zrow"><label for="zG24">عيار 24</label><input type="text" id="zG24" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0"><span>جرام</span></div>
     <div class="zrow"><label for="zG21">عيار 21</label><input type="text" id="zG21" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0"><span>جرام</span></div>
     <div class="zrow" id="zR18"><label for="zG18">عيار 18</label><input type="text" id="zG18" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0"><span>جرام</span></div>
+    <div class="zrow zm"><label for="zSilver">فضة مدخرة (بقيمتها)</label><input type="text" id="zSilver" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
     <h3 class="zh">الفلوس</h3>
     <div class="zrow zm"><label for="zCash">كاش وفي البنك</label><input type="text" id="zCash" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">ومعاها الإيجار اللي حوّشته، وأي سلفة رجعتلك.</p>
+    <p class="small zhelp">بالجنيه وبأي عملة تانية بسعرها النهارده، ومعاها الإيجار اللي حوّشته وأي سلفة رجعتلك.</p>
     <div class="zrow zm"><label for="zCert">شهادات وودايع</label><input type="text" id="zCert" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">في الشهادات اكتب أصلها، ومعاه العائد لو بتحوّشه. العائد اللي بتصرفه أول بأول مالوش زكاة.</p>
+    <p class="small zhelp">اكتب أصلها، ومعاه العائد لو بتحوّشه. العائد اللي بتصرفه أول بأول مالوش زكاة.</p>
+    <div class="zrow zm"><label for="zStock">أسهم وصناديق للبيع</label><input type="text" id="zStock" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
+    <p class="small zhelp">الأسهم اللي بتشتريها عشان تبيعها: بقيمتها في البورصة النهارده. لو شايلها للأرباح بس، زكاتها على الأرباح اللي بتحوّشها مع فلوسك.</p>
+    <h3 class="zh">التجارة</h3>
     <div class="zrow zm"><label for="zTrade">بضاعة تجارة</label><input type="text" id="zTrade" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">لو عندك محل أو بتتاجر: البضاعة اللي لسه ما اتباعتش بسعر ما اشتريتها.</p>
+    <p class="small zhelp">لو عندك محل أو بتتاجر: البضاعة اللي عندك بسعر بيعها النهارده.</p>
+    <div class="zrow zm"><label for="zLand">أرض أو عقار ناوي تبيعه</label><input type="text" id="zLand" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
+    <p class="small zhelp">اللي اشتريته عشان تبيعه وتكسب منه: بسعره في السوق النهارده.</p>
     <h3 class="zh">فلوس ليك عند ناس</h3>
-    <div class="zrow zm"><label for="zOwed">سلف لسه ما رجعتلكش</label><input type="text" id="zOwed" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">مالهاش زكاة دلوقتي. زكاتها مرة واحدة لما ترجعلك، وهنقولك قد إيه.</p>
+    <div class="zrow zm"><label for="zOwed">سلف هترجعلك أكيد</label><input type="text" id="zOwed" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
+    <p class="small zhelp">عند حد معترف بيها وقادر يردّها: عليها زكاة كل سنة مع مالك، وتقدر تأجل إخراجها لحد ما ترجع.</p>
+    <div class="zrow zm"><label for="zDoubt">فلوس صعب ترجع</label><input type="text" id="zDoubt" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
+    <p class="small zhelp">مالهاش زكاة دلوقتي. لما ترجعلك، طلّع عنها زكاة سنة واحدة، وهنقولك قد إيه.</p>
     <h3 class="zh">الديون اللي عليك</h3>
     <div class="zrow zm"><label for="zDebt">ديون عليك</label><input type="text" id="zDebt" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
     <p class="small zhelp">سلف لازم تسدّها، وأقساط السنة دي بس. لو عليك قسط طويل زي قسط شقة، اكتب اللي هتدفعه منه السنة دي. الديون دي بتتخصم من مالك قبل حساب الزكاة.</p>
-    <details class="zinfo"><summary>عندك أرض أو شقة أو عربية؟</summary>
+    <details class="zinfo"><summary>عندك بيت أو عربية أو عقار بتأجره؟</summary>
      <p class="small">البيت اللي ساكن فيه والعربية اللي بتركبها مالهمش زكاة، ومتكتبهمش هنا.</p>
      <p class="small">العقار اللي بتأجره مالوش زكاة، لكن الإيجار اللي بتحوّشه بيتحسب مع فلوسك.</p>
-     <p class="small">الأرض أو الشقة اللي مستني تبيعها بسعر أحسن: زكاتها مرة واحدة على ثمنها لما تبيعها. لو بعتها وفلوسها لسه معاك، اكتبها في «كاش وفي البنك».</p>
+     <p class="small">فلوس المعاش أو التأمينات اللي لسه ما استلمتهاش مالهاش زكاة لحد ما تستلمها.</p>
     </details>
     <p class="hint" id="zHint"></p>
     <button class="btn" id="zGo" type="button">احسب الزكاة</button>
     <div class="zout hide" id="zOut" aria-live="polite"></div>
     <div class="zrem hide" id="zRem"></div>
-    <p class="small zsrc">الحسبة على فتاوى دار الإفتاء المصرية: النصاب قيمة 85 جرام دهب عيار 21، والزكاة ربع العشر (2.5%) لما يعدّي على المال سنة هجرية كاملة وهو فوق النصاب. لو حالتك خاصة اسأل دار الإفتاء.</p>
+    <p class="small zsrc">الحسبة على رأي جمهور العلماء: النصاب قيمة 85 جرام دهب صافي (عيار 24)، والزكاة ربع العشر (2.5%) لما يعدّي على المال سنة هجرية كاملة وهو فوق النصاب. لو حالتك خاصة اسأل دار الإفتاء.</p>
    </div>
   </details>
   <button class="lnk trow" id="tpMore" type="button"><span class="tt"><b>تفاصيل السعر</b><span>سعر البيع والشرا وآخر 10 أيام</span></span></button>
+  <details class="trow" id="usdBox">
+   <summary><span class="sumt"><b>سعر الدولار</b><small>في البنك وفي الصاغة</small></span></summary>
+   <div class="usd">
+    <div class="urow"><span>الدولار في البنك</span><b id="uBank">…</b></div>
+    <div class="urow"><span>دولار الصاغة</span><b id="uGold">…</b></div>
+    <div class="urow"><span>أونصة الدهب عالميًا</span><b id="uOz">…</b></div>
+    <p class="small" id="uNote">دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. لما يكون أعلى من البنك، يبقى الدهب عندنا أغلى من سعره العالمي بالفرق ده.</p>
+   </div>
+  </details>
   <details class="trow" id="tblBox">
    <summary><span class="sumt"><b>سعر السبيكة بكل الأوزان</b><small>1 و5 و10 جرام وأكتر</small></span></summary>
    <p class="small" style="margin:4px 0 0">الجدول ده للشركة اللي مختارها فوق.</p>
@@ -852,6 +874,7 @@ function changeTxt(ch, unit){
 function showPrice(){
   $("p24s").textContent = fmt(P.k24.sell) + T(" ج");
   try{ $("tp24").textContent = fmt(P.k24.sell) + T(" جنيه"); if (P.k21) $("tp21").textContent = fmt(P.k21.sell) + T(" جنيه"); }catch(e){}
+  try{ usdDraw(); }catch(e){}
   $("p24b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k24.buy);
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + T(" ج"); $("p21b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
@@ -891,7 +914,7 @@ function loadPrice(fresh, done){
   fetch("/api/gold" + (fresh ? "?fresh=1" : ""), {cache:"no-store", signal: ctl ? ctl.signal : undefined}).then(function(r){ return r.json(); }).then(function(j){
     clearTimeout(tm); loading = false; var ok = false;
     if (j && j.ok && j.k24 && j.k24.sell > 1000) {
-      P = {k24:j.k24, k21:j.k21, k18:j.k18, srcTime:j.srcTime, hist:(j.hist && j.hist.length ? j.hist : P.hist), at:j.at};
+      P = {k24:j.k24, k21:j.k21, k18:j.k18, usd:j.usd || null, oz:j.oz || null, srcTime:j.srcTime, hist:(j.hist && j.hist.length ? j.hist : P.hist), at:j.at};
       live = !j.stale; ok = live; LS.setItem("gold_price", JSON.stringify(P)); once(live ? "price_live" : "price_old");
     } else { once("price_old"); }
     showPrice(); if (last) calc(last.amount, true);
@@ -1675,6 +1698,21 @@ function pushRefresh(){
   }).catch(function(){});
 }
 setTimeout(pushRefresh, 2500);
+/* ===== سعر الدولار: في البنك وفي الصاغة (من نفس مصدر سعر الدهب) ===== */
+function usdDraw(){
+  var u = P && P.usd, f2 = function(n){ return Number(n).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  var b = $("uBank"), g = $("uGold"), o = $("uOz"), n = $("uNote"); if (!b) return;
+  if (u && u.bank) b.textContent = f2(u.bank) + T(" جنيه"); else b.textContent = T("مش متاح دلوقتي");
+  if (u && u.gold) g.textContent = f2(u.gold) + T(" جنيه"); else g.textContent = T("مش متاح دلوقتي");
+  if (P && P.oz) o.textContent = f2(P.oz) + T(" دولار"); else o.textContent = T("مش متاح دلوقتي");
+  if (u && u.gold && u.bank && n) {
+    var d = u.gold - u.bank, pc = Math.abs(d) / u.bank * 100;
+    n.textContent = T("دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. ") + (Math.abs(d) < 0.01 ? T("النهارده هو هو سعر البنك، يعني الدهب عندنا بسعره العالمي.")
+      : d > 0 ? T("النهارده أعلى من البنك بـ ") + f2(d) + T(" جنيه (") + pc.toFixed(1) + T("%)، يعني الدهب عندنا أغلى من سعره العالمي بالنسبة دي.")
+      : T("النهارده أقل من البنك بـ ") + f2(-d) + T(" جنيه (") + pc.toFixed(1) + T("%)، يعني الدهب عندنا أرخص من سعره العالمي بالنسبة دي."));
+  }
+}
+(function(){ var bx = $("usdBox"); if (bx) bx.addEventListener("toggle", function(){ if (bx.open) { once("usd_open"); usdDraw(); } }); })();
 /* ===== زكاة الدهب: عليه زكاة ولا لأ، وقد إيه، وتذكير بميعادها كل سنة ===== */
 // على رأي دار الإفتاء المصرية: النصاب 85 جرام عيار 21، والزكاة ربع العشر، والدهب الملبوس للزينة مالوش زكاة.
 var H_M = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
@@ -1733,38 +1771,43 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
     bump("zak_from_res"); box.open = true;
     setTimeout(function(){ try{ box.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} try{ $("zG24").focus({preventScroll:true}); }catch(e){} }, 120);
   });
-  ["zCash","zCert","zTrade","zOwed","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("blur", function(){ var n = zm(id); e.value = n ? fmt(n) : ""; }); });
-  ["zG24","zG21","zG18","zCash","zCert","zTrade","zOwed","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); calcZ(); } }); });
+  ["zSilver","zCash","zCert","zStock","zTrade","zLand","zOwed","zDoubt","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("blur", function(){ var n = zm(id); e.value = n ? fmt(n) : ""; }); });
+  ["zG24","zG21","zG18","zSilver","zCash","zCert","zStock","zTrade","zLand","zOwed","zDoubt","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); calcZ(); } }); });
   $("zGo").addEventListener("click", calcZ);
   function calcZ(){
     show18();
     var g24 = zn("zG24"), g21 = zn("zG21"), g18 = k18ok() ? zn("zG18") : 0, hint = $("zHint");
-    var cash = zm("zCash"), cert = zm("zCert"), trade = zm("zTrade"), debt = zm("zDebt"), owed = zm("zOwed");
-    if (!(g24 + g21 + g18 + cash + cert + trade + owed > 0)) { $("zOut").classList.add("hide"); hint.textContent = T("اكتب اللي عندك في خانة واحدة على الأقل"); try{ $("zG24").focus(); }catch(e){} return; }
+    var cash = zm("zCash"), cert = zm("zCert"), trade = zm("zTrade"), debt = zm("zDebt"), owed = zm("zOwed"), doubt = zm("zDoubt"), silver = zm("zSilver"), stock = zm("zStock"), land = zm("zLand");
+    if (!(g24 + g21 + g18 + cash + cert + trade + owed + doubt + silver + stock + land > 0)) { $("zOut").classList.add("hide"); hint.textContent = T("اكتب اللي عندك في خانة واحدة على الأقل"); try{ $("zG24").focus(); }catch(e){} return; }
     if (!(P && P.k24 && P.k21)) { hint.textContent = T("لسه بنجيب سعر النهارده، جرّب كمان ثانية"); return; }
     hint.textContent = "";
     var gold = Math.round(g24 * P.k24.sell + g21 * P.k21.sell + (g18 ? g18 * P.k18.sell : 0));
-    var total = gold + cash + cert + trade, net = Math.max(0, total - debt);
-    var nis = 85 * P.k21.sell, out = $("zOut"), h = "", rows = "";
+    var total = gold + silver + cash + cert + stock + trade + land + owed, net = Math.max(0, total - debt);
+    var nis = 85 * P.k24.sell, out = $("zOut"), h = "", rows = "";
     function row(t, v, c){ return "<tr" + (c ? ' class="' + c + '"' : "") + "><td>" + t + "</td><td>" + v + "</td></tr>"; }
     // كل عيار بسعره النهارده. والنصاب قيمة 85 جرام عيار 21، فبنوري الدهب كمان بما يساويه من عيار 21
-    if (gold) rows += row(T("الدهب بسعر النهارده (يساوي ") + g2(gold / P.k21.sell) + T(" جرام عيار 21)"), fmt(gold) + T(" جنيه"));
+    if (gold) rows += row(T("الدهب بسعر النهارده (يساوي ") + g2(gold / P.k24.sell) + T(" جرام دهب صافي)"), fmt(gold) + T(" جنيه"));
+    if (silver) rows += row(T("فضة مدخرة"), fmt(silver) + T(" جنيه"));
     if (cash) rows += row(T("كاش وفي البنك"), fmt(cash) + T(" جنيه"));
     if (cert) rows += row(T("شهادات وودايع"), fmt(cert) + T(" جنيه"));
+    if (stock) rows += row(T("أسهم وصناديق للبيع"), fmt(stock) + T(" جنيه"));
     if (trade) rows += row(T("بضاعة تجارة"), fmt(trade) + T(" جنيه"));
+    if (land) rows += row(T("أرض أو عقار ناوي تبيعه"), fmt(land) + T(" جنيه"));
+    if (owed) rows += row(T("سلف هترجعلك أكيد"), fmt(owed) + T(" جنيه"));
     if (debt) rows += row(T("ناقص الديون اللي عليك"), fmt(Math.min(debt, total)) + T(" جنيه"));
     rows += row(T("المال اللي عليه زكاة"), fmt(net) + T(" جنيه"), "tot");
-    rows += row(T("النصاب النهارده (85 جرام عيار 21)"), fmt(nis) + T(" جنيه"));
+    rows += row(T("النصاب النهارده (85 جرام دهب صافي)"), fmt(nis) + T(" جنيه"));
     bump("zak_calc"); once("zak_calc_dev", LS);
-    if (cash || cert || trade || debt) bump("zak_calc_money");
-    var owedLine = owed ? T('<p class="small">والـ ') + fmt(owed) + T(" جنيه اللي ليك عند ناس: لما ترجعلك طلّع عنها ") + fmt(owed * 0.025) + T(" جنيه مرة واحدة.</p>") : "";
-    if (owed) bump("zak_owed");
+    if (cash || cert || trade || debt || owed || silver || stock || land) bump("zak_calc_money");
+    var owedLine = doubt ? T('<p class="small">والـ ') + fmt(doubt) + T(" جنيه اللي صعب ترجع: لما ترجعلك طلّع عنها ") + fmt(doubt * 0.025) + T(" جنيه مرة واحدة.</p>") : "";
+    if (owed || doubt) bump("zak_owed");
     try{ LS.setItem("gold_zak_amt", net >= nis ? String(Math.round(net * 0.025)) : "0"); }catch(e){}
     if (net >= nis) {
       bump("zak_due");
       h += T('<p class="zbig">عليك زكاة <b>') + fmt(net * 0.025) + T(' جنيه</b></p>');
       h += T("<p>ده ربع العشر (2.5%) من مالك بعد الديون.</p>");
-      if (gold && !cash && !cert && !trade && !debt) {
+      h += T('<p class="small">ولو بتطلعها كل سنة ميلادية، النسبة 2.577%، يعني ') + fmt(net * 0.02577) + T(" جنيه.</p>");
+      if (gold && !silver && !cash && !cert && !stock && !trade && !land && !owed && !debt) {
         var gl = [];
         if (g24) gl.push(g2(g24 * 0.025) + T(" جرام عيار 24"));
         if (g21) gl.push(g2(g21 * 0.025) + T(" جرام عيار 21"));
