@@ -1,6 +1,6 @@
 // عامل الخدمة لحاسبة الدهب: بيخلي الحاسبة تتنزل كتطبيق، ولو النت قطع بيفتح آخر نسخة اتفتحت.
 // الصفحات بتيجي من النت الأول دايما (عشان السعر يبقى جديد)، والنسخة المحفوظة للطوارئ بس.
-var C = "gold-pages-v1";
+var C = "gold-pages-v1"; // نسخة 2: إشعار سعر الدهب
 self.addEventListener("install", function(){ self.skipWaiting(); });
 self.addEventListener("activate", function(e){
   e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf("gold-pages-") === 0 && k !== C; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); }));
@@ -23,11 +23,12 @@ function hit(k){ return fetch("https://abacus.jasoncameron.dev/hit/" + NS + "/" 
 function fmtN(n){ try{ return Number(n).toLocaleString("en-US"); }catch(e){ return String(n); } }
 self.addEventListener("push", function(e){
   var base = self.registration.scope.replace(/\/gold\/$/, "/");
-  e.waitUntil(fetch(base + "api/gold", {cache:"no-store"}).then(function(r){ return r.json(); }).catch(function(){ return null; }).then(function(j){
+  var got = Promise.race([fetch(base + "api/gold", {cache:"no-store"}).then(function(r){ return r.json(); }), new Promise(function(ok){ setTimeout(function(){ ok(null); }, 6000); })]);
+  e.waitUntil(got.catch(function(){ return null; }).then(function(j){
     var body = "دوس تشوف سعر النهارده، وحسبتك وسبايكك بقت بكام.";
     if (j && j.ok && j.k24 && j.k21) body = "جرام عيار 21: " + fmtN(j.k21.sell) + " جنيه\nجرام عيار 24: " + fmtN(j.k24.sell) + " جنيه\nدوس تشوف حسبتك وسبايكك بقت بكام.";
     hit("push_shown");
-    return self.registration.showNotification("سعر الدهب النهارده", {body: body, icon: "/gold/icon-192.png", badge: "/gold/icon-192.png", tag: "gold-daily", renotify: true, data: {url: self.registration.scope + "?src=push"}, dir: "rtl", lang: "ar"});
+    return self.registration.showNotification("سعر الدهب النهارده", {body: body, icon: "/gold/icon-192.png", badge: "/gold/icon-192.png", tag: "gold-daily", data: {url: self.registration.scope + "?src=push"}, dir: "rtl", lang: "ar"});
   }));
 });
 self.addEventListener("notificationclick", function(e){
