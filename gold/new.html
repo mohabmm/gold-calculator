@@ -745,7 +745,7 @@ function setBrand(k){
 var last = null, lastCounted = 0;
 function calc(amount, quiet){
   var b = best(amount);
-  $("res").classList.remove("hide"); $("cert").classList.remove("hide");
+  $("res").classList.remove("hide"); $("cert").classList.toggle("hide", MODE !== "cert");
   var s = P.k24.sell, buy = P.k24.buy;
   if (!b) {
     var need = (s + BARS[0][1]) - amount;
@@ -990,7 +990,7 @@ function setMode(m, quiet){
   $("calcCard").classList.toggle("hide", own);
   var has = last && !last.none;
   $("res").classList.toggle("hide", own || !last);
-  $("cert").classList.toggle("hide", own || !has);
+  $("cert").classList.toggle("hide", own || !has || m !== "cert");
   $("amtLabel").textContent = m === "cert" ? T("عايز تقارن بمبلغ كام؟") : T("معاك كام جنيه؟");
   $("go").textContent = m === "cert" ? T("قارن") : T("احسب");
   var br = document.querySelector(".brandrow"), slot = $(own ? "brandSlotOwn" : "brandSlotCalc");
