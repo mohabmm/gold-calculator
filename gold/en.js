@@ -527,4 +527,5 @@ window.GOLD_EN = {
 "<button class=\"btn alt\" id=\"zRemGo\" type=\"button\">فكّرني في اليوم ده</button>": "<button class=\"btn alt\" id=\"zRemGo\" type=\"button\">Remind me that day</button>",
 "فكّرني في اليوم ده": "Remind me that day",
 "<p class=\"small\">يومها هنفكّرك تطلع زكاتك، ونقولك تحسبها تاني بسعر يومها.</p>": "<p class=\"small\">That day we'll remind you to pay your zakat and recalculate it at that day's price.</p>",
+"سلف لازم تسدّها، وأقساط السنة دي بس. لو عليك قسط طويل زي قسط شقة، اكتب اللي هتدفعه منه السنة دي. الديون دي بتتخصم من مالك قبل حساب الزكاة.": "Loans you must repay, and this year's installments only. For a long installment like a flat, enter what you'll pay this year. These debts are deducted before zakat.",
 };
