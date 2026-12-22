@@ -34,7 +34,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b1408">
+<meta name="theme-color" content="#faf5ea">
 <link rel="manifest" id="mf" href="/gold/manifest.webmanifest">
 <script>
 // على eldahab.org الحاسبة في أول الدومين، فبتاخد ملف التطبيق اللي نطاقه الدومين كله
@@ -178,13 +178,72 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
 #calcCard .brandrow{font-size:.88rem;font-weight:600;color:#cdbb95;margin-top:12px}
 #calcCard .brandrow select{font-size:.92rem;padding:6px 8px;flex:0 1 auto}
 #calcCard{border-color:#b8913a}
+
+/* ===== شكل فاتح وواضح للكبار (22 ديسمبر) ===== */
+html{font-size:18px}
+@media (max-width:360px){html{font-size:17px}}
+body{background:#faf5ea;color:#2a1d08}
+a{color:#7a4f00}
+h1{color:#5c3b00;font-size:1.5rem;font-weight:900}
+h2{color:#6b4500}
+.sub,.combo,.facts{color:#4a3a1c}
+.card{background:#fff;border:1px solid #e3cf9e;box-shadow:0 2px 10px rgba(90,60,0,.06)}
+#calcCard{border:2px solid #d4a73a}
+.pbox,.barrow{background:#fbf3df;border:1px solid #ecdcb3}
+.pbox b,.barrow b{color:#2a1d08}
+.pbox span,.small,.hint,.saved,.orpick,.ptime,.trend{color:#5c4a28}
+.ptime.old,.hint.err,.lines tr.loss td,.down{color:#b3261e}
+.up,.lines tr.cb td{color:#1a7f3c}
+label.big{font-size:1.2rem;color:#2a1d08}
+input[type=text],input[type=tel],select{background:#fff;border:2px solid #c9a24a;color:#1b1408}
+input:focus{border-color:#8a5a00;box-shadow:0 0 0 3px rgba(212,167,58,.3)}
+input#amt{font-size:1.5rem;padding:14px}
+.chips{gap:10px}
+.chip{background:#fbf3df;border:1.5px solid #c9a24a;color:#2a1d08;font-size:1.05rem;font-weight:700;padding:10px 16px;min-height:48px}
+.btn{font-size:1.25rem;padding:16px;min-height:58px}
+.btn.alt{background:#fff8e6;color:#5c3b00;border:1.5px solid #c9a24a}
+.btn.wa{background:#1a9e4b;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.2rem}
+.waic{width:26px;height:26px;flex:0 0 26px}
+#shPrice{margin-top:12px}
+.lnk{background:#fff8e6;color:#5c3b00;border:1.5px solid #c9a24a;min-height:68px;padding:12px 8px}
+.lnk b{font-size:1.08rem}
+.lnk span{color:#5c4a28;font-size:.88rem}
+#calcCard .brandrow{color:#4a3a1c;font-size:.92rem}
+#calcCard .brandrow select{font-size:1rem}
+.modelinks{border-top:0}
+.big-res{font-size:1.3rem;color:#2a1d08}
+.big-res em{color:#8a5a00;font-size:2.1rem}
+.lines{font-size:1.02rem}
+.lines td{border-top:1px solid #eee2c6}
+.tbl th,.tbl td{border-top:1px solid #eee2c6}
+.note{background:#fdf0dc;color:#2a1d08}
+.note.good{background:#e6f4ea}
+#rBrand,#certOut{background:#fdf0dc!important}
+details summary{color:#7a4f00}
+.hist summary{color:#5c4a28}
+.back{background:#fff6dc;border:2px solid #e0a91f}
+.ownlist li{border-top:1px solid #eee2c6}
+.x{background:#fff;border:1px solid #c9a24a;color:#b3261e}
+.btn.a2b{background:#fff8e6;color:#5c3b00;border:2px solid #d4a73a}
+footer{color:#6e5c3a}
+.todayp{display:flex;gap:8px;margin:10px 0 0}
+.tp{flex:1;min-width:0;background:#fff;border:1.5px solid #e3cf9e;border-radius:14px;padding:8px 6px;text-align:center}
+.tp span{display:block;font-size:.9rem;color:#5c4a28;font-weight:700}
+.tp b{display:block;font-size:1.45rem;color:#2a1d08;line-height:1.3;white-space:nowrap}
+.tpnote{margin:4px 0 0;font-size:.88rem;color:#5c4a28;text-align:center}
+.tpmore{background:none;border:0;color:#7a4f00;font-family:inherit;font-size:.88rem;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 4px}
+.toast{background:#2a1d08;color:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header>
   <h1>بفلوسك تجيب كام جرام سبايك دهب؟</h1>
-  <p class="sub">اكتب المبلغ ودوس احسب. بسعر النهارده والمصنعية محسوبة.</p>
+  <div class="todayp" id="todayP">
+   <div class="tp"><span>جرام عيار 21</span><b id="tp21">...</b></div>
+   <div class="tp"><span>جرام عيار 24</span><b id="tp24">...</b></div>
+  </div>
+  <p class="tpnote" id="tpNote">سعر الشرا النهارده من الصاغة <button class="tpmore" id="tpMore">تفاصيل السعر ↓</button></p>
   <div class="a2hsSlot top hide" id="topA2"></div>
  </header>
 
@@ -252,7 +311,7 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    </form>
    <p class="note good hide" id="bDone"></p>
   </div>
-  <button class="btn wa" id="shWa">ابعتها لأهلك على واتساب</button>
+  <button class="btn wa" id="shWa"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعت الحسبة لأهلك على واتساب</button>
   <div class="row2">
    <button class="btn alt" id="shImg">صورة النتيجة</button>
    <button class="btn alt" id="shAny">شير في أي حتة</button>
@@ -301,7 +360,8 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <svg class="spark hide" id="spark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
    <p class="trend" id="trend"></p>
   </details>
-  <div class="prow"><p class="ptime" id="ptime">بنجيب سعر النهارده...</p><button class="pshare" id="shPrice">ابعت السعر واتساب</button></div>
+  <div class="prow"><p class="ptime" id="ptime">بنجيب سعر النهارده...</p></div>
+  <button class="btn wa" id="shPrice"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعت سعر النهارده على واتساب</button>
  </section>
 
  <section class="card">
@@ -453,6 +513,7 @@ function changeTxt(ch, unit){
 }
 function showPrice(){
   $("p24s").textContent = fmt(P.k24.sell) + " ج";
+  try{ $("tp24").textContent = fmt(P.k24.sell) + " جنيه"; if (P.k21) $("tp21").textContent = fmt(P.k21.sell) + " جنيه"; }catch(e){}
   $("p24b").textContent = "تبيعه للصاغة بـ " + fmt(P.k24.buy);
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "تبيعه للصاغة بـ " + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
@@ -470,7 +531,7 @@ function showPrice(){
     if (pts.length >= 4) {
       var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), rg = Math.max(mx - mn, 1);
       var xy = pts.map(function(v,i){ return [Math.round(i*296/(pts.length-1))+2, Math.round(48 - (v-mn)/rg*42)+2]; });
-      var lc = pts[pts.length-1] <= pts[0] ? "#ff9f8a" : "#8fe3a0";
+      var lc = pts[pts.length-1] <= pts[0] ? "#b3261e" : "#1a7f3c";
       sp.innerHTML = '<polyline fill="none" stroke="' + lc + '" stroke-width="2.5" vector-effect="non-scaling-stroke" points="' + xy.map(function(p){return p.join(",")}).join(" ") + '"/><circle cx="' + xy[xy.length-1][0] + '" cy="' + xy[xy.length-1][1] + '" r="3.5" fill="' + lc + '"/>';
       sp.classList.remove("hide");
       var first = pts[0], cht = (P.k24.sell - first) / first;
@@ -689,6 +750,7 @@ function nativeShare(t, fallbackWa){
   if (navigator.share) { navigator.share({text:t}).catch(function(e){ if (e && e.name !== "AbortError") { if (fallbackWa) openWa(t); else copy(t); } }); return; }
   if (fallbackWa) openWa(t); else copy(t);
 }
+$("tpMore").addEventListener("click", function(){ once("tp_more"); try{ $("priceCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} });
 $("shPrice").addEventListener("click", function(){ bump("share_price"); openWa(priceText()); });
 $("shApp").addEventListener("click", function(){ bump("share_app"); nativeShare("حاسبة سبايك الدهب: سعر السبيكة النهارده، وبفلوسك تجيب كام جرام، وسبايكك تتباع بكام:\n" + shareLink("wa_app", false), true); });
 $("shWa").addEventListener("click", function(){ bump("share_wa"); openWa(shareText("wa")); });
