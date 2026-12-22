@@ -2,6 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
+// اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=1"><\/script>');}}catch(e){}})();
+</script>
+<script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
 (function(){try{if(/github\.io$/i.test(location.hostname)){location.replace("https://eldahab.org/"+location.search+location.hash);}}catch(e){}})();
 </script>
@@ -238,11 +242,26 @@ footer{color:#6e5c3a}
 .cta{margin:14px 0 8px;padding:10px 12px;background:#e9f6ee;border-right:4px solid #1a9e4b;border-radius:10px;font-size:1.02rem;color:#1f2d14;line-height:1.6}
 .cta+.btn{margin-top:0}
 .chip.on{background:#1a9e4b;border-color:#1a9e4b;color:#fff}
+/* زرار اللغة + اتجاه الصفحة لما تبقى إنجليزي */
+.langbtn{position:absolute;top:6px;left:6px;background:#fff;color:#7a5a12;border:2px solid #c9a24a;border-radius:20px;padding:4px 14px;font:700 .9rem/1.4 inherit;font-family:inherit;cursor:pointer;z-index:5}
+html[dir=ltr] .langbtn{left:auto;right:6px}
+header{position:relative}
+header h1{padding:0 70px}
+body{transition:opacity .22s ease}
+body.lfade{opacity:0}
+html[dir=ltr] input[type=text],html[dir=ltr] input[type=tel]{text-align:left}
+html[dir=ltr] .lines td:last-child{text-align:right}
+html[dir=ltr] .tbl th,html[dir=ltr] .tbl td{text-align:left}
+html[dir=ltr] .tbl td.n,html[dir=ltr] .tbl th:not(:first-child){text-align:right}
+html[dir=ltr] .buy form input[type=text]{direction:ltr}
+html[dir=ltr] .cta{border-right:0;border-left:4px solid #1a9e4b}
+html[dir=ltr] .facts{padding:0 0 0 18px}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header>
+  <button class="langbtn" id="langBtn" type="button" lang="en">English</button>
   <h1>بفلوسك تجيب كام جرام سبايك دهب؟</h1>
   <div class="todayp" id="todayP">
    <div class="tp"><span>جرام عيار 21</span><b id="tp21">...</b></div>
@@ -404,6 +423,32 @@ footer{color:#6e5c3a}
 <script>
 (function(){
 "use strict";
+var LANG = document.documentElement.lang === "en" && window.GOLD_EN ? "en" : "ar";
+if (LANG === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+var EN = LANG === "en" ? window.GOLD_EN : null;
+function T(s){ return EN && EN[s] != null ? EN[s] : s; }
+// لو الزائر لسه مغيّر اللغة: بنرجّعه لنفس حسبته ومكانه، ومش بنعدّها زيارة جديدة
+var RELANG = null; try{ RELANG = JSON.parse(sessionStorage.getItem("gold_relang") || "null"); sessionStorage.removeItem("gold_relang"); }catch(e){}
+if (RELANG) { document.body.classList.add("lfade"); setTimeout(function(){ document.body.classList.remove("lfade"); }, 30); }
+// تواريخ وأوقات جاية من موقع السعر بالعربي
+function arD(s){
+  if (!EN || !s) return s;
+  var D = {"السبت":"Saturday","الأحد":"Sunday","الاحد":"Sunday","الإثنين":"Monday","الاثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الاربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday",
+    "يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","ابريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","اغسطس":"August","سبتمبر":"September","أكتوبر":"October","اكتوبر":"October","نوفمبر":"November","ديسمبر":"December",
+    "صباحًا":"AM","صباحا":"AM","مساءً":"PM","مساء":"PM","النهارده":"today","امبارح":"yesterday"};
+  return String(s).replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[\u0600-\u06FF]+/g, function(w){ return D[w] || w; }).replace(/،/g, ",");
+}
+if (EN) {
+  try{ if (EN.__title) document.title = EN.__title; }catch(e){}
+  (function swap(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function(t){ var v = t.nodeValue, k = v.trim(); if (k && EN[k] != null) t.nodeValue = v.replace(k, EN[k]); });
+    Array.prototype.forEach.call(root.querySelectorAll("[placeholder],[aria-label],[title],[alt]"), function(e){
+      ["placeholder","aria-label","title","alt"].forEach(function(a){ var v = e.getAttribute(a); if (v && EN[v] != null) e.setAttribute(a, EN[v]); });
+    });
+  })(document.body);
+}
 var $ = function(id){ return document.getElementById(id); };
 var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return localStorage; }catch(e){ var m={}; return {getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}; } })();
 
@@ -412,12 +457,12 @@ var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorag
 // من صفحات كل شركة على موقعين: «سبايك مصر» و«دهبك» يوم 21 ديسمبر 2026، والاتنين متطابقين (أسعار استرشادية، مش من الشركات نفسها). أوزان أقل من جرام والأوزان الكسر زي 15.55 و116.65 مش محطوطة
 // لو غيّرت أي رقم هنا غيّره كمان في gold/brands.json (إضافة كروم بتقرا منه)
 var BRANDS = {
-  btc:{n:"بي تي سي", bars:[[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]]},
-  master:{n:"ماستر جولد", bars:[[1,100,24],[2.5,75,24],[5,60,24],[10,58,24],[20,57,24],[31.1,55.5,24],[50,54.5,24]]},
-  era:{n:"جولد ايرا", bars:[[1,175,28],[2.5,105,28],[5,77,28],[10,75,28],[20,70,28],[25,70,28],[31.1,70,28],[50,66,28],[100,64,28],[250,30.5,12],[500,28.5,12],[1000,26.5,12]]},
-  swiss:{n:"سويس جولد", bars:[[1,165,26],[2.5,95,26],[5,54,14],[10,65,26],[20,62,27],[31.1,60,27],[50,58,27],[100,58,27],[250,28,16],[500,26,15],[1000,25,15]]},
-  nagm:{n:"نجم الدين", bars:[[1,130,65],[2.5,120,60],[5,110,55],[10,60,30],[20,100,50],[31.1,100,50],[50,100,50],[100,100,50],[250,50,25],[500,40,20],[1000,30,15]]},
-  agyal:{n:"ذهب الأجيال", bars:[[1,146,26],[2.5,101,26],[5,68,26],[10,67,26],[20,65,26],[31.1,63,26],[50,61,26],[100,60,26]]}
+  btc:{n:T("بي تي سي"), bars:[[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]]},
+  master:{n:T("ماستر جولد"), bars:[[1,100,24],[2.5,75,24],[5,60,24],[10,58,24],[20,57,24],[31.1,55.5,24],[50,54.5,24]]},
+  era:{n:T("جولد ايرا"), bars:[[1,175,28],[2.5,105,28],[5,77,28],[10,75,28],[20,70,28],[25,70,28],[31.1,70,28],[50,66,28],[100,64,28],[250,30.5,12],[500,28.5,12],[1000,26.5,12]]},
+  swiss:{n:T("سويس جولد"), bars:[[1,165,26],[2.5,95,26],[5,54,14],[10,65,26],[20,62,27],[31.1,60,27],[50,58,27],[100,58,27],[250,28,16],[500,26,15],[1000,25,15]]},
+  nagm:{n:T("نجم الدين"), bars:[[1,130,65],[2.5,120,60],[5,110,55],[10,60,30],[20,100,50],[31.1,100,50],[50,100,50],[100,100,50],[250,50,25],[500,40,20],[1000,30,15]]},
+  agyal:{n:T("ذهب الأجيال"), bars:[[1,146,26],[2.5,101,26],[5,68,26],[10,67,26],[20,65,26],[31.1,63,26],[50,61,26],[100,60,26]]}
 };
 var BRAND = "btc";
 try{ var _bk = localStorage.getItem("gold_brand"); if (_bk && BRANDS[_bk]) BRAND = _bk; }catch(e){}
@@ -466,7 +511,7 @@ function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; 
   var first = LS.getItem("gold_src1"); if (!first) { first = src; try{ LS.setItem("gold_src1", src); }catch(e){} }
   DSRC = first === "fbgroups" ? "fbg" : first === "gads" ? "gads" : first === "fb" ? "fb" : "oth";
   once("dev_" + DSRC, LS);
-  bump("visit");
+  if (!RELANG) bump("visit");
   if (!LS.getItem("gold_seen")) { LS.setItem("gold_seen","1"); bump("visitor"); }
   // زيارة راجعة = الجهاز ده جه قبل كده في يوم تاني (العدّ ده بدأ 20 ديسمبر)
   var lastDay = LS.getItem("gold_day");
@@ -480,7 +525,7 @@ function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; 
 var AR = "٠١٢٣٤٥٦٧٨٩";
 function toNum(s){ s = String(s||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[٫]/g,".").replace(/[,٬\s]/g,""); var n = Number(s); return isFinite(n) ? n : NaN; }
 function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
-function ej(n){ return '<span dir="ltr">' + fmt(n) + "</span> ج"; }
+function ej(n){ return '<span dir="ltr">' + fmt(n) + T("</span> ج"); }
 function g1(n){ return (Math.round(n*10)/10).toLocaleString("en-US"); }
 function pct(n){ return (Math.round(n*1000)/10).toLocaleString("en-US") + "%"; }
 var toastT;
@@ -499,7 +544,7 @@ var MODE = "buy";
 var P = null, live = false, loading = true;
 try{ var c = JSON.parse(LS.getItem("gold_price")||"null"); if (c && c.k24 && c.k24.sell > 1000) P = c; }catch(e){}
 if (!P) P = FALLBACK;
-var AR_M = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var AR_M = [T("يناير"),T("فبراير"),T("مارس"),T("أبريل"),T("مايو"),T("يونيو"),T("يوليو"),T("أغسطس"),T("سبتمبر"),T("أكتوبر"),T("نوفمبر"),T("ديسمبر")];
 var MONTHS = ["يناير","فبراير","مارس","ابريل","مايو","يونيو","يوليو","اغسطس","سبتمبر","اكتوبر","نوفمبر","ديسمبر"];
 function normA(t){ return String(t||"").replace(/[إأآ]/g,"ا").trim(); }
 // "19 ديسمبر" -> تاريخ
@@ -520,23 +565,23 @@ function prevDay(){
   return null;
 }
 function changeTxt(ch, unit){
-  if (Math.abs(ch) < 0.5) return "ما اتغيرش";
-  return ch < 0 ? '<b class="down">نزل ' + fmt(-ch) + unit + "</b>" : '<b class="up">زاد ' + fmt(ch) + unit + "</b>";
+  if (Math.abs(ch) < 0.5) return T("ما اتغيرش");
+  return ch < 0 ? T('<b class="down">نزل ') + fmt(-ch) + unit + "</b>" : T('<b class="up">زاد ') + fmt(ch) + unit + "</b>";
 }
 function showPrice(){
-  $("p24s").textContent = fmt(P.k24.sell) + " ج";
-  try{ $("tp24").textContent = fmt(P.k24.sell) + " جنيه"; if (P.k21) $("tp21").textContent = fmt(P.k21.sell) + " جنيه"; }catch(e){}
-  $("p24b").textContent = "تبيعه للصاغة بـ " + fmt(P.k24.buy);
-  if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + " ج"; $("p21b").textContent = "تبيعه للصاغة بـ " + fmt(P.k21.buy); }
+  $("p24s").textContent = fmt(P.k24.sell) + T(" ج");
+  try{ $("tp24").textContent = fmt(P.k24.sell) + T(" جنيه"); if (P.k21) $("tp21").textContent = fmt(P.k21.sell) + T(" جنيه"); }catch(e){}
+  $("p24b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k24.buy);
+  if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + T(" ج"); $("p21b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
-  $("bar10").innerHTML = "<span>سبيكة 10 جرام: تشتريها بـ <b>" + fmt((P.k24.sell + b10[1]) * 10) + "</b></span><span>تبيعها بـ <b>" + fmt((P.k24.buy + b10[2]) * 10) + "</b> (منهم كاش باك " + fmt(b10[2] * 10) + ")</span>";
+  $("bar10").innerHTML = T("<span>سبيكة 10 جرام: تشتريها بـ <b>") + fmt((P.k24.sell + b10[1]) * 10) + T("</b></span><span>تبيعها بـ <b>") + fmt((P.k24.buy + b10[2]) * 10) + T("</b> (منهم كاش باك ") + fmt(b10[2] * 10) + ")</span>";
   var t = $("ptime");
-  t.textContent = loading ? "بنجيب سعر النهارده..." : live ? ("آخر تحديث للسعر: " + (P.srcTime || "النهارده")) : ("السعر ده من " + (P.srcTime || "آخر مرة") + "، ومقدرناش نجيب أحدث منه دلوقتي.");
+  t.textContent = loading ? T("بنجيب سعر النهارده...") : live ? (T("آخر تحديث للسعر: ") + (arD(P.srcTime) || T("النهارده"))) : (T("السعر ده من ") + (arD(P.srcTime) || T("آخر مرة")) + T("، ومقدرناش نجيب أحدث منه دلوقتي."));
   t.className = "ptime" + (live || loading ? "" : " old");
   var pd = prevDay(), day = $("day"), sp = $("spark"), tr = $("trend");
   if (pd) {
     var ch = P.k24.sell - pd.k24;
-    day.innerHTML = "النهارده مقارنة بآخر سعر " + (pd.yest ? "امبارح" : "يوم " + pd.d) + ": الجرام " + changeTxt(ch, " ج") + (Math.abs(ch) >= 0.5 ? " (" + pct(Math.abs(ch)/pd.k24) + ")" : "");
+    day.innerHTML = T("النهارده مقارنة بآخر سعر ") + (pd.yest ? T("امبارح") : T("يوم ") + arD(pd.d)) + T(": الجرام ") + changeTxt(ch, T(" ج")) + (Math.abs(ch) >= 0.5 ? " (" + pct(Math.abs(ch)/pd.k24) + ")" : "");
     var hs = (P.hist || []).filter(function(x){ var dt = histDate(x.d); return dt && dayKey(dt) !== TODAY && x.k24 > 1000; }).slice(0,10).reverse();
     var pts = hs.map(function(x){ return x.k24; });
     pts.push(P.k24.sell);
@@ -547,7 +592,7 @@ function showPrice(){
       sp.innerHTML = '<polyline fill="none" stroke="' + lc + '" stroke-width="2.5" vector-effect="non-scaling-stroke" points="' + xy.map(function(p){return p.join(",")}).join(" ") + '"/><circle cx="' + xy[xy.length-1][0] + '" cy="' + xy[xy.length-1][1] + '" r="3.5" fill="' + lc + '"/>';
       sp.classList.remove("hide");
       var first = pts[0], cht = (P.k24.sell - first) / first;
-      tr.innerHTML = "من يوم " + hs[0].d + " لحد النهارده: من " + fmt(first) + " لـ " + fmt(P.k24.sell) + " " + (cht < 0 ? '<b class="down">(نزل ' + pct(-cht) + ")</b>" : '<b class="up">(طلع ' + pct(cht) + ")</b>");
+      tr.innerHTML = T("من يوم ") + arD(hs[0].d) + T(" لحد النهارده: من ") + fmt(first) + T(" لـ ") + fmt(P.k24.sell) + " " + (cht < 0 ? T('<b class="down">(نزل ') + pct(-cht) + ")</b>" : T('<b class="up">(طلع ') + pct(cht) + ")</b>");
     } else { sp.classList.add("hide"); tr.textContent = ""; }
   } else { day.textContent = ""; sp.classList.add("hide"); tr.textContent = ""; }
   try{ fillTable(); }catch(e){}
@@ -590,7 +635,7 @@ function best(budget, bars){
 // نص الكاش باك للجرام حسب السبايك اللي في الحسبة
 function cbTxt(cnt){
   var r = []; cnt.forEach(function(n,i){ if (n && r.indexOf(BARS[i][2]) < 0) r.push(BARS[i][2]); });
-  return r.length === 1 ? (g1(r[0]) + " ج للجرام") : (r.map(g1).join(" و") + " ج للجرام حسب الوزن");
+  return r.length === 1 ? (g1(r[0]) + T(" ج للجرام")) : (r.map(g1).join(T(" و")) + T(" ج للجرام حسب الوزن"));
 }
 // أقل خسارة لو بعت بكرة بنفس المبلغ في كل الشركات
 function compareBrands(amount, myLoss){
@@ -603,15 +648,15 @@ function compareBrands(amount, myLoss){
     if (!top || ls < top.loss) top = {k:k, g:g, loss:ls};
   });
   if (!top || top.loss >= myLoss) {
-    box.innerHTML = "<b>" + bName() + "</b> هي الأقل خسارة للمبلغ ده لو بعت بكرة، من الشركات اللي في الحاسبة.";
+    box.innerHTML = "<b>" + bName() + T("</b> هي الأقل خسارة للمبلغ ده لو بعت بكرة، من الشركات اللي في الحاسبة.");
     box.classList.remove("hide"); return;
   }
   if (myLoss - top.loss < 50) {
-    box.innerHTML = "<b>" + BRANDS[top.k].n + "</b> أقل خسارة بشوية للمبلغ ده (" + fmt(top.loss) + " جنيه بدل " + fmt(myLoss) + ")، والفرق أقل من 50 جنيه.";
+    box.innerHTML = "<b>" + BRANDS[top.k].n + T("</b> أقل خسارة بشوية للمبلغ ده (") + fmt(top.loss) + T(" جنيه بدل ") + fmt(myLoss) + T(")، والفرق أقل من 50 جنيه.");
     box.classList.remove("hide"); return;
   }
-  box.innerHTML = "لو جبت من <b>" + BRANDS[top.k].n + "</b>، نفس الفلوس تجيب " + g1(top.g) + " جرام، ولو بعت بكرة هتخسر " + fmt(top.loss) + " جنيه بدل " + fmt(myLoss) + ". اسأل المحل الأول عنده سبايكها ولا لأ." +
-    '<br><button class="btn alt sm" id="rBrandGo">احسبها على ' + BRANDS[top.k].n + "</button>";
+  box.innerHTML = T("لو جبت من <b>") + BRANDS[top.k].n + T("</b>، نفس الفلوس تجيب ") + g1(top.g) + T(" جرام، ولو بعت بكرة هتخسر ") + fmt(top.loss) + T(" جنيه بدل ") + fmt(myLoss) + T(". اسأل المحل الأول عنده سبايكها ولا لأ.") +
+    T('<br><button class="btn alt sm" id="rBrandGo">احسبها على ') + BRANDS[top.k].n + "</button>";
   box.classList.remove("hide");
   $("rBrandGo").onclick = function(){ bump("brand_try"); setBrand(top.k); };
 }
@@ -640,45 +685,45 @@ function calc(amount, quiet){
   var s = P.k24.sell, buy = P.k24.buy;
   if (!b) {
     var need = (s + BARS[0][1]) - amount;
-    $("rBig").innerHTML = "الفلوس دي ما تكفيش أصغر سبيكة (1 جرام).";
-    $("rCombo").textContent = "ناقصك حوالي " + fmt(need) + " جنيه، سبيكة الجرام النهارده بـ " + fmt(s + BARS[0][1]) + " جنيه بالمصنعية.";
+    $("rBig").innerHTML = T("الفلوس دي ما تكفيش أصغر سبيكة (1 جرام).");
+    $("rCombo").textContent = T("ناقصك حوالي ") + fmt(need) + T(" جنيه، سبيكة الجرام النهارده بـ ") + fmt(s + BARS[0][1]) + T(" جنيه بالمصنعية.");
     $("rLines").innerHTML = ""; $("rLossNote").classList.add("hide"); $("rTip").classList.add("hide"); $("certOut").textContent = "";
     $("cert").classList.add("hide"); $("rBrand").classList.add("hide"); $("shImg").classList.add("hide"); $("buyBox").classList.add("hide");
     last = {amount:amount, none:true}; $("calcSaved").classList.add("hide"); return;
   }
   $("shImg").classList.remove("hide"); $("buyBox").classList.remove("hide");
   var g=0, mk=0, cb=0, parts=[];
-  b.cnt.forEach(function(n,i){ if(!n) return; var w=BARS[i][0]; g+=n*w; mk+=n*w*BARS[i][1]; cb+=n*w*BARS[i][2]; parts.push((n>1? n+" × ":"") + "سبيكة " + g1(w) + " جرام"); });
+  b.cnt.forEach(function(n,i){ if(!n) return; var w=BARS[i][0]; g+=n*w; mk+=n*w*BARS[i][1]; cb+=n*w*BARS[i][2]; parts.push((n>1? n+" × ":"") + T("سبيكة ") + g1(w) + T(" جرام")); });
   var even = ((b.cost - cb)/g)/buy - 1;
   // بنقرّب الأرقام الأساسية الأول، والباقي بيتحسب منها، عشان السطور تتجمع صح بالجنيه
   var cost = Math.round(b.cost); mk = Math.round(mk); cb = Math.round(cb);
   var gold = cost - mk, resale = Math.round(buy*g + b.cnt.reduce(function(a,n,i){ return a + n*BARS[i][0]*BARS[i][2]; }, 0));
   var loss = cost - resale, left = Math.round(amount) - cost, avgMk = mk / g;
   last = {amount:amount, g:g, mk:mk, cb:cb, cost:cost, loss:loss, even:even, left:left};
-  $("rBig").innerHTML = "تقدر تجيب <em>" + g1(g) + " جرام</em> دهب عيار 24";
-  $("rCombo").textContent = parts.join(" + ") + " من " + bName();
+  $("rBig").innerHTML = T("تقدر تجيب <em>") + g1(g) + T(" جرام</em> دهب عيار 24");
+  $("rCombo").textContent = parts.join(" + ") + T(" من ") + bName();
   $("rLines").innerHTML =
-    "<tr><td>هتدفع</td><td>" + ej(cost) + "</td></tr>" +
-    "<tr><td>منهم تمن الدهب<span class=\"small\">" + g1(g) + " جرام × " + fmt(s) + " ج سعر الجرام النهارده</span></td><td>" + ej(gold) + " (" + pct(gold/cost) + ")</td></tr>" +
-    "<tr><td>ومنهم مصنعية<span class=\"small\">متوسط " + fmt(avgMk) + " ج للجرام، حسب جدول " + bName() + "</span></td><td>" + ej(mk) + " (" + pct(mk/cost) + ")</td></tr>" +
-    '<tr class="cb"><td>الكاش باك اللي بيرجعلك لما تبيعها<span class="small">' + cbTxt(b.cnt) + "، والسبيكة في غلافها المقفول</span></td><td>" + ej(cb) + "</td></tr>" +
-    "<tr><td>يعني المصنعية بتتكلفك فعلا</td><td>" + ej(mk - cb) + "</td></tr>" +
-    "<tr><td>يفضل معاك</td><td>" + ej(left) + "</td></tr>" +
-    "<tr><td>لو بعتها بكرة بنفس السعر<span class=\"small\">ده شامل الكاش باك</span></td><td>" + ej(resale) + "</td></tr>" +
-    '<tr class="loss"><td>يعني هتخسر</td><td>' + ej(loss) + " (" + pct(loss/cost) + ")</td></tr>";
+    T("<tr><td>هتدفع</td><td>") + ej(cost) + "</td></tr>" +
+    T("<tr><td>منهم تمن الدهب<span class=\"small\">") + g1(g) + T(" جرام × ") + fmt(s) + T(" ج سعر الجرام النهارده</span></td><td>") + ej(gold) + " (" + pct(gold/cost) + ")</td></tr>" +
+    T("<tr><td>ومنهم مصنعية<span class=\"small\">متوسط ") + fmt(avgMk) + T(" ج للجرام، حسب جدول ") + bName() + "</span></td><td>" + ej(mk) + " (" + pct(mk/cost) + ")</td></tr>" +
+    T('<tr class="cb"><td>الكاش باك اللي بيرجعلك لما تبيعها<span class="small">') + cbTxt(b.cnt) + T("، والسبيكة في غلافها المقفول</span></td><td>") + ej(cb) + "</td></tr>" +
+    T("<tr><td>يعني المصنعية بتتكلفك فعلا</td><td>") + ej(mk - cb) + "</td></tr>" +
+    T("<tr><td>يفضل معاك</td><td>") + ej(left) + "</td></tr>" +
+    T("<tr><td>لو بعتها بكرة بنفس السعر<span class=\"small\">ده شامل الكاش باك</span></td><td>") + ej(resale) + "</td></tr>" +
+    T('<tr class="loss"><td>يعني هتخسر</td><td>') + ej(loss) + " (" + pct(loss/cost) + ")</td></tr>";
   var ln = $("rLossNote"); ln.classList.remove("hide");
-  ln.textContent = "عشان ترجّع فلوسك بس، الدهب لازم يطلع حوالي " + pct(even) + ". الفرق ده بين سعر البيع والشرا والمصنعية اللي ما بترجعش، وده اللي بيخلي الدهب ينفع للمدى الطويل مش للبيع السريع. الكاش باك بيرجع لو السبيكة في غلافها المقفول ومعاك فاتورتها، ولو الغلاف اتفتح بيقل أو بيروح.";
+  ln.textContent = T("عشان ترجّع فلوسك بس، الدهب لازم يطلع حوالي ") + pct(even) + T(". الفرق ده بين سعر البيع والشرا والمصنعية اللي ما بترجعش، وده اللي بيخلي الدهب ينفع للمدى الطويل مش للبيع السريع. الكاش باك بيرجع لو السبيكة في غلافها المقفول ومعاك فاتورتها، ولو الغلاف اتفتح بيقل أو بيروح.");
   var tip = $("rTip"), smallOnly = b.cnt[0] && g === b.cnt[0];
   var extra1 = g*(BARS[0][1] - BARS[0][2]) - (mk - cb);
   if (g >= 2 && extra1 >= 1) {
-    tip.textContent = "لو الـ " + g1(g) + " جرام دول كانوا كلهم بمصنعية سبيكة الجرام الواحد، كانت المصنعية بعد الكاش باك هتزيد " + fmt(extra1) + " جنيه. السبيكة الكبيرة مصنعيتها أقل.";
+    tip.textContent = T("لو الـ ") + g1(g) + T(" جرام دول كانوا كلهم بمصنعية سبيكة الجرام الواحد، كانت المصنعية بعد الكاش باك هتزيد ") + fmt(extra1) + T(" جنيه. السبيكة الكبيرة مصنعيتها أقل.");
     tip.classList.remove("hide");
   } else if (smallOnly) {
     var b5 = BARS[wIdx(5)], c5 = (s + b5[1]) * 5;
-    tip.textContent = "لو جمعت لحد " + fmt(c5) + " جنيه وجبت سبيكة 5 جرام، مصنعية الجرام هتنزل من " + g1(BARS[0][1]) + " لـ " + g1(b5[1]) + " جنيه.";
+    tip.textContent = T("لو جمعت لحد ") + fmt(c5) + T(" جنيه وجبت سبيكة 5 جرام، مصنعية الجرام هتنزل من ") + g1(BARS[0][1]) + T(" لـ ") + g1(b5[1]) + T(" جنيه.");
     tip.classList.remove("hide");
   } else tip.classList.add("hide");
-  if (b.capped) { tip.textContent = "المبلغ كبير، حسبنا لحد 3 كيلو بس."; tip.classList.remove("hide"); }
+  if (b.capped) { tip.textContent = T("المبلغ كبير، حسبنا لحد 3 كيلو بس."); tip.classList.remove("hide"); }
   compareBrands(amount, loss);
   certCalc();
   if (!quiet) { once("cta_seen_v" + CTAV, LS); setJ("gold_calc", {amount:amount, g:Math.round(g*10)/10, day:TODAY}); showTopA2(); try{ pushOffer(); }catch(e){} }
@@ -690,21 +735,21 @@ function certCalc(){
   if (!last || last.none) return;
   var r = toNum($("rate").value) / 100;
   var out = $("certOut");
-  if (!(r > 0 && r < 1)) { out.textContent = "اكتب العائد رقم، مثلا 15.25"; return; }
+  if (!(r > 0 && r < 1)) { out.textContent = T("اكتب العائد رقم، مثلا 15.25"); return; }
   var gain = last.cost * r;
   var need = ((last.cost*(1+r) - last.cb)/last.g)/P.k24.buy - 1;
   var gain3 = gain * 3, need3 = ((last.cost + gain3 - last.cb)/last.g)/P.k24.buy - 1;
-  out.innerHTML = "لو حطيت نفس الـ " + fmt(last.cost) + " جنيه في شهادة إسلامية بعائد متوقع " + (Math.round(r*10000)/100).toLocaleString("en-US") + "%:" +
+  out.innerHTML = T("لو حطيت نفس الـ ") + fmt(last.cost) + T(" جنيه في شهادة إسلامية بعائد متوقع ") + (Math.round(r*10000)/100).toLocaleString("en-US") + "%:" +
     '<table class="lines" style="margin-top:6px"><tbody>' +
-    "<tr><td>بعد سنة الشهادة تديك حوالي</td><td>" + ej(gain) + "</td></tr>" +
-    "<tr><td>والدهب عشان يكسبها لازم يطلع</td><td>" + pct(need) + "</td></tr>" +
-    "<tr><td>بعد 3 سنين الشهادة تديك حوالي</td><td>" + ej(gain3) + "</td></tr>" +
-    "<tr><td>والدهب عشان يكسبها لازم يطلع في الـ 3 سنين كلهم</td><td>" + pct(need3) + "</td></tr></tbody></table>" +
-    '<p class="small" style="margin:6px 0 0">يعني بعد 3 سنين الجرام لازم يتباع للصاغة بأكتر من حوالي ' + fmt(P.k24.buy*(1+need3)) + " جنيه. الحساب ده على إن عائد الشهادة بيتصرف كل سنة وما بيتحطش تاني فيها.</p>";
+    T("<tr><td>بعد سنة الشهادة تديك حوالي</td><td>") + ej(gain) + "</td></tr>" +
+    T("<tr><td>والدهب عشان يكسبها لازم يطلع</td><td>") + pct(need) + "</td></tr>" +
+    T("<tr><td>بعد 3 سنين الشهادة تديك حوالي</td><td>") + ej(gain3) + "</td></tr>" +
+    T("<tr><td>والدهب عشان يكسبها لازم يطلع في الـ 3 سنين كلهم</td><td>") + pct(need3) + "</td></tr></tbody></table>" +
+    T('<p class="small" style="margin:6px 0 0">يعني بعد 3 سنين الجرام لازم يتباع للصاغة بأكتر من حوالي ') + fmt(P.k24.buy*(1+need3)) + T(" جنيه. الحساب ده على إن عائد الشهادة بيتصرف كل سنة وما بيتحطش تاني فيها.</p>");
 }
 function fillTable(){
   var s=P.k24.sell, buy=P.k24.buy, h="";
-  BARS.forEach(function(b){ var w=b[0]; h += "<tr><td>" + g1(w) + " جرام</td><td class='n'>" + fmt((s+b[1])*w) + "</td><td class='n'>" + fmt((buy+b[2])*w) + "</td><td class='n'>" + fmt(b[2]*w) + "</td></tr>"; });
+  BARS.forEach(function(b){ var w=b[0]; h += "<tr><td>" + g1(w) + T(" جرام</td><td class='n'>") + fmt((s+b[1])*w) + "</td><td class='n'>" + fmt((buy+b[2])*w) + "</td><td class='n'>" + fmt(b[2]*w) + "</td></tr>"; });
   $("tblBody").innerHTML = h;
   var tb = $("tblBrand"); if (tb) tb.textContent = bName();
 }
@@ -714,13 +759,13 @@ var amt = $("amt");
 amt.addEventListener("input", function(){
   var n = toNum(amt.value), h = $("amtHint");
   if (!amt.value.trim()) { h.textContent = ""; h.className="hint"; return; }
-  if (!(n > 0)) { h.textContent = "اكتب أرقام بس"; h.className="hint err"; return; }
-  h.textContent = "= " + fmt(n) + " جنيه"; h.className="hint";
+  if (!(n > 0)) { h.textContent = T("اكتب أرقام بس"); h.className="hint err"; return; }
+  h.textContent = "= " + fmt(n) + T(" جنيه"); h.className="hint";
 });
 function go(){
   var n = toNum(amt.value), h = $("amtHint");
-  if (!(n > 0)) { h.textContent = "اكتب المبلغ الأول، مثلا 50000"; h.className="hint err"; try{amt.focus()}catch(e){} return; }
-  if (n > 50000000) { h.textContent = "المبلغ كبير قوي، جرّب رقم أصغر من 50 مليون"; h.className="hint err"; return; }
+  if (!(n > 0)) { h.textContent = T("اكتب المبلغ الأول، مثلا 50000"); h.className="hint err"; try{amt.focus()}catch(e){} return; }
+  if (n > 50000000) { h.textContent = T("المبلغ كبير قوي، جرّب رقم أصغر من 50 مليون"); h.className="hint err"; return; }
   try{ amt.blur(); }catch(e){}
   calc(Math.round(n));
 }
@@ -740,16 +785,16 @@ $("tblBox").addEventListener("toggle", function(){ if ($("tblBox").open) once("t
 /* ===== المشاركة ===== */
 // جملة تشجيع على المشاركة تحت النتيجة: 3 صيغ، كل جهاز بيشوف واحدة ثابتة، وبنعد أنهي صيغة بتجيب شير أكتر
 var CTAS = [
-  "<b>قبل ما تشتري، راجع الحسبة دي مع حد من أهلك.</b> قرار الدهب بيبقى أريح لما تاخدوه مع بعض.",
-  "<b>فيه حد في العيلة ناوي يشتري دهب؟</b> ابعتله الحسبة، يمكن توفّر عليه مصنعية زيادة ومشوار على الفاضي.",
-  "<b>الدال على الخير كفاعله.</b> لو تعرف حد محتار يشتري دهب، ابعتله الحسبة دي في ثانية."
+  T("<b>قبل ما تشتري، راجع الحسبة دي مع حد من أهلك.</b> قرار الدهب بيبقى أريح لما تاخدوه مع بعض."),
+  T("<b>فيه حد في العيلة ناوي يشتري دهب؟</b> ابعتله الحسبة، يمكن توفّر عليه مصنعية زيادة ومشوار على الفاضي."),
+  T("<b>الدال على الخير كفاعله.</b> لو تعرف حد محتار يشتري دهب، ابعتله الحسبة دي في ثانية.")
 ];
 var CTAV = Number(LS.getItem("gold_cta")) || 0;
 if (!(CTAV >= 1 && CTAV <= CTAS.length)) { CTAV = 1 + Math.floor(Math.random() * CTAS.length); try{ LS.setItem("gold_cta", String(CTAV)); }catch(e){} }
 try{ $("ctaRes").innerHTML = CTAS[CTAV - 1]; }catch(e){}
 function certText(){
-  var a = last && !last.none ? fmt(last.amount) + " جنيه" : "فلوسي";
-  return "بقارن بين الدهب والشهادة الإسلامية بـ " + a + ". شوف المقارنة دي وقولّي رأيك، واحسبها بفلوسك:\n" + shareLink("wa_cert", true) + "&t=cert";
+  var a = last && !last.none ? fmt(last.amount) + T(" جنيه") : T("فلوسي");
+  return T("بقارن بين الدهب والشهادة الإسلامية بـ ") + a + T(". شوف المقارنة دي وقولّي رأيك، واحسبها بفلوسك:\n") + shareLink("wa_cert", true) + "&t=cert";
 }
 function shareLink(src, withCalc){
   var u = SITE + "?";
@@ -759,12 +804,12 @@ function shareLink(src, withCalc){
 // نص المشاركة: قصير، من غير «معايا»، والرقم بيتقال كمثال مش كفلوس اللي بيبعت
 function shareText(src){
   src = src || "share";
-  if (!last || last.none) return "شوف سعر سبيكة الدهب النهارده، واحسب فلوسك تجيب كام جرام بالمصنعية:\n" + shareLink(src, false);
-  return "النهارده الـ " + fmt(last.amount) + " جنيه تجيب " + g1(last.g) + " جرام سبايك " + bName() + " بالمصنعية. احسبها بفلوسك:\n" + shareLink(src, true);
+  if (!last || last.none) return T("شوف سعر سبيكة الدهب النهارده، واحسب فلوسك تجيب كام جرام بالمصنعية:\n") + shareLink(src, false);
+  return T("النهارده الـ ") + fmt(last.amount) + T(" جنيه تجيب ") + g1(last.g) + T(" جرام سبايك ") + bName() + T(" بالمصنعية. احسبها بفلوسك:\n") + shareLink(src, true);
 }
 function priceText(){
   var b10 = BARS[wIdx(10)] || BARS[3];
-  return "سعر جرام الدهب 24 النهارده " + fmt(P.k24.sell) + " جنيه، وسبيكة 10 جرام " + bName() + " بـ " + fmt((P.k24.sell + b10[1]) * 10) + " بالمصنعية.\nتابع السعر كل يوم:\n" + shareLink("wa_price", false);
+  return T("سعر جرام الدهب 24 النهارده ") + fmt(P.k24.sell) + T(" جنيه، وسبيكة 10 جرام ") + bName() + T(" بـ ") + fmt((P.k24.sell + b10[1]) * 10) + T(" بالمصنعية.\nتابع السعر كل يوم:\n") + shareLink("wa_price", false);
 }
 function openWa(t){
   var u = "https://wa.me/?text=" + encodeURIComponent(t), w = null;
@@ -777,15 +822,15 @@ function nativeShare(t, fallbackWa){
 }
 $("tpMore").addEventListener("click", function(){ once("tp_more"); try{ $("priceCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} });
 $("shPrice").addEventListener("click", function(){ bump("share_price"); openWa(priceText()); });
-$("shApp").addEventListener("click", function(){ bump("share_app"); nativeShare("حاسبة سبايك الدهب: سعر السبيكة النهارده، وبفلوسك تجيب كام جرام، وسبايكك تتباع بكام:\n" + shareLink("wa_app", false), true); });
+$("shApp").addEventListener("click", function(){ bump("share_app"); nativeShare(T("حاسبة سبايك الدهب: سعر السبيكة النهارده، وبفلوسك تجيب كام جرام، وسبايكك تتباع بكام:\n") + shareLink("wa_app", false), true); });
 $("shWa").addEventListener("click", function(){ bump("share_wa"); bump("share_wa_v" + CTAV); openWa(shareText("wa")); });
 $("shCert").addEventListener("click", function(){ bump("share_cert"); openWa(certText()); });
 $("shAny").addEventListener("click", function(){
   bump("share_any"); nativeShare(shareText("share"), false);
 });
 function copy(t){
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ toast("اتنسخ، الزقه في أي حتة"); }, function(){ window.prompt("انسخ الكلام ده:", t); });
-  else window.prompt("انسخ الكلام ده:", t);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ toast(T("اتنسخ، الزقه في أي حتة")); }, function(){ window.prompt(T("انسخ الكلام ده:"), t); });
+  else window.prompt(T("انسخ الكلام ده:"), t);
 }
 $("shImg").addEventListener("click", function(){
   if (!last || last.none) return;
@@ -798,31 +843,31 @@ $("shImg").addEventListener("click", function(){
   x.direction = "rtl"; x.textAlign = "right";
   var F = 'system-ui, "Noto Sans Arabic", Tahoma, sans-serif';
   function line(t, y, size, color, weight){ x.font = (weight||"700") + " " + size + "px " + F; x.fillStyle = color; x.fillText(t, 1020, y); }
-  line("الـ " + fmt(last.amount) + " جنيه النهارده", 180, 62, "#f5efe3");
-  line("أجيب " + g1(last.g) + " جرام دهب عيار 24", 290, 70, "#f6d77a", "800");
-  line("المصنعية: " + fmt(last.mk) + " جنيه، والكاش باك: " + fmt(last.cb), 420, 48, "#f5efe3", "600");
-  line("لو اتباعت بكرة بنفس السعر: تخسر " + fmt(last.loss) + " جنيه", 510, 50, "#ffb4a2", "600");
-  line("سبايك " + bName() + "، والدهب لازم يطلع " + pct(last.even) + " عشان ترجع الفلوس", 600, 42, "#d9ccb3", "600");
-  var dd = new Date(); line("سعر جرام 24 يوم " + dd.getDate() + " " + AR_M[dd.getMonth()] + ": " + fmt(P.k24.sell) + " جنيه", 720, 44, "#d9ccb3", "500");
+  line(T("الـ ") + fmt(last.amount) + T(" جنيه النهارده"), 180, 62, "#f5efe3");
+  line(T("أجيب ") + g1(last.g) + T(" جرام دهب عيار 24"), 290, 70, "#f6d77a", "800");
+  line(T("المصنعية: ") + fmt(last.mk) + T(" جنيه، والكاش باك: ") + fmt(last.cb), 420, 48, "#f5efe3", "600");
+  line(T("لو اتباعت بكرة بنفس السعر: تخسر ") + fmt(last.loss) + T(" جنيه"), 510, 50, "#ffb4a2", "600");
+  line(T("سبايك ") + bName() + T("، والدهب لازم يطلع ") + pct(last.even) + T(" عشان ترجع الفلوس"), 600, 42, "#d9ccb3", "600");
+  var dd = new Date(); line(T("سعر جرام 24 يوم ") + dd.getDate() + " " + AR_M[dd.getMonth()] + ": " + fmt(P.k24.sell) + T(" جنيه"), 720, 44, "#d9ccb3", "500");
   x.fillStyle = "#e3b341"; x.fillRect(60,830,960,6);
-  line("احسبها لنفسك:", 920, 44, "#f5efe3", "700");
+  line(T("احسبها لنفسك:"), 920, 44, "#f5efe3", "700");
   x.textAlign = "left"; x.direction = "ltr"; x.font = "600 38px " + F; x.fillStyle = "#f6d77a"; x.fillText("eldahab.org", 60, 990);
   // بنعمل الصورة في نفس الضغطة (مش بعدها)، عشان سفاري يسمح بالمشاركة
   var blob = null;
   try{ var du = c.toDataURL("image/png"), bin = atob(du.split(",")[1]), arr = new Uint8Array(bin.length); for (var q=0;q<bin.length;q++) arr[q] = bin.charCodeAt(q); blob = new Blob([arr], {type:"image/png"}); }catch(e){}
   (function(blob){
-    if (!blob) { toast("مقدرناش نعمل الصورة، جرّب زرار الواتساب"); return; }
+    if (!blob) { toast(T("مقدرناش نعمل الصورة، جرّب زرار الواتساب")); return; }
     if (params.get("preview") === "1" && ME) { var im = new Image(); im.src = URL.createObjectURL(blob); im.style.width = "100%"; $("res").appendChild(im); return; }
     var file = null; try{ file = new File([blob], "dahab.png", {type:"image/png"}); }catch(e){}
     if (file && navigator.canShare && navigator.canShare({files:[file]})) {
       navigator.share({files:[file], text: shareText("img")}).catch(function(e){ if (e && e.name !== "AbortError") openWa(shareText("img")); });
     } else if (IOS_ANY) {
       var w = window.open(URL.createObjectURL(blob), "_blank");
-      toast(w ? "اضغط على الصورة مطوّل واحفظها" : "مقدرناش نفتح الصورة، جرّب زرار الواتساب");
+      toast(w ? T("اضغط على الصورة مطوّل واحفظها") : T("مقدرناش نفتح الصورة، جرّب زرار الواتساب"));
     } else {
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dahab.png";
       document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-      toast("الصورة اتحفظت عندك");
+      toast(T("الصورة اتحفظت عندك"));
     }
   })(blob);
 });
@@ -843,17 +888,17 @@ $("buyForm").addEventListener("submit", function(e){
   e.preventDefault();
   var area = $("bArea").value.replace(/[<>=+@]/g,"").replace(/\s+/g," ").trim().slice(0,40), h = $("bHint");
   var raw = $("bPhone").value.trim(), p = cleanPhone(raw);
-  if (area.length < 2) { h.textContent = "اكتب منطقتك الأول"; h.className = "hint err"; try{$("bArea").focus()}catch(e2){} return; }
-  if (raw && !phoneOk(p)) { h.textContent = "الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي"; h.className = "hint err"; try{$("bPhone").focus()}catch(e2){} return; }
+  if (area.length < 2) { h.textContent = T("اكتب منطقتك الأول"); h.className = "hint err"; try{$("bArea").focus()}catch(e2){} return; }
+  if (raw && !phoneOk(p)) { h.textContent = T("الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي"); h.className = "hint err"; try{$("bPhone").focus()}catch(e2){} return; }
   if (!raw) p = "";
   if (!buySent) bump("buy_send"); if (p) bump("buy_send_phone"); buySent = true;
   var a = last && !last.none ? last : null;
-  var what = a ? ("حسب " + fmt(a.amount) + " جنيه = " + g1(a.g) + " جرام") : "-";
-  var tag = (PROBE ? "تجربة · " : "");
+  var what = a ? (T("حسب ") + fmt(a.amount) + T(" جنيه = ") + g1(a.g) + T(" جرام")) : "-";
+  var tag = (PROBE ? T("تجربة · ") : "");
   if (SHEET && window.fetch && (!ME || PROBE)) {
     fetch(SHEET, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body: JSON.stringify({kind:"lead", stage:"حاسبة الدهب - عايز يشتري", name: tag + "عايز يشتري: " + area, role:"طالب", phone:p, parent:"", gov:"", email:"", score:null, src:"حاسبة الدهب", vid:"goldbuyintent", consent:true,
-        flag: tag + "المنطقة: " + area + " · " + what + " · جاي من: " + bSrc + (p ? "" : " · من غير رقم")})}).catch(function(){});
+      body: JSON.stringify({kind:"lead", stage:T("حاسبة الدهب - عايز يشتري"), name: tag + T("عايز يشتري: ") + area, role:T("طالب"), phone:p, parent:"", gov:"", email:"", score:null, src:T("حاسبة الدهب"), vid:"goldbuyintent", consent:true,
+        flag: tag + T("المنطقة: ") + area + " · " + what + T(" · جاي من: ") + bSrc + (p ? "" : T(" · من غير رقم"))})}).catch(function(){});
   }
   if (MAIL && window.fetch && (!ME || PROBE)) {
     fetch("https://formsubmit.co/ajax/" + MAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
@@ -862,10 +907,10 @@ $("buyForm").addEventListener("submit", function(e){
   }
   $("buyForm").classList.add("hide");
   var d = $("bDone"); d.classList.remove("hide");
-  d.textContent = p ? "تمام، وصلنا طلبك. هنبعتلك على الواتساب اسم محل قريب من " + area + "."
-    : "تمام، وصلنا إنك في " + area + ". لو عايز نبعتلك اسم محل قريب منك، اضغط تاني وسيب رقمك.";
-  d.innerHTML = d.textContent.replace(/</g,"&lt;") + '<br><br><b>قبل ما تشتري:</b><br>• اتأكد إن السبيكة في غلافها المقفول ومعاها فاتورة.<br>• اسأل المحل هيشتريها منك تاني بكام، وهيرجعلك كام من المصنعية.<br>• قارن سعر الجرام اللي في المحل بالسعر اللي فوق.';
-  if (!p) { $("buyGo").textContent = "سيب رقمك ونبعتلك اسم المحل"; $("buyGo").classList.remove("hide"); }
+  d.textContent = p ? T("تمام، وصلنا طلبك. هنبعتلك على الواتساب اسم محل قريب من ") + area + "."
+    : T("تمام، وصلنا إنك في ") + area + T(". لو عايز نبعتلك اسم محل قريب منك، اضغط تاني وسيب رقمك.");
+  d.innerHTML = d.textContent.replace(/</g,"&lt;") + T('<br><br><b>قبل ما تشتري:</b><br>• اتأكد إن السبيكة في غلافها المقفول ومعاها فاتورة.<br>• اسأل المحل هيشتريها منك تاني بكام، وهيرجعلك كام من المصنعية.<br>• قارن سعر الجرام اللي في المحل بالسعر اللي فوق.');
+  if (!p) { $("buyGo").textContent = T("سيب رقمك ونبعتلك اسم المحل"); $("buyGo").classList.remove("hide"); }
   LS.setItem("gold_buy","1");
 });
 
@@ -879,11 +924,11 @@ function setMode(m, quiet){
   var has = last && !last.none;
   $("res").classList.toggle("hide", own || !last);
   $("cert").classList.toggle("hide", own || !has);
-  $("amtLabel").textContent = m === "cert" ? "عايز تقارن بمبلغ كام؟" : "معاك كام جنيه؟";
-  $("go").textContent = m === "cert" ? "قارن" : "احسب";
+  $("amtLabel").textContent = m === "cert" ? T("عايز تقارن بمبلغ كام؟") : T("معاك كام جنيه؟");
+  $("go").textContent = m === "cert" ? T("قارن") : T("احسب");
   var br = document.querySelector(".brandrow"), slot = $(own ? "brandSlotOwn" : "brandSlotCalc");
   if (br && slot && br.parentNode !== slot) slot.appendChild(br);
-  if (br) br.querySelector("span").textContent = own ? "سبايك شركة" : "الحسبة على سبايك";
+  if (br) br.querySelector("span").textContent = own ? T("سبايك شركة") : T("الحسبة على سبايك");
   $("lnkOwn").classList.toggle("hide", own);
   Array.prototype.forEach.call(document.querySelectorAll('.lnk[data-t="cert"]'), function(b){ b.classList.toggle("hide", m === "cert"); });
   $("lnkBuy").classList.toggle("hide", m !== "cert");
@@ -915,27 +960,27 @@ function ownTotals(){
 }
 function renderOwn(){
   var sel = $("oW");
-  if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = "سبيكة " + g1(b[0]) + " جرام"; if (b[0] === 10) o.selected = true; sel.appendChild(o); });
-  var wl = $("oWl"); if (wl) wl.textContent = "وزن سبيكة " + bName();
+  if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = T("سبيكة ") + g1(b[0]) + T(" جرام"); if (b[0] === 10) o.selected = true; sel.appendChild(o); });
+  var wl = $("oWl"); if (wl) wl.textContent = T("وزن سبيكة ") + bName();
   var bs = bars(), out = $("ownOut");
-  $("ownList").innerHTML = bs.map(function(x,k){ return "<li><span>" + x.n + " × سبيكة " + g1(bBars(x)[x.i][0]) + " جرام " + (BRANDS[x.b] || BRANDS.btc).n + (x.p > 0 ? ' <span class="small">(اشتريتها بـ ' + fmt(x.p) + ")</span>" : "") + '</span><button class="x" data-k="' + k + '" aria-label="امسح">امسح</button></li>'; }).join("");
+  $("ownList").innerHTML = bs.map(function(x,k){ return "<li><span>" + x.n + T(" × سبيكة ") + g1(bBars(x)[x.i][0]) + T(" جرام ") + (BRANDS[x.b] || BRANDS.btc).n + (x.p > 0 ? T(' <span class="small">(اشتريتها بـ ') + fmt(x.p) + ")</span>" : "") + '</span><button class="x" data-k="' + k + T('" aria-label="امسح">امسح</button></li>'); }).join("");
   $("ownAddT").classList.toggle("hide", !bs.length);
   $("ownSaved").classList.toggle("hide", !bs.length);
-  $("oGo").textContent = bs.length ? "ضيفها" : "احسب واحفظ";
+  $("oGo").textContent = bs.length ? T("ضيفها") : T("احسب واحفظ");
   if (!bs.length) { out.classList.add("hide"); return; }
   var t = ownTotals(), pd = prevDay(), h = "";
-  h += '<p class="big-res">سبايكك (' + g1(t.g) + " جرام) تتباع النهارده بحوالي <em>" + fmt(t.val) + " ج</em></p>";
+  h += T('<p class="big-res">سبايكك (') + g1(t.g) + T(" جرام) تتباع النهارده بحوالي <em>") + fmt(t.val) + T(" ج</em></p>");
   h += '<table class="lines"><tbody>';
-  h += '<tr class="cb"><td>منهم كاش باك<span class="small">لو في غلافها المقفول ومعاك الفاتورة</span></td><td>' + ej(t.cb) + "</td></tr>";
-  if (pd) h += "<tr><td>من " + (pd.yest ? "امبارح" : "يوم " + pd.d) + "</td><td>" + changeTxt((P.k24.sell - pd.k24) * t.g, " ج") + "</td></tr>";
+  h += T('<tr class="cb"><td>منهم كاش باك<span class="small">لو في غلافها المقفول ومعاك الفاتورة</span></td><td>') + ej(t.cb) + "</td></tr>";
+  if (pd) h += T("<tr><td>من ") + (pd.yest ? T("امبارح") : T("يوم ") + arD(pd.d)) + "</td><td>" + changeTxt((P.k24.sell - pd.k24) * t.g, T(" ج")) + "</td></tr>";
   if (t.paid > 0) {
     var pr = t.valPaid - t.paid;
-    h += "<tr><td>اشتريتها بـ</td><td>" + ej(t.paid) + "</td></tr>";
-    h += "<tr" + (pr < 0 ? ' class="loss"' : "") + "><td>لو بعت النهارده</td><td>" + (pr >= 0 ? "تكسب " : "تخسر ") + ej(Math.abs(pr)) + " (" + pct(Math.abs(pr)/t.paid) + ")</td></tr>";
-    if (pr < 0) h += "<tr><td>عشان ترجّع فلوسك، الجرام 24 لازم يتباع للصاغة بـ</td><td>" + ej((t.paid - t.cbPaid)/t.gPaid) + "</td></tr>";
+    h += T("<tr><td>اشتريتها بـ</td><td>") + ej(t.paid) + "</td></tr>";
+    h += "<tr" + (pr < 0 ? ' class="loss"' : "") + T("><td>لو بعت النهارده</td><td>") + (pr >= 0 ? T("تكسب ") : T("تخسر ")) + ej(Math.abs(pr)) + " (" + pct(Math.abs(pr)/t.paid) + ")</td></tr>";
+    if (pr < 0) h += T("<tr><td>عشان ترجّع فلوسك، الجرام 24 لازم يتباع للصاغة بـ</td><td>") + ej((t.paid - t.cbPaid)/t.gPaid) + "</td></tr>";
   }
   h += "</tbody></table>";
-  h += '<p class="small" style="margin:6px 0 0">ده سعر بيعها للصاغة وهي في غلافها المقفول شامل الكاش باك، بجدول كل شركة، والمحل ممكن يفرق شوية.</p>';
+  h += T('<p class="small" style="margin:6px 0 0">ده سعر بيعها للصاغة وهي في غلافها المقفول شامل الكاش باك، بجدول كل شركة، والمحل ممكن يفرق شوية.</p>');
   out.innerHTML = h; out.classList.remove("hide");
 }
 $("ownList").addEventListener("click", function(e){
@@ -945,8 +990,8 @@ $("ownList").addEventListener("click", function(e){
 $("ownForm").addEventListener("submit", function(e){
   e.preventDefault();
   var i = +$("oW").value, n = toNum($("oN").value), pv = $("oP").value.trim(), p = pv ? toNum(pv) : 0, h = $("oHint");
-  if (!(n >= 1 && n <= 999 && Math.round(n) === n)) { h.textContent = "اكتب عدد السبايك، مثلا 1"; h.className = "hint err"; return; }
-  if (pv && !(p >= 500 && p < 1e9)) { h.textContent = "اكتب المبلغ اللي دفعته كله بالجنيه، أو سيبه فاضي"; h.className = "hint err"; return; }
+  if (!(n >= 1 && n <= 999 && Math.round(n) === n)) { h.textContent = T("اكتب عدد السبايك، مثلا 1"); h.className = "hint err"; return; }
+  if (pv && !(p >= 500 && p < 1e9)) { h.textContent = T("اكتب المبلغ اللي دفعته كله بالجنيه، أو سيبه فاضي"); h.className = "hint err"; return; }
   h.textContent = ""; h.className = "hint";
   var bs = bars(); bs.push({i:i, w:BARS[i][0], b:BRAND, n:n, p:Math.round(p)||0, day:TODAY}); setJ("gold_bars", bs);
   bump("own_save"); once("own_dev", LS); if (p) once("own_paid_dev", LS);
@@ -958,8 +1003,8 @@ $("ownForm").addEventListener("submit", function(e){
 /* ===== أهلا بيك تاني ===== */
 function dayLabel(k){
   var y = new Date(); y.setDate(y.getDate()-1);
-  if (k === dayKey(y)) return "امبارح";
-  var m = String(k).split("-"); return "يوم " + (+m[2]) + " " + AR_M[(+m[1])-1];
+  if (k === dayKey(y)) return T("امبارح");
+  var m = String(k).split("-"); return T("يوم ") + (+m[2]) + " " + AR_M[(+m[1])-1];
 }
 var backShown = false;
 function renderBack(){
@@ -967,17 +1012,17 @@ function renderBack(){
   var box = $("back"); if (!box) return;
   if (!BACK) { if (!box.getAttribute("data-keep")) box.classList.add("hide"); return; }
   var t = ownTotals(), C = getJ("gold_calc"), h = "";
-  h += "<p><b>أهلا بيك تاني.</b> من آخر زيارة (" + dayLabel(BACK.day) + ") الجرام 24 " + changeTxt(P.k24.sell - BACK.s, " ج") + ".</p>";
+  h += T("<p><b>أهلا بيك تاني.</b> من آخر زيارة (") + dayLabel(BACK.day) + T(") الجرام 24 ") + changeTxt(P.k24.sell - BACK.s, T(" ج")) + ".</p>";
   if (t.g > 0) {
-    h += "<p>سبايكك تتباع النهارده بـ <b>" + fmt(t.val) + " ج</b>" + (BACK.b > 1000 ? "، يعني " + changeTxt((P.k24.buy - BACK.b) * t.g, " ج") + " من آخر زيارة" : "") + ".</p>";
-    h += '<button class="btn alt" id="backOwn">شوف سبايكك</button>';
+    h += T("<p>سبايكك تتباع النهارده بـ <b>") + fmt(t.val) + T(" ج</b>") + (BACK.b > 1000 ? T("، يعني ") + changeTxt((P.k24.buy - BACK.b) * t.g, T(" ج")) + T(" من آخر زيارة") : "") + ".</p>";
+    h += T('<button class="btn alt" id="backOwn">شوف سبايكك</button>');
   }
   if (C && C.amount > 0) {
     var b = best(C.amount), gNow = 0;
     if (b) b.cnt.forEach(function(n,i){ gNow += n*BARS[i][0]; });
     if (gNow > 0) {
-      h += "<p>الـ " + fmt(C.amount) + " جنيه اللي حسبتها، النهارده تجيب <b>" + g1(gNow) + " جرام</b>" + (C.g > 0 ? " (آخر مرة " + g1(C.g) + " جرام)" : "") + ".</p>";
-      h += '<button class="btn alt" id="backCalc">شوف الحسبة بسعر النهارده</button>';
+      h += T("<p>الـ ") + fmt(C.amount) + T(" جنيه اللي حسبتها، النهارده تجيب <b>") + g1(gNow) + T(" جرام</b>") + (C.g > 0 ? T(" (آخر مرة ") + g1(C.g) + T(" جرام)") : "") + ".</p>";
+      h += T('<button class="btn alt" id="backCalc">شوف الحسبة بسعر النهارده</button>');
     }
   }
   box.innerHTML = h; box.classList.remove("hide");
@@ -989,7 +1034,7 @@ function renderBack(){
 /* ===== حطها على الشاشة ===== */
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; });
-function a2Done(){ once("a2hs_ok", LS); LS.setItem("gold_a2hs","1"); Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(x){ x.innerHTML = ""; }); toast("تمام، الحاسبة نزلت على موبايلك"); }
+function a2Done(){ once("a2hs_ok", LS); LS.setItem("gold_a2hs","1"); Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(x){ x.innerHTML = ""; }); toast(T("تمام، الحاسبة نزلت على موبايلك")); }
 window.addEventListener("appinstalled", a2Done);
 // عامل الخدمة: من غيره كروم مش بيعرض «تثبيت» بضغطة
 var ELD = /(^|\.)eldahab\.org$/i.test(location.hostname);
@@ -1019,58 +1064,58 @@ var ICO = {
 };
 function ic(k){ return '<span class="ic">' + ICO[k] + "</span>"; }
 function stepsFor(env){
-  var A = "«إضافة إلى الشاشة الرئيسية»";
+  var A = T("«إضافة إلى الشاشة الرئيسية»");
   if (env === "fb_ios" || env === "fb_and") {
-    var br = env === "fb_ios" ? "سفاري" : "كروم";
-    return {warn:"إنت فاتح الصفحة من جوه تطبيق زي فيسبوك أو انستجرام، ومن جواه ماينفعش تتحط على الشاشة. افتحها في " + br + " الأول.",
-      steps:["دوس على زرار <b>«انسخ اللينك»</b> اللي تحت.",
-             "افتح <b>" + br + "</b>، والزق اللينك في خانة العنوان فوق، وادخل عليه.",
-             "هناك دوس على زرار «نزّل الحاسبة على موبايلك» تاني، وهنقولك باقي الخطوات."],
-      sm:"أو دوس على التلات نقط " + ic(env === "fb_ios" ? "dotsH" : "dotsV") + " فوق في التطبيق، واختار «فتح في المتصفح» لو موجودة.", copy:true};
+    var br = env === "fb_ios" ? T("سفاري") : T("كروم");
+    return {warn:T("إنت فاتح الصفحة من جوه تطبيق زي فيسبوك أو انستجرام، ومن جواه ماينفعش تتحط على الشاشة. افتحها في ") + br + T(" الأول."),
+      steps:[T("دوس على زرار <b>«انسخ اللينك»</b> اللي تحت."),
+             T("افتح <b>") + br + T("</b>، والزق اللينك في خانة العنوان فوق، وادخل عليه."),
+             T("هناك دوس على زرار «نزّل الحاسبة على موبايلك» تاني، وهنقولك باقي الخطوات.")],
+      sm:T("أو دوس على التلات نقط ") + ic(env === "fb_ios" ? "dotsH" : "dotsV") + T(" فوق في التطبيق، واختار «فتح في المتصفح» لو موجودة."), copy:true};
   }
   if (env === "ios") return {steps:[
-      "دوس على زرار المشاركة " + ic("share") + ". هتلاقيه تحت في نص الشاشة. لو مش ظاهر، دوس على التلات نقط " + ic("dotsH") + " اللي تحت، وبعدين <b>«مشاركة»</b>.",
-      "انزل في القايمة لتحت شوية، واختار " + ic("plus") + " <b>" + A + "</b>. لو مش لاقيها، دوس «عرض المزيد».",
-      "دوس <b>«إضافة»</b> فوق. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك، افتحها منها على طول."],
-      sm:"مش لاقي «إضافة إلى الشاشة الرئيسية»؟ يبقى انت فاتح اللينك من جوه تطبيق. دوس على أيقونة البوصلة تحت عشان يفتح في سفاري، وكمّل الخطوات هناك."};
+      T("دوس على زرار المشاركة ") + ic("share") + T(". هتلاقيه تحت في نص الشاشة. لو مش ظاهر، دوس على التلات نقط ") + ic("dotsH") + T(" اللي تحت، وبعدين <b>«مشاركة»</b>."),
+      T("انزل في القايمة لتحت شوية، واختار ") + ic("plus") + " <b>" + A + T("</b>. لو مش لاقيها، دوس «عرض المزيد»."),
+      T("دوس <b>«إضافة»</b> فوق. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك، افتحها منها على طول.")],
+      sm:T("مش لاقي «إضافة إلى الشاشة الرئيسية»؟ يبقى انت فاتح اللينك من جوه تطبيق. دوس على أيقونة البوصلة تحت عشان يفتح في سفاري، وكمّل الخطوات هناك.")};
   if (env === "ios_chrome") return {steps:[
-      "دوس على زرار المشاركة " + ic("share") + " فوق جنب اللينك.",
-      "انزل في القايمة واختار " + ic("plus") + " <b>" + A + "</b>.",
-      "دوس <b>«إضافة»</b> فوق. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك."]};
+      T("دوس على زرار المشاركة ") + ic("share") + T(" فوق جنب اللينك."),
+      T("انزل في القايمة واختار ") + ic("plus") + " <b>" + A + "</b>.",
+      T("دوس <b>«إضافة»</b> فوق. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك.")]};
   if (env === "samsung") return {steps:[
-      "دوس على التلات شرط " + ic("lines") + " اللي تحت على الشمال.",
-      "اختار <b>«إضافة صفحة إلى»</b>، وبعدين <b>«الشاشة الرئيسية»</b>.",
-      "دوس <b>«إضافة»</b>. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك."]};
+      T("دوس على التلات شرط ") + ic("lines") + T(" اللي تحت على الشمال."),
+      T("اختار <b>«إضافة صفحة إلى»</b>، وبعدين <b>«الشاشة الرئيسية»</b>."),
+      T("دوس <b>«إضافة»</b>. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك.")]};
   if (env === "mac_safari") return {steps:[
-      "من القايمة اللي فوق خالص في الماك، دوس على <b>«ملف»</b>.",
-      "اختار <b>«إضافة إلى Dock»</b>.",
-      "دوس <b>«إضافة»</b>. هتلاقي الحاسبة في الشريط اللي تحت، تفتحها بضغطة."],
-      sm:"لو مش لاقي «إضافة إلى Dock»، يبقى نسخة الماك قديمة. تقدر تحط الصفحة في المفضلة بدل كده."};
+      T("من القايمة اللي فوق خالص في الماك، دوس على <b>«ملف»</b>."),
+      T("اختار <b>«إضافة إلى Dock»</b>."),
+      T("دوس <b>«إضافة»</b>. هتلاقي الحاسبة في الشريط اللي تحت، تفتحها بضغطة.")],
+      sm:T("لو مش لاقي «إضافة إلى Dock»، يبقى نسخة الماك قديمة. تقدر تحط الصفحة في المفضلة بدل كده.")};
   if (env === "desktop") return {steps:[
-      "دوس على علامة التنزيل اللي في آخر خانة اللينك فوق، أو على التلات نقط " + ic("dotsV") + " فوق.",
-      "اختار <b>«تثبيت»</b> أو <b>«حفظ وشير ← تثبيت الصفحة كتطبيق»</b>.",
-      "دوس <b>«تثبيت»</b>. هتلاقي الحاسبة في قايمة البرامج عندك."]};
+      T("دوس على علامة التنزيل اللي في آخر خانة اللينك فوق، أو على التلات نقط ") + ic("dotsV") + T(" فوق."),
+      T("اختار <b>«تثبيت»</b> أو <b>«حفظ وشير ← تثبيت الصفحة كتطبيق»</b>."),
+      T("دوس <b>«تثبيت»</b>. هتلاقي الحاسبة في قايمة البرامج عندك.")]};
   return {steps:[
-      "دوس على التلات نقط " + ic("dotsV") + " فوق جنب اللينك.",
-      "اختار " + ic("plus") + " <b>" + A + "</b> أو <b>«تثبيت التطبيق»</b>.",
-      "دوس <b>«إضافة»</b> أو <b>«تثبيت»</b>. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك."]};
+      T("دوس على التلات نقط ") + ic("dotsV") + T(" فوق جنب اللينك."),
+      T("اختار ") + ic("plus") + " <b>" + A + T("</b> أو <b>«تثبيت التطبيق»</b>."),
+      T("دوس <b>«إضافة»</b> أو <b>«تثبيت»</b>. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك.")]};
 }
 function closeSheet(){ var bg = $("a2sheet"); if (bg) bg.remove(); document.body.style.overflow = ""; }
 function openSheet(){
   closeSheet();
   var d = stepsFor(ENV), h = "";
   h += '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a2t">';
-  h += '<h3 id="a2t">نزّل الحاسبة على ' + (PC ? "جهازك" : "موبايلك") + '</h3><p class="why">وتفتح سعر السبيكة وسبايكك بضغطة، زي أي تطبيق، من غير ما تنزّل حاجة.</p>';
+  h += T('<h3 id="a2t">نزّل الحاسبة على ') + (PC ? T("جهازك") : T("موبايلك")) + T('</h3><p class="why">وتفتح سعر السبيكة وسبايكك بضغطة، زي أي تطبيق، من غير ما تنزّل حاجة.</p>');
   if (d.warn) h += '<p class="warn">' + d.warn + "</p>";
   h += '<ol class="steps">' + d.steps.map(function(t,i){ return '<li><span class="num">' + (i+1) + "</span><span>" + t + "</span></li>"; }).join("") + "</ol>";
   if (d.sm) h += '<p class="sm">' + d.sm + "</p>";
-  if (d.copy) h += '<button class="btn" id="a2copy">انسخ اللينك</button>';
-  h += '<button class="btn ' + (d.copy ? "alt" : "") + '" id="a2ok">' + (d.copy ? "رجوع" : "تمام، فهمت") + "</button></div>";
+  if (d.copy) h += T('<button class="btn" id="a2copy">انسخ اللينك</button>');
+  h += '<button class="btn ' + (d.copy ? "alt" : "") + '" id="a2ok">' + (d.copy ? T("رجوع") : T("تمام، فهمت")) + "</button></div>";
   var bg = document.createElement("div"); bg.className = "sheetbg"; bg.id = "a2sheet"; bg.innerHTML = h;
   document.body.appendChild(bg); document.body.style.overflow = "hidden";
   bg.addEventListener("click", function(e){ if (e.target === bg) closeSheet(); });
   $("a2ok").addEventListener("click", closeSheet);
-  var cp = $("a2copy"); if (cp) cp.addEventListener("click", function(){ bump("a2hs_copy"); copy(SITE + "?src=home_copy"); cp.textContent = "اتنسخ. افتح المتصفح والزقه"; });
+  var cp = $("a2copy"); if (cp) cp.addEventListener("click", function(){ bump("a2hs_copy"); copy(SITE + "?src=home_copy"); cp.textContent = T("اتنسخ. افتح المتصفح والزقه"); });
   once("a2hs_sheet_" + ENV.replace(/[^a-z_]/g,""));
 }
 // آيفون: مفيش تنزيل بضغطة، فبنوريه بسهم مكان الزرار في الشريط اللي تحت، وبرسمة لكل خطوة
@@ -1091,23 +1136,23 @@ function mockRows(list, hi){
 }
 function openIOS(){
   closeSheet();
-  var v26 = ENV === "ios26", A = "إضافة إلى الشاشة الرئيسية", h = "", steps = [];
+  var v26 = ENV === "ios26", A = T("إضافة إلى الشاشة الرئيسية"), h = "", steps = [];
   if (v26) {
-    steps.push("دوس على علامة <b>التلات شرط ≡</b> اللي <b>جوه خانة اللينك تحت</b>، جنب اسم الموقع (السهم الدهبي بيشاور عليها). لو عندك تلات نقط بدلها، دوس عليها." + mockBar26());
-    steps.push("من القايمة اللي تطلع اختار <b>«مشاركة»</b>." + mockRows([["إضافة إشارة مرجعية"], ["مشاركة","share"], ["البحث في الصفحة"]], 1));
+    steps.push(T("دوس على علامة <b>التلات شرط ≡</b> اللي <b>جوه خانة اللينك تحت</b>، جنب اسم الموقع (السهم الدهبي بيشاور عليها). لو عندك تلات نقط بدلها، دوس عليها.") + mockBar26());
+    steps.push(T("من القايمة اللي تطلع اختار <b>«مشاركة»</b>.") + mockRows([[T("إضافة إشارة مرجعية")], [T("مشاركة"),"share"], [T("البحث في الصفحة")]], 1));
   } else {
-    steps.push("دوس على زرار المشاركة اللي <b>تحت في النص</b> (السهم الدهبي بيشاور عليه)." + mockBar(false));
+    steps.push(T("دوس على زرار المشاركة اللي <b>تحت في النص</b> (السهم الدهبي بيشاور عليه).") + mockBar(false));
   }
-  steps.push("انزل في القايمة شوية، واختار <b>«" + A + "»</b> (لو مش ظاهرة دوس «عرض المزيد»)، وبعدين <b>«إضافة»</b> فوق." + mockRows([["نسخ"], [A,"plus"], ["إضافة إلى المفضلة"]], 1));
-  h += '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a2t"><h3 id="a2t">نزّل الحاسبة على الآيفون</h3>';
-  h += '<p class="why">الآيفون مش بيسمح بالتنزيل بضغطة واحدة، بس هي ' + (steps.length === 2 ? "خطوتين" : steps.length + " خطوات") + " بس:</p>";
+  steps.push(T("انزل في القايمة شوية، واختار <b>«") + A + T("»</b> (لو مش ظاهرة دوس «عرض المزيد»)، وبعدين <b>«إضافة»</b> فوق.") + mockRows([[T("نسخ")], [A,"plus"], [T("إضافة إلى المفضلة")]], 1));
+  h += T('<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a2t"><h3 id="a2t">نزّل الحاسبة على الآيفون</h3>');
+  h += T('<p class="why">الآيفون مش بيسمح بالتنزيل بضغطة واحدة، بس هي ') + (steps.length === 2 ? T("خطوتين") : steps.length + T(" خطوات")) + T(" بس:</p>");
   h += '<ol class="steps">' + steps.map(function(t,i){ return '<li><span class="num">' + (i+1) + '</span><span style="flex:1;min-width:0">' + t + "</span></li>"; }).join("") + "</ol>";
-  if (bars().length) h += '<p class="sm"><b>مهم:</b> بعد ما تنزلها افتحها من الأيقونة، وضيف سبايكك هناك مرة واحدة. الآيفون بيحفظ الأيقونة لوحدها.</p>';
-  h += '<p class="sm">لو الشريط اللي تحت مش ظاهر، دوس على آخر الشاشة تحت يظهر. ولو مش لاقي «' + A + '»، يبقى اللينك مفتوح من جوه تطبيق: دوس على أيقونة البوصلة عشان يفتح في سفاري.</p>';
-  h += '<button class="btn alt" id="a2ok">قفل</button></div>';
+  if (bars().length) h += T('<p class="sm"><b>مهم:</b> بعد ما تنزلها افتحها من الأيقونة، وضيف سبايكك هناك مرة واحدة. الآيفون بيحفظ الأيقونة لوحدها.</p>');
+  h += T('<p class="sm">لو الشريط اللي تحت مش ظاهر، دوس على آخر الشاشة تحت يظهر. ولو مش لاقي «') + A + T('»، يبقى اللينك مفتوح من جوه تطبيق: دوس على أيقونة البوصلة عشان يفتح في سفاري.</p>');
+  h += T('<button class="btn alt" id="a2ok">قفل</button></div>');
   // في سفاري 26 العلامة جوه خانة اللينك، قريبة من طرفها (حوالي 71% من عرض الشاشة، أو 29% لو الموبايل عربي)
   var side = !v26 ? "left:50%;margin-left:-70px" : (AR_UI ? "left:29%;margin-left:-70px" : "left:71%;margin-left:-70px");
-  h += '<div class="iarrow" style="' + side + '"><span>' + (v26 ? "دوس ≡ هنا تحت" : "دوس هنا تحت") + '</span><svg viewBox="0 0 24 24" fill="none" stroke="#f6d77a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="M5 12l7 7 7-7"/></svg></div>';
+  h += '<div class="iarrow" style="' + side + '"><span>' + (v26 ? T("دوس ≡ هنا تحت") : T("دوس هنا تحت")) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="#f6d77a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="M5 12l7 7 7-7"/></svg></div>';
   var bg = document.createElement("div"); bg.className = "iosg"; bg.id = "a2sheet"; bg.innerHTML = h;
   document.body.appendChild(bg); document.body.style.overflow = "hidden";
   $("a2ok").addEventListener("click", closeSheet);
@@ -1116,8 +1161,8 @@ function openIOS(){
 function fillA2(){ Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(slot){
   if (STANDALONE || LS.getItem("gold_a2hs") || slot.getAttribute("data-f")) return;
   slot.setAttribute("data-f", "1");
-  var top = slot.classList.contains("top"), where = PC ? "جهازك" : "موبايلك";
-  slot.innerHTML = '<button class="btn a2b">' + ICO.phone + "<span>نزّل الحاسبة على " + where + (top ? "" : "، وتابع السعر بضغطة") + "</span></button>";
+  var top = slot.classList.contains("top"), where = PC ? T("جهازك") : T("موبايلك");
+  slot.innerHTML = '<button class="btn a2b">' + ICO.phone + T("<span>نزّل الحاسبة على ") + where + (top ? "" : T("، وتابع السعر بضغطة")) + "</span></button>";
   var btn = slot.querySelector(".a2b");
   btn.addEventListener("click", function(){
     bump("a2hs_tap"); once("a2hs_tap_dev", LS);
@@ -1146,7 +1191,7 @@ if (m0 > 0 && m0 <= 50000000) {
   if (last && !last.none && SRC === "ext") { setJ("gold_calc", {amount:last.amount, g:Math.round(last.g*10)/10, day:TODAY}); $("calcSaved").classList.remove("hide"); setTimeout(function(){ try{ $("res").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }, 300); }
   else if (last && !last.none) {
     setJ("gold_calc", {amount:last.amount, g:Math.round(last.g*10)/10, day:TODAY}); $("calcSaved").classList.remove("hide");
-    var sn = $("sharedNote"); sn.innerHTML = "دي الحسبة اللي اتبعتتلك: " + fmt(last.amount) + " جنيه = " + g1(last.g) + " جرام سبايك " + bName() + " بسعر النهارده. <b>جرّب بفلوسك انت ↓</b>";
+    var sn = $("sharedNote"); sn.innerHTML = T("دي الحسبة اللي اتبعتتلك: ") + fmt(last.amount) + T(" جنيه = ") + g1(last.g) + T(" جرام سبايك ") + bName() + T(" بسعر النهارده. <b>جرّب بفلوسك انت ↓</b>");
     sn.classList.remove("hide"); sn.style.cursor = "pointer";
     sn.onclick = function(){ try{ $("calcCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} setTimeout(function(){ try{ amt.focus(); amt.select(); }catch(e){} }, 400); };
     once("link_open"); once("link_open_dev", LS);
@@ -1154,6 +1199,27 @@ if (m0 > 0 && m0 <= 50000000) {
     else setTimeout(function(){ try{ $("res").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }, 300);
   }
 }
+
+/* ===== زرار عربي / English ===== */
+(function(){
+  var b = $("langBtn"); if (!b) return;
+  if (LANG === "en") { b.textContent = "عربي"; b.lang = "ar"; }
+  b.addEventListener("click", function(){
+    var to = LANG === "en" ? "ar" : "en";
+    try{ sessionStorage.setItem("gold_relang", JSON.stringify({m: last && !last.none ? last.amount : 0, mode: MODE, y: window.scrollY || 0})); }catch(e){}
+    try{ LS.setItem("gold_lang", to); }catch(e){}
+    bump("lang_" + to);
+    document.body.classList.add("lfade");
+    setTimeout(function(){ var u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); }, 240);
+  });
+  if (RELANG && !(m0 > 0)) {
+    try{
+      if (RELANG.m > 0) { setMode("buy", true); amt.value = String(Math.round(RELANG.m)); amt.dispatchEvent(new Event("input")); calc(Math.round(RELANG.m), true); }
+      if (RELANG.mode && RELANG.mode !== MODE) setMode(RELANG.mode, true);
+      setTimeout(function(){ window.scrollTo(0, RELANG.y || 0); }, 60);
+    }catch(e){}
+  }
+})();
 
 /* ===== أول ضغطة في الزيارة: بنعرف الناس بتدوس فين الأول ===== */
 (function(){
@@ -1194,17 +1260,17 @@ function pushDraw(st){
   var box = $("pushBox"); if (!box) return; box.classList.remove("hide");
   if (st === "ask") {
     once("push_ask", LS);
-    box.innerHTML = '<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p><button class="btn" id="pushYes">أيوه، فكّرني كل يوم</button>';
+    box.innerHTML = T('<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p><button class="btn" id="pushYes">أيوه، فكّرني كل يوم</button>');
     $("pushYes").onclick = pushOn;
   } else if (st === "on") {
     var t = LS.getItem("gold_push_t") || "09:00";
-    box.innerHTML = '<p>✓ <b>التذكير شغال.</b> هيوصلك سعر الدهب كل يوم الساعة <b>' + tLabel(t) + '</b>.</p>' +
-      '<p class="small" style="margin:8px 0 4px">تحب يوصلك إمتى؟</p><div class="chips" id="pushT">' +
-      [["09:00","9 الصبح"],["13:00","1 الضهر"],["20:00","8 بالليل"]].map(function(x){ return '<button class="chip' + (x[0] === t ? ' on' : '') + '" data-t="' + x[0] + '">' + x[1] + '</button>'; }).join("") +
-      '<button class="chip" id="pushOther">وقت تاني</button></div>' +
-      '<div class="hide" id="pushOtherBox" style="margin-top:8px"><input type="time" id="pushTime" value="' + t + '" style="font-size:1.3rem;padding:10px;border-radius:12px;border:2px solid #c9a24a;width:100%"><button class="btn alt" id="pushTimeSave" style="margin-top:8px">احفظ الوقت ده</button></div>' +
-      (ME ? '<button class="btn alt" id="pushTest" style="margin-top:12px">جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)</button>' : '') +
-      '<button class="lnk back1" id="pushOff" style="margin-top:8px">وقّف التذكير اليومي</button>';
+    box.innerHTML = T('<p>✓ <b>التذكير شغال.</b> هيوصلك سعر الدهب كل يوم الساعة <b>') + tLabel(t) + '</b>.</p>' +
+      T('<p class="small" style="margin:8px 0 4px">تحب يوصلك إمتى؟</p><div class="chips" id="pushT">') +
+      [["09:00",T("9 الصبح")],["13:00",T("1 الضهر")],["20:00",T("8 بالليل")]].map(function(x){ return '<button class="chip' + (x[0] === t ? ' on' : '') + '" data-t="' + x[0] + '">' + x[1] + '</button>'; }).join("") +
+      T('<button class="chip" id="pushOther">وقت تاني</button></div>') +
+      '<div class="hide" id="pushOtherBox" style="margin-top:8px"><input type="time" id="pushTime" value="' + t + T('" style="font-size:1.3rem;padding:10px;border-radius:12px;border:2px solid #c9a24a;width:100%"><button class="btn alt" id="pushTimeSave" style="margin-top:8px">احفظ الوقت ده</button></div>') +
+      (ME ? T('<button class="btn alt" id="pushTest" style="margin-top:12px">جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)</button>') : '') +
+      T('<button class="lnk back1" id="pushOff" style="margin-top:8px">وقّف التذكير اليومي</button>');
     Array.prototype.forEach.call(box.querySelectorAll("#pushT .chip[data-t]"), function(c){ c.onclick = function(){ pushTime(c.getAttribute("data-t")); }; });
     $("pushOther").onclick = function(){ $("pushOtherBox").classList.remove("hide"); try{ $("pushTime").focus(); }catch(e){} };
     $("pushTimeSave").onclick = function(){ var v = $("pushTime").value; if (/^\d\d:\d\d$/.test(v)) pushTime(v); };
@@ -1212,14 +1278,14 @@ function pushDraw(st){
     $("pushOff").onclick = pushOff;
   } else if (st === "ios") {
     once("push_ask_ios", LS);
-    box.innerHTML = '<p><b>عايز سعر الدهب يوصلك كل يوم الصبح؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول، وبعدها افتحها من الأيقونة واحسب، وهنسألك.</p><div class="a2hsSlot"></div>';
+    box.innerHTML = T('<p><b>عايز سعر الدهب يوصلك كل يوم الصبح؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول، وبعدها افتحها من الأيقونة واحسب، وهنسألك.</p><div class="a2hsSlot"></div>');
     try{ if (typeof fillA2 === "function") fillA2(); }catch(e){}
   } else if (st === "no") {
-    box.innerHTML = '<p>مفيش مشكلة. لو غيرت رأيك، فعّل الإشعارات للموقع ده من إعدادات الموبايل.</p>';
+    box.innerHTML = T('<p>مفيش مشكلة. لو غيرت رأيك، فعّل الإشعارات للموقع ده من إعدادات الموبايل.</p>');
   }
 }
 function tLabel(t){
-  var h = +t.slice(0,2), m = t.slice(3), p = h < 5 ? "بالليل" : h < 12 ? "الصبح" : h < 15 ? "الضهر" : h < 18 ? "العصر" : "بالليل";
+  var h = +t.slice(0,2), m = t.slice(3), p = h < 5 ? T("بالليل") : h < 12 ? T("الصبح") : h < 15 ? T("الضهر") : h < 18 ? T("العصر") : T("بالليل");
   return (h % 12 || 12) + (m !== "00" ? ":" + m : "") + " " + p;
 }
 function pushTime(t){
@@ -1227,23 +1293,23 @@ function pushTime(t){
     if (!sub) return;
     return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"time", endpoint:sub.endpoint, t:t})}).then(function(r){
       if (!r.ok) throw 0;
-      LS.setItem("gold_push_t", t); bump("push_time"); pushDraw("on"); toast("تمام، هيوصلك السعر كل يوم الساعة " + tLabel(t));
+      LS.setItem("gold_push_t", t); bump("push_time"); pushDraw("on"); toast(T("تمام، هيوصلك السعر كل يوم الساعة ") + tLabel(t));
     });
-  }).catch(function(){ toast("ما عرفناش نغيّر الوقت، جرّب تاني"); });
+  }).catch(function(){ toast(T("ما عرفناش نغيّر الوقت، جرّب تاني")); });
 }
 function pushTest(){
-  var b = $("pushTest"); if (b) { b.disabled = true; b.textContent = "بنبعت..."; }
+  var b = $("pushTest"); if (b) { b.disabled = true; b.textContent = T("بنبعت..."); }
   pushSub().then(function(sub){
     if (!sub) throw 0;
     return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"test", endpoint:sub.endpoint})});
   }).then(function(r){
     bump("push_test");
-    r.json().catch(function(){ return {}; }).then(function(j){ toast((r.status === 429 ? "استنى نص دقيقة وجرّب تاني" : r.ok && j.ok ? "بعتنا الإشعار، بص على جهازك" : "ما عرفناش نبعت، جرّب تاني") + (j && j.st ? " (" + j.st + ")" : "")); });
-  }).catch(function(){ toast("ما عرفناش نبعت، جرّب تاني"); }).then(function(){ setTimeout(function(){ var b2 = $("pushTest"); if (b2) { b2.disabled = false; b2.textContent = "جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)"; } }, 3000); });
+    r.json().catch(function(){ return {}; }).then(function(j){ toast((r.status === 429 ? T("استنى نص دقيقة وجرّب تاني") : r.ok && j.ok ? T("بعتنا الإشعار، بص على جهازك") : T("ما عرفناش نبعت، جرّب تاني")) + (j && j.st ? " (" + j.st + ")" : "")); });
+  }).catch(function(){ toast(T("ما عرفناش نبعت، جرّب تاني")); }).then(function(){ setTimeout(function(){ var b2 = $("pushTest"); if (b2) { b2.disabled = false; b2.textContent = T("جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)"); } }, 3000); });
 }
 function pushOn(){
-  var b = $("pushYes"); if (b) { b.disabled = true; b.textContent = "لحظة..."; }
-  setTimeout(function(){ var b2 = $("pushYes"); if (b2 && b2.disabled) { b2.disabled = false; b2.textContent = "أيوه، فكّرني كل يوم"; } }, 25000);
+  var b = $("pushYes"); if (b) { b.disabled = true; b.textContent = T("لحظة..."); }
+  setTimeout(function(){ var b2 = $("pushYes"); if (b2 && b2.disabled) { b2.disabled = false; b2.textContent = T("أيوه، فكّرني كل يوم"); } }, 25000);
   Notification.requestPermission().then(function(p){
     if (p !== "granted") { bump("push_no"); pushDraw("no"); return; }
     return navigator.serviceWorker.ready.then(function(r){
@@ -1252,16 +1318,16 @@ function pushOn(){
       return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC, first:true, t:(LS.getItem("gold_push_t") || "09:00")})});
     }).then(function(r){
       if (!r.ok) throw 0;
-      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast("تمام، بعتنالك أول إشعار دلوقتي. اختار الساعة اللي تحبها تحت");
+      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast(T("تمام، بعتنالك أول إشعار دلوقتي. اختار الساعة اللي تحبها تحت"));
     });
-  }).catch(function(){ bump("push_err"); if (b) { b.disabled = false; b.textContent = "أيوه، فكّرني كل يوم"; } toast("ما عرفناش نفعّل التذكير، جرّب تاني"); });
+  }).catch(function(){ bump("push_err"); if (b) { b.disabled = false; b.textContent = T("أيوه، فكّرني كل يوم"); } toast(T("ما عرفناش نفعّل التذكير، جرّب تاني")); });
 }
 function pushOff(){
   pushSub().then(function(sub){
     if (!sub) return;
     var ep = sub.endpoint;
     return sub.unsubscribe().then(function(){ return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"unsub", endpoint:ep})}); });
-  }).then(function(){ bump("push_off"); pushDraw("ask"); toast("وقّفنا التذكير اليومي"); }).catch(function(){});
+  }).then(function(){ bump("push_off"); pushDraw("ask"); toast(T("وقّفنا التذكير اليومي")); }).catch(function(){});
 }
 
 // المخزن ممكن يتمسح، فاللي فعّل التذكير بيتسجّل تاني مرة في اليوم لما يفتح الحاسبة (من غير ما نسأله تاني)
@@ -1291,7 +1357,7 @@ if (BACK || bars().length || getJ("gold_calc")) showTopA2();
 // على الآيفون الأيقونة ليها حفظ لوحدها، فلو فتحها فاضية نقوله يضيف سبايكه تاني مرة واحدة
 if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem("gold_ios_hint")) {
   LS.setItem("gold_ios_hint", "1");
-  var bk = $("back"); bk.innerHTML = "<p><b>أهلا بيك في الحاسبة.</b> لو كنت حافظ سبايكك في سفاري، ضيفها هنا مرة واحدة من «عندي سبايك»، عشان الأيقونة ليها حفظ لوحدها.</p>"; bk.setAttribute("data-keep", "1"); bk.classList.remove("hide");
+  var bk = $("back"); bk.innerHTML = T("<p><b>أهلا بيك في الحاسبة.</b> لو كنت حافظ سبايكك في سفاري، ضيفها هنا مرة واحدة من «عندي سبايك»، عشان الأيقونة ليها حفظ لوحدها.</p>"); bk.setAttribute("data-keep", "1"); bk.classList.remove("hide");
 }
 })();
 </script>
