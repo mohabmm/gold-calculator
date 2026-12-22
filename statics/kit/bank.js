@@ -58,14 +58,14 @@ function figForces(fs, arcs, axes){
  s += `<circle cx="${ox}" cy="${oy}" r="4" fill="#17140F"/>`;
  return `<svg viewBox="0 0 240 168" class="qfig" role="img">${s}</svg>`;
 }
-function figIncline(th, wl, extra){
+function figIncline(th, wl, extra, lbl){
  const x0 = 20, y0 = 148, L = 200, a = th*Math.PI/180, x1 = x0+L, y1 = y0-L*Math.tan(a)*.9;
  const bx = x0+L*.55, by = y0-L*.55*Math.tan(a)*.9; let s = `<path d="M${x0} ${y0}L${x1} ${y0}L${x1} ${y1.toFixed(1)}Z" fill="#F2E8D5" stroke="#17140F" stroke-width="2.4" stroke-linejoin="round"/>`;
  s += `<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${-th})"><rect x="-17" y="-30" width="34" height="30" rx="3" fill="#F5B301" stroke="#17140F" stroke-width="2.2"/></g>`;
  const cx = bx - 15*Math.sin(a), cy = by - 15*Math.cos(a);
  s += arrow(cx, cy, cx, cy+46, '#E4412E'); s += lab(cx+14, cy+50, wl, '#E4412E');
  if(extra) s += extra(cx, cy, a);
- s += `<path d="M${x0+34} ${y0}A34 34 0 0 0 ${(x0+34*Math.cos(a)).toFixed(1)} ${(y0-34*Math.sin(a)).toFixed(1)}" fill="none" stroke="#5C5345" stroke-width="1.6"/>` + lab(x0+50, y0-9, th+'°', '#5C5345');
+ s += `<path d="M${x0+34} ${y0}A34 34 0 0 0 ${(x0+34*Math.cos(a)).toFixed(1)} ${(y0-34*Math.sin(a)).toFixed(1)}" fill="none" stroke="#5C5345" stroke-width="1.6"/>` + lab(x0+50, y0-9, lbl || th+'°', '#5C5345');
  return `<svg viewBox="0 0 240 168" class="qfig" role="img">${s}</svg>`;
 }
 function figHang(a1, a2, wl, t1, t2, pull){ // strings at a1 (left) and a2 (right) from the vertical
@@ -304,14 +304,14 @@ const STEPS = {
     {ok:RAW(`W cos θ = ${W} cos ${th}° = ${P}`), bad:[RAW(`W sin θ = ${W} sin ${th}° = ${A}`), RAW(`W = ${A} + ${P}`)]},
     {ok:T(`المركبة على المستوى ${M(A)} نيوتن لأسفل، والعمودية ${M(P)} نيوتن`, `Along the plane: ${A} N down the slope. Perpendicular: ${P} N`), bad:[T(`المركبة على المستوى ${M(P)} نيوتن، والعمودية ${M(A)} نيوتن`, `Along: ${P} N. Perpendicular: ${A} N`), T(`المركبتين ${M(W/2)} نيوتن`, `Both components are ${W/2} N`)]}],
    exp:T('الترتيب ده هو اللي المصحح بيدوّر عليه: الزاوية، كل مركبة بقانونها، وبعدين النتيجة بالوحدة.', 'This is what the marker looks for: the angle, each component with its rule, then the answer with units.')}; },
- m3: ()=>{ const [x,y,r] = pick([[3,4,5],[6,8,10],[5,12,13]]), w = ri(1,5), s = (w % 5) + 1, E = x+w, Nn = y+s;
+ m3: ()=>{ const DM = (y,x) => { const d = Math.atan2(y,x)*180/Math.PI, D = Math.floor(d), m = Math.round((d-D)*60); return m===60 ? (D+1)+'°' : D+'° '+m+'′'; }, [x,y,r] = pick([[3,4,5],[6,8,10],[5,12,13]]), w = ri(1,5), s = (w % 5) + 1, E = x+w, Nn = y+s;
   return {lv:3, t:'steps', q:T(`قوى مقاديرها ${M(E)} ، ${M(Nn)} ، ${M(w)} ، ${M(s)} نيوتن تؤثر في نقطة في اتجاهات الشرق والشمال والغرب والجنوب. أوجد مقدار المحصلة واتجاهها.`, `Forces of ${E}, ${Nn}, ${w} and ${s} N act at a point towards east, north, west and south. Find the resultant and its direction.`),
    fig:figForces([{a:0,l:.85,t:E+''},{a:90,l:.85,t:Nn+''},{a:180,l:.55,t:w+''},{a:270,l:.55,t:s+''}],[],true),
    steps:[
     {ok:RAW(`X = ${E} − ${w} = ${x}`), bad:[RAW(`X = ${E} + ${w} = ${E+w}`), RAW(`X = ${E} − ${s} = ${E-s}`)]},
     {ok:RAW(`Y = ${Nn} − ${s} = ${y}`), bad:[RAW(`Y = ${Nn} + ${s} = ${Nn+s}`), RAW(`Y = ${Nn} − ${w} = ${Nn-w}`)]},
     {ok:RAW(`R = √(${x}² + ${y}²) = ${r}`), bad:[RAW(`R = ${x} + ${y} = ${x+y}`), RAW(`R = √(${E}² + ${Nn}²)`)]},
-    {ok:T(M(`tan α = ${y} / ${x}`)+' والمحصلة في الربع الأول (شمال الشرق)', `tan α = ${y} / ${x}, in the first quadrant (north of east)`), bad:[T(M(`tan α = ${x} / ${y}`)+' في الربع الأول', `tan α = ${x} / ${y}, first quadrant`), T(M(`tan α = ${y} / ${x}`)+' في الربع التاني', `tan α = ${y} / ${x}, second quadrant`)]}],
+    {ok:T(M(`tan α = ${y} / ${x}`)+' ومنها '+M(`α ≈ \u2066${DM(y,x)}\u2069`)+' شمال الشرق (الربع الأول)', `tan α = ${y} / ${x}, so α ≈ ${DM(y,x)} north of east (first quadrant)`), bad:[T(M(`tan α = ${x} / ${y}`)+' في الربع الأول', `tan α = ${x} / ${y}, first quadrant`), T(M(`tan α = ${y} / ${x}`)+' في الربع التاني', `tan α = ${y} / ${x}, second quadrant`)]}],
    exp:T('في المقالي الاتجاه عليه درجة: ظا الزاوية وبعدين الربع.', 'In the written paper the direction earns marks too: tan α, then the quadrant.')}; },
  m4: ()=>{ const W = pick([20,40,60]);
   return {lv:3, t:'steps', q:T(`ثقل مقداره ${M(W)} نيوتن معلق بخيطين يميلان على الرأسي بزاويتين ${M('30°')} ، ${M('60°')}. أوجد الشد في كل خيط.`, `A weight of ${W} N hangs from two strings at 30° and 60° to the vertical. Find the tension in each string.`),
@@ -668,7 +668,7 @@ const M6 = {
    const ans = A ? S(W,3) : String(2*W), b1 = A ? S(W/3,3) : String(3*W/4), b2 = String(W);
    return {lv:3, t:'steps', q:T(`جسم وزنه ${M(W)} ث كجم موضوع على مستوى خشن يميل على الأفقي ${angAr} ومعامل الاحتكاك السكوني ${M(mu)}، أثرت عليه قوة أفقية ${MA('ق')} في المستوى الرأسي المار بخط أكبر ميل فجعلته على وشك الحركة لأعلى المستوى. أوجد مقدار ${MA('ق')}.`,
      `A body of weight ${W} kg.wt rests on a rough plane ${angEn}, with μs = ${mu}. A horizontal force P in the vertical plane through the line of greatest slope makes it on the point of moving up the plane. Find P.`),
-    ...(A ? {fig:figIncline(30, W+' kg.wt')} : {}),
+    fig: A ? figIncline(30, W+' kg.wt') : figIncline(36.87, W+' kg.wt', null, 'θ'),
     steps:[
      {ok:D('ر = و جتا هـ + ق جا هـ', 'R = W cos θ + P sin θ'), bad:[D('ر = و جتا هـ', 'R = W cos θ'), D('ر = و جا هـ + ق جتا هـ', 'R = W sin θ + P cos θ')]},
      {ok:D('ق جتا هـ = و جا هـ + م س ر', 'P cos θ = W sin θ + μs R'), bad:[D('ق جتا هـ + م س ر = و جا هـ', 'P cos θ + μs R = W sin θ'), D('ق = و جا هـ + م س ر', 'P = W sin θ + μs R')]},

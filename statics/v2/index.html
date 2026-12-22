@@ -496,6 +496,8 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 @keyframes hmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 .hmrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .lpick{display:flex;flex-direction:column;gap:12px;margin-top:6px}.hmplay.en{background:linear-gradient(180deg,#9EC1FF,#2E5BFF);color:#fff;box-shadow:0 6px 0 #1a3bb5,0 14px 30px rgba(46,91,255,.35)}.hmt small{display:block;font-size:26px;margin-top:6px}
+.hmex{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;border:0;border-inline-start:4px solid #FFD23F;border-radius:16px;padding:10px 12px;font:inherit;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;text-align:start}.hmex>i{font-style:normal;font-size:22px;flex:none}.hmex span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hmex b{font-size:15px;font-weight:800}.hmex small{font-size:12px;opacity:.85;font-weight:600}.hmex em{font-style:normal;font-size:22px;opacity:.7;flex:none}.hmex:active{transform:scale(.98)}
+.exmk{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:10px;background:#eef1ff;color:#3b3f8f;font-size:12px;font-weight:800;vertical-align:middle}.exstep em{margin-inline-start:auto;flex:none;font-style:normal;font-size:12px;font-weight:800;color:#6b7190}.exh b{font-variant-numeric:tabular-nums}
 .hmdq{display:block;width:100%;margin-top:12px;border:0;border-radius:16px;padding:10px 12px;font:inherit;font-weight:800;font-size:13px;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;text-align:start}.hmdq i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}.hmdq i b{display:block;height:100%;background:#7CFFB2;transform-origin:inline-start}.hmdq.done{color:#7CFFB2}
 .hmtile{flex:1;border:0;border-radius:16px;padding:10px 4px;font:inherit;font-weight:800;font-size:13px;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;position:relative}
 .hmtile i{font-style:normal;font-size:24px}.hmtile.hot::after,.hmtile.hot2::after{content:'';position:absolute;top:8px;inset-inline-end:10px;width:9px;height:9px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 3px rgba(255,59,92,.3)}
@@ -606,13 +608,13 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
-<script src="/statics/kit/theory.js?b=12221600"></script>
-<script src="/statics/kit/friction.js?b=12221600"></script>
-<script src="/statics/kit/why.js?b=12221600" defer></script>
-<script src="/statics/kit/bank.js?b=12221600" defer></script>
+<script src="/statics/kit/theory.js?b=12221840"></script>
+<script src="/statics/kit/friction.js?b=12221840"></script>
+<script src="/statics/kit/why.js?b=12221840" defer></script>
+<script src="/statics/kit/bank.js?b=12221840" defer></script>
 <script src="/statics/kit/day.js?b=12202203" defer></script>
 <script>
-const BUILD='12221600';
+const BUILD='12221840';
 {
 /* =========================================================
    Settings
@@ -2456,11 +2458,12 @@ function rMenu(){
    ${k.teacher ? (()=>{ const tb = tBrand(k.teacher); return `<div class="hmtb" style="--tc:${tb.color}"><span class="tav">${escH(tb.ini)}${tb.photo ? `<img src="${tb.photo}" alt="" onerror="this.remove()">` : ''}</span><b>${escH(ar ? 'مع '+tName(k.teacher) : 'with '+tName(k.teacher))}</b></div>`; })() : `<p class="hmteach">${ar ? 'تانية ثانوي · الترم الأول' : 'Year 2 secondary · Term 1'}</p>`}
    <button class="hmplay" data-ract="play" data-i="${nx}"><b>▶ ${ar ? 'العب' : 'Play'}</b><small>${escH(g.cities[nx])} · ${ar ? 'درس' : 'Lesson'} ${M[nx].n}</small></button>
    ${S.dq ? `<button class="hmdq${S.dq.done?' done':''}" data-ract="${S.dq.done?'noop':'play'}" data-i="${S.dq.si}"><span>🎯 ${S.dq.done ? g.dqDone : g.dq(num(Math.min(S.dq.ok,DQ_N)), num(DQ_N), M[S.dq.si].n)}</span><i><b style="transform:scaleX(${Math.min(1,S.dq.ok/DQ_N).toFixed(2)})"></b></i></button>` : ''}
+   ${exBanOn() ? exBan() : ''}
    <div class="hmrow">
     <button class="hmtile" data-ract="map"><i>🗺️</i><span>${ar?'المدن':'Cities'}</span></button>
     <button class="hmtile${powNew() ? ' hot' : ''}" data-ract="pow"><i>🚀</i><span>${ar?'الجوايز':'Rewards'}</span></button>
     ${k.teacher ? `<button class="hmtile" data-ract="board"><i>🏆</i><span>${ar?'التحدي':'Challenge'}</span></button>` : ''}
-    <button class="hmtile${examOpen() && !examNeed().length?' hot':''}" data-ract="exam"><i>📝</i><span>${ar?'امتحان نص السنة':'Mid-year exam'}</span></button>
+    ${exBanOn() ? '' : `<button class="hmtile" data-ract="exam"><i>📝</i><span>${ar?'امتحان نص السنة':'Mid-year exam'}</span></button>`}
     <button class="hmtile" data-ract="shop"><i>🛒</i><span>${ar?'المحل':'Shop'}</span></button>
     <button class="hmtile hot" data-ract="arcade"><i>🎮</i><span>${ar?'ألعاب تانية':'More games'}</span></button>
     ${gift ? `<button class="hmtile hot" data-ract="gift"><i>🎁</i><span>${ar?'هدية':'Gift'}</span></button>` : ''}
@@ -2531,7 +2534,8 @@ function runClick(e){
   case 'exans': exAns(i); break;
   case 'exnx': SFX.tap(); exNext(); break;
   case 'exend': exEndTap(); break;
-  case 'exmodel': SFX.tap(); exModel(); break;
+  case 'exmodel': SFX.tap(); exModel(isNaN(i) ? 0 : i); break;
+  case 'exes': SFX.tap(); exEssay(isNaN(i) ? 0 : i); break;
   case 'exstep': exStep(i); break;
   case 'exdone': SFX.tap(); exFinish(); break;
   case 'home': SFX.tap(); rMenu.view = ''; rMenu(); break;
@@ -4173,59 +4177,74 @@ async function boardPage(){ const ar = S.lang==='ar', k = kitSt(), back = `<div 
  const rows = w && w.top && w.top.length ? w.top.map(x=>`<div class="bd${x.me?' me':''}"><b>${num(x.i)}</b><span>${escH(x.n||'?')}${x.me?(ar?' (إنت)':' (you)'):''}</span><em>${num(x.r)} ${ar?'صح':'right'}</em></div>`).join('') : `<p class="rp">${ar?'لسه محدش لعب الأسبوع ده. ابدأ إنت وخد المركز الأول 👑':'Nobody has played this week yet. Be first 👑'}</p>`;
  const mine = w && w.me && !w.top.some(x=>x.me) ? `<div class="bd me"><b>${num(w.me.i)}</b><span>${escH(k.name)}${ar?' (إنت)':' (you)'}</span><em>${num(w.me.r)} ${ar?'صح':'right'}</em></div>` : '';
  rScr(`${back}<h3 class="rh">🏆 ${ar?'تحدي الأسبوع':"This week's challenge"}</h3><p class="rp">${ar?`ترتيب طلبة ${escH(tName(k.teacher||''))} بعدد الإجابات الصح من السبت. بيبدأ من جديد كل سبت.`:`Ranking of ${escH(tName(k.teacher||''))}'s students by right answers since Saturday. Resets every Saturday.`}</p><div class="bdl">${rows}${mine}</div><button class="rbtn" data-ract="home">${ar?'▶ العب وزوّد نقطك':'▶ Play and climb'}</button>`); }
-/* ---------- mid-year mock exam («امتحان نص السنة التجريبي»), shaped like the ministry paper's statics half:
-   part 1 multiple choice (2 per lesson, 1-1 to 1-6, a mark each), part 2 one written problem solved on paper and
-   self-marked against the model answer step by step (a mark per step). Real January 2026 papers: MCQ first, then written questions. ---------- */
-const EX_N = 12, EX_MIN = 60;
-const examOpen = () => true; // open now: the mid-year exam is on Jan 13 and students revise before it
+/* ---------- mid-year mock exam («امتحان نص السنة التجريبي»): the statics half of the «تطبيقات الرياضيات» paper.
+   Official specs: the paper is 30 marks in 2.5 hours (ministry spec, Mar 2025) and for 2026/2027 1st/2nd secondary papers are
+   half multiple choice, half essay (ministry rules, Nov 2026). Statics is half the paper: 15 marks in 75 minutes:
+   Question 1 multiple choice, 6 items (one per lesson 1-1..1-6; three at 1 mark, three harder at 1.5) = 7.5,
+   Questions 2-4 essay, 3 problems (forces/resultant, equilibrium, friction), 2.5 each (steps ½ ½ ½ 1) = 7.5.
+   The number of items per paper is set by each directorate and is not published. ---------- */
+const EX_MIN = 75, EX_TOT = 15, EX_DATE = Date.UTC(2027, 0, 13, 6); // Wed 13 Jan 2027, 8 am Cairo
+const examOpen = () => true; // open now: students revise before the exam
 const examNeed = () => allMode() ? [] : RQ.map((q,i)=>i).filter(i=>lessonStars(i) < 1); // lessons still without a star
+const exDays = () => { const c = t => Math.floor((t + 2*36e5)/864e5); return c(EX_DATE) - c(Date.now()); }; // Cairo calendar days left to the real exam (UTC+2)
+const exBanOn = () => V2 && Date.now() < EX_DATE + 10*36e5; // until the real exam day is over
+function exBan(){ const ar = S.lang==='ar', d = exDays(), best = S.exam && S.exam.of===EX_TOT && S.exam.best != null ? S.exam.best : null;
+ const when = exLeft(d);
+ return `<button class="hmex" data-ract="exam"><i>📝</i><span><b>${ar?'امتحان نص السنة التجريبي':'Mid-year mock exam'}</b><small>${best!=null ? (ar?`${when} · أحسن درجة ${exMk(best)}/${num(EX_TOT)}`:`${when} · best ${best}/${EX_TOT}`) : (ar?`الامتحان الأربعاء ١٣ يناير · ${when}`:`Real exam Wed 13 Jan · ${when}`)}</small></span><em>${ar?'◀':'▶'}</em></button>`; }
+const exLeft = d => { const ar = S.lang==='ar'; if(d<=0) return ar?'النهارده':'today'; if(d===1) return ar?'بكرة':'tomorrow'; if(!ar) return d+' days left'; return d===2 ? 'فاضل يومين' : d<=10 ? `فاضل ${num(d)} أيام` : `فاضل ${num(d)} يوم`; };
+const exMk = n => num(n); // marks: ٧٫٥ / 7.5
+const exStepMk = (n, k) => k===n-1 ? 1 : 1.5/Math.max(1, n-1); // ½ a step, a mark for the final answer: 2.5 a problem
+const EX_ESS = [['m1','m2','m3'], ['m4'], ['m5','m6']]; // essay 1: forces/resultant, 2: equilibrium, 3: friction
 let EX = null;
-const exT = () => S.lang==='ar' ? {h:'امتحان نص السنة التجريبي', p1:'الجزء الأول: اختيار من متعدد', p2:'الجزء التاني: سؤال مقالي'} : {h:'Mid-year mock exam', p1:'Part 1: multiple choice', p2:'Part 2: written question'};
+const exOrd = k => S.lang==='ar' ? ['الأول','الثاني','الثالث','الرابع'][k] : ['1','2','3','4'][k];
+const exT = () => S.lang==='ar' ? {h:'امتحان نص السنة التجريبي', p1:'السؤال الأول: اختر الإجابة الصحيحة', p2:'الأسئلة المقالية'} : {h:'Mid-year mock exam', p1:'Question 1: choose the right answer', p2:'Written questions'};
 function exIntro(any){ const ar = S.lang==='ar', back = `<div class="rback"><button class="rlink" data-ract="home">${ar?'→ رجوع':'← Back'}</button></div>`, T = exT(); const rs = document.getElementById('rscr'); if(rs) rs.classList.remove('home');
  { const need = any ? [] : examNeed(); if(need.length){ const M = MISSIONS_(); rScr(`${back}<h3 class="rh">📝 ${T.h}</h3><p class="rp">${ar?'نصيحة: هات نجمة في كل درس الأول، هتفرق في درجتك. لسه ناقصك:':'Tip: get a star in every lesson first, it shows in your score. Still missing:'}</p><div class="rvo">${need.map(i=>`<button class="rvb" data-ract="play" data-i="${i}">☆ ${ar?'درس':'Lesson'} ${M[i].n} · ${escH(M[i].topic)}</button>`).join('')}</div><p class="rp small">${ar?`النجمة = ${num(STAR_AT(7)[0])} صح من ${num(7)} في الدرس`:`A star = ${STAR_AT(7)[0]} right of 7 in the lesson`}</p><button class="rbtn ghost" data-ract="exany">${ar?'ابدأ الامتحان برضه ▶':'Start the exam anyway ▶'}</button>`); return; } }
- const best = S.exam && S.exam.best != null && S.exam.of ? S.exam : null;
- rScr(`${back}<h3 class="rh">📝 ${T.h}</h3><p class="rp">${ar?'زي جزء الاستاتيكا في ورقة الوزارة، على الست دروس من ١-١ لـ ١-٦، وكل مرة بأرقام جديدة:':'Like the statics part of the ministry paper, on all six lessons 1-1 to 1-6, with new numbers every time:'}</p>
-  <div class="rlearn"><p>① ${T.p1}: <b>${ar?`${num(EX_N)} سؤال، كل سؤال بدرجة`:`${EX_N} questions, a mark each`}</b></p><p>② ${T.p2}: <b>${ar?'تحلّه في ورقة، وبعدين تصحّحه بنفسك على الحل النموذجي خطوة خطوة':'solve it on paper, then mark it yourself against the model answer, step by step'}</b></p><p>⏱️ ${ar?`الوقت ${num(EX_MIN)} دقيقة، من غير جري ولا مساعدة`:`${EX_MIN} minutes, no running, no help`}</p></div>
-  ${best?`<p class="rp small">${ar?`أحسن درجة ليك: ${num(best.best)} من ${num(best.of)}`:`Your best: ${best.best}/${best.of}`}</p>`:''}<p class="rp small">${ar?'جهّز ورقة وقلم وآلة حاسبة 📄✏️':'Get paper, a pen and a calculator 📄✏️'}</p><button class="rbtn" data-ract="exgo">${ar?'ابدأ الامتحان ▶':'Start ▶'}</button>`); }
-function exGen(id, lv){ const G = window.QGEN, l = qL(); if(!G) return null; for(let k=0;k<10;k++){ const g = G.gen(id, lv); if(g && g.t==='mc' && g.o && g.o[l] && g.o[l].length>=3) return {gen:true, t:'mc', id, l, lv:g.lv, j:'g:'+g.key, q:g.q[l], o:g.o[l], why:g.o.why, exp:g.exp ? g.exp[l] : '', fig:g.fig ? G.figFor(g, l) : ''}; } return null; }
-function exStart(){ gInit(); const qs = [];
- if(window.QGEN) RQ.forEach((r,si)=>{ [2,3].forEach(lv=>{ const q = exGen(r.id, lv); if(q){ q.si = si; qs.push(q); } }); });
- if(qs.length < EX_N) RQ.forEach((r,si)=>{ if(qs.filter(q=>q.si===si).length>=2) return; const id = r.id, b = QB0[id]||1e9, mc = QB[id].map((z,j)=>({z,j})).filter(x=>x.z.t==='mc'), pr = shuffle(mc.filter(x=>x.j<b)), th = shuffle(mc.filter(x=>x.j>=b));
-  const a = pr.find(x=>x.z.lv===2) || pr[0], c = (Math.random()<.25 && th[0]) || pr.find(x=>x!==a && x.z.lv===3) || pr.find(x=>x!==a);
-  [a,c].slice(0, 2-qs.filter(q=>q.si===si).length).forEach(x=>{ if(x){ const q = qNorm(x.z, id, x.j); q.si = si; qs.push(q); } }); });
- // the written question: equilibrium or friction, like the papers' statics essay
- let es = null; try{ const id = pick(['m4','m5','m6']), q = window.QGEN && window.QGEN.steps(id); if(q && q.steps && q.steps.length) es = {q, id, si:RQ.findIndex(r=>r.id===id), tick:[]}; }catch(e){}
- EX = {qs:shuffle(qs).slice(0, EX_N), i:0, ans:[], picks:[], t0:Date.now(), end:Date.now()+EX_MIN*60e3, es}; ev('exam_start');
- window.clearInterval(exStart.tm); exStart.tm = window.setInterval(()=>{ if(!EX) return window.clearInterval(exStart.tm); const el = document.getElementById('extm'), left = Math.max(0, EX.end-Date.now()); if(el) el.textContent = exClock(left); if(left<=0){ if(EX.es && EX.stage!=='model'){ EX.timeUp = true; exModel(); } else exFinish(); } }, 1000); exQ(); }
+ const best = S.exam && S.exam.best != null && S.exam.of===EX_TOT ? S.exam : null, d = exDays();
+ rScr(`${back}<h3 class="rh">📝 ${T.h}</h3><p class="rp">${ar?`نص الاستاتيكا من ورقة «تطبيقات الرياضيات» على مواصفات الوزارة السنة دي: الورقة ${num(30)} درجة في ساعتين ونص، نصها اختيار ونصها مقالي. عدد الأسئلة بيختلف من إدارة لإدارة، فده تقريب قريب منها:`:`The statics half of the applied maths paper, on this year's ministry specs: the paper is 30 marks in 2.5 hours, half multiple choice, half written. The item count varies by directorate, so this is a close match:`}</p>
+  <div class="rlearn"><p>① ${ar?'السؤال الأول، اختيار من متعدد':'Q1, multiple choice'}: <b>${ar?`${num(6)} أسئلة (${num(3)} بدرجة و${num(3)} بدرجة ونص) = ${exMk(7.5)} درجة`:`6 items (3 × 1 mark, 3 × 1.5) = 7.5 marks`}</b></p><p>② ${ar?'الأسئلة التاني والتالت والرابع، مقالي':'Q2 to Q4, written'}: <b>${ar?`${num(3)} مسائل، كل مسألة ${exMk(2.5)} درجة = ${exMk(7.5)} درجة`:`3 problems, 2.5 marks each = 7.5 marks`}</b></p><p>⏱️ ${ar?`${num(EX_MIN)} دقيقة، نص وقت الورقة (ساعتين ونص)`:`${EX_MIN} minutes, half the paper's 2.5 hours`}</p><p>📄 ${ar?`المجموع ${num(EX_TOT)} من ${num(30)}. النص التاني من الورقة هندسة، ومش في اللعبة.`:`Total ${EX_TOT} of 30. The other half of the paper is geometry, not in the game.`}</p></div>
+  ${best?`<p class="rp small">${ar?`أحسن درجة ليك: ${exMk(best.best)} من ${num(EX_TOT)}`:`Your best: ${best.best}/${EX_TOT}`}</p>`:''}${d>=0 ? `<p class="rp small">${ar?`🗓️ الامتحان الحقيقي الأربعاء ١٣ يناير في جدول القاهرة والقليوبية (${exLeft(d)})، راجع جدول إدارتك`:`🗓️ Real exam Wed 13 Jan in the Cairo and Qalyubia timetables (${exLeft(d)}); check your directorate's`}</p>` : ''}<p class="rp small">${ar?'جهّز ورقة وقلم وآلة حاسبة 📄✏️':'Get paper, a pen and a calculator 📄✏️'}</p><button class="rbtn" data-ract="exgo">${ar?'ابدأ الامتحان ▶':'Start ▶'}</button>`); }
+function exGen(id, lv){ const G = window.QGEN, l = qL(); if(!G) return null; const mk = g => ({gen:true, t:'mc', id, l, lv:g.lv, j:'g:'+g.key, q:g.q[l], o:g.o[l], why:g.o.why, exp:g.exp ? g.exp[l] : '', fig:g.fig ? G.figFor(g, l) : ''}); let near = null;
+ for(let k=0;k<40;k++){ const g = G.gen(id, lv); if(!(g && g.t==='mc' && g.o && g.o[l] && g.o[l].length>=3)) continue; if(g.lv===lv) return mk(g); if(!near) near = g; } return near ? mk(near) : null; } // the item's level must match its marks
+function exBank(id, lv){ const b = QB0[id]||1e9, mc = shuffle(QB[id].map((z,j)=>({z,j})).filter(x=>x.z.t==='mc' && x.j<b)), x = mc.find(x=>x.z.lv===lv) || mc[0]; return x ? qNorm(x.z, id, x.j) : null; }
+function exStart(){ gInit(); const qs = [], ord = shuffle(RQ.map((r,si)=>si));
+ ord.forEach((si,k)=>{ const id = RQ[si].id, lv = k<3 ? 2 : 3, q = (window.QGEN && exGen(id, lv)) || exBank(id, lv); if(q){ q.si = si; q.mk = k<3 ? 1 : 1.5; qs.push(q); } });
+ qs.sort((a,b)=>a.mk-b.mk || a.si-b.si); // easy items first, then the harder ones, like the papers
+ const es = []; EX_ESS.forEach(g=>{ try{ const ids = g.filter(id=>RQ.some(r=>r.id===id)), id = pick(ids), q = id && window.QGEN && window.QGEN.steps(id); if(q && q.steps && q.steps.length) es.push({q, id, si:RQ.findIndex(r=>r.id===id), tick:[]}); }catch(e){} });
+ EX = {qs, i:0, ans:[], picks:[], t0:Date.now(), end:Date.now()+EX_MIN*60e3, es, stage:'mcq'}; ev('exam_start');
+ window.clearInterval(exStart.tm); exStart.tm = window.setInterval(()=>{ if(!EX) return window.clearInterval(exStart.tm); const el = document.getElementById('extm'), left = Math.max(0, EX.end-Date.now()); if(el) el.textContent = exClock(left); if(left<=0){ if(EX.es.length && EX.stage!=='model'){ EX.timeUp = true; exModel(0); } else exFinish(); } }, 1000); exQ(); }
 const exClock = ms => { const s = Math.ceil(ms/1000), m = Math.floor(s/60), ss = s%60; return num(m)+':'+(ss<10 ? num(0) : '')+num(ss); };
 const exHead = (txt) => `<div class="exh"><span>${txt}</span><b id="extm">${exClock(EX.end-Date.now())}</b></div>`;
-function exQ(){ const q = EX.qs[EX.i], ar = S.lang==='ar'; if(!q) return exEssay(); const opts = shuffle(q.o.map((h,j)=>({h:bidi(h), j}))); EX.opts = opts; EX.pick = null;
- rScr(`${exHead((EX.i===0 ? exT().p1+' · ' : '')+(ar?'سؤال':'Q')+' '+num(EX.i+1)+'/'+num(EX.qs.length))}<i class="exbar"><b style="transform:scaleX(${(EX.i/EX.qs.length).toFixed(2)})"></b></i><div class="rqt${q.l==='en'?' en':''}">${bidi(q.q)}</div>${q.fig ? `<div class="exfig">${q.fig}</div>` : ''}<div class="rvo">${opts.map((o,k)=>`<button class="rvb" data-ract="exans" data-i="${k}">${o.h}</button>`).join('')}</div><button class="rbtn" data-ract="exnx" id="exnx" disabled>${EX.i+1<EX.qs.length ? (ar?'التالي ◀':'Next ▶') : (EX.es ? (ar?'للسؤال المقالي ◀':'To the written question ▶') : (ar?'سلّم الامتحان ✓':'Hand in ✓'))}</button><button class="rbtn ghost small" data-ract="exend" id="exend">${ar?'سلّم دلوقتي':'Hand in now'}</button>`); }
-function exEndTap(){ if(!EX) return; const b = document.getElementById('exend'), ar = S.lang==='ar', left = EX.qs.length - EX.i;
- if(b && !b.dataset.sure && EX.stage!=='essay' && left>0){ b.dataset.sure = '1'; b.textContent = ar ? `متأكد؟ لسه ${num(left)} سؤال · اضغط تاني` : `Sure? ${left} left · tap again`; setTimeout(()=>{ if(b && b.isConnected){ delete b.dataset.sure; b.textContent = ar?'سلّم دلوقتي':'Hand in now'; } }, 3500); return; }
- if(EX.es && EX.stage!=='model') exModel(); else exFinish(); }
+const exMkTag = m => `<span class="exmk">${S.lang==='ar' ? (m===1 ? 'درجة' : m===1.5 ? 'درجة ونص' : exMk(m)+' درجة') : m+(m===1?' mark':' marks')}</span>`;
+function exQ(){ const q = EX.qs[EX.i], ar = S.lang==='ar'; if(!q) return exEssay(0); EX.stage = 'mcq'; const opts = shuffle(q.o.map((h,j)=>({h:bidi(h), j}))); EX.opts = opts; EX.pick = null;
+ rScr(`${exHead((EX.i===0 ? exT().p1+' · ' : '')+(ar?'بند':'Item')+' '+num(EX.i+1)+'/'+num(EX.qs.length))}<i class="exbar"><b style="transform:scaleX(${(EX.i/(EX.qs.length+EX.es.length)).toFixed(2)})"></b></i><div class="rqt${q.l==='en'?' en':''}">${exMkTag(q.mk)}${bidi(q.q)}</div>${q.fig ? `<div class="exfig">${q.fig}</div>` : ''}<div class="rvo">${opts.map((o,k)=>`<button class="rvb" data-ract="exans" data-i="${k}">${o.h}</button>`).join('')}</div><button class="rbtn" data-ract="exnx" id="exnx" disabled>${EX.i+1<EX.qs.length ? (ar?'التالي ◀':'Next ▶') : (EX.es.length ? (ar?'للأسئلة المقالية ◀':'To the written questions ▶') : (ar?'سلّم الامتحان ✓':'Hand in ✓'))}</button><button class="rbtn ghost small" data-ract="exend" id="exend">${ar?'سلّم دلوقتي':'Hand in now'}</button>`); }
+function exEndTap(){ if(!EX) return; const b = document.getElementById('exend'), ar = S.lang==='ar', left = EX.qs.length - EX.i + (EX.stage==='essay' ? EX.es.length-(EX.ei||0)-1 : EX.es.length);
+ if(b && !b.dataset.sure && left>0){ b.dataset.sure = '1'; b.textContent = ar ? `متأكد؟ لسه ${num(left)} سؤال · اضغط تاني` : `Sure? ${left} left · tap again`; setTimeout(()=>{ if(b && b.isConnected){ delete b.dataset.sure; b.textContent = ar?'سلّم دلوقتي':'Hand in now'; } }, 3500); return; }
+ if(EX.es.length && EX.stage!=='model') exModel(0); else exFinish(); }
 function exAns(k){ if(!EX || !EX.opts || !EX.opts[k]) return; EX.pick = k; document.querySelectorAll('.rvb').forEach((b,i)=>b.classList.toggle('sel', i===k)); const nx = document.getElementById('exnx'); if(nx) nx.disabled = false; SFX.tap(); }
-function exNext(){ if(!EX || EX.pick==null) return; EX.ans[EX.i] = EX.opts[EX.pick].j===0; EX.picks[EX.i] = EX.opts[EX.pick].j; EX.i++; if(EX.i>=EX.qs.length) return exEssay(); exQ(); }
-// part 2: the written question, solved on paper
-function exEssay(){ if(!EX) return; const es = EX.es, ar = S.lang==='ar'; if(!es) return exFinish(); EX.stage = 'essay'; const q = es.q, l = ar ? 'ar' : 'en', fig = window.QGEN && window.QGEN.figFor ? window.QGEN.figFor(q, l) : '';
- rScr(`${exHead(exT().p2)}<div class="rqt${l==='en'?' en':''}">${q.q[l]}</div>${fig ? `<div class="exfig">${fig}</div>` : ''}<p class="rp small">${ar?`حلّه في الورقة زي ما بتكتب في الامتحان. السؤال ده عليه ${num(es.q.steps.length)} درجات، درجة لكل خطوة.`:`Solve it on paper as in the exam. It is worth ${es.q.steps.length} marks, one per step.`}</p><button class="rbtn" data-ract="exmodel">${ar?'خلّصت، وريني الحل النموذجي ✓':'Done, show me the model answer ✓'}</button>`); }
-function exModel(){ if(!EX || !EX.es) return exFinish(); EX.stage = 'model'; const es = EX.es, q = es.q, ar = S.lang==='ar', l = ar ? 'ar' : 'en'; window.clearInterval(exStart.tm);
- rScr(`<div class="exh"><span>${EX.timeUp ? (ar?'⏱️ الوقت خلص. صحّح اللي لحقت تكتبه':'⏱️ Time is up. Mark what you wrote') : (ar?'صحّح نفسك بأمانة':'Mark yourself honestly')}</span></div><div class="rqt${l==='en'?' en':''}">${q.q[l]}</div><p class="rp small">${ar?'علّم على كل خطوة كتبتها صح في ورقتك. لو حليت بطريقة تانية صح (لامي أو مثلث القوى) علّم على الخطوة اللي بتقابلها.':'Tick every step you wrote correctly. A different correct method (Lami, triangle of forces) earns the matching steps.'}</p>
-  <div class="exsteps">${q.steps.map((s,k)=>`<button class="exstep${es.tick[k]?' on':''}" data-ract="exstep" data-i="${k}"><i>${es.tick[k]?'✓':num(k+1)}</i><span>${s.ok[l]}</span></button>`).join('')}</div>
-  ${q.exp && q.exp[l] ? `<p class="rp small">${q.exp[l]}</p>` : ''}<button class="rbtn" data-ract="exdone">${ar?`سلّم الامتحان ✓ (${num(es.tick.filter(Boolean).length)}/${num(q.steps.length)} في المقالي)`:`Hand in ✓ (${es.tick.filter(Boolean).length}/${q.steps.length} written)`}</button>`); }
-function exStep(k){ if(!EX || !EX.es || EX.stage!=='model') return; EX.es.tick[k] = !EX.es.tick[k]; SFX.tap(); exModel(); }
-function exFinish(){ if(!EX || EX.done) return; EX.done = true; window.clearInterval(exStart.tm); const ar = S.lang==='ar', qs = EX.qs.slice(0, Math.max(EX.i, EX.ans.length)), all = EX.qs, ok = all.filter((q,i)=>EX.ans[i]).length, sec = Math.round((Date.now()-EX.t0)/1000);
- const es = EX.es, eMax = es ? es.q.steps.length : 0, eOk = es && EX.stage==='model' ? es.tick.filter(Boolean).length : 0, tot = ok + eOk, of = all.length + eMax;
- const les = RQ.map((r,si)=>{ const L = all.map((q,i)=>({q,i})).filter(x=>x.q.si===si); return [L.filter(x=>EX.ans[x.i]).length, L.length]; });
- if(es && es.si >= 0){ les[es.si][0] += eOk; les[es.si][1] += eMax; }
+function exNext(){ if(!EX || EX.pick==null) return; EX.ans[EX.i] = EX.opts[EX.pick].j===0; EX.picks[EX.i] = EX.opts[EX.pick].j; EX.i++; if(EX.i>=EX.qs.length) return exEssay(0); exQ(); }
+// questions 2-4: written problems, solved on paper
+function exEssay(k){ if(!EX) return; const ar = S.lang==='ar'; k = k|0; const es = EX.es[k]; if(!es) return EX.es.length ? exModel(0) : exFinish(); EX.stage = 'essay'; EX.ei = k; const q = es.q, l = ar ? 'ar' : 'en', fig = window.QGEN && window.QGEN.figFor ? window.QGEN.figFor(q, l) : '', last = k===EX.es.length-1;
+ rScr(`${exHead((ar?'السؤال ':'Question ')+exOrd(k+1)+' · '+(ar?'مقالي':'written'))}<i class="exbar"><b style="transform:scaleX(${((EX.qs.length+k)/(EX.qs.length+EX.es.length)).toFixed(2)})"></b></i><div class="rqt${l==='en'?' en':''}">${exMkTag(2.5)}${q.q[l]}</div>${fig ? `<div class="exfig">${fig}</div>` : ''}<p class="rp small">${ar?'حلّه في الورقة بخطواته زي الامتحان. التصحيح بعد ما تخلّص الأسئلة كلها.':'Solve it on paper with all steps, as in the exam. You mark it after the last question.'}</p><button class="rbtn" data-ract="exes" data-i="${k+1}">${last ? (ar?'خلّصت، وريني الحل النموذجي ✓':'Done, show me the model answers ✓') : (ar?'السؤال اللي بعده ◀':'Next question ▶')}</button>${k>0 ? `<button class="rbtn ghost small" data-ract="exes" data-i="${k-1}">${ar?'→ السؤال اللي قبله':'← Previous question'}</button>` : ''}${last ? '' : `<button class="rbtn ghost small" data-ract="exend" id="exend">${ar?'سلّم دلوقتي':'Hand in now'}</button>`}`); }
+// marking: one problem at a time, against the model answer, a tick per step
+const exEsMk = es => es.q.steps.reduce((a,s,k)=>a+(es.tick[k] ? exStepMk(es.q.steps.length, k) : 0), 0);
+function exModel(k){ if(!EX || !EX.es.length) return exFinish(); k = k|0; const es = EX.es[k]; if(!es) return exFinish(); EX.stage = 'model'; EX.mi = k; window.clearInterval(exStart.tm); const q = es.q, ar = S.lang==='ar', l = ar ? 'ar' : 'en', n = q.steps.length, last = k===EX.es.length-1;
+ rScr(`<div class="exh"><span>${EX.timeUp && k===0 ? (ar?'⏱️ الوقت خلص. صحّح اللي لحقت تكتبه':'⏱️ Time is up. Mark what you wrote') : (ar?`صحّح السؤال ${exOrd(k+1)} بأمانة`:`Mark question ${k+2} honestly`)}</span><b>${exMk(exEsMk(es))}/${exMk(2.5)}</b></div><div class="rqt${l==='en'?' en':''}">${q.q[l]}</div><p class="rp small">${ar?'علّم على كل خطوة كتبتها صح في ورقتك. لو حليت بطريقة تانية صح علّم على الخطوة اللي بتقابلها.':'Tick every step you wrote correctly. A different correct method earns the matching steps.'}</p>
+  <div class="exsteps">${q.steps.map((s,j)=>`<button class="exstep${es.tick[j]?' on':''}" data-ract="exstep" data-i="${j}"><i>${es.tick[j]?'✓':num(j+1)}</i><span>${s.ok[l]}</span><em>${exMk(exStepMk(n,j))}</em></button>`).join('')}</div>
+  ${q.exp && q.exp[l] ? `<p class="rp small">${q.exp[l]}</p>` : ''}${last ? `<button class="rbtn" data-ract="exdone">${ar?'سلّم الامتحان وشوف درجتك ✓':'Hand in and see your score ✓'}</button>` : `<button class="rbtn" data-ract="exmodel" data-i="${k+1}">${ar?'صحّح السؤال اللي بعده ◀':'Mark the next question ▶'}</button>`}${k>0 ? `<button class="rbtn ghost small" data-ract="exmodel" data-i="${k-1}">${ar?'→ السؤال اللي قبله':'← Previous question'}</button>` : ''}`); }
+function exStep(j){ if(!EX || EX.stage!=='model') return; const es = EX.es[EX.mi|0]; if(!es) return; es.tick[j] = !es.tick[j]; SFX.tap(); exModel(EX.mi|0); }
+function exFinish(){ if(!EX || EX.done) return; EX.done = true; window.clearInterval(exStart.tm); const ar = S.lang==='ar', all = EX.qs, sec = Math.round((Date.now()-EX.t0)/1000), marked = EX.stage==='model';
+ const mcq = all.reduce((a,q,i)=>a+(EX.ans[i] ? q.mk : 0), 0), mcqOf = all.reduce((a,q)=>a+q.mk, 0), ess = EX.es.reduce((a,es)=>a+(marked ? exEsMk(es) : 0), 0), essOf = EX.es.length*2.5, tot = mcq + ess, of = mcqOf + essOf;
+ const les = RQ.map((r,si)=>{ const L = all.map((q,i)=>({q,i})).filter(x=>x.q.si===si); return [L.reduce((a,x)=>a+(EX.ans[x.i] ? x.q.mk : 0), 0), L.reduce((a,x)=>a+x.q.mk, 0)]; });
+ EX.es.forEach(es=>{ if(es.si >= 0){ les[es.si][0] += marked ? exEsMk(es) : 0; les[es.si][1] += 2.5; } });
  all.forEach((q,i)=>{ if(EX.ans[i]==null) return; dayLog(q, EX.ans[i]); gInit(); const x = S.ls[q.si] || (S.ls[q.si] = {ok:0,n:0}); x.n++; const bank = typeof q.j==='number'; if(EX.ans[i]){ x.ok++; if(bank) missDrop(q); dayRight(); } else if(bank) missAdd(q); });
- const first = S.exam && S.exam.first != null ? S.exam.first : tot; S.exam = {ok:tot, n:of, of, at:Date.now(), first, best:Math.max(tot, (S.exam && S.exam.of===of && S.exam.best) || 0)}; gAdd(tot*5); save(); ev('exam_done'); ev('exam_s'+Math.min(16,tot));
+ const sameOf = S.exam && S.exam.of===of, first = sameOf && S.exam.first != null ? S.exam.first : tot; S.exam = {ok:tot, n:of, of, at:Date.now(), first, best:Math.max(tot, (sameOf && S.exam.best) || 0)}; gAdd(Math.round(tot*4), ''); save(); ev('exam_done'); ev('exam_s'+Math.min(15, Math.round(tot)));
  const k = kitSt(); if(k.teacher && window.fetch && !(S.test && !/[#&?]send\b/.test(location.search+location.hash))){ try{ fetch('/api/sres', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'put', t:k.teacher, dev:S.dev, name:k.name||'', run:{id:'ex'+Date.now().toString(36), si:0, ok:tot, n:of, exam:{ok:tot, n:of, les, sec}}, lang:S.lang, streak:liveStreak()})}).catch(()=>{}); }catch(e){} }
  const M = MISSIONS_(), weak = les.map((x,si)=>({si, p:x[1]?x[0]/x[1]:1})).sort((a,b)=>a.p-b.p)[0], wrong = all.map((q,i)=>({q,i})).filter(x=>EX.ans[x.i]===false);
  const pc = Math.round(100*tot/Math.max(1,of)), msg = pc>=85 ? (ar?'ممتاز، إنت جاهز في جزء الاستاتيكا 🏆':'Excellent, you are ready for the statics part 🏆') : pc>=60 ? (ar?'كويس، راجع أضعف درس وهتقفل':'Good. Revise your weakest lesson') : (ar?'محتاج مراجعة، ابدأ بأضعف درس واعمل الامتحان تاني':'Needs revision. Start with your weakest lesson and retry');
- rScr(`<h3 class="rh">📝 ${ar?`درجتك: ${num(tot)} من ${num(of)}`:`Your score: ${tot}/${of}`}</h3><p class="rp">${msg} · ${ar?'الوقت':'Time'} ${exClock(sec*1000)}</p>${first!==tot ? `<p class="rp small">${ar?`أول محاولة ${num(first)} ← دلوقتي ${num(tot)}`:`First try ${first} → now ${tot}`}</p>` : ''}
+ rScr(`<h3 class="rh">📝 ${ar?`درجتك: ${exMk(tot)} من ${num(of)}`:`Your score: ${tot}/${of}`}</h3><p class="rp">${msg} · ${ar?'الوقت':'Time'} ${exClock(sec*1000)}</p>${first!==tot ? `<p class="rp small">${ar?`أول محاولة ${exMk(first)} ← دلوقتي ${exMk(tot)}`:`First try ${first} → now ${tot}`}</p>` : ''}
   ${weak && weak.p<1 ? `<button class="rbtn" data-ract="play" data-i="${weak.si}">${ar?`▶ راجع درس ${M[weak.si].n} في اللعبة`:`▶ Practise lesson ${M[weak.si].n}`}</button>` : ''}
-  <div class="rlearn"><p>${exT().p1}: <b>${num(ok)}/${num(all.length)}</b></p>${es ? `<p>${exT().p2}: <b>${num(eOk)}/${num(eMax)}</b></p>` : ''}${les.map((x,si)=>x[1] ? `<p>${ar ? `درس ${M[si].n} «${escH(M[si].topic)}»` : `Lesson ${M[si].n} (${escH(M[si].topic)})`}: <b>${num(x[0])}/${num(x[1])}</b></p>` : '').join('')}${weak && weak.p<1 ? `<p>${ar?'👈 أضعف درس: ':'👈 Weakest: '}${M[weak.si].n}</p>` : ''}</div>
+  <div class="rlearn"><p>${ar?'السؤال الأول (اختيار)':'Q1 (multiple choice)'}: <b>${exMk(mcq)}/${exMk(mcqOf)}</b></p>${EX.es.length ? `<p>${ar?'الأسئلة المقالية':'Written questions'}: <b>${marked ? exMk(ess) : (ar?'متصحّحتش':'not marked')}/${exMk(essOf)}</b></p>` : ''}${les.map((x,si)=>x[1] ? `<p>${ar ? `درس ${M[si].n} «${escH(M[si].topic)}»` : `Lesson ${M[si].n} (${escH(M[si].topic)})`}: <b>${exMk(x[0])}/${exMk(x[1])}</b></p>` : '').join('')}${weak && weak.p<1 ? `<p>${ar?'👈 أضعف درس: ':'👈 Weakest: '}${M[weak.si].n}</p>` : ''}</div>
   ${wrong.length ? `<div class="rrecap"><b>${ar?'✍️ الأسئلة اللي غلطت فيها':'✍️ Questions you missed'}</b>${wrong.map(x=>`<div><p>${bidi(x.q.q)}</p><span>✓ ${bidi(x.q.o[0])}</span>${whyBox(x.q, {j:EX.picks[x.i]})}<details class="rsol"><summary>${ar?'الحل':'Solution'}</summary><small>${bidi(x.q.exp)}</small></details></div>`).join('')}</div>` : ''}
   <button class="rbtn ghost" data-ract="exgo">${ar?'امتحان تاني بأسئلة جديدة':'Another exam'}</button><button class="rbtn ghost" data-ract="home">${ar?'رجوع':'Back'}</button>`); EX = null; }
 /* ---------- revive by answering a question (free) or with coins ---------- */
@@ -4313,7 +4332,7 @@ function gameBack(){ try{
  if(scr && !scr.hidden){ const b = scr.querySelector('[data-lk="cancelph"]') || scr.querySelector('.rback [data-ract], .rback [data-lk]'); if(b){ b.click(); return 'screen'; } }
  if(R && (R.phase==='over' || R.phase==='won')){ rideSoundStop(); R = null; rMenu(); return 'menu'; }
  if(!R && scr && !scr.hidden && !scr.querySelector('.hmrow') && !scr.querySelector('.lpick')){ // any other screen (shop, ...): back to the game's home; a timed exam in progress is left alone
-  if(scr.querySelector('[data-ract="exans"], [data-ract="exend"], [data-ract="exnx"], [data-ract="exmodel"], [data-ract="exstep"], [data-ract="exdone"]')) return 'stay';
+  if(scr.querySelector('[data-ract="exans"], [data-ract="exend"], [data-ract="exnx"], [data-ract="exmodel"], [data-ract="exstep"], [data-ract="exdone"], [data-ract="exes"]')){ try{ rFlash(S.lang==='ar' ? 'الامتحان شغال، للخروج اضغط «سلّم دلوقتي»' : 'Exam running, use «Hand in now» to leave', '#FFD23F'); }catch(e){} return 'stay'; }
   const b = scr.querySelector('[data-ract="home"], [data-ract="menu"], [data-ract="fixm"]'); if(b) b.click(); else rMenu(); return 'screen'; }
  return 'home';
 }catch(e){ return 'err'; } }

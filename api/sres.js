@@ -15,6 +15,7 @@ const tkey = t => crypto.createHash("sha256").update("st|" + normT(t)).digest("h
 const pinHash = (tk, pin) => crypto.createHash("sha256").update("pin|" + tk + "|" + pin + "|" + L.env().token.slice(0, 12)).digest("hex");
 const goodDev = d => typeof d === "string" && /^[a-z0-9]{6,40}$/i.test(d);
 const int = (v, max) => { const x = Math.floor(Number(v)); return isFinite(x) && x >= 0 ? Math.min(x, max) : 0; };
+const half = (v, max) => { const x = Math.floor(Number(v) * 2) / 2; return isFinite(x) && x >= 0 ? Math.min(x, max) : 0; }; // exam marks come in halves
 
 // أسبوع التحدي بيبدأ السبت ١٢ بالليل بتوقيت القاهرة
 function weekStart(now) { const c = 2 * 3600e3, t = (now || Date.now()) + c, d = new Date(t), since = (d.getUTCDay() + 1) % 7;
@@ -48,15 +49,15 @@ module.exports = async (req, res) => {
       if (await L.tooMany("sres", req, 200)) return L.send(res, 429, { ok: false });
       const dev = String(b.dev || ""), r = b.run || {};
       if (!goodDev(dev) || !/^[a-z0-9]{4,20}$/i.test(String(r.id || ""))) return L.send(res, 200, { ok: false, why: "bad" });
-      const n = int(r.n, 60), ok = Math.min(int(r.ok, 60), n), si = int(r.si, 3);
+      const n = int(r.n, 60), ok = Math.min(int(r.ok, 60), n), si = int(r.si, 5);
       const old = await L.redis(["HGET", "sr:" + tk, dev]);
       let s = {}; try { s = JSON.parse(old || "{}") || {}; } catch (e) { s = {}; }
       const now = Date.now();
       s.name = clean(b.name, 30) || s.name || "";
       s.first = s.first || now; s.last = now;
       s.runs = s.runs && typeof s.runs === "object" ? s.runs : {};
-      if (r.exam) { const ex = r.exam, les = Array.isArray(ex.les) ? ex.les.slice(0, 4).map(v => [int(v && v[0], 20), int(v && v[1], 20)]) : [];
-        const en = int(ex.n, 40), eo = Math.min(int(ex.ok, 40), en); s.exam = { ok: eo, n: en, les, at: now, sec: int(ex.sec, 7200), best: Math.max(eo, (s.exam && s.exam.best) || 0) }; }
+      if (r.exam) { const ex = r.exam, les = Array.isArray(ex.les) ? ex.les.slice(0, 6).map(v => [half(v && v[0], 20), half(v && v[1], 20)]) : [];
+        const en = half(ex.n, 40), eo = Math.min(half(ex.ok, 40), en); s.exam = { ok: eo, n: en, les, at: now, sec: int(ex.sec, 7200), best: Math.max(eo, (s.exam && s.exam.best) || 0) }; }
       else s.runs[String(r.id)] = [si, ok, n, r.won ? 1 : 0, now, int(r.coins, 5000)];
       if (b.streak != null) s.streak = int(b.streak, 999);
       const ids = Object.keys(s.runs).sort((x, y) => s.runs[y][4] - s.runs[x][4]);
