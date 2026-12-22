@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=4"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=5"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -263,10 +263,10 @@ html[dir=ltr] .facts{padding:0 0 0 18px}
   <button class="langbtn" id="langBtn" type="button" lang="en">English</button>
   <h1>بفلوسك تجيب كام جرام سبايك دهب؟</h1>
   <div class="todayp" id="todayP">
-   <div class="tp"><span>جرام عيار 21</span><b id="tp21">...</b></div>
+   <div class="tp" id="tp21box"><span id="tp21l">جرام عيار 21</span><b id="tp21">...</b></div>
    <div class="tp"><span>جرام عيار 24</span><b id="tp24">...</b></div>
   </div>
-  <p class="tpnote" id="tpNote">سعر الشرا النهارده من الصاغة <button class="tpmore" id="tpMore">تفاصيل السعر ↓</button></p>
+  <p class="tpnote" id="tpNote">سعر الشرا النهارده من الصاغة<span id="tpTime"></span> <button class="tpmore" id="tpMore">تفاصيل السعر ↓</button></p>
   <div class="a2hsSlot top hide" id="topA2"></div>
   <button class="bell hide" id="pushLnk" type="button">🔔 فكّرني بسعر الدهب كل يوم</button>
   <div id="pushTop"></div>
@@ -495,11 +495,15 @@ function hit(k){
   try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
 }
 // كل رقم مهم بيتعد كمان حسب أول مصدر الجهاز جه منه (جروبات فيسبوك / إعلان جوجل / فيسبوك / غيره). العدّ ده بدأ 20 ديسمبر بالليل
-var DSRC = "", SPLIT = {visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
+var DSRC = "", SPLIT = {visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
+// أرقام يوم بيوم حسب المصدر (لصفحة الأرقام وللمستثمر)
+var DAILY = {visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1};
+function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + DSRC, {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
 function bump(k){
   if (ME || !window.fetch) return;
   hit(k);
   if (DSRC && SPLIT[k]) hit((SPLIT[k] === 1 ? k : SPLIT[k]) + "__" + DSRC);
+  if (DSRC && DAILY[k]) day1(DAILY[k] === 1 ? k : DAILY[k]);
 }
 function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; try{ if(s.getItem(key)) return; s.setItem(key,"1"); }catch(e){} bump(k); }
 (function(){
@@ -575,6 +579,9 @@ function showPrice(){
   $("p24b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k24.buy);
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + T(" ج"); $("p21b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
+  // اللي جاي من إعلان جوجل بيدوّر على سعر السبيكة: نوريه سعر سبيكة 10 جرام مكان عيار 21
+  try{ if (DSRC === "gads") { $("tp21l").textContent = T("سبيكة 10 جرام"); $("tp21").textContent = fmt((P.k24.sell + b10[1]) * 10) + T(" جنيه"); } }catch(e){}
+  try{ var hm = (P.srcTime || "").match(/(\d{1,2}:\d{2})\s*(\S+)$/); $("tpTime").textContent = (live && hm) ? T("، آخر تحديث ") + hm[1] + " " + arD(hm[2]) : ""; }catch(e){}
   $("bar10").innerHTML = T("<span>سبيكة 10 جرام: تشتريها بـ <b>") + fmt((P.k24.sell + b10[1]) * 10) + T("</b></span><span>تبيعها بـ <b>") + fmt((P.k24.buy + b10[2]) * 10) + T("</b> (منهم كاش باك ") + fmt(b10[2] * 10) + ")</span>";
   var t = $("ptime");
   t.textContent = loading ? T("بنجيب سعر النهارده...") : live ? (T("آخر تحديث للسعر: ") + (arD(P.srcTime) || T("النهارده"))) : (T("السعر ده من ") + (arD(P.srcTime) || T("آخر مرة")) + T("، ومقدرناش نجيب أحدث منه دلوقتي."));
@@ -1290,12 +1297,10 @@ function pushDraw(st){
       [["09:00",T("9 الصبح")],["13:00",T("1 الضهر")],["20:00",T("8 بالليل")]].map(function(x){ return '<button class="chip' + (x[0] === t ? ' on' : '') + '" data-t="' + x[0] + '">' + x[1] + '</button>'; }).join("") +
       T('<button class="chip" id="pushOther">وقت تاني</button></div>') +
       '<div class="hide" id="pushOtherBox" style="margin-top:8px"><input type="time" id="pushTime" value="' + t + T('" style="font-size:1.3rem;padding:10px;border-radius:12px;border:2px solid #c9a24a;width:100%"><button class="btn alt" id="pushTimeSave" style="margin-top:8px">احفظ الوقت ده</button></div>') +
-      (ME ? T('<button class="btn alt" id="pushTest" style="margin-top:12px">جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)</button>') : '') +
       T('<button class="lnk back1" id="pushOff" style="margin-top:8px">وقّف التذكير اليومي</button>');
     Array.prototype.forEach.call(box.querySelectorAll("#pushT .chip[data-t]"), function(c){ c.onclick = function(){ pushTime(c.getAttribute("data-t")); }; });
     $("pushOther").onclick = function(){ $("pushOtherBox").classList.remove("hide"); try{ $("pushTime").focus(); }catch(e){} };
     $("pushTimeSave").onclick = function(){ var v = $("pushTime").value; if (/^\d\d:\d\d$/.test(v)) pushTime(v); };
-    if ($("pushTest")) $("pushTest").onclick = pushTest;
     $("pushOff").onclick = pushOff;
   } else if (st === "ios") {
     once("push_ask_ios", LS);
@@ -1322,16 +1327,6 @@ function pushTime(t){
       LS.setItem("gold_push_t", t); bump("push_time"); pushDraw("on"); toast(T("تمام، هيوصلك السعر كل يوم الساعة ") + tLabel(t));
     });
   }).catch(function(){ toast(T("ما عرفناش نغيّر الوقت، جرّب تاني")); });
-}
-function pushTest(){
-  var b = $("pushTest"); if (b) { b.disabled = true; b.textContent = T("بنبعت..."); }
-  pushSub().then(function(sub){
-    if (!sub) throw 0;
-    return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"test", endpoint:sub.endpoint})});
-  }).then(function(r){
-    bump("push_test");
-    r.json().catch(function(){ return {}; }).then(function(j){ toast((r.status === 429 ? T("استنى نص دقيقة وجرّب تاني") : r.ok && j.ok ? T("بعتنا الإشعار، بص على جهازك") : T("ما عرفناش نبعت، جرّب تاني")) + (j && j.st ? " (" + j.st + ")" : "")); });
-  }).catch(function(){ toast(T("ما عرفناش نبعت، جرّب تاني")); }).then(function(){ setTimeout(function(){ var b2 = $("pushTest"); if (b2) { b2.disabled = false; b2.textContent = T("جرّب دلوقتي (للتجربة بس، الزوار مش بيشوفوه)"); } }, 3000); });
 }
 function pushOn(){
   var b = $("pushYes"); if (b) { b.disabled = true; b.textContent = T("لحظة..."); }

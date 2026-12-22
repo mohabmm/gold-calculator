@@ -22,6 +22,9 @@ td.n{text-align:left;font-weight:800;font-size:1.15rem;direction:ltr}
 .old{color:#8f826a}
 small{color:#bfae8a}
 button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;background:#f6d77a;font-weight:800;font-family:inherit;font-size:1rem}
+.sb{width:auto;margin:0;padding:6px 12px;background:#3a2d16;color:#f5efe3;border-radius:16px}.sb.on{background:#f6d77a;color:#1b1408}
+#days td,#days th{padding:6px 3px;border-top:1px solid #3a2d16;text-align:center;white-space:nowrap}#days th{color:#f6d77a;font-weight:700}
+.g{color:#7fd88f}.o{color:#f6d77a}.r{color:#ff8a7a}
 </style>
 </head>
 <body>
@@ -30,6 +33,11 @@ button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;backg
 <p class="verdict" id="verdict">بنحمّل الأرقام...</p>
 <h2>أهم رقم: كام واحد حسب من اللي دخلوا</h2>
 <div class="verdict" id="key">بنحمّل...</div>
+<h2>يوم بيوم حسب المصدر (العدّ ده بدأ 22 ديسمبر)</h2>
+<div id="srcBtns" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+<div style="overflow-x:auto"><table id="days" style="font-size:.92rem"></table></div>
+<h2>كارت الإعلان: الأرقام قدام الأهداف</h2>
+<div class="verdict" id="score">بنحمّل...</div>
 <h2>الحملة في سطور</h2>
 <table id="camp"></table>
 <p style="margin:8px 0 0"><small>صرفت كام على الإعلان لحد دلوقتي؟</small> <input id="spend" inputmode="numeric" maxlength="7" style="width:90px;padding:6px;border-radius:8px;border:0;font-family:inherit;font-size:1rem"> <small>جنيه</small></p>
@@ -104,6 +112,52 @@ function load(){
 }
 document.getElementById("re").onclick=load;
 verdict(); load();
+})();
+</script>
+<script>
+// يوم بيوم: من مخزن الموقع نفسه (/api/m). المفتاح: اسم الرقم__المصدر
+(function(){
+var SRC=[["all","كل المصادر"],["gads","إعلان جوجل"],["fbg","جروبات فيسبوك"],["fb","فيسبوك"],["oth","غيره"]], cur="gads", D=null;
+var COLS=[["visitor","أجهزة جديدة"],["visit","زيارات"],["calc_dev","حسبوا"],["%","نسبة اللي حسبوا"],["push_on_dev","فعّلوا التذكير"],["a2hs_ok","نزّلوها"],["share","شير"],["return_dev","رجعوا في يوم تاني"],["buy_tap_dev","عايزين يشتروا"],["buy_send","سابوا منطقتهم"]];
+function v(o,k){ return Number((o||{})[k+"__"+cur]||0); }
+function pc(a,b){ return b>0? Math.round(a*100/b)+"%":"-"; }
+function draw(){
+ var b=document.getElementById("srcBtns"); b.innerHTML=SRC.map(function(x){ return "<button class='sb"+(x[0]===cur?" on":"")+"' data-s='"+x[0]+"'>"+x[1]+"</button>"; }).join("");
+ Array.prototype.forEach.call(b.querySelectorAll("button"),function(x){ x.onclick=function(){ cur=x.getAttribute("data-s"); draw(); }; });
+ var t=document.getElementById("days");
+ if(!D){ t.innerHTML="<tr><td>بنحمّل...</td></tr>"; return; }
+ var days=Object.keys(D).sort().reverse().filter(function(d){ return Object.keys(D[d]).length; });
+ var h="<tr><th>اليوم</th>"+COLS.map(function(c){ return "<th>"+c[1]+"</th>"; }).join("")+"</tr>", tot={};
+ days.forEach(function(d){
+  h+="<tr><td>"+d.slice(8)+"/"+d.slice(5,7)+"</td>";
+  COLS.forEach(function(c){ if(c[0]==="%"){ h+="<td>"+pc(v(D[d],"calc_dev"),v(D[d],"visitor"))+"</td>"; return; } var n=v(D[d],c[0]); tot[c[0]]=(tot[c[0]]||0)+n; h+="<td>"+n+"</td>"; });
+  h+="</tr>";
+ });
+ h+="<tr><th>المجموع</th>"+COLS.map(function(c){ return "<th>"+(c[0]==="%"? pc(tot.calc_dev||0,tot.visitor||0) : (tot[c[0]]||0))+"</th>"; }).join("")+"</tr>";
+ t.innerHTML=days.length? h : "<tr><td>لسه مفيش أرقام يومية</td></tr>";
+ score(tot);
+}
+function lvl(x,good,ok,low){ return x==null? "" : (low? (x<=good?"g":x<=ok?"o":"r") : (x>=good?"g":x>=ok?"o":"r")); }
+function score(tot){
+ if(cur!=="gads"){ document.getElementById("score").innerHTML="اختار «إعلان جوجل» فوق عشان تشوف الكارت."; return; }
+ var dev=tot.visitor||0, cd=tot.calc_dev||0, ps=tot.push_on_dev||0, sh=tot.share||0, rt=tot.return_dev||0, bt=tot.buy_tap_dev||0;
+ var sp=Number(localStorage.getItem("gold_spend")||0);
+ var rows=[
+  ["أجهزة جت من الإعلان", dev, "", "80 لـ 200 في الـ 5 أيام (تقدير)"],
+  ["نسبة اللي حسبوا", dev? Math.round(cd*100/dev):null, lvl(dev?cd*100/dev:null,35,15), "كويس 35% أو أكتر، وقّف لو أقل من 15% بعد 50 جهاز", "%"],
+  ["تكلفة الجهاز اللي حسب", sp&&cd? Math.round(sp/cd):null, lvl(sp&&cd?sp/cd:null,30,70,true), "كويس 30 جنيه أو أقل، وقّف لو أكتر من 70", " ج"],
+  ["فعّلوا التذكير اليومي", ps, lvl(dev?ps*100/dev:null,10,3), "كويس 10% من الأجهزة أو أكتر"],
+  ["تكلفة اللي فعّل التذكير", sp&&ps? Math.round(sp/ps):null, "", "رقم للمقارنة بالحملات الجاية", " ج"],
+  ["شير", sh, lvl(sh,3,1), "كويس 3 أو أكتر"],
+  ["عايزين يشتروا", bt, lvl(bt,4,1), "كويس 4 أجهزة أو أكتر"],
+  ["رجعوا في يوم تاني", rt, lvl(dev?rt*100/dev:null,10,3), "كويس 10% من الأجهزة أو أكتر"]
+ ];
+ document.getElementById("score").innerHTML="<table>"+rows.map(function(r){ return "<tr><td>"+r[0]+"<br><small>"+r[3]+"</small></td><td class='n "+r[2]+"'>"+(r[1]==null?"-":r[1]+(r[4]||""))+"</td></tr>"; }).join("")+"</table><small>المصروف بيتاخد من خانة «صرفت كام على الإعلان» تحت. الأخضر كويس، الأصفر مقبول، الأحمر وقّف وصلّح.</small>";
+}
+draw();
+function load(){ fetch("/api/m?a=days&n=21",{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){ D=j.days||{}; draw(); }).catch(function(){ document.getElementById("days").innerHTML="<tr><td>ما عرفناش نحمّل الأرقام اليومية</td></tr>"; }); }
+load(); document.getElementById("re").addEventListener("click",load);
+var sp=document.getElementById("spend"); if(sp) sp.addEventListener("input",function(){ setTimeout(draw,0); });
 })();
 </script>
 </body>
