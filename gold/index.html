@@ -237,6 +237,7 @@ footer{color:#6e5c3a}
 .pushbox p{margin:0 0 4px}
 .cta{margin:14px 0 8px;padding:10px 12px;background:#e9f6ee;border-right:4px solid #1a9e4b;border-radius:10px;font-size:1.02rem;color:#1f2d14;line-height:1.6}
 .cta+.btn{margin-top:0}
+.chip.on{background:#1a9e4b;border-color:#1a9e4b;color:#fff}
 </style>
 </head>
 <body>
@@ -1193,10 +1194,21 @@ function pushDraw(st){
   var box = $("pushBox"); if (!box) return; box.classList.remove("hide");
   if (st === "ask") {
     once("push_ask", LS);
-    box.innerHTML = '<p><b>تحب نبعتلك سعر الدهب كل يوم الصبح؟</b> إشعار واحد بس في اليوم على موبايلك، وتقدر توقفه في أي وقت.</p><button class="btn" id="pushYes">أيوه، فكّرني كل يوم</button>';
+    box.innerHTML = '<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p><button class="btn" id="pushYes">أيوه، فكّرني كل يوم</button>';
     $("pushYes").onclick = pushOn;
   } else if (st === "on") {
-    box.innerHTML = '<p>✓ هيوصلك سعر الدهب كل يوم الصبح.</p><button class="lnk back1" id="pushOff">وقّف التذكير اليومي</button>';
+    var t = LS.getItem("gold_push_t") || "09:00";
+    box.innerHTML = '<p>✓ <b>التذكير شغال.</b> هيوصلك سعر الدهب كل يوم الساعة <b>' + tLabel(t) + '</b>.</p>' +
+      '<p class="small" style="margin:8px 0 4px">تحب يوصلك إمتى؟</p><div class="chips" id="pushT">' +
+      [["09:00","9 الصبح"],["13:00","1 الضهر"],["20:00","8 بالليل"]].map(function(x){ return '<button class="chip' + (x[0] === t ? ' on' : '') + '" data-t="' + x[0] + '">' + x[1] + '</button>'; }).join("") +
+      '<button class="chip" id="pushOther">وقت تاني</button></div>' +
+      '<div class="hide" id="pushOtherBox" style="margin-top:8px"><input type="time" id="pushTime" value="' + t + '" style="font-size:1.3rem;padding:10px;border-radius:12px;border:2px solid #c9a24a;width:100%"><button class="btn alt" id="pushTimeSave" style="margin-top:8px">احفظ الوقت ده</button></div>' +
+      '<button class="btn alt" id="pushTest" style="margin-top:12px">جرّب دلوقتي (يوصلك إشعار حالا)</button>' +
+      '<button class="lnk back1" id="pushOff" style="margin-top:8px">وقّف التذكير اليومي</button>';
+    Array.prototype.forEach.call(box.querySelectorAll("#pushT .chip[data-t]"), function(c){ c.onclick = function(){ pushTime(c.getAttribute("data-t")); }; });
+    $("pushOther").onclick = function(){ $("pushOtherBox").classList.remove("hide"); try{ $("pushTime").focus(); }catch(e){} };
+    $("pushTimeSave").onclick = function(){ var v = $("pushTime").value; if (/^\d\d:\d\d$/.test(v)) pushTime(v); };
+    $("pushTest").onclick = pushTest;
     $("pushOff").onclick = pushOff;
   } else if (st === "ios") {
     once("push_ask_ios", LS);
@@ -1206,6 +1218,29 @@ function pushDraw(st){
     box.innerHTML = '<p>مفيش مشكلة. لو غيرت رأيك، فعّل الإشعارات للموقع ده من إعدادات الموبايل.</p>';
   }
 }
+function tLabel(t){
+  var h = +t.slice(0,2), m = t.slice(3), p = h < 5 ? "بالليل" : h < 12 ? "الصبح" : h < 15 ? "الضهر" : h < 18 ? "العصر" : "بالليل";
+  return (h % 12 || 12) + (m !== "00" ? ":" + m : "") + " " + p;
+}
+function pushTime(t){
+  pushSub().then(function(sub){
+    if (!sub) return;
+    return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"time", endpoint:sub.endpoint, t:t})}).then(function(r){
+      if (!r.ok) throw 0;
+      LS.setItem("gold_push_t", t); bump("push_time"); pushDraw("on"); toast("تمام، هيوصلك السعر كل يوم الساعة " + tLabel(t));
+    });
+  }).catch(function(){ toast("ما عرفناش نغيّر الوقت، جرّب تاني"); });
+}
+function pushTest(){
+  var b = $("pushTest"); if (b) { b.disabled = true; b.textContent = "بنبعت..."; }
+  pushSub().then(function(sub){
+    if (!sub) throw 0;
+    return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"test", endpoint:sub.endpoint})});
+  }).then(function(r){
+    bump("push_test");
+    toast(r.status === 429 ? "استنى نص دقيقة وجرّب تاني" : r.ok ? "بعتنا الإشعار، بص على موبايلك" : "ما عرفناش نبعت، جرّب تاني");
+  }).catch(function(){ toast("ما عرفناش نبعت، جرّب تاني"); }).then(function(){ setTimeout(function(){ var b2 = $("pushTest"); if (b2) { b2.disabled = false; b2.textContent = "جرّب دلوقتي (يوصلك إشعار حالا)"; } }, 3000); });
+}
 function pushOn(){
   var b = $("pushYes"); if (b) { b.disabled = true; b.textContent = "لحظة..."; }
   setTimeout(function(){ var b2 = $("pushYes"); if (b2 && b2.disabled) { b2.disabled = false; b2.textContent = "أيوه، فكّرني كل يوم"; } }, 25000);
@@ -1214,10 +1249,10 @@ function pushOn(){
     return navigator.serviceWorker.ready.then(function(r){
       return r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(PUSH.key)});
     }).then(function(sub){
-      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC, first:true})});
+      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC, first:true, t:(LS.getItem("gold_push_t") || "09:00")})});
     }).then(function(r){
       if (!r.ok) throw 0;
-      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast("تمام، هيوصلك السعر كل يوم الصبح، وبعتنالك أول إشعار دلوقتي");
+      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast("تمام، بعتنالك أول إشعار دلوقتي. اختار الساعة اللي تحبها تحت");
     });
   }).catch(function(){ bump("push_err"); if (b) { b.disabled = false; b.textContent = "أيوه، فكّرني كل يوم"; } toast("ما عرفناش نفعّل التذكير، جرّب تاني"); });
 }
@@ -1245,7 +1280,7 @@ function pushRefresh(){
       });
     }).then(function(sub){
       if (!sub) return;
-      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC})}).then(function(r){ if (r.ok) LS.setItem("gold_push_day", TODAY); });
+      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC, t:(LS.getItem("gold_push_t") || "09:00")})}).then(function(r){ if (r.ok) LS.setItem("gold_push_day", TODAY); });
     });
   }).catch(function(){});
 }

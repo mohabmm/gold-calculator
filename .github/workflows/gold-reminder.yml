@@ -1,0 +1,14 @@
+# بيبعت التذكير اليومي بسعر الدهب في الساعة اللي كل واحد اختارها.
+# كل 5 دقايق بيسأل الموقع: مين ميعاده جه ولسه ما استلمش النهارده؟ والموقع هو اللي بيبعت.
+name: gold-reminder
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 60 https://eldahab.org/api/push-daily

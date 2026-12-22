@@ -39,6 +39,12 @@ async function sendEmpty(endpoint) {
   return r.status;
 }
 
+// الوقت والتاريخ بتوقيت القاهرة (بيراعي التوقيت الصيفي)
+function cairoNow() {
+  const p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  return { day: p.year + "-" + p.month + "-" + p.day, hm: p.hour + ":" + p.minute };
+}
+
 function hit(k, n) { return fetch("https://abacus.jasoncameron.dev/hit/gold_mm_2026/" + k).catch(() => {}); }
 
-module.exports = { storeReady, vapid, goodEndpoint, subKey, sendEmpty, hit, run: R.run };
+module.exports = { storeReady, vapid, goodEndpoint, subKey, sendEmpty, hit, cairoNow, run: R.run };
