@@ -510,6 +510,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .rmp b{font-family:Lalezar,"Lilita One",var(--display);font-weight:400;font-size:56px;line-height:1;background:linear-gradient(180deg,#fff 20%,#FFD23F);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-4deg);text-transform:uppercase}
 .rmp span{font-size:44px;color:#FFD23F;letter-spacing:4px;text-shadow:0 4px 0 rgba(0,0,0,.25)}.rmp small{font-weight:800;font-size:18px;color:#fff}
 @keyframes mpIn{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}@keyframes mpOut{to{transform:scale(.9);opacity:0}}
+.rwhy{margin:6px 0 0!important;font-weight:700;color:#9a2c16!important;background:#FFF1EC;border-radius:10px;padding:6px 10px;font-size:14.5px}.rrule{margin:6px 0 0!important;font-weight:800;color:#14532d!important;background:#E8FFF1;border-radius:10px;padding:6px 10px;font-size:14.5px}
 .rref{margin:6px 0 0!important;font-weight:800;color:#1d2a6b!important;background:#EEF1FF;border-radius:10px;padding:6px 10px;font-size:14px}
 .rhelp{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;min-height:44px;border-radius:12px;background:#25D366;color:#fff!important;font-weight:800;text-decoration:none;font-size:14.5px}.rrev small{display:block;color:#7a5300;font-weight:700;margin-bottom:4px}
 .rrev{margin:10px 0;padding:10px 12px;border-radius:14px;background:#FFF7E0;border:1px solid #F5D77A;text-align:start}.rrev b{display:block;margin-bottom:4px;color:#7a5300}.rrev span{display:block;font-weight:700;font-size:14px;color:#141622;padding:2px 0}
@@ -605,6 +606,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 <main class="wrap" id="app" aria-live="polite"></main>
 <script src="/statics/kit/theory.js?b=12221400"></script>
 <script src="/statics/kit/friction.js?b=12221400"></script>
+<script src="/statics/kit/why.js?b=12221400" defer></script>
 <script src="/statics/kit/bank.js?b=12221400" defer></script>
 <script src="/statics/kit/day.js?b=12202203" defer></script>
 <script>
@@ -2650,7 +2652,10 @@ function rPause(){ if(!R || R.phase!=='run' || R.sol) return; R.paused = true; S
 /* ---------- a run ---------- */
 function rPick(id,lv){
  gInit(); const miss = (S.miss && S.miss[id]) || [];
- if(R.reaskAt===R.done && R.missed.length){ const m = R.missed[R.missed.length-1]; if(!m.reasked && m.z){ m.reasked = true; R.reaskAt = -1; const q = qNorm(m.z, m.id, m.j); q.again = true; q.reasked = true; return q; } }
+ if(R.reaskAt===R.done && R.missed.length){ const m = R.missed[R.missed.length-1]; if(!m.reasked && m.z){ m.reasked = true; R.reaskAt = -1;
+  const e = qWhy(m), sib = e && (window.QWHY[id]||[]).filter(x=>x.sk===e.sk && x.j!==m.j && !R.used.has(x.j) && QB[id][x.j] && x.k===String((QB[id][x.j].q||{}).en||'').slice(0,24));
+  if(sib && sib.length){ const x = pick(sib); R.used.add(x.j); const q = qNorm(QB[id][x.j], id, x.j); q.again = true; q.reasked = true; q.sim = true; return q; }
+  const q = qNorm(m.z, m.id, m.j); q.again = true; q.reasked = true; return q; } }
  if(R.done===0 || R.reaskAt===R.done){ const j = miss.find(j=>!R.used.has(j) && QB[id][j]); if(j!=null){ R.used.add(j); R.reaskAt = -1; const q = qNorm(QB[id][j], id, j); q.again = true; return q; } }
  const all = QB[id].map((z,j)=>({z,j})).filter(x=>x.z.lv===lv);
  let pool = all.filter(x=>!R.used.has(x.j)); if(!pool.length) pool = QB[id].map((z,j)=>({z,j})).filter(x=>!R.used.has(x.j)); if(!pool.length) pool = all;
@@ -2756,11 +2761,17 @@ function dayLog(q, ok){ try{ if(!window.KDay || !q || q.j==null) return; const r
  window.KDay.log({id:q.id, ok:!!ok, key:'v2:'+q.id+':'+q.j, text:bidi(q.q), ans:bidi(String(right)), mode:'v2', th:q.j >= (QB0[q.id]||1e9)}); }catch(e){} }
 function dayLink(){ if(!window.KDay) return ''; const u = new URLSearchParams(location.search), o = new URLSearchParams(); if(u.get('t')) o.set('t', u.get('t')); o.set('lang', S.lang==='en'?'en':'ar');
  return `<a class="rbtn ghost" href="/statics/day/?${o.toString()}${/#(.*[&])?test\b/.test(location.hash) ? '#test' : ''}">📋 ${S.lang==='ar' ? 'ملخص مذاكرة النهارده' : 'Today’s study summary'}</a>`; }
+// Duolingo-style feedback (statics/kit/why.js): why THIS pick is wrong, then the one rule; a miss comes back as a similar question
+function qWhy(q){ const L = window.QWHY && q && window.QWHY[q.id]; if(!L || !q.z) return null; const e = L.find(x=>x.j===q.j); return e && e.k === String((q.z.q||{}).en||'').slice(0,24) ? e : null; }
+function whyBox(q, pickd){ const e = qWhy(q); if(!e) return ''; const l = q.l==='en' ? 'en' : 'ar', ar = S.lang==='ar';
+ let w = null; if(pickd){ if(q.t==='tf') w = (e.w[l]||[])[0]; else if(pickd.j!=null) w = (e.w[l]||[])[pickd.j]; }
+ const dir = q.l==='en' ? ' dir="ltr" class="en"' : '';
+ return (w ? `<p class="rwhy"${dir}>🤔 ${bidi(w)}</p>` : '') + (e.r && e.r[l] ? `<p class="rrule"${dir}>📌 ${bidi(e.r[l])}</p>` : ''); }
 function tfTxt(q, lane){ return q.l==='en' ? (lane<0 ? 'True' : 'False') : (lane<0 ? 'صح' : 'غلط'); }
 function rShowQ(){
  const g = R.gate, q = g.q, t = RT(), el = document.getElementById('rq'); g.shown = true; const en = q.l==='en';
  const ord = [-1,0,1].map(l=>g.lanes.find(x=>x.lane===l));
- el.innerHTML = `<div class="rqh"><span class="tag lv${g.lv}">${t.lv[g.lv-1]}</span>${q.again?`<span class="tag ag">🔁 ${GT().again2}</span>`:''}<span class="rgn">${t.gateN(num(R.done+1),num(R.nG))}</span></div>
+ el.innerHTML = `<div class="rqh"><span class="tag lv${g.lv}">${t.lv[g.lv-1]}</span>${q.again?`<span class="tag ag">🔁 ${q.sim ? (S.lang==='ar' ? 'شبه اللي غلطت فيه' : 'Like the one you missed') : GT().again2}</span>`:''}<span class="rgn">${t.gateN(num(R.done+1),num(R.nG))}</span></div>
   <div class="rqtools"><button class="rtl" data-ract="qlang">${en ? 'ع عربي' : 'EN English'}</button><button class="rtl" data-ract="calc">🧮 ${GT().calc}</button>${q.t!=='tf' && !g.hinted && (S.coins||0) >= GT().hintCost ? `<button class="rtl rhb" data-ract="hint">💡 ${GT().hint} · ${num(GT().hintCost)}🪙</button>` : ''}</div>
   <div class="rqt${en?' en':''}">${bidi(q.q)}</div>
   <div class="rqo${en?' en':''}">${ord.map((x,k)=> x ? `<button class="ro c${k}" data-ract="lane" data-l="${k-1}"><i>${['⬅','⬆','➡'][k]}</i><span>${q.t==='tf' ? tfTxt(q, x.lane) : bidi(q.o[x.j])}</span></button>` : `<div class="ro wall"><i>⛔</i></div>`).join('')}</div>
@@ -2772,7 +2783,7 @@ function rShowQ(){
 // switch the question and its choices between Arabic and English (the game itself stays Arabic)
 function qLangToggle(){
  const g = R && R.gate; if(!g || !g.shown || g.hit) return; S.qlang = g.q.l==='en' ? 'ar' : 'en'; save();
- const old = g.q, q = qNorm(old.z, old.id, old.j); q.again = old.again; g.q = q; R.q = q;
+ const old = g.q, q = qNorm(old.z, old.id, old.j); q.again = old.again; q.sim = old.sim; g.q = q; R.q = q;
  g.lanes.forEach(L=>{ L.txt = q.t==='tf' ? tfTxt(q, L.lane) : stripM(q.o[L.j]); });
  if(G3 && G3.on){ const o = R.objs.find(x=>x.k==='gate' && x.g===g); if(o && o.m){ const i = G3.live.indexOf(o); if(i>=0) G3.live.splice(i,1); r3Give(o); } else if(g.mesh){ const m = g.mesh; G3.scene.remove(m); (m.userData.tex||[]).forEach(t=>t.dispose()); const pi = G3.prep.indexOf(m); if(pi>=0) G3.prep.splice(pi,1); g.mesh = null; } }
  R.fz = 0; SFX.tap(); rShowQ();
@@ -2835,7 +2846,7 @@ function rGateHit(o){
  (el.querySelector('.rbar')||el.querySelector('.rhint')||el.appendChild(document.createElement('div'))).outerHTML = `<div class="rfb"><b>${ok?'✓':'✗'} ${ok?t.ok:t.no+': '+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p>${ok ? '' : `<p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}`}${ok?'':`<button class="rbtn" data-ract="learnok">${t.learnOk}</button>`}</div>`;
  if(V2 && ok){ el.innerHTML = `<div class="rfb"><b>✓ ${t.ok}</b></div>`; el.classList.add('mini'); R.fbT = .9; }
  else if(V2){ // wrong: stop, show why, and wait for «فهمت» (a right answer keeps flowing)
-  el.innerHTML = `<div class="rfb"><b>✗ ${(S.lang==='ar' ? 'الإجابة الصح: ' : 'Right answer: ')+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b><p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p><p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}<button class="rbtn" data-ract="learnok">${t.learnOk}</button></div>`; R.fbT = 99; R.learn = true; }
+  el.innerHTML = `<div class="rfb"><b>✗ ${(S.lang==='ar' ? 'الإجابة الصح: ' : 'Right answer: ')+bidi(q.t==='tf'?right.txt:q.o[right.j])}</b>${whyBox(q, pickd)}<p${q.l==='en'?' dir="ltr" class="en"':''}>${bidi(q.exp)}</p><p class="rref">📖 ${GT().studyFrom} ${escH(BOOK[S.lang==='ar'?'ar':'en'])}، ${escH(qRef(q))}</p>${helpBtn(q, pickd ? (q.t==='tf' ? tfTxt(q, pickd.lane) : q.o[pickd.j]) : null)}<button class="rbtn" data-ract="learnok">${t.learnOk}</button></div>`; R.fbT = 99; R.learn = true; }
  else { R.fbT = ok ? 2.4 : 99; if(!ok) R.learn = true; }
  if(R.done>=R.nG){ R.gate = null; R.objs.push({k:'fin', z:o.z+R.vBase*5.5}); }
  else rSchedule(o.z);
