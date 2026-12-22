@@ -168,39 +168,26 @@ select{width:100%;font-size:1.15rem;padding:11px;border-radius:12px;border:2px s
 .sheet .btn.alt{background:#fff;color:#1b1408;border:2px solid #1b1408}
 .sheet .sm{font-size:.9rem;color:#5a4a2a;margin:8px 0 0}
 footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
+.orpick{margin:14px 2px 0;font-size:.92rem;color:#cdbb95}
+.orpick+.chips{margin-top:6px}
+.modelinks{display:flex;flex-direction:column;gap:2px;margin-top:12px;border-top:1px solid #3a2e16;padding-top:8px}
+.lnk{background:none;border:0;color:#f6d77a;font-family:inherit;font-size:.95rem;font-weight:700;text-align:right;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#calcCard .brandrow{font-size:.88rem;font-weight:600;color:#cdbb95;margin-top:12px}
+#calcCard .brandrow select{font-size:.92rem;padding:6px 8px;flex:0 1 auto}
+#calcCard{border-color:#b8913a}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header>
-  <h1>سعر سبيكة الدهب النهارده</h1>
-  <p class="sub">بفلوسك تجيب كام جرام، وسبايكك تتباع بكام النهارده.</p>
+  <h1>بفلوسك تجيب كام جرام سبايك دهب؟</h1>
+  <p class="sub">اكتب المبلغ ودوس احسب. بسعر النهارده والمصنعية محسوبة.</p>
   <div class="a2hsSlot top hide" id="topA2"></div>
  </header>
 
- <section class="card back hide" id="back"></section>
 
- <section class="card" id="priceCard">
-  <div class="price">
-   <div class="pbox"><span>جرام عيار 24 تشتريه بـ</span><b id="p24s">...</b><span id="p24b"></span></div>
-   <div class="pbox"><span>جرام عيار 21 تشتريه بـ</span><b id="p21s">...</b><span id="p21b"></span></div>
-  </div>
-  <div class="barrow" id="bar10"></div>
-  <p class="day" id="day"></p>
-  <details class="hist" id="histBox"><summary>السعر في آخر 10 أيام</summary>
-   <svg class="spark hide" id="spark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
-   <p class="trend" id="trend"></p>
-  </details>
-  <div class="prow"><p class="ptime" id="ptime">بنجيب سعر النهارده...</p><button class="pshare" id="shPrice">ابعت السعر واتساب</button></div>
- </section>
 
- <div class="tabs" role="tablist">
-  <button class="tab on" data-t="buy" role="tab">عايز أشتري</button>
-  <button class="tab" data-t="own" role="tab">عندي سبايك</button>
-  <button class="tab" data-t="cert" role="tab">دهب ولا شهادة؟</button>
- </div>
-
- <label class="brandrow"><span>سبايك شركة</span><select id="brand" aria-label="شركة السبيكة"></select></label>
+ <label class="brandrow"><span>الحسبة على سبايك</span><select id="brand" aria-label="شركة السبيكة"></select></label>
 
  <section class="card hide" id="ownCard">
   <h2>سبايكك تتباع بكام النهارده؟</h2>
@@ -221,12 +208,15 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
   <p class="saved hide" id="ownSaved">سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك. ارجع أي يوم تلاقي قيمتها بسعر اليوم.</p>
   <div class="a2hsSlot"></div>
   <button class="btn alt" id="shApp">ابعت الحاسبة لأهلك (من غير أرقامك)</button>
+  <div class="modelinks"><button class="lnk" data-t="buy">← ارجع احسب بفلوسك</button></div>
  </section>
 
  <section class="card" id="calcCard">
   <label class="big" for="amt" id="amtLabel">معاك كام جنيه؟</label>
-  <input type="text" id="amt" inputmode="numeric" autocomplete="off" placeholder="مثلا 50000" maxlength="14">
+  <input type="text" id="amt" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="اكتب المبلغ هنا" maxlength="14">
   <p class="hint" id="amtHint"></p>
+  <button class="btn" id="go">احسب</button>
+  <p class="orpick">أو دوس على مبلغ وهنحسبهولك على طول:</p>
   <div class="chips" id="chips">
    <button class="chip" data-v="10000">10 آلاف</button>
    <button class="chip" data-v="50000">50 ألف</button>
@@ -236,7 +226,11 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <button class="chip" data-v="500000">نص مليون</button>
   </div>
   <div id="brandSlotCalc"></div>
-  <button class="btn" id="go">احسب</button>
+  <div class="modelinks">
+   <button class="lnk" data-t="own" id="lnkOwn">عندك سبايك؟ اعرف تتباع بكام النهارده ←</button>
+   <button class="lnk" data-t="cert" id="lnkCert">محتار بين الدهب والشهادة؟ قارن ←</button>
+   <button class="lnk hide" data-t="buy" id="lnkBuy">← ارجع احسب بفلوسك</button>
+  </div>
  </section>
 
  <section class="card hide" id="res">
@@ -285,6 +279,22 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
    <li>الشهادة بالجنيه، وسعر الدهب ماشي مع السعر العالمي وسعر الدولار، يطلع وينزل.</li>
   </ul>
   <p class="small">العائد المتوقع مش مضمون، البنك بيحدد الربح الفعلي وقت التوزيع، وكل شهادة ليها شروطها. ده حساب تقريبي مش نصيحة استثمار.</p>
+ </section>
+
+ <section class="card back hide" id="back"></section>
+
+ <section class="card" id="priceCard">
+  <div class="price">
+   <div class="pbox"><span>جرام عيار 24 تشتريه بـ</span><b id="p24s">...</b><span id="p24b"></span></div>
+   <div class="pbox"><span>جرام عيار 21 تشتريه بـ</span><b id="p21s">...</b><span id="p21b"></span></div>
+  </div>
+  <div class="barrow" id="bar10"></div>
+  <p class="day" id="day"></p>
+  <details class="hist" id="histBox"><summary>السعر في آخر 10 أيام</summary>
+   <svg class="spark hide" id="spark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <p class="trend" id="trend"></p>
+  </details>
+  <div class="prow"><p class="ptime" id="ptime">بنجيب سعر النهارده...</p><button class="pshare" id="shPrice">ابعت السعر واتساب</button></div>
  </section>
 
  <section class="card">
@@ -410,6 +420,7 @@ var MODE = "buy";
 var P = null, live = false, loading = true;
 try{ var c = JSON.parse(LS.getItem("gold_price")||"null"); if (c && c.k24 && c.k24.sell > 1000) P = c; }catch(e){}
 if (!P) P = FALLBACK;
+var AR_M = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 var MONTHS = ["يناير","فبراير","مارس","ابريل","مايو","يونيو","يوليو","اغسطس","سبتمبر","اكتوبر","نوفمبر","ديسمبر"];
 function normA(t){ return String(t||"").replace(/[إأآ]/g,"ا").trim(); }
 // "19 ديسمبر" -> تاريخ
@@ -459,8 +470,9 @@ function showPrice(){
       tr.innerHTML = "من يوم " + hs[0].d + " لحد النهارده: من " + fmt(first) + " لـ " + fmt(P.k24.sell) + " " + (cht < 0 ? '<b class="down">(نزل ' + pct(-cht) + ")</b>" : '<b class="up">(طلع ' + pct(cht) + ")</b>");
     } else { sp.classList.add("hide"); tr.textContent = ""; }
   } else { day.textContent = ""; sp.classList.add("hide"); tr.textContent = ""; }
-  fillTable();
-  renderOwn(); renderBack();
+  try{ fillTable(); }catch(e){}
+  try{ renderOwn(); }catch(e){}
+  try{ renderBack(); }catch(e){}
 }
 function loadPrice(){
   if (!window.fetch) { loading = false; showPrice(); return; }
@@ -776,11 +788,21 @@ function setMode(m, quiet){
   $("go").textContent = m === "cert" ? "قارن" : "احسب";
   var br = document.querySelector(".brandrow"), slot = $(own ? "brandSlotOwn" : "brandSlotCalc");
   if (br && slot && br.parentNode !== slot) slot.appendChild(br);
+  if (br) br.querySelector("span").textContent = own ? "سبايك شركة" : "الحسبة على سبايك";
+  $("lnkOwn").classList.toggle("hide", own);
+  $("lnkCert").classList.toggle("hide", m === "cert");
+  $("lnkBuy").classList.toggle("hide", m !== "cert");
   if (!quiet && m !== "buy") once("tab_" + m);
   if (m === "cert" && has && !quiet) setTimeout(function(){ try{ $("cert").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }, 60);
 }
-Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
-  t.addEventListener("click", function(){ setMode(t.getAttribute("data-t")); });
+Array.prototype.forEach.call(document.querySelectorAll(".lnk[data-t]"), function(t){
+  t.addEventListener("click", function(){
+    var m = t.getAttribute("data-t"); setMode(m);
+    if (m === "cert" && last && !last.none) return;
+    var card = m === "own" ? $("ownCard") : $("calcCard");
+    try{ card.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){}
+    if (m !== "own" && !(m === "cert" && last && !last.none)) setTimeout(function(){ try{ amt.focus(); }catch(e){} }, 350);
+  });
 });
 
 /* ===== عندي سبايك ===== */
@@ -839,7 +861,6 @@ $("ownForm").addEventListener("submit", function(e){
 });
 
 /* ===== أهلا بيك تاني ===== */
-var AR_M = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 function dayLabel(k){
   var y = new Date(); y.setDate(y.getDate()-1);
   if (k === dayKey(y)) return "امبارح";
