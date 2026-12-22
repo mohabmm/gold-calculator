@@ -498,6 +498,7 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 .lpick{display:flex;flex-direction:column;gap:12px;margin-top:6px}.hmplay.en{background:linear-gradient(180deg,#9EC1FF,#2E5BFF);color:#fff;box-shadow:0 6px 0 #1a3bb5,0 14px 30px rgba(46,91,255,.35)}.hmt small{display:block;font-size:26px;margin-top:6px}
 .hmex{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;border:0;border-inline-start:4px solid #FFD23F;border-radius:16px;padding:10px 12px;font:inherit;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;text-align:start}.hmex>i{font-style:normal;font-size:22px;flex:none}.hmex span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hmex b{font-size:15px;font-weight:800}.hmex small{font-size:12px;opacity:.85;font-weight:600}.hmex em{font-style:normal;font-size:22px;opacity:.7;flex:none}.hmex:active{transform:scale(.98)}
 .exmk{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:10px;background:#eef1ff;color:#3b3f8f;font-size:12px;font-weight:800;vertical-align:middle}.exstep em{margin-inline-start:auto;flex:none;font-style:normal;font-size:12px;font-weight:800;color:#6b7190}.exh b{font-variant-numeric:tabular-nums}
+.hmmode{display:flex;margin-top:10px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}.hmmode button{flex:1;border:0;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:13.5px;padding:8px 6px;cursor:pointer}.hmmode button+button{border-inline-start:1.5px solid rgba(255,255,255,.35)}.hmmode button.on{background:rgba(255,210,63,.95);color:#1b1b1b}.hmmodep{margin:5px 0 0;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.8);text-align:center}
 .hmdq{display:block;width:100%;margin-top:12px;border:0;border-radius:16px;padding:10px 12px;font:inherit;font-weight:800;font-size:13px;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;text-align:start}.hmdq i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}.hmdq i b{display:block;height:100%;background:#7CFFB2;transform-origin:inline-start}.hmdq.done{color:#7CFFB2}
 .hmtile{flex:1;border:0;border-radius:16px;padding:10px 4px;font:inherit;font-weight:800;font-size:13px;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;position:relative}
 .hmtile i{font-style:normal;font-size:24px}.hmtile.hot::after,.hmtile.hot2::after{content:'';position:absolute;top:8px;inset-inline-end:10px;width:9px;height:9px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 3px rgba(255,59,92,.3)}
@@ -608,13 +609,13 @@ bdi.m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%}bdi
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
-<script src="/statics/kit/theory.js?b=12222120"></script>
-<script src="/statics/kit/friction.js?b=12222120"></script>
-<script src="/statics/kit/why.js?b=12222120" defer></script>
-<script src="/statics/kit/bank.js?b=12222120" defer></script>
+<script src="/statics/kit/theory.js?b=12222145"></script>
+<script src="/statics/kit/friction.js?b=12222145"></script>
+<script src="/statics/kit/why.js?b=12222145" defer></script>
+<script src="/statics/kit/bank.js?b=12222145" defer></script>
 <script src="/statics/kit/day.js?b=12202203" defer></script>
 <script>
-const BUILD='12222120';
+const BUILD='12222145';
 {
 /* =========================================================
    Settings
@@ -1339,6 +1340,8 @@ for(const k in QB_MORE) QB[k].push(...QB_MORE[k]);
 if(window.SFR){ QB.m5 = SFR.m5.QB.slice(); QB.m6 = SFR.m6.QB.slice(); } // lessons 1-5 and 1-6: friction (statics/kit/friction.js)
 // theory half of the exam (definitions, rules, reasons, true/false), shared with the other modes: statics/kit/theory.js
 const QB0 = {}; for(const k in QB) QB0[k] = QB[k].length; // items from here on are theory (statics/kit/theory.js)
+// how the student wants to play, picked on the home screen: «زي الامتحان» (default: half the gates theory, two step-by-step written solutions a run) or «تمرين سريع» (mostly problems, one written solution)
+const EXMODE = () => !S || S.qmode!=='quick';
 if(window.STX) for(const k in window.STX) if(QB[k]) QB[k].push(...window.STX[k]);
 {
 // ministry-exam wording: a condition, then "... = ........ unit", choices are numbers only (choice 0 is the right one)
@@ -2457,6 +2460,8 @@ function rMenu(){
    <h1 class="hmt">${ar ? 'جري<br>الاستاتيكا' : 'Statics<br>Run'}</h1>
    ${k.teacher ? (()=>{ const tb = tBrand(k.teacher); return `<div class="hmtb" style="--tc:${tb.color}"><span class="tav">${escH(tb.ini)}${tb.photo ? `<img src="${tb.photo}" alt="" onerror="this.remove()">` : ''}</span><b>${escH(ar ? 'مع '+tName(k.teacher) : 'with '+tName(k.teacher))}</b></div>`; })() : `<p class="hmteach">${ar ? 'تانية ثانوي · الترم الأول' : 'Year 2 secondary · Term 1'}</p>`}
    <button class="hmplay" data-ract="play" data-i="${nx}"><b>▶ ${ar ? 'العب' : 'Play'}</b><small>${escH(g.cities[nx])} · ${ar ? 'درس' : 'Lesson'} ${M[nx].n}</small></button>
+   <div class="hmmode" role="radiogroup" aria-label="${ar ? 'طريقة اللعب' : 'Play mode'}"><button role="radio" aria-checked="${EXMODE()}" class="${EXMODE() ? 'on' : ''}" data-ract="qmode" data-v="exam">${EXMODE() ? '✓ ' : ''}${ar ? '📝 زي الامتحان' : '📝 Exam-like'}</button><button role="radio" aria-checked="${!EXMODE()}" class="${EXMODE() ? '' : 'on'}" data-ract="qmode" data-v="quick">${EXMODE() ? '' : '✓ '}${ar ? '⚡ تمرين سريع' : '⚡ Quick practice'}</button></div>
+   <p class="hmmodep">${EXMODE() ? (ar ? 'نص الأسئلة نظري ومسألتين بالخطوات زي المقالي' : 'Half theory, and two step-by-step problems like the written part') : (ar ? 'مسائل اختيار من متعدد أكتر ومسألة واحدة بالخطوات' : 'Mostly multiple-choice problems, one step-by-step problem')}</p>
    ${S.dq ? `<button class="hmdq${S.dq.done?' done':''}" data-ract="${S.dq.done?'noop':'play'}" data-i="${S.dq.si}"><span>🎯 ${S.dq.done ? g.dqDone : g.dq(num(Math.min(S.dq.ok,DQ_N)), num(DQ_N), M[S.dq.si].n)}</span><i><b style="transform:scaleX(${Math.min(1,S.dq.ok/DQ_N).toFixed(2)})"></b></i></button>` : ''}
    ${exBanOn() ? exBan() : ''}
    <div class="hmrow">
@@ -2505,6 +2510,7 @@ function runClick(e){
  switch(a){
   case 'v2send': v2Send(); break;
   case 'play': SFX.tap(); rStart(i); break;
+  case 'qmode': SFX.tap(); S.qmode = b.dataset.v==='quick' ? 'quick' : 'exam'; save(); ev('qmode_'+S.qmode); rMenu(); break;
   case 'go': SFX.tap(); S.runHow = true; save(); rStart(i); break;
   case 'lock': SFX.bad(); rFlash(RT().locked); break;
   case 'street': SFX.tap(); closeRun(); if(!S.seenStreet && !sheetOpen) setTimeout(intro, 250); break;
@@ -2669,8 +2675,10 @@ function rPick(id,lv){
  if(R.done===0 || R.reaskAt===R.done){ const j = miss.find(j=>!R.used.has(j) && QB[id][j]); if(j!=null){ R.used.add(j); R.reaskAt = -1; const q = qNorm(QB[id][j], id, j); q.again = true; return q; } }
  const all = QB[id].map((z,j)=>({z,j})).filter(x=>x.z.lv===lv);
  let pool = all.filter(x=>!R.used.has(x.j)); if(!pool.length) pool = QB[id].map((z,j)=>({z,j})).filter(x=>!R.used.has(x.j)); if(!pool.length) pool = all;
- // about 1 in 4 gates is theory (the true/false walls add more): the real mid-year papers are mostly problems
- { const th = pool.filter(x=>x.j >= (QB0[id]||1e9)), pr = pool.filter(x=>x.j < (QB0[id]||1e9)); if(th.length && pr.length) pool = Math.random() < .25 ? th : pr; }
+ // exam-like mode: half the gates are theory; quick practice: about 1 in 4 (the true/false walls add more)
+ { const isTh = x => x.j >= (QB0[id]||1e9), th = pool.filter(isTh), pr = pool.filter(x=>!isTh(x));
+  if(Math.random() < (EXMODE() ? .5 : .25)){ const left = QB[id].map((z,j)=>({z,j})).filter(x=>isTh(x) && !R.used.has(x.j)), near = left.filter(x=>x.z.lv >= lv-1); const T = th.length ? th : near.length ? near : left; if(T.length) pool = T; } // theory has no level-3 items: take the nearest level
+  else if(pr.length) pool = pr; }
  const x = pick(pool); R.used.add(x.j); return qNorm(x.z, id, x.j);
 }
 function rStart(si, lv0){ { const sp = document.getElementById('rspd'); if(sp) sp.classList.remove('on'); }
@@ -2879,7 +2887,7 @@ const ruleLine = q => { if(!q || q.rule) return ''; const e = qWhy(q), l = q.l==
 function tfMaybe(){
  if(!V2 || !R || R.phase!=='run' || R.tfw || R.sol || R.learn || R.frozen || R.tut || R.riding || R.ride || R.fire>0 || R.fbT>0 || R.tfT>0) return;
  const g = R.gate; if(!g || g.shown || g.hit || R.done<1 || R.done>=R.nG || R.tfGap===R.done) return;
- if(!R.solDone && R.done>=3 && window.QGEN) return;
+ if(window.QGEN && ((!R.solDone && R.done>=3) || (EXMODE() && R.solDone===1 && R.done>=5))) return; // the written solution comes first
  if(R.t - (R.ansT||0) < 3) return; // a breath after the gate, and by then a reward ride has shown itself
  if(R.y > .01 || R.objs.some(o=>!o.gone && o.t && o.t!=='heart' && o.t!=='magnet' && o.z > R.dist-1)) return; // a ride prize is still ahead: the statement waits, so a ride never wipes it mid-read
  const base = Math.max(72, R.vBase*5.2), z = R.dist + Math.max(base, Math.min(93, base + Math.max(0, R.v - R.vBase*.86))); // about 6 seconds to read it at the reading pace; a fast runner gets the wall a bit further, so the slow-down can be gentle
@@ -2918,8 +2926,8 @@ function tfTick(dt){ if(!R) return; const w = R.tfw;
  { const on = !!(R.tfw || R.tfT>0); if(on !== !!R.tfOn){ R.tfOn = on; const d = document.getElementById('run'); if(d) d.classList.toggle('tfon', on); } } // the missions panel steps aside while a statement is up
  tfMaybe(); solMaybe(); }
 /* ---------- once per run: build a written solution line by line, the way it is written on the exam paper (statics/kit/bank.js) ---------- */
-function solMaybe(){ if(!V2 || !R || R.solDone || R.phase!=='run' || R.done<3 || R.done>=R.nG || R.learn || R.frozen || R.fbT>0 || R.tfT>0 || R.tfw || R.riding || R.ride || R.fire>0 || R.t - (R.ansT||0) < 3.5 || R.y>.01 || (R.gate && R.gate.shown) || !window.QGEN) return;
- let q = null; try{ q = window.QGEN.steps(R.id); }catch(e){} R.solDone = 1; if(!q || !q.steps || !q.steps.length) return;
+function solMaybe(){ if(!V2 || !R || (R.solDone||0) >= (EXMODE() ? 2 : 1) || R.phase!=='run' || R.done < (R.solDone ? 5 : 3) || R.done>=R.nG || R.learn || R.frozen || R.fbT>0 || R.tfT>0 || R.tfw || R.riding || R.ride || R.fire>0 || R.t - (R.ansT||0) < 3.5 || R.y>.01 || (R.gate && R.gate.shown) || !window.QGEN) return;
+ let q = null; try{ q = window.QGEN.steps(R.id); for(let k=0;k<6 && q && R.solTxt && q.q.ar===R.solTxt;k++) q = window.QGEN.steps(R.id); }catch(e){} R.solDone = (R.solDone||0) + 1; if(q && q.q) R.solTxt = q.q.ar; // the second one is a different problem if(!q || !q.steps || !q.steps.length) return;
  R.paused = true; R.sol = {q, i:0, wrong:0}; rideSoundStop(); SFX.tap(); solShow(); }
 function solShow(){ const s = R && R.sol; if(!s) return; const L = S.lang==='ar' ? 'ar' : 'en', ar = L==='ar', q = s.q, n = q.steps.length, done = s.i >= n;
  const lines = q.steps.slice(0, s.i).map((st,k)=>`<p><i>${num(k+1)}.</i>${st.ok[L]}</p>`).join(''); let body;
