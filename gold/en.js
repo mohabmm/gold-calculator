@@ -388,5 +388,20 @@ window.GOLD_EN = {
 "<p><b>تحب نقولك كل يوم الـ ": "<p><b>Want us to tell you every day how many grams your ",
 " جنيه بتوعك بقت تجيب كام جرام؟</b> إشعار واحد في اليوم بسعر الدهب، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p>": " EGP buys now?</b> One notification a day with the gold price, at the time you choose, and you can stop it anytime.</p>",
 "<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p>": "<p><b>Want us to send you the gold price every day?</b> Just one notification a day, at the time you choose, and you can stop it anytime.</p>",
-"<button class=\"btn\" id=\"pushYes\">أيوه، فكّرني كل يوم</button>": "<button class=\"btn\" id=\"pushYes\">Yes, remind me every day</button>"
+"<button class=\"btn\" id=\"pushYes\">أيوه، فكّرني كل يوم</button>": "<button class=\"btn\" id=\"pushYes\">Yes, remind me every day</button>",
+"اعرف فلوسك تجيب كام جرام دهب النهارده": "See how many grams of gold your money buys today",
+"سعر الصاغة النهارده": "Today's jewelers' price",
+"حدّث السعر": "Update price",
+"التفاصيل": "Details",
+"أو اختار مبلغ:": "Or pick an amount:",
+"عايز تشتري؟ سيب منطقتك ونرد عليك": "Want to buy? Leave your area and we'll get back to you",
+"قولنا انت فين، وهنرد عليك على الواتساب لو نعرف محل كويس قريب منك.": "Tell us where you are, and we'll reply on WhatsApp if we know a good shop near you.",
+"شوف التفاصيل: المصنعية والكاش باك والشركة": "See details: making charge, cashback and company",
+"حفظنا الحسبة على موبايلك، ولما ترجع نقولك بقت تجيب كام.": "We saved this calculation on your phone. When you come back, we'll tell you what it buys then.",
+"هتدفع <b>": "You pay <b>",
+" جنيه</b>، ويفضل معاك ": " EGP</b>, and you have left ",
+"تمام، وصلنا طلبك. هنرد عليك على الواتساب لو نعرف محل كويس قريب من ": "Done, we got your request. We'll reply on WhatsApp if we know a good shop near ",
+". لو عايز نرد عليك، اضغط تاني وسيب رقمك.": ". If you'd like a reply, tap again and leave your number.",
+"سيب رقمك ونرد عليك": "Leave your number and we'll reply",
+"رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نرد عليك. إحنا مش بنبيع دهب ولا بنحجز سعر.": "Your number won't be shown to anyone or sold; we'll only use it to reply to you. We don't sell gold or reserve prices."
 };
