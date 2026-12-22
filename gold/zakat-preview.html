@@ -1738,7 +1738,7 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
     show18();
     var g24 = zn("zG24"), g21 = zn("zG21"), g18 = k18ok() ? zn("zG18") : 0, hint = $("zHint");
     var cash = zm("zCash"), cert = zm("zCert"), trade = zm("zTrade"), debt = zm("zDebt");
-    if (!(g24 + g21 + g18 + cash + cert + trade > 0)) { hint.textContent = T("اكتب اللي عندك في خانة واحدة على الأقل"); try{ $("zG24").focus(); }catch(e){} return; }
+    if (!(g24 + g21 + g18 + cash + cert + trade > 0)) { $("zOut").classList.add("hide"); hint.textContent = T("اكتب اللي عندك في خانة واحدة على الأقل"); try{ $("zG24").focus(); }catch(e){} return; }
     if (!(P && P.k24 && P.k21)) { hint.textContent = T("لسه بنجيب سعر النهارده، جرّب كمان ثانية"); return; }
     hint.textContent = "";
     var gold = Math.round(g24 * P.k24.sell + g21 * P.k21.sell + (g18 ? g18 * P.k18.sell : 0));
