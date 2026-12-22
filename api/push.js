@@ -1,10 +1,8 @@
 // تسجيل ووقف التذكير اليومي بسعر الدهب، واختيار ساعته، وتجربته.
 // GET ?a=key  -> جاهز ولا لأ + المفتاح العام
-// POST {a:"sub", sub, src, t, first, daily, z} / {a:"zak", endpoint, z} / {a:"daily", endpoint, on}
-// daily:false = الزائر عايز تذكير الزكاة بس من غير سعر كل يوم. z = {c:"h"|"g", m, d} ميعاد الزكاة كل سنة.
 // POST {a:"sub", sub, src, t, first} / {a:"time", endpoint, t} / {a:"test", endpoint} / {a:"unsub", endpoint}
 const { body, send } = require("./_lib");
-const { storeReady, vapid, goodEndpoint, subKey, run, sendEmpty, cairoNow, goodZ } = require("./_push");
+const { storeReady, vapid, goodEndpoint, subKey, run, sendEmpty, cairoNow } = require("./_push");
 
 const ip = req => String(req.headers["x-forwarded-for"] || "x").split(",")[0].trim().slice(0, 60);
 const goodTime = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(t || ""));
@@ -16,7 +14,7 @@ module.exports = async (req, res) => {
       // ملخص بس (من غير عناوين): عدد المشتركين حسب خدمة الإشعارات والساعة
       const [all] = await run([["HGETALL", "push:subs"]]);
       const out = []; const list = all || [];
-      for (let i = 0; i < list.length; i += 2) { try { const o = JSON.parse(list[i + 1]); out.push({ host: new URL(o.e).hostname, t: o.t || "", d: o.d || "", src: o.src || "", at: o.at || 0, last: o.r || "", daily: o.dl !== 0, zakat: o.z ? o.z.c : "" }); } catch (e) {} }
+      for (let i = 0; i < list.length; i += 2) { try { const o = JSON.parse(list[i + 1]); out.push({ host: new URL(o.e).hostname, t: o.t || "", d: o.d || "", src: o.src || "", at: o.at || 0, last: o.r || "" }); } catch (e) {} }
       return send(res, 200, { n: out.length, subs: out });
     }
     if (req.method === "GET") return send(res, 200, { ready: true, key: vapid().pub });
@@ -37,13 +35,8 @@ module.exports = async (req, res) => {
       // أول مرة: الإشعار التجريبي اللي بنبعته دلوقتي بيتحسب بتاع النهارده لو ميعاده عدّى
       const now = cairoNow();
       const d = o.d || (b.first === true && t <= now.hm ? now.day : "");
-      const rec = { e: s.endpoint, src, t, d, at: o.at || Date.now() };
-      const dl = b.daily === false ? 0 : b.daily === true ? 1 : (o.dl === 0 ? 0 : 1);
-      if (dl === 0) rec.dl = 0;
-      const z = b.z === null ? null : goodZ(b.z) ? { c: b.z.c, m: b.z.m, d: b.z.d } : (o.z || null);
-      if (z) { rec.z = z; if (o.zd) rec.zd = o.zd; }
-      await run([["HSET", "push:subs", k, JSON.stringify(rec)]]);
-      if (b.first === true && !old && dl === 1) {
+      await run([["HSET", "push:subs", k, JSON.stringify({ e: s.endpoint, src, t, d, at: o.at || Date.now() })]]);
+      if (b.first === true && !old) {
         let st = "err"; try { st = await sendEmpty(s.endpoint); } catch (e) {}
         try { const o2 = JSON.parse((await run([["HGET", "push:subs", k]]))[0]); const n2 = cairoNow(); o2.r = n2.day + " " + n2.hm + " first " + st; await run([["HSET", "push:subs", k, JSON.stringify(o2)]]); } catch (e) {}
       }
@@ -59,22 +52,6 @@ module.exports = async (req, res) => {
       if (o.d === cairoNow().day && b.t > cairoNow().hm) o.d = "";
       await run([["HSET", "push:subs", k, JSON.stringify(o)]]);
       return send(res, 200, { ok: true, t: b.t });
-    }
-    if (b.a === "zak" || b.a === "daily") {
-      if (!b.endpoint) return send(res, 400, { ok: false });
-      const k = subKey(String(b.endpoint));
-      const [cur] = await run([["HGET", "push:subs", k]]);
-      if (!cur) return send(res, 404, { ok: false });
-      const o = JSON.parse(cur);
-      if (b.a === "zak") {
-        if (b.z === null) { delete o.z; delete o.zd; }
-        else if (goodZ(b.z)) { const same = o.z && o.z.c === b.z.c && o.z.m === b.z.m && o.z.d === b.z.d; o.z = { c: b.z.c, m: b.z.m, d: b.z.d }; if (!same) delete o.zd; }
-        else return send(res, 400, { ok: false });
-      } else { if (b.on === false) o.dl = 0; else delete o.dl; }
-      // من غير سعر يومي ومن غير زكاة: مفيش سبب نفضل نبعت حاجة
-      if (o.dl === 0 && !o.z) { await run([["HDEL", "push:subs", k]]); return send(res, 200, { ok: true, gone: true }); }
-      await run([["HSET", "push:subs", k, JSON.stringify(o)]]);
-      return send(res, 200, { ok: true });
     }
     if (b.a === "test") {
       if (!goodEndpoint(b.endpoint)) return send(res, 400, { ok: false });

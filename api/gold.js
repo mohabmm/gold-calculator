@@ -29,7 +29,7 @@ function parse(html) {
     if (!(sell > 1000 && sell < 100000 && buy > 1000 && buy <= sell && sell - buy < sell * 0.05)) return null;
     return { sell, buy };
   };
-  const k24 = row(24), k21 = row(21), k18 = row(18);
+  const k24 = row(24), k21 = row(21);
   if (!k24) return null;
 
   // وقت التحديث زي ما الموقع كاتبه
@@ -48,7 +48,7 @@ function parse(html) {
       if (!hist.some(h => h.d === d)) hist.push({ d, k24: a, k21: b });
     }
   }
-  return { k24, k21, k18, srcTime, hist };
+  return { k24, k21, srcTime, hist };
 }
 
 module.exports = async (req, res) => {

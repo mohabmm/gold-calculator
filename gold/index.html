@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=17"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=15"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -464,38 +464,6 @@ html[dir=ltr] .tools .trow.on,html[dir=ltr] .tools details.trow[open]{box-shadow
 button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--md-primary)!important;outline-offset:2px}
 .tools details.trow[open]{background:var(--md-surface-card)!important}
 .tools details.trow[open]>summary{background:var(--md-primary-container);margin:calc(-1*var(--s3)) calc(-1*var(--s4)) var(--s3)!important;padding:var(--s3) var(--s4)!important}
-
-/* زكاة الدهب */
-.zak .zhelp{margin:0 0 var(--s2)!important}
-.zrow{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2)}
-.zrow label{flex:0 0 76px;font-weight:700;font-size:var(--t-body-l);color:var(--md-on-surface)}
-.zrow input[type=text]{flex:1 1 auto;min-width:0;width:auto;font-size:1.2rem!important;padding:10px 12px!important;min-height:48px;text-align:center!important;direction:ltr}
-.zrow span{flex:0 0 auto;color:var(--md-on-surface-variant);font-size:var(--t-body-m)}
-.zout{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-.zout p{margin:0 0 6px}.zout p:last-child{margin-bottom:0}
-.zout .zbig{font-size:var(--t-title-l);font-weight:700;color:var(--md-on-surface)}
-.zout .zbig b{color:var(--md-primary)}
-.zrem{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--md-outline-variant)}
-.zrem p{margin:0 0 var(--s2)}
-.zseg{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:var(--s2) 0}
-.zseg .chip{min-width:0}
-.zdate{display:flex;gap:var(--s2)}
-.zdate select{min-height:48px;font-size:1.05rem!important;padding:8px 10px!important}
-.zdate select#zD{flex:0 0 88px}.zdate select#zM{flex:1 1 auto;min-width:0}
-.zrem .lnk2{background:none;border:0;padding:12px 0;min-height:48px;color:var(--md-primary);text-decoration:underline;font:inherit;font-size:var(--t-body-m);cursor:pointer;margin-inline-end:var(--s4)}
-.zsrc{margin-top:var(--s3)!important}
-.zq{display:block;width:100%;background:none;border:0;padding:12px 0;min-height:48px;margin-top:var(--s1);color:var(--md-primary);text-decoration:underline;font-family:inherit;font-size:var(--t-body-m);font-weight:600;cursor:pointer;text-align:center}
-.zh{font-size:1.0625rem;font-weight:700;color:var(--md-on-surface);margin:var(--s4) 0 var(--s1);padding-top:var(--s3);border-top:1px solid var(--md-outline-variant)}
-.zak>.zh:first-of-type{border-top:0;padding-top:0;margin-top:var(--s2)}
-.zrow.zm{flex-wrap:wrap;margin-top:var(--s3)}.zrow.zm label{flex:0 0 100%;margin-bottom:2px;font-weight:500}
-.zinfo{margin-top:var(--s4);border:1px solid var(--md-outline-variant);border-radius:var(--r-m);padding:0 var(--s3)}
-.zinfo>summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--md-on-surface);cursor:pointer}
-.zinfo p{margin:0 0 var(--s2)!important}
-.zout table{width:100%;border-collapse:collapse;margin:var(--s2) 0;font-size:var(--t-body-m)}
-.zout td{padding:6px 0;border-top:1px solid var(--md-outline-variant)}
-.zout td:last-child{text-align:left;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-html[dir=ltr] .zout td:last-child{text-align:right}
-.zout tr.tot td{font-weight:800;color:var(--md-on-surface)}
 </style>
 </head>
 <body>
@@ -586,7 +554,6 @@ html[dir=ltr] .zout td:last-child{text-align:right}
    <button class="btn alt" id="shAny">شير في أي حتة</button>
   </div>
   </details>
-  <button class="zq" id="zLnk" type="button">عندك دهب أو فلوس مدخرة؟ احسب زكاتها</button>
   <div class="modelinks resmodes quiet">
    <button class="lnk" data-t="own"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></button>
    <button class="lnk" data-t="cert"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></button>
@@ -639,40 +606,6 @@ html[dir=ltr] .zout td:last-child{text-align:right}
   <h2 class="tools-h">حاجات تانية ممكن تفيدك</h2>
   <button class="lnk trow" data-t="own"><span class="tt"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></span></button>
   <button class="lnk trow" data-t="cert"><span class="tt"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></span></button>
-  <details class="trow" id="zakBox">
-   <summary><span class="sumt"><b>زكاة مالك</b><small>الدهب والفلوس والشهادات والديون، بسعر النهارده</small></span></summary>
-   <div class="zak">
-    <p class="small zhelp">اكتب اللي عندك النهارده، وسيب اللي مش عندك فاضي.</p>
-    <h3 class="zh">الدهب</h3>
-    <p class="small zhelp">الدهب اللي شايله للادخار: سبايك، جنيهات دهب، أو دهب مش بتلبسه. الدهب اللي بيتلبس للزينة مالوش زكاة.</p>
-    <div class="zrow"><label for="zG24">عيار 24</label><input type="text" id="zG24" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0"><span>جرام</span></div>
-    <div class="zrow"><label for="zG21">عيار 21</label><input type="text" id="zG21" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0"><span>جرام</span></div>
-    <div class="zrow" id="zR18"><label for="zG18">عيار 18</label><input type="text" id="zG18" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0"><span>جرام</span></div>
-    <h3 class="zh">الفلوس</h3>
-    <div class="zrow zm"><label for="zCash">كاش وفي البنك</label><input type="text" id="zCash" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">ومعاها الإيجار اللي حوّشته، وأي سلفة رجعتلك.</p>
-    <div class="zrow zm"><label for="zCert">شهادات وودايع</label><input type="text" id="zCert" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">في الشهادات اكتب أصلها، ومعاه العائد لو بتحوّشه. العائد اللي بتصرفه أول بأول مالوش زكاة.</p>
-    <div class="zrow zm"><label for="zTrade">بضاعة تجارة</label><input type="text" id="zTrade" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">لو عندك محل أو بتتاجر: البضاعة اللي لسه ما اتباعتش بسعر ما اشتريتها.</p>
-    <h3 class="zh">فلوس ليك عند ناس</h3>
-    <div class="zrow zm"><label for="zOwed">سلف لسه ما رجعتلكش</label><input type="text" id="zOwed" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">مالهاش زكاة دلوقتي. زكاتها مرة واحدة لما ترجعلك، وهنقولك قد إيه.</p>
-    <h3 class="zh">الديون اللي عليك</h3>
-    <div class="zrow zm"><label for="zDebt">ديون عليك</label><input type="text" id="zDebt" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">سلف لازم تسدّها، وأقساط السنة دي بس. لو عليك قسط طويل زي قسط شقة، اكتب اللي هتدفعه منه السنة دي. الديون دي بتتخصم من مالك قبل حساب الزكاة.</p>
-    <details class="zinfo"><summary>عندك أرض أو شقة أو عربية؟</summary>
-     <p class="small">البيت اللي ساكن فيه والعربية اللي بتركبها مالهمش زكاة، ومتكتبهمش هنا.</p>
-     <p class="small">العقار اللي بتأجره مالوش زكاة، لكن الإيجار اللي بتحوّشه بيتحسب مع فلوسك.</p>
-     <p class="small">الأرض أو الشقة اللي مستني تبيعها بسعر أحسن: زكاتها مرة واحدة على ثمنها لما تبيعها. لو بعتها وفلوسها لسه معاك، اكتبها في «كاش وفي البنك».</p>
-    </details>
-    <p class="hint" id="zHint"></p>
-    <button class="btn" id="zGo" type="button">احسب الزكاة</button>
-    <div class="zout hide" id="zOut" aria-live="polite"></div>
-    <div class="zrem hide" id="zRem"></div>
-    <p class="small zsrc">الحسبة على فتاوى دار الإفتاء المصرية: النصاب قيمة 85 جرام دهب عيار 21، والزكاة ربع العشر (2.5%) لما يعدّي على المال سنة هجرية كاملة وهو فوق النصاب. لو حالتك خاصة اسأل دار الإفتاء.</p>
-   </div>
-  </details>
   <button class="lnk trow" id="tpMore" type="button"><span class="tt"><b>تفاصيل السعر</b><span>سعر البيع والشرا وآخر 10 أيام</span></span></button>
   <details class="trow" id="tblBox">
    <summary><span class="sumt"><b>سعر السبيكة بكل الأوزان</b><small>1 و5 و10 جرام وأكتر</small></span></summary>
@@ -891,7 +824,7 @@ function loadPrice(fresh, done){
   fetch("/api/gold" + (fresh ? "?fresh=1" : ""), {cache:"no-store", signal: ctl ? ctl.signal : undefined}).then(function(r){ return r.json(); }).then(function(j){
     clearTimeout(tm); loading = false; var ok = false;
     if (j && j.ok && j.k24 && j.k24.sell > 1000) {
-      P = {k24:j.k24, k21:j.k21, k18:j.k18, srcTime:j.srcTime, hist:(j.hist && j.hist.length ? j.hist : P.hist), at:j.at};
+      P = {k24:j.k24, k21:j.k21, srcTime:j.srcTime, hist:(j.hist && j.hist.length ? j.hist : P.hist), at:j.at};
       live = !j.stale; ok = live; LS.setItem("gold_price", JSON.stringify(P)); once(live ? "price_live" : "price_old");
     } else { once("price_old"); }
     showPrice(); if (last) calc(last.amount, true);
@@ -1002,7 +935,7 @@ function calc(amount, quiet){
   var loss = cost - resale, left = Math.round(amount) - cost, avgMk = mk / g;
   last = {amount:amount, g:g, mk:mk, cb:cb, cost:cost, loss:loss, even:even, left:left};
   $("rBig").innerHTML = T("تقدر تجيب <em>") + g1(g) + T(" جرام</em> دهب عيار 24");
-  $("rCombo").innerHTML = parts.join(" + ") + "<br>" + T("شركة السبيكة: ") + bName();
+  $("rCombo").textContent = parts.join(" + ") + T(" من ") + bName();
   $("rShort").innerHTML = T("هتدفع <b>") + fmt(cost) + T(" جنيه</b>، ويفضل معاك ") + fmt(left) + T(" جنيه.");
   $("rLines").innerHTML =
     T("<tr><td>هتدفع</td><td>") + ej(cost) + "</td></tr>" +
@@ -1317,9 +1250,9 @@ function renderBack(){
   var box = $("back"); if (!box) return;
   if (!BACK) { if (!box.getAttribute("data-keep")) box.classList.add("hide"); return; }
   var t = ownTotals(), C = getJ("gold_calc"), h = "";
-  h += T("<p><b>أهلا بيك تاني.</b> من آخر زيارة (") + dayLabel(BACK.day) + T(") الجرام 24 ") + changeTxt(P.k24.sell - BACK.s, T(" جنيه")) + ".</p>";
+  h += T("<p><b>أهلا بيك تاني.</b> من آخر زيارة (") + dayLabel(BACK.day) + T(") الجرام 24 ") + changeTxt(P.k24.sell - BACK.s, T(" ج")) + ".</p>";
   if (t.g > 0) {
-    h += T("<p>سبايكك تتباع النهارده بـ <b>") + fmt(t.val) + T(" جنيه</b>") + (BACK.b > 1000 ? T("، يعني ") + changeTxt((P.k24.buy - BACK.b) * t.g, T(" جنيه")) + T(" من آخر زيارة") : "") + ".</p>";
+    h += T("<p>سبايكك تتباع النهارده بـ <b>") + fmt(t.val) + T(" ج</b>") + (BACK.b > 1000 ? T("، يعني ") + changeTxt((P.k24.buy - BACK.b) * t.g, T(" ج")) + T(" من آخر زيارة") : "") + ".</p>";
     h += T('<button class="btn alt" id="backOwn">شوف سبايكك</button>');
   }
   if (C && C.amount > 0) {
@@ -1528,7 +1461,7 @@ if (m0 > 0 && m0 <= 50000000) {
 
 /* ===== أول ضغطة في الزيارة: بنعرف الناس بتدوس فين الأول ===== */
 (function(){
-  var MAP = {go:"calc_btn", chips:"chip", amt:"amt", todayP:"price_top", tpMore:"price_more", lnkOwn:"own_btn", lnkCert:"cert_btn", brandSlotCalc:"brand", topA2:"a2_top", back:"back", priceCard:"price_card", res:"result", ownCard:"own_card", cert:"cert_card", zakBox:"zakat", zLnk:"zak_res"};
+  var MAP = {go:"calc_btn", chips:"chip", amt:"amt", todayP:"price_top", tpMore:"price_more", lnkOwn:"own_btn", lnkCert:"cert_btn", brandSlotCalc:"brand", topA2:"a2_top", back:"back", priceCard:"price_card", res:"result", ownCard:"own_card", cert:"cert_card"};
   document.addEventListener("click", function(e){
     try{
       if (sessionStorage.getItem("gold_ft")) return;
@@ -1561,7 +1494,7 @@ function pushOffer(force){
     // لو المتصفح اتأخر يرد، نعرض الحالة اللي فاكرينها بدل ما الصندوق يفضل مستخبي
     var done = false;
     setTimeout(function(){ if (!done) { done = true; pushDraw(LS.getItem("gold_push_was") ? "on" : "ask"); } }, 4000);
-    pushSub().then(function(sub){ if (done && !sub) return; done = true; pushDraw(sub && LS.getItem("gold_push_daily") !== "0" ? "on" : "ask"); }).catch(function(){ if (!done) { done = true; pushDraw("ask"); } });
+    pushSub().then(function(sub){ if (done && !sub) return; done = true; pushDraw(sub ? "on" : "ask"); }).catch(function(){ if (!done) { done = true; pushDraw("ask"); } });
   });
 }
 // زرار التذكير فوق: ظاهر على طول، ويفتح صندوق التذكير تحت السعر
@@ -1630,17 +1563,15 @@ function pushTime(t){
 function pushOn(){
   var b = $("pushYes"); if (b) { b.disabled = true; b.textContent = T("لحظة..."); }
   setTimeout(function(){ var b2 = $("pushYes"); if (b2 && b2.disabled) { b2.disabled = false; b2.textContent = T("أيوه، فكّرني كل يوم"); } }, 25000);
-  var had = false;
   Notification.requestPermission().then(function(p){
     if (p !== "granted") { bump("push_no"); pushDraw("no"); return; }
     return navigator.serviceWorker.ready.then(function(r){
-      return r.pushManager.getSubscription().then(function(old){ had = !!old; return old || r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(PUSH.key)}); });
+      return r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(PUSH.key)});
     }).then(function(sub){
-      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC, first:true, daily:true, z:getJ("gold_zak") || undefined, t:(LS.getItem("gold_push_t") || "09:00")})});
+      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC, first:true, t:(LS.getItem("gold_push_t") || "09:00")})});
     }).then(function(r){
       if (!r.ok) throw 0;
-      LS.setItem("gold_push_daily", "1"); zSync();
-      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast(had ? T("تمام، سعر الدهب هيوصلك كل يوم. اختار الساعة اللي تحبها تحت") : T("تمام، بعتنالك أول إشعار دلوقتي. اختار الساعة اللي تحبها تحت"));
+      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast(T("تمام، بعتنالك أول إشعار دلوقتي. اختار الساعة اللي تحبها تحت"));
     });
   }).catch(function(){ bump("push_err"); if (b) { b.disabled = false; b.textContent = T("أيوه، فكّرني كل يوم"); } toast(T("ما عرفناش نفعّل التذكير، جرّب تاني")); });
 }
@@ -1648,8 +1579,6 @@ function pushOff(){
   pushSub().then(function(sub){
     if (!sub) return;
     var ep = sub.endpoint;
-    // تذكير الزكاة شغال: نوقف السعر اليومي بس ونسيب الاشتراك
-    if (getJ("gold_zak")) return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"daily", endpoint:ep, on:false})}).then(function(){ LS.setItem("gold_push_daily", "0"); zSync(); });
     return sub.unsubscribe().then(function(){ return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"unsub", endpoint:ep})}); });
   }).then(function(){ try{ LS.removeItem("gold_push_was"); }catch(e){} bump("push_off"); pushDraw("ask"); toast(T("وقّفنا التذكير اليومي")); }).catch(function(){});
 }
@@ -1670,220 +1599,11 @@ function pushRefresh(){
       });
     }).then(function(sub){
       if (!sub) return;
-      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC, daily:(LS.getItem("gold_push_daily") === "0" ? false : undefined), z:getJ("gold_zak") || undefined, t:(LS.getItem("gold_push_t") || "09:00")})}).then(function(r){ if (r.ok) LS.setItem("gold_push_day", TODAY); });
+      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC, t:(LS.getItem("gold_push_t") || "09:00")})}).then(function(r){ if (r.ok) LS.setItem("gold_push_day", TODAY); });
     });
   }).catch(function(){});
 }
 setTimeout(pushRefresh, 2500);
-/* ===== زكاة الدهب: عليه زكاة ولا لأ، وقد إيه، وتذكير بميعادها كل سنة ===== */
-// على رأي دار الإفتاء المصرية: النصاب 85 جرام عيار 21، والزكاة ربع العشر، والدهب الملبوس للزينة مالوش زكاة.
-var H_M = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
-var G_M = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-var W_D = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-var HOK = (function(){ try{ return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {timeZone:"Africa/Cairo"}).resolvedOptions().calendar === "islamic-umalqura"; }catch(e){ return false; } })();
-function calParts(date, c){
-  var p = {};
-  new Intl.DateTimeFormat("en-u-ca-" + (c === "h" ? "islamic-umalqura" : "gregory"), {timeZone:"Africa/Cairo", year:"numeric", month:"numeric", day:"numeric", weekday:"short"}).formatToParts(date).forEach(function(x){ p[x.type] = x.value; });
-  return {y:parseInt(p.year, 10), m:Number(p.month), d:Number(p.day), w:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday)};
-}
-function zMatch(z, date){
-  if (!z) return false;
-  var a = calParts(date, z.c);
-  if (a.m !== z.m) return false;
-  if (a.d === z.d) return true;
-  return z.d > a.d && calParts(new Date(date.getTime() + 864e5), z.c).m !== a.m;
-}
-// أقرب يوم (من النهارده) بييجي فيه ميعاد الزكاة. بنمشي يوم يوم من حوالي الضهر بتوقيت القاهرة عشان التوقيت الصيفي ما يلخبطش
-function zNext(z){
-  try{
-    var h = Number(new Intl.DateTimeFormat("en-GB", {timeZone:"Africa/Cairo", hour:"2-digit", hourCycle:"h23"}).format(new Date()));
-    var base = Date.now() + (12 - h) * 36e5;
-    for (var i = 0; i < 400; i++) { var d = new Date(base + i * 864e5); if (zMatch(z, d)) return d; }
-  }catch(e){}
-  return null;
-}
-function gLabel(d){ var g = calParts(d, "g"); return T(W_D[g.w]) + " " + g.d + " " + T(G_M[g.m - 1]) + " " + g.y; }
-function hLabel(d){ var h = calParts(d, "h"); return h.d + " " + T(H_M[h.m - 1]) + " " + h.y; }
-function zSpecLabel(z){ return z.d + " " + T((z.c === "h" ? H_M : G_M)[z.m - 1]); }
-// العامل بتاع الإشعارات بيقرا ميعاد الزكاة من هنا، عشان يعرف يعرض «ميعاد زكاتك» في يومه
-function zSync(){
-  try{
-    if (!("caches" in window)) return;
-    var d = {daily: LS.getItem("gold_push_daily") !== "0", z: getJ("gold_zak") || null, amt: Number(LS.getItem("gold_zak_amt") || 0)};
-    caches.open("gold-zak").then(function(c){
-      return c.match("/__zak").then(function(m){ return m ? m.json() : {}; }).catch(function(){ return {}; }).then(function(o){
-        d.shown = (o && o.shown) || "";
-        return c.put("/__zak", new Response(JSON.stringify(d), {headers:{"Content-Type":"application/json"}}));
-      });
-    }).catch(function(){});
-  }catch(e){}
-}
-if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
-(function(){
-  var box = $("zakBox"); if (!box) return;
-  function zn(id){ var e = $(id); if (!e) return 0; var v = String(e.value || "").replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[٫,]/g, ".").replace(/[^\d.]/g, ""); var n = parseFloat(v); return n > 0 && n < 1e6 ? n : 0; }
-  function zm(id){ var e = $(id); if (!e) return 0; var v = String(e.value || "").replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[^\d]/g, ""); var n = parseInt(v, 10); return n > 0 && n < 1e12 ? n : 0; }
-  function g2(n){ var r = Math.round(n * 100) / 100; return r.toLocaleString("en-US", {maximumFractionDigits:2}); }
-  function k18ok(){ return !!(P && P.k18 && P.k18.sell > 1000); }
-  function show18(){ var r = $("zR18"); if (r) r.classList.toggle("hide", !k18ok()); }
-  show18();
-  box.addEventListener("toggle", function(){ if (box.open) { once("zak_open"); show18(); if (getJ("gold_zak")) zDraw("on"); } });
-  var zLnk = $("zLnk");
-  if (zLnk) zLnk.addEventListener("click", function(){
-    bump("zak_from_res"); box.open = true;
-    setTimeout(function(){ try{ box.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} try{ $("zG24").focus({preventScroll:true}); }catch(e){} }, 120);
-  });
-  ["zCash","zCert","zTrade","zOwed","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("blur", function(){ var n = zm(id); e.value = n ? fmt(n) : ""; }); });
-  ["zG24","zG21","zG18","zCash","zCert","zTrade","zOwed","zDebt"].forEach(function(id){ var e = $(id); if (e) e.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); calcZ(); } }); });
-  $("zGo").addEventListener("click", calcZ);
-  function calcZ(){
-    show18();
-    var g24 = zn("zG24"), g21 = zn("zG21"), g18 = k18ok() ? zn("zG18") : 0, hint = $("zHint");
-    var cash = zm("zCash"), cert = zm("zCert"), trade = zm("zTrade"), debt = zm("zDebt"), owed = zm("zOwed");
-    if (!(g24 + g21 + g18 + cash + cert + trade + owed > 0)) { $("zOut").classList.add("hide"); hint.textContent = T("اكتب اللي عندك في خانة واحدة على الأقل"); try{ $("zG24").focus(); }catch(e){} return; }
-    if (!(P && P.k24 && P.k21)) { hint.textContent = T("لسه بنجيب سعر النهارده، جرّب كمان ثانية"); return; }
-    hint.textContent = "";
-    var gold = Math.round(g24 * P.k24.sell + g21 * P.k21.sell + (g18 ? g18 * P.k18.sell : 0));
-    var total = gold + cash + cert + trade, net = Math.max(0, total - debt);
-    var nis = 85 * P.k21.sell, out = $("zOut"), h = "", rows = "";
-    function row(t, v, c){ return "<tr" + (c ? ' class="' + c + '"' : "") + "><td>" + t + "</td><td>" + v + "</td></tr>"; }
-    // كل عيار بسعره النهارده. والنصاب قيمة 85 جرام عيار 21، فبنوري الدهب كمان بما يساويه من عيار 21
-    if (gold) rows += row(T("الدهب بسعر النهارده (يساوي ") + g2(gold / P.k21.sell) + T(" جرام عيار 21)"), fmt(gold) + T(" جنيه"));
-    if (cash) rows += row(T("كاش وفي البنك"), fmt(cash) + T(" جنيه"));
-    if (cert) rows += row(T("شهادات وودايع"), fmt(cert) + T(" جنيه"));
-    if (trade) rows += row(T("بضاعة تجارة"), fmt(trade) + T(" جنيه"));
-    if (debt) rows += row(T("ناقص الديون اللي عليك"), fmt(Math.min(debt, total)) + T(" جنيه"));
-    rows += row(T("المال اللي عليه زكاة"), fmt(net) + T(" جنيه"), "tot");
-    rows += row(T("النصاب النهارده (85 جرام عيار 21)"), fmt(nis) + T(" جنيه"));
-    bump("zak_calc"); once("zak_calc_dev", LS);
-    if (cash || cert || trade || debt) bump("zak_calc_money");
-    var owedLine = owed ? T('<p class="small">والـ ') + fmt(owed) + T(" جنيه اللي ليك عند ناس: لما ترجعلك طلّع عنها ") + fmt(owed * 0.025) + T(" جنيه مرة واحدة.</p>") : "";
-    if (owed) bump("zak_owed");
-    try{ LS.setItem("gold_zak_amt", net >= nis ? String(Math.round(net * 0.025)) : "0"); }catch(e){}
-    if (net >= nis) {
-      bump("zak_due");
-      h += T('<p class="zbig">عليك زكاة <b>') + fmt(net * 0.025) + T(' جنيه</b></p>');
-      h += T("<p>ده ربع العشر (2.5%) من مالك بعد الديون.</p>");
-      if (gold && !cash && !cert && !trade && !debt) {
-        var gl = [];
-        if (g24) gl.push(g2(g24 * 0.025) + T(" جرام عيار 24"));
-        if (g21) gl.push(g2(g21 * 0.025) + T(" جرام عيار 21"));
-        if (g18) gl.push(g2(g18 * 0.025) + T(" جرام عيار 18"));
-        h += T("<p>ولو حابب تطلعها دهب: ") + gl.join(" + ") + ".</p>";
-      }
-      h += "<table><tbody>" + rows + "</tbody></table>";
-      h += T('<p class="small">بتطلعها لما يعدّي على مالك سنة هجرية كاملة وهو فوق النصاب.</p>') + owedLine;
-    } else {
-      h += T('<p class="zbig"><b>مفيش عليك زكاة النهارده</b></p>');
-      h += T("<p>مالك بعد الديون أقل من النصاب. فاضل ") + fmt(nis - net) + T(" جنيه ويوصل له.</p>");
-      h += "<table><tbody>" + rows + "</tbody></table>" + owedLine;
-    }
-    out.innerHTML = h; out.classList.remove("hide");
-    zDue = net >= nis; zSync();
-    zDraw(getJ("gold_zak") ? "on" : "ask");
-    try{ out.scrollIntoView({behavior:"smooth", block:"nearest"}); }catch(e){}
-  }
-  var pick = null, zDue = Number(LS.getItem("gold_zak_amt") || 0) > 0;
-  function fillSel(){
-    var c = pick.c, dS = $("zD"), mS = $("zM"), names = c === "h" ? H_M : G_M, max = c === "h" ? 30 : 31, i, o = "";
-    for (i = 1; i <= max; i++) o += '<option value="' + i + '"' + (i === pick.d ? " selected" : "") + ">" + i + "</option>";
-    dS.innerHTML = o; o = "";
-    for (i = 1; i <= 12; i++) o += '<option value="' + i + '"' + (i === pick.m ? " selected" : "") + ">" + T(names[i - 1]) + "</option>";
-    mS.innerHTML = o;
-    Array.prototype.forEach.call(document.querySelectorAll("#zCal .chip"), function(b){ var on = b.getAttribute("data-c") === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-    nextLine();
-  }
-  function nextLine(){
-    var n = zNext(pick), e = $("zNext"); if (!e) return;
-    e.textContent = n ? (pick.c === "h" ? T("أقرب مرة: ") + hLabel(n) + T("، يوافق تقريبا ") + gLabel(n) + "." : T("أقرب مرة: ") + gLabel(n) + T("، يوافق تقريبا ") + hLabel(n) + ".") : "";
-  }
-  function defPick(c){
-    if (c === "h") return {c:"h", m:9, d:1};
-    var g = calParts(new Date(), "g"); return {c:"g", m:g.m, d:g.d};
-  }
-  function zDraw(st){
-    var r = $("zRem"); r.classList.remove("hide");
-    if (st === "ask" || st === "edit") {
-      if (st === "ask") once("zak_rem_ask", LS);
-      pick = getJ("gold_zak") || defPick(HOK ? "h" : "g");
-      if (!HOK) pick = pick.c === "h" ? defPick("g") : pick;
-      r.innerHTML = (zDue ? T('<p><b>تحب تطلع زكاتك إمتى؟</b> اختار اليوم، وهنفكّرك فيه تطلعها. وكل سنة في نفس الميعاد هنفكّرك تحسبها تاني بسعر يومها.</p>')
-        : T('<p><b>تحب نفكّرك تحسب زكاتك كل سنة؟</b> اختار اليوم، وهيوصلك إشعار يقولك «ادخل احسب زكاة مالك».</p>')) +
-        (HOK ? T('<div class="zseg" id="zCal" role="group" aria-label="التقويم"><button class="chip" type="button" data-c="h">بالهجري</button><button class="chip" type="button" data-c="g">بالميلادي</button></div>') : "") +
-        T('<div class="zdate"><select id="zD" aria-label="اليوم"></select><select id="zM" aria-label="الشهر"></select></div>') +
-        '<p class="small" id="zNext" style="margin:6px 0 0"></p>' +
-        T('<button class="btn alt" id="zRemGo" type="button">فكّرني في اليوم ده</button>');
-      Array.prototype.forEach.call(r.querySelectorAll("#zCal .chip"), function(b){ b.onclick = function(){ var c = b.getAttribute("data-c"); if (c !== pick.c) { pick = defPick(c); fillSel(); } }; });
-      $("zD").onchange = function(){ pick.d = Number(this.value); nextLine(); };
-      $("zM").onchange = function(){ pick.m = Number(this.value); nextLine(); };
-      $("zRemGo").onclick = function(){ zRemOn({c:pick.c, m:pick.m, d:pick.d}); };
-      fillSel();
-    } else if (st === "on") {
-      var z = getJ("gold_zak"); if (!z) return zDraw("ask");
-      var n = zNext(z), t = LS.getItem("gold_push_t") || "09:00";
-      r.innerHTML = T("<p>✓ <b>تذكير الزكاة شغال.</b> هنفكّرك كل سنة يوم <b>") + zSpecLabel(z) + "</b>" +
-        (n ? T("، وأقرب مرة ") + (z.c === "h" ? gLabel(n) : hLabel(n)) : "") + T("، الساعة ") + tLabel(t) + ".</p>" +
-        (zDue ? T('<p class="small">يومها هنفكّرك تطلع زكاتك، ونقولك تحسبها تاني بسعر يومها.</p>') : "") +
-        T('<button class="lnk2" id="zRemEdit" type="button">غيّر الميعاد</button><button class="lnk2" id="zRemOff" type="button">وقّف تذكير الزكاة</button>');
-      $("zRemEdit").onclick = function(){ zDraw("edit"); };
-      $("zRemOff").onclick = zRemOff;
-    } else if (st === "ios") {
-      once("zak_rem_ios", LS);
-      r.innerHTML = T('<p><b>عشان نفكّرك بميعاد زكاتك على الآيفون</b> لازم تحط الحاسبة على الشاشة الأول. بعدها افتحها من الأيقونة واختار الميعاد تاني.</p><div class="a2hsSlot"></div>');
-      try{ if (typeof fillA2 === "function") fillA2(); }catch(e){}
-    } else if (st === "denied") {
-      r.innerHTML = T('<p><b>الإشعارات مقفولة للموقع ده.</b> افتحها من إعدادات المتصفح للموقع ده، وبعدها ارجع هنا ودوس الزرار تاني.</p>');
-    } else if (st === "nosup") {
-      r.innerHTML = T('<p>المتصفح ده مش بيدعم الإشعارات. جرّب من كروم أو سفاري، أو نزّل الحاسبة على جهازك.</p>');
-    } else if (st === "no") {
-      r.innerHTML = T('<p>مفيش مشكلة. لو غيرت رأيك، فعّل الإشعارات للموقع ده من إعدادات الموبايل.</p>');
-    }
-  }
-  function post(o){ return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(o)}); }
-  function zRemOn(z){
-    if (IOS_ANY && !STANDALONE) return zDraw("ios");
-    if (!pushOK()) return zDraw("nosup");
-    if (Notification.permission === "denied") return zDraw("denied");
-    var b = $("zRemGo"); if (b) { b.disabled = true; b.textContent = T("لحظة..."); }
-    var dailyOn = LS.getItem("gold_push_daily") !== "0" && !!LS.getItem("gold_push_was");
-    pushReady().then(function(ok){
-      if (!ok) throw "nosup";
-      return Notification.requestPermission().then(function(p){
-        if (p !== "granted") throw "no";
-        return navigator.serviceWorker.ready.then(function(reg){
-          return reg.pushManager.getSubscription().then(function(old){
-            if (old) return post({a:"zak", endpoint:old.endpoint, z:z}).then(function(r){ if (r.ok) return true; if (r.status !== 404) throw 0; return old; });
-            return reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(PUSH.key)});
-          });
-        }).then(function(sub){
-          if (sub === true) return;
-          // اشتراك جديد (أو المخزن اتمسح): السعر اليومي يفضل زي ما هو، ولو مكانش شغال يبقى الزكاة بس
-          if (!dailyOn) LS.setItem("gold_push_daily", "0");
-          return post({a:"sub", sub:sub.toJSON(), src:DSRC, daily:dailyOn, z:z, t:(LS.getItem("gold_push_t") || "09:00")}).then(function(r){ if (!r.ok) throw 0; LS.setItem("gold_push_day", TODAY); });
-        });
-      });
-    }).then(function(){
-      setJ("gold_zak", z); zSync(); once("zak_rem_dev", LS); bump("zak_rem_on"); zDraw("on");
-      toast(T("تمام، هنفكّرك بميعاد زكاتك كل سنة"));
-    }).catch(function(e){
-      if (e === "no") { bump("zak_rem_no"); return zDraw("no"); }
-      if (e === "nosup") return zDraw("nosup");
-      bump("zak_rem_err"); var b2 = $("zRemGo"); if (b2) { b2.disabled = false; b2.textContent = T("فكّرني في اليوم ده"); } toast(T("ما عرفناش نفعّل التذكير، جرّب تاني"));
-    });
-  }
-  function zRemOff(){
-    var dailyOff = LS.getItem("gold_push_daily") === "0";
-    var done = function(){ try{ LS.removeItem("gold_zak"); }catch(e){} zSync(); bump("zak_rem_off"); zDraw("ask"); toast(T("وقّفنا تذكير الزكاة")); };
-    if (!pushOK()) return done();
-    pushSub().then(function(sub){
-      if (!sub) return;
-      if (dailyOff) { var ep = sub.endpoint; return sub.unsubscribe().then(function(){ try{ LS.removeItem("gold_push_daily"); }catch(e){} return post({a:"unsub", endpoint:ep}); }); }
-      return post({a:"zak", endpoint:sub.endpoint, z:null});
-    }).then(done).catch(done);
-  }
-  // جاي من إشعار الزكاة: نفتح الحاسبة على طول
-  if (location.hash === "#zakat" || SRC === "pushz") setTimeout(function(){ box.open = true; try{ box.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} }, 500);
-})();
 // زرار «نزّل الحاسبة» اللي فوق بيظهر للي جه قبل كده أو حسب مرة، مش من أول ثانية
 function showTopA2(){ var t = $("topA2"); if (t) t.classList.remove("hide"); }
 if (BACK || bars().length || getJ("gold_calc")) showTopA2();

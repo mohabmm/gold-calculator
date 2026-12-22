@@ -45,22 +45,6 @@ function cairoNow() {
   return { day: p.year + "-" + p.month + "-" + p.day, hm: p.hour + ":" + p.minute };
 }
 
-// تذكير الزكاة: الزائر بيختار يوم وشهر بالهجري (أم القرى) أو الميلادي، والتذكير بيوصله في اليوم ده كل سنة بتوقيت القاهرة.
-// لو اليوم مش موجود في الشهر (زي 30 في شهر 29 يوم)، بيوصله آخر يوم في الشهر.
-function calParts(date, c) {
-  const p = {};
-  new Intl.DateTimeFormat("en-u-ca-" + (c === "h" ? "islamic-umalqura" : "gregory"), { timeZone: "Africa/Cairo", month: "numeric", day: "numeric" }).formatToParts(date).forEach(x => { p[x.type] = x.value; });
-  return { m: Number(p.month), d: Number(p.day) };
-}
-const goodZ = z => !!z && (z.c === "h" || z.c === "g") && Number.isInteger(z.m) && z.m >= 1 && z.m <= 12 && Number.isInteger(z.d) && z.d >= 1 && z.d <= (z.c === "h" ? 30 : 31);
-function zMatch(z, date) {
-  if (!goodZ(z)) return false;
-  const a = calParts(date, z.c);
-  if (a.m !== z.m) return false;
-  if (a.d === z.d) return true;
-  return z.d > a.d && calParts(new Date(date.getTime() + 864e5), z.c).m !== a.m;
-}
-
 function hit(k, n) { return fetch("https://abacus.jasoncameron.dev/hit/gold_mm_2026/" + k).catch(() => {}); }
 
-module.exports = { storeReady, vapid, goodEndpoint, subKey, sendEmpty, hit, cairoNow, goodZ, zMatch, run: R.run };
+module.exports = { storeReady, vapid, goodEndpoint, subKey, sendEmpty, hit, cairoNow, run: R.run };
