@@ -409,4 +409,5 @@ window.GOLD_EN = {
 "تفاصيل السعر": "Price details",
 "سعر البيع والشرا وآخر 10 أيام": "Buy and sell price, and the last 10 days",
 "ابعتها لأهلك على واتساب": "Send it to your family on WhatsApp",
+"سعر الصاغة": "Jewelers' price",
 };
