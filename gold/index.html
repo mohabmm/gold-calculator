@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=14"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=15"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -457,6 +457,13 @@ html[dir=ltr] .tools .trow.on,html[dir=ltr] .tools details.trow[open]{box-shadow
 #rMore[open]{border-color:var(--md-primary)!important}
 #rMore[open]>summary .sumt b{color:var(--md-primary)}
 .tools button.trow.hide{display:flex!important}
+
+/* ===== مراجعة الإضافات (22 ديسمبر): لمس مريح، حدود باينة، تركيز باين بالكيبورد، والمفتوح علامته في عنوانه ===== */
+#calcCard .chip,.chip{min-height:48px!important;border-color:var(--md-outline)!important}
+.chip.on{border-color:var(--md-primary)!important}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--md-primary)!important;outline-offset:2px}
+.tools details.trow[open]{background:var(--md-surface-card)!important}
+.tools details.trow[open]>summary{background:var(--md-primary-container);margin:calc(-1*var(--s3)) calc(-1*var(--s4)) var(--s3)!important;padding:var(--s3) var(--s4)!important}
 </style>
 </head>
 <body>
@@ -468,7 +475,7 @@ html[dir=ltr] .tools .trow.on,html[dir=ltr] .tools details.trow[open]{box-shadow
    <div class="tp"><span>جرام عيار 21</span><b id="tpK21">...</b></div>
    <div class="tp" id="tp21box"><span id="tp21l">سبيكة 10 جرام</span><b id="tp21">...</b></div>
   </div>
-  <p class="tpnote" id="tpNote"><span>سعر الصاغة<span id="tpTime"></span></span><button class="tpref" id="tpRef" type="button">↻ حدّث</button></p>
+  <p class="tpnote" id="tpNote"><span>سعر الصاغة<span id="tpTime"></span></span><button class="tpref" id="tpRef" type="button" aria-label="حدّث السعر">↻ حدّث</button></p>
  </header>
 
 
@@ -530,7 +537,7 @@ html[dir=ltr] .tools .trow.on,html[dir=ltr] .tools details.trow[open]{box-shadow
     <input type="tel" id="bPhone" inputmode="tel" maxlength="14" placeholder="رقم الواتساب (لو حابب)" aria-label="رقم الواتساب">
     <p class="hint" id="bHint"></p>
     <p class="small" style="margin:0">رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نرد عليك. إحنا مش بنبيع دهب ولا بنحجز سعر.</p>
-    <button class="btn" type="submit" id="bSend">ابعت</button>
+    <button class="btn" type="submit" id="bSend">ابعت الطلب</button>
    </form>
    <p class="note good hide" id="bDone"></p>
   </div>

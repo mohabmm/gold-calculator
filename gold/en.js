@@ -416,4 +416,6 @@ window.GOLD_EN = {
 "سعر السبيكة بكل الأوزان": "Bar prices for every weight",
 "1 و5 و10 جرام وأكتر": "1, 5, 10 grams and more",
 "المصنعية والكاش باك والسعر جاي منين": "Making charge, cashback and where prices come from",
+"ابعت الطلب": "Send request",
+"حدّث السعر": "Update price",
 };
