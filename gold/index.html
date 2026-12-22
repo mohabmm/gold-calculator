@@ -409,6 +409,7 @@ var LS = (function(){ try{ var k="__t"; localStorage.setItem(k,"1"); localStorag
 /* ===== الإعدادات ===== */
 // شركات السبايك: لكل وزن [الوزن بالجرام، مصنعية الجرام، الكاش باك للجرام لما تبيعها مقفولة]
 // من صفحات كل شركة على موقعين: «سبايك مصر» و«دهبك» يوم 21 ديسمبر 2026، والاتنين متطابقين (أسعار استرشادية، مش من الشركات نفسها). أوزان أقل من جرام والأوزان الكسر زي 15.55 و116.65 مش محطوطة
+// لو غيّرت أي رقم هنا غيّره كمان في gold/brands.json (إضافة كروم بتقرا منه)
 var BRANDS = {
   btc:{n:"بي تي سي", bars:[[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]]},
   master:{n:"ماستر جولد", bars:[[1,100,24],[2.5,75,24],[5,60,24],[10,58,24],[20,57,24],[31.1,55.5,24],[50,54.5,24]]},
@@ -1136,7 +1137,8 @@ if (m0 > 0 && m0 <= 50000000) {
   var b0 = (params.get("b")||"").toLowerCase();
   if (BRANDS[b0] && b0 !== BRAND) { BRAND = b0; BARS = BRANDS[b0].bars; var sb = $("brand"); if (sb) sb.value = b0; var os0 = $("oW"); if (os0) os0.innerHTML = ""; showPrice(); }
   setMode("buy", true); amt.value = String(Math.round(m0)); amt.dispatchEvent(new Event("input")); calc(Math.round(m0), true);
-  if (last && !last.none) {
+  if (last && !last.none && SRC === "ext") { setJ("gold_calc", {amount:last.amount, g:Math.round(last.g*10)/10, day:TODAY}); $("calcSaved").classList.remove("hide"); setTimeout(function(){ try{ $("res").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }, 300); }
+  else if (last && !last.none) {
     setJ("gold_calc", {amount:last.amount, g:Math.round(last.g*10)/10, day:TODAY}); $("calcSaved").classList.remove("hide");
     var sn = $("sharedNote"); sn.innerHTML = "دي الحسبة اللي اتبعتتلك: " + fmt(last.amount) + " جنيه = " + g1(last.g) + " جرام سبايك " + bName() + " بسعر النهارده. <b>جرّب بفلوسك انت ↓</b>";
     sn.classList.remove("hide"); sn.style.cursor = "pointer";
