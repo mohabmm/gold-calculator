@@ -496,7 +496,8 @@ button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{
 .zout td:last-child{text-align:left;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 html[dir=ltr] .zout td:last-child{text-align:right}
 .zout tr.tot td{font-weight:800;color:var(--md-on-surface)}
-.usd{padding-top:var(--s1)}
+.usdcard .usd-h{font-size:var(--t-title-m);font-weight:700;color:var(--md-on-surface);margin:0 0 var(--s1)}
+.usdcard .urow:last-of-type{border-bottom:0}
 .urow{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:10px 0;border-bottom:1px solid var(--md-outline-variant)}
 .urow span{color:var(--md-on-surface-variant);font-size:var(--t-body-l)}
 .urow b{font-size:var(--t-title-m);font-weight:800;color:var(--md-on-surface);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -602,6 +603,14 @@ html[dir=ltr] .zout td:last-child{text-align:right}
  </section>
 
 <section class="card back hide" id="back"></section>
+
+ <section class="card usdcard" id="usdCard" aria-labelledby="usdH">
+  <h2 class="usd-h" id="usdH">سعر الدولار النهارده</h2>
+  <div class="urow"><span>الدولار في البنك</span><b id="uBank">…</b></div>
+  <div class="urow"><span>دولار الصاغة</span><b id="uGold">…</b></div>
+  <div class="urow"><span>أونصة الدهب عالميًا</span><b id="uOz">…</b></div>
+  <p class="small" id="uNote">دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. لما يكون أعلى من البنك، يبقى الدهب عندنا أغلى من سعره العالمي بالفرق ده.</p>
+ </section>
  <section class="card hide" id="cert">
   <h2>الدهب ولا الشهادة الإسلامية؟</h2>
   <p class="small" style="margin:0">الشهادات والصكوك الإسلامية مالهاش فايدة ثابتة. ليها عائد متوقع من أرباح البنك، وممكن الربح الفعلي يزيد أو يقل. اكتب العائد المتوقع للشهادة اللي في بالك:</p>
@@ -687,15 +696,6 @@ html[dir=ltr] .zout td:last-child{text-align:right}
    </div>
   </details>
   <button class="lnk trow" id="tpMore" type="button"><span class="tt"><b>تفاصيل السعر</b><span>سعر البيع والشرا وآخر 10 أيام</span></span></button>
-  <details class="trow" id="usdBox">
-   <summary><span class="sumt"><b>سعر الدولار</b><small>في البنك وفي الصاغة</small></span></summary>
-   <div class="usd">
-    <div class="urow"><span>الدولار في البنك</span><b id="uBank">…</b></div>
-    <div class="urow"><span>دولار الصاغة</span><b id="uGold">…</b></div>
-    <div class="urow"><span>أونصة الدهب عالميًا</span><b id="uOz">…</b></div>
-    <p class="small" id="uNote">دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. لما يكون أعلى من البنك، يبقى الدهب عندنا أغلى من سعره العالمي بالفرق ده.</p>
-   </div>
-  </details>
   <details class="trow" id="tblBox">
    <summary><span class="sumt"><b>سعر السبيكة بكل الأوزان</b><small>1 و5 و10 جرام وأكتر</small></span></summary>
    <p class="small" style="margin:4px 0 0">الجدول ده للشركة اللي مختارها فوق.</p>
@@ -1712,7 +1712,7 @@ function usdDraw(){
       : T("النهارده أقل من البنك بـ ") + f2(-d) + T(" جنيه (") + pc.toFixed(1) + T("%)، يعني الدهب عندنا أرخص من سعره العالمي بالنسبة دي."));
   }
 }
-(function(){ var bx = $("usdBox"); if (bx) bx.addEventListener("toggle", function(){ if (bx.open) { once("usd_open"); usdDraw(); } }); })();
+(function(){ var c = $("usdCard"); if (!c || !("IntersectionObserver" in window)) return; var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { once("usd_seen"); io.disconnect(); } }); io.observe(c); })();
 /* ===== زكاة الدهب: عليه زكاة ولا لأ، وقد إيه، وتذكير بميعادها كل سنة ===== */
 // على رأي دار الإفتاء المصرية: النصاب 85 جرام عيار 21، والزكاة ربع العشر، والدهب الملبوس للزينة مالوش زكاة.
 var H_M = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];

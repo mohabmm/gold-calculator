@@ -567,4 +567,5 @@ window.GOLD_EN = {
 " جنيه (": " EGP (",
 "%)، يعني الدهب عندنا أغلى من سعره العالمي بالنسبة دي.": "%), so gold here costs that much more than its world price.",
 "%)، يعني الدهب عندنا أرخص من سعره العالمي بالنسبة دي.": "%), so gold here costs that much less than its world price.",
+"سعر الدولار النهارده": "Today's dollar rate",
 };
