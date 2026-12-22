@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=3"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=4"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -1299,7 +1299,7 @@ function pushDraw(st){
     $("pushOff").onclick = pushOff;
   } else if (st === "ios") {
     once("push_ask_ios", LS);
-    box.innerHTML = T('<p><b>عايز سعر الدهب يوصلك كل يوم الصبح؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول، وبعدها افتحها من الأيقونة واحسب، وهنسألك.</p><div class="a2hsSlot"></div>');
+    box.innerHTML = T('<p><b>عايز سعر الدهب يوصلك كل يوم؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول. بعدها افتحها من الأيقونة ودوس «🔔 فكّرني بسعر الدهب كل يوم».</p><div class="a2hsSlot"></div>');
     try{ if (typeof fillA2 === "function") fillA2(); }catch(e){}
   } else if (st === "denied") {
     box.innerHTML = ENV === "mac_safari" ? T('<p><b>الإشعارات مقفولة للموقع ده.</b> افتح من فوق «Safari» ← «الإعدادات» ← «المواقع» ← «الإشعارات»، وخلّي eldahab.org «سماح». وكمان من «إعدادات النظام» ← «الإشعارات» ← Safari خليها شغالة. بعدها ارجع هنا ودوس الزرار تاني.</p>')
