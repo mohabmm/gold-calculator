@@ -16,3 +16,25 @@ self.addEventListener("fetch", function(e){
     return caches.match(key).then(function(m){ return m || caches.match(new URL("./", self.registration.scope).href) || Response.error(); });
   }));
 });
+
+// تذكير يومي بسعر الدهب: السيرفر بيبعت إشارة فاضية، والعامل بيجيب سعر النهارده ويعرضه
+var NS = "gold_mm_2026";
+function hit(k){ return fetch("https://abacus.jasoncameron.dev/hit/" + NS + "/" + k, {cache:"no-store"}).catch(function(){}); }
+function fmtN(n){ try{ return Number(n).toLocaleString("en-US"); }catch(e){ return String(n); } }
+self.addEventListener("push", function(e){
+  var base = self.registration.scope.replace(/\/gold\/$/, "/");
+  e.waitUntil(fetch(base + "api/gold", {cache:"no-store"}).then(function(r){ return r.json(); }).catch(function(){ return null; }).then(function(j){
+    var body = "دوس تشوف سعر النهارده، وحسبتك وسبايكك بقت بكام.";
+    if (j && j.ok && j.k24 && j.k21) body = "جرام عيار 21: " + fmtN(j.k21.sell) + " جنيه\nجرام عيار 24: " + fmtN(j.k24.sell) + " جنيه\nدوس تشوف حسبتك وسبايكك بقت بكام.";
+    hit("push_shown");
+    return self.registration.showNotification("سعر الدهب النهارده", {body: body, icon: "/gold/icon-192.png", badge: "/gold/icon-192.png", tag: "gold-daily", renotify: true, data: {url: self.registration.scope + "?src=push"}, dir: "rtl", lang: "ar"});
+  }));
+});
+self.addEventListener("notificationclick", function(e){
+  e.notification.close();
+  var url = (e.notification.data && e.notification.data.url) || "/?src=push";
+  e.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then(function(cs){
+    for (var i = 0; i < cs.length; i++) { if (cs[i].url.indexOf(self.registration.scope) === 0 && "navigate" in cs[i]) { return cs[i].navigate(url).then(function(c){ return c && c.focus(); }); } }
+    return self.clients.openWindow(url);
+  }));
+});

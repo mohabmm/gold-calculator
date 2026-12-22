@@ -233,6 +233,8 @@ footer{color:#6e5c3a}
 .tpnote{margin:4px 0 0;font-size:.88rem;color:#5c4a28;text-align:center}
 .tpmore{background:none;border:0;color:#7a4f00;font-family:inherit;font-size:.88rem;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 4px}
 .toast{background:#2a1d08;color:#fff}
+.pushbox{margin-top:14px;background:#fff6dc;border:2px solid #e0a91f;border-radius:14px;padding:12px}
+.pushbox p{margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -324,6 +326,7 @@ footer{color:#6e5c3a}
    <button class="lnk" data-t="own"><b>عندك سبايك؟</b><span>اعرف تتباع بكام النهارده</span></button>
    <button class="lnk" data-t="cert"><b>دهب ولا شهادة؟</b><span>قارن بالشهادة الإسلامية</span></button>
   </div>
+  <div class="pushbox hide" id="pushBox"></div>
   <p class="saved" id="calcSaved">حفظنا الحسبة دي على موبايلك. لما ترجع، نقولك نفس الفلوس بقت تجيب كام جرام.</p>
   <div class="a2hsSlot"></div>
  </section>
@@ -669,7 +672,7 @@ function calc(amount, quiet){
   if (b.capped) { tip.textContent = "المبلغ كبير، حسبنا لحد 3 كيلو بس."; tip.classList.remove("hide"); }
   compareBrands(amount, loss);
   certCalc();
-  if (!quiet) { setJ("gold_calc", {amount:amount, g:Math.round(g*10)/10, day:TODAY}); showTopA2(); }
+  if (!quiet) { setJ("gold_calc", {amount:amount, g:Math.round(g*10)/10, day:TODAY}); showTopA2(); try{ pushOffer(); }catch(e){} }
   var sc = getJ("gold_calc"); $("calcSaved").classList.toggle("hide", !(sc && sc.amount === amount));
   if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); if (MODE === "cert") bump("calc_cert"); }
   if (!quiet) setTimeout(function(){ var el = MODE === "cert" ? $("cert") : $("res"); try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(); } }, 60);
@@ -1082,8 +1085,9 @@ function openIOS(){
   $("a2ok").addEventListener("click", closeSheet);
   once("a2hs_sheet_" + ENV);
 }
-Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(slot){
-  if (STANDALONE || LS.getItem("gold_a2hs")) return;
+function fillA2(){ Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(slot){
+  if (STANDALONE || LS.getItem("gold_a2hs") || slot.getAttribute("data-f")) return;
+  slot.setAttribute("data-f", "1");
   var top = slot.classList.contains("top"), where = PC ? "جهازك" : "موبايلك";
   slot.innerHTML = '<button class="btn a2b">' + ICO.phone + "<span>نزّل الحاسبة على " + where + (top ? "" : "، وتابع السعر بضغطة") + "</span></button>";
   var btn = slot.querySelector(".a2b");
@@ -1097,7 +1101,8 @@ Array.prototype.forEach.call(document.querySelectorAll(".a2hsSlot"), function(sl
     }
     if (ENV === "ios" || ENV === "ios26") openIOS(); else openSheet();
   });
-});
+}); }
+fillA2();
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
 
 setMode(bars().length ? "own" : "buy", true);
@@ -1119,6 +1124,81 @@ if (m0 > 0 && m0 <= 50000000) {
     setTimeout(function(){ try{ $("res").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }, 300);
   }
 }
+
+/* ===== أول ضغطة في الزيارة: بنعرف الناس بتدوس فين الأول ===== */
+(function(){
+  var MAP = {go:"calc_btn", chips:"chip", amt:"amt", todayP:"price_top", tpMore:"price_more", lnkOwn:"own_btn", lnkCert:"cert_btn", brandSlotCalc:"brand", topA2:"a2_top", back:"back", priceCard:"price_card", res:"result", ownCard:"own_card", cert:"cert_card"};
+  document.addEventListener("click", function(e){
+    try{
+      if (sessionStorage.getItem("gold_ft")) return;
+      var el = e.target, name = "";
+      while (el && el !== document.body) { if (el.id && MAP[el.id]) { name = MAP[el.id]; break; } el = el.parentNode; }
+      if (!name) { var t = e.target.closest ? e.target.closest("button,a,summary,input,select") : null; if (!t) return; name = "other"; }
+      sessionStorage.setItem("gold_ft", name); bump("ft_" + name);
+    }catch(x){}
+  }, true);
+})();
+
+/* ===== تذكير يومي بسعر الدهب (إشعار على الموبايل) ===== */
+// بيظهر بس بعد أول نتيجة، وبس لو السيرفر جاهز. الإذن بيطلبه المتصفح لما الزائر يدوس «أيوه».
+var PUSH = {ready:null, key:""};
+function b64ToU8(b){ var p = "=".repeat((4 - b.length % 4) % 4), r = atob((b + p).replace(/-/g,"+").replace(/_/g,"/")), a = new Uint8Array(r.length); for (var i=0;i<r.length;i++) a[i] = r.charCodeAt(i); return a; }
+function pushOK(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+function pushReady(){
+  if (PUSH.ready !== null) return Promise.resolve(PUSH.ready);
+  return fetch("/api/push?a=key", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){ PUSH.ready = !!(j && j.ready && j.key); PUSH.key = (j && j.key) || ""; return PUSH.ready; }).catch(function(){ PUSH.ready = false; return false; });
+}
+function pushSub(){ return navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription(); }); }
+function pushOffer(){
+  var box = $("pushBox"); if (!box) return;
+  var iosNeedsHome = IOS_ANY && !STANDALONE;
+  if (!iosNeedsHome && !pushOK()) return;
+  if ("Notification" in window && Notification.permission === "denied") return;
+  pushReady().then(function(ok){
+    if (!ok) return;
+    if (iosNeedsHome) { pushDraw("ios"); return; }
+    pushSub().then(function(sub){ pushDraw(sub ? "on" : "ask"); }).catch(function(){ pushDraw("ask"); });
+  });
+}
+function pushDraw(st){
+  var box = $("pushBox"); if (!box) return; box.classList.remove("hide");
+  if (st === "ask") {
+    once("push_ask", LS);
+    box.innerHTML = '<p><b>تحب نبعتلك سعر الدهب كل يوم الصبح؟</b> إشعار واحد بس في اليوم على موبايلك، وتقدر توقفه في أي وقت.</p><button class="btn" id="pushYes">أيوه، فكّرني كل يوم</button>';
+    $("pushYes").onclick = pushOn;
+  } else if (st === "on") {
+    box.innerHTML = '<p>✓ هيوصلك سعر الدهب كل يوم الصبح.</p><button class="lnk back1" id="pushOff">وقّف التذكير اليومي</button>';
+    $("pushOff").onclick = pushOff;
+  } else if (st === "ios") {
+    once("push_ask_ios", LS);
+    box.innerHTML = '<p><b>عايز سعر الدهب يوصلك كل يوم الصبح؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول، وبعدها افتحها من الأيقونة واحسب، وهنسألك.</p><div class="a2hsSlot"></div>';
+    try{ if (typeof fillA2 === "function") fillA2(); }catch(e){}
+  } else if (st === "no") {
+    box.innerHTML = '<p>مفيش مشكلة. لو غيرت رأيك، فعّل الإشعارات للموقع ده من إعدادات الموبايل.</p>';
+  }
+}
+function pushOn(){
+  var b = $("pushYes"); if (b) { b.disabled = true; b.textContent = "لحظة..."; }
+  Notification.requestPermission().then(function(p){
+    if (p !== "granted") { bump("push_no"); pushDraw("no"); return; }
+    return navigator.serviceWorker.ready.then(function(r){
+      return r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(PUSH.key)});
+    }).then(function(sub){
+      return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"sub", sub:sub.toJSON(), src:DSRC})});
+    }).then(function(r){
+      if (!r.ok) throw 0;
+      once("push_on_dev", LS); bump("push_on"); pushDraw("on"); toast("تمام، هيوصلك السعر كل يوم الصبح");
+    });
+  }).catch(function(){ bump("push_err"); if (b) { b.disabled = false; b.textContent = "أيوه، فكّرني كل يوم"; } toast("ما عرفناش نفعّل التذكير، جرّب تاني"); });
+}
+function pushOff(){
+  pushSub().then(function(sub){
+    if (!sub) return;
+    var ep = sub.endpoint;
+    return sub.unsubscribe().then(function(){ return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({a:"unsub", endpoint:ep})}); });
+  }).then(function(){ bump("push_off"); pushDraw("ask"); toast("وقّفنا التذكير اليومي"); }).catch(function(){});
+}
+
 // زرار «نزّل الحاسبة» اللي فوق بيظهر للي جه قبل كده أو حسب مرة، مش من أول ثانية
 function showTopA2(){ var t = $("topA2"); if (t) t.classList.remove("hide"); }
 if (BACK || bars().length || getJ("gold_calc")) showTopA2();

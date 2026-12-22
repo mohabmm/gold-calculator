@@ -7,6 +7,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>أرقام حاسبة الدهب</title>
 <style>
+.big{font-size:2rem;font-weight:900;color:#f6d77a;display:block;line-height:1.2}
+#key table{margin-top:8px}
+
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
 body{font-family:system-ui,Tahoma,sans-serif;background:#16110a;color:#f5efe3;line-height:1.5}
 .wrap{max-width:560px;margin:0 auto;padding:14px}
@@ -25,6 +28,8 @@ button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;backg
 <div class="wrap">
 <h1>أرقام حاسبة الدهب</h1>
 <p class="verdict" id="verdict">بنحمّل الأرقام...</p>
+<h2>أهم رقم: كام واحد حسب من اللي دخلوا</h2>
+<div class="verdict" id="key">بنحمّل...</div>
 <h2>الحملة في سطور</h2>
 <table id="camp"></table>
 <p style="margin:8px 0 0"><small>صرفت كام على الإعلان لحد دلوقتي؟</small> <input id="spend" inputmode="numeric" maxlength="7" style="width:90px;padding:6px;border-radius:8px;border:0;font-family:inherit;font-size:1rem"> <small>جنيه</small></p>
@@ -40,6 +45,8 @@ var GROUPS=[
  ["إعلان جوجل لوحده (بدأ 20 ديسمبر 6:45 مساءً)",[["dev_gads","أجهزة"],["visit__gads","زيارات"],["calc_dev__gads","أجهزة حسبت"],["calc__gads","مرات الحساب"],["share__gads","شير"],["buy_tap_dev__gads","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__gads","سابوا منطقتهم"],["buy_send_phone__gads","سابوا رقمهم"],["own_dev__gads","أجهزة حفظت سبايكها"],["a2hs_tap_dev__gads","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__gads","حطوها فعلا (أندرويد بس)"],["return_dev__gads","أجهزة رجعت في يوم تاني"]]],
  ["فيسبوك من غير لينك الجروبات (بدأ 20 ديسمبر 6:45 مساءً)",[["dev_fb","أجهزة"],["visit__fb","زيارات"],["calc_dev__fb","أجهزة حسبت"],["calc__fb","مرات الحساب"],["share__fb","شير"],["buy_tap_dev__fb","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__fb","سابوا منطقتهم"],["buy_send_phone__fb","سابوا رقمهم"],["own_dev__fb","أجهزة حفظت سبايكها"],["a2hs_tap_dev__fb","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__fb","حطوها فعلا (أندرويد بس)"],["return_dev__fb","أجهزة رجعت في يوم تاني"]]],
  ["باقي المصادر (بدأ 20 ديسمبر 6:45 مساءً)",[["dev_oth","أجهزة"],["visit__oth","زيارات"],["calc_dev__oth","أجهزة حسبت"],["calc__oth","مرات الحساب"],["share__oth","شير"],["buy_tap_dev__oth","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__oth","سابوا منطقتهم"],["buy_send_phone__oth","سابوا رقمهم"],["own_dev__oth","أجهزة حفظت سبايكها"],["a2hs_tap_dev__oth","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__oth","حطوها فعلا (أندرويد بس)"],["return_dev__oth","أجهزة رجعت في يوم تاني"]]],
+ ["أول ضغطة في الزيارة (بدأ 22 ديسمبر الضهر)",[["ft_calc_btn","زرار «احسب»"],["ft_chip","مبلغ جاهز"],["ft_amt","خانة المبلغ"],["ft_price_top","السعر اللي فوق"],["ft_price_more","«تفاصيل السعر»"],["ft_own_btn","زرار «عندك سبايك؟»"],["ft_cert_btn","زرار «دهب ولا شهادة؟»"],["ft_brand","اختيار الشركة"],["ft_a2_top","«نزّل الحاسبة» اللي فوق"],["ft_back","كارت «أهلا بيك تاني»"],["ft_price_card","كارت السعر اللي تحت"],["ft_result","حاجة في النتيجة"],["ft_own_card","حاجة في «عندك سبايك»"],["ft_cert_card","حاجة في الشهادة"],["ft_other","حاجة تانية"],["tp_more","زيارات داست «تفاصيل السعر» (أي وقت)"]]],
+ ["التذكير اليومي بالسعر (شغال لما المخزن يتوصل)",[["push_ask","أجهزة شافت «تحب نبعتلك السعر كل يوم؟»"],["push_ask_ios","أجهزة آيفون اتقالها تحطها على الشاشة الأول"],["push_on_dev","أجهزة فعّلت التذكير"],["push_no","رفضوا الإذن"],["push_err","التفعيل فشل"],["push_off","وقّفوا التذكير"],["push_sent","إشعارات اتبعتت"],["push_shown","إشعارات ظهرت على الموبايل"],["src_push","زيارات جت من الإشعار"],["push_gone","اشتراكات اتشالت (الموبايل لغاها)"]]],
  ["الأساسي",[["visit","فتح الصفحة (مرات)"],["visitor","أجهزة جديدة"],["calc","مرات الحساب"],["calc_dev","أجهزة حسبت مرة على الأقل"]]],
  ["عايز تشتري؟ (بدأ 20 ديسمبر)",[["buy_tap","ضغطوا «عايز تشتري؟» (مرات)"],["buy_tap_dev","أجهزة ضغطت الزرار"],["buy_send","سابوا منطقتهم"],["buy_send_phone","سابوا رقمهم كمان"],["buy_mail_ok","الإيميل وصل"],["buy_mail_fail","الإيميل فشل"]]],
  ["الرجوع (بدأ 20 ديسمبر)",[["return","زيارات راجعة في يوم تاني"],["return_dev","أجهزة رجعت تاني"],["back_show","شافوا «أهلا بيك تاني»"],["back_calc","ضغطوا «شوف الحسبة بسعر النهارده»"],["back_own","ضغطوا «شوف سبايكك»"]]],
@@ -55,7 +62,7 @@ var box=document.getElementById("box"), h="";
 GROUPS.forEach(function(g){ h+="<h2>"+g[0]+"</h2><table>"; g[1].forEach(function(k){ h+="<tr><td>"+k[1]+"</td><td class='n' id='k_"+k[0]+"'>"+(k[0] in cache?cache[k[0]]:"؟")+"</td></tr>"; }); h+="</table>"; });
 box.innerHTML=h;
 Array.prototype.forEach.call(document.querySelectorAll("td.n"),function(td){ if(td.textContent!=="؟") td.classList.add("old"); });
-var keys=["visitor","calc_dev","buy_tap_dev","buy_send","buy_send_phone","share_wa","share_img","share_any","share_price","share_app","return_dev","own_dev","a2hs_tap_dev","dev_gads","dev_fbg","calc","visit"]; GROUPS.forEach(function(g){ g[1].forEach(function(k){ if(keys.indexOf(k[0])<0) keys.push(k[0]); }); });
+var keys=["dev_fbg","calc_dev__fbg","dev_gads","calc_dev__gads","dev_fb","calc_dev__fb","dev_oth","calc_dev__oth","visitor","calc_dev","buy_tap_dev","buy_send","buy_send_phone","share_wa","share_img","share_any","share_price","share_app","return_dev","own_dev","a2hs_tap_dev","dev_gads","dev_fbg","calc","visit"]; GROUPS.forEach(function(g){ g[1].forEach(function(k){ if(keys.indexOf(k[0])<0) keys.push(k[0]); }); });
 function get(k,tries){
  return fetch("https://abacus.jasoncameron.dev/get/"+NS+"/"+k,{cache:"no-store"}).then(function(r){ if(r.status===404) return 0; if(!r.ok) throw 0; return r.json().then(function(j){ return j.value||0; }); })
   .catch(function(){ if(tries>0) return new Promise(function(ok){ setTimeout(ok,1500*(4-tries)); }).then(function(){ return get(k,tries-1); }); return fresh(k); });
@@ -68,6 +75,11 @@ function num(k){ return Number(cache[k]||0); }
 function pc(a,b){ return b>0 ? (Math.round(a*1000/b)/10)+"%" : "-"; }
 function camp(){
  var vis=num("visitor"), cd=num("calc_dev"), sh=num("share_wa")+num("share_img")+num("share_any")+num("share_price")+num("share_app"), bt=num("buy_tap_dev"), bs=num("buy_send"), bp=num("buy_send_phone");
+ var kr=[["كل المصادر","visitor","calc_dev"],["جروبات فيسبوك","dev_fbg","calc_dev__fbg"],["إعلان جوجل","dev_gads","calc_dev__gads"],["فيسبوك من غير الجروبات","dev_fb","calc_dev__fb"],["باقي المصادر","dev_oth","calc_dev__oth"]];
+ var kh="<span class='big'>"+pc(cd,vis)+"</span>من الأجهزة اللي فتحت الحاسبة حسبت مرة على الأقل ("+cd+" من "+vis+"). الرقم ده هو اللي بنحاول نكبّره، وبعده الشير والرجوع.<table>";
+ kr.slice(1).forEach(function(r){ var d=num(r[1]),c=num(r[2]); kh+="<tr><td>"+r[0]+"</td><td class='n'>"+(d?pc(c,d)+" ("+c+" من "+d+")":"-")+"</td></tr>"; });
+ kh+="<tr><td>شير لكل جهاز حسب</td><td class='n'>"+(cd?(Math.round(sh*100/cd)/100):"-")+"</td></tr><tr><td>أجهزة رجعت تاني</td><td class='n'>"+num("return_dev")+"</td></tr></table>";
+ document.getElementById("key").innerHTML=kh;
  var sp=Number(document.getElementById("spend").value)||0;
  var rows=[["أجهزة فتحت الصفحة",vis],["منهم حسبوا",cd+" ("+pc(cd,vis)+")"],["ضغطوا «عايز تشتري؟»",bt+" ("+pc(bt,cd)+" من اللي حسبوا)"],["سابوا منطقتهم",bs+" ("+pc(bs,cd)+" من اللي حسبوا)"],["سابوا رقم",bp],["شير (كله)",sh],["أجهزة رجعت تاني",num("return_dev")+" ("+pc(num("return_dev"),vis)+")"],["حفظوا سبايكهم",num("own_dev")],["حطوها على الشاشة (ضغطوا)",num("a2hs_tap_dev")],["أجهزة جاية من إعلان جوجل",num("dev_gads")],["أجهزة جاية من جروبات فيسبوك",num("dev_fbg")]];
  if(sp>0){ rows.push(["تكلفة الجهاز اللي حسب", cd? Math.round(sp/cd)+" ج":"-"]); rows.push(["تكلفة اللي ساب منطقته", bs? Math.round(sp/bs)+" ج":"-"]); }
