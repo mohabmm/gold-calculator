@@ -1003,10 +1003,10 @@ var ENV = (function(){
   var inapp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Twitter|TikTok|musical_ly|Bytedance|Snapchat|; wv\)/i.test(UA);
   if (inapp) return ios ? "fb_ios" : "fb_and";
   if (ios) return /CriOS|FxiOS|EdgiOS/.test(UA) ? "ios_chrome" : (+((UA.match(/Version\/(\d+)/)||[])[1]) >= 26 ? "ios26" : "ios");
-  if (!/Mobi|Android|Tablet/i.test(UA)) return "desktop";
+  if (!/Mobi|Android|Tablet/i.test(UA)) return (/Macintosh/.test(UA) && /Safari\//.test(UA) && !/Chrome|Chromium|Edg\/|OPR\//.test(UA)) ? "mac_safari" : "desktop";
   return /SamsungBrowser/.test(UA) ? "samsung" : "android";
 })();
-var PC = ENV === "desktop";
+var PC = ENV === "desktop" || ENV === "mac_safari";
 var AR_UI = /^ar/i.test(navigator.language || "");
 var ICO = {
   share:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a63d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>',
@@ -1040,6 +1040,11 @@ function stepsFor(env){
       "دوس على التلات شرط " + ic("lines") + " اللي تحت على الشمال.",
       "اختار <b>«إضافة صفحة إلى»</b>، وبعدين <b>«الشاشة الرئيسية»</b>.",
       "دوس <b>«إضافة»</b>. هتلاقي أيقونة <b>«سعر السبيكة»</b> على شاشتك."]};
+  if (env === "mac_safari") return {steps:[
+      "من القايمة اللي فوق خالص في الماك، دوس على <b>«ملف»</b>.",
+      "اختار <b>«إضافة إلى Dock»</b>.",
+      "دوس <b>«إضافة»</b>. هتلاقي الحاسبة في الشريط اللي تحت، تفتحها بضغطة."],
+      sm:"لو مش لاقي «إضافة إلى Dock»، يبقى نسخة الماك قديمة. تقدر تحط الصفحة في المفضلة بدل كده."};
   if (env === "desktop") return {steps:[
       "دوس على علامة التنزيل اللي في آخر خانة اللينك فوق، أو على التلات نقط " + ic("dotsV") + " فوق.",
       "اختار <b>«تثبيت»</b> أو <b>«حفظ وشير ← تثبيت الصفحة كتطبيق»</b>.",
