@@ -75,7 +75,7 @@ function line(label, note, val, cls){
   var tr = el("tr", cls || ""), a = el("td"), b = el("td");
   a.appendChild(document.createTextNode(label));
   if (note) { a.appendChild(document.createElement("br")); a.appendChild(el("span", "small", note)); }
-  b.textContent = val; b.dir = "ltr";
+  b.textContent = val;
   tr.appendChild(a); tr.appendChild(b); return tr;
 }
 function calc(amount, quiet){

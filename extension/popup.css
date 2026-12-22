@@ -7,7 +7,7 @@ h1{font-size:1.3rem;margin:0;color:#5c3b00;font-weight:900;line-height:1.3}
 .prices{display:flex;gap:8px;margin-top:10px}
 .pbox{flex:1;background:#fff;border:1.5px solid #e2c98a;border-radius:12px;padding:8px 10px}
 .pbox .k{display:block;font-size:.85rem;font-weight:700;color:#6b4500}
-.pbox b{display:block;font-size:1.45rem;color:#2a1d08;direction:ltr;text-align:right}
+.pbox b{display:block;font-size:1.45rem;color:#2a1d08}
 .small{font-size:.8rem;color:#5c4a28}
 .day{font-size:.88rem;margin:8px 0 0}
 .ptime{font-size:.78rem;color:#5c4a28;margin:4px 0 0}
