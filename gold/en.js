@@ -377,5 +377,11 @@ window.GOLD_EN = {
 "<p>المتصفح ده مش بيدعم تذكير السعر. جرّب من كروم أو سفاري، أو نزّل الحاسبة على جهازك.</p>": "<p>This browser doesn't support the price reminder. Try Chrome or Safari, or install the calculator on your device.</p>",
 "<p><b>عايز سعر الدهب يوصلك كل يوم؟</b> على الآيفون لازم تحط الحاسبة على الشاشة الأول. بعدها افتحها من الأيقونة ودوس «🔔 فكّرني بسعر الدهب كل يوم».</p><div class=\"a2hsSlot\"></div>": "<p><b>Want the gold price every day?</b> On iPhone, add the calculator to your Home Screen first. Then open it from the icon and tap «🔔 Remind me of the gold price every day».</p><div class=\"a2hsSlot\"></div>",
 "سبيكة 10 جرام": "10 g bar",
-"، آخر تحديث ": ", updated "
+"، آخر تحديث ": ", updated ",
+"↻ حدّث السعر دلوقتي": "↻ Update the price now",
+"لسه محدّثينه، ده آخر سعر": "Just updated, this is the latest price",
+"بنجيب أحدث سعر...": "Getting the latest price...",
+"ما عرفناش نجيب أحدث سعر دلوقتي، جرّب كمان شوية": "Couldn't get a newer price right now, try again shortly",
+"اتحدّث السعر": "Price updated",
+"ده آخر سعر لحد دلوقتي": "This is the latest price so far"
 };

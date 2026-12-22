@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=5"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=6"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -237,6 +237,8 @@ footer{color:#6e5c3a}
 .tpnote{margin:4px 0 0;font-size:.88rem;color:#5c4a28;text-align:center}
 .tpmore{background:none;border:0;color:#7a4f00;font-family:inherit;font-size:.88rem;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 4px}
 .toast{background:#2a1d08;color:#fff}
+.tpref{display:block;margin:2px auto 0;background:none;border:0;color:#7a5a12;font-weight:700;font-size:.92rem;font-family:inherit;text-decoration:underline;cursor:pointer;padding:6px 10px}
+.tpref:disabled{opacity:.6;text-decoration:none}
 .bell{display:block;margin:10px auto 0;background:#fff6dc;color:#5a3d00;border:2px solid #e0a91f;border-radius:22px;padding:8px 16px;font-weight:700;font-size:1.05rem;line-height:1.4;font-family:inherit;cursor:pointer}
 #pushTop .pushbox{text-align:start}
 .pushbox{margin-top:14px;background:#fff6dc;border:2px solid #e0a91f;border-radius:14px;padding:12px}
@@ -267,6 +269,7 @@ html[dir=ltr] .facts{padding:0 0 0 18px}
    <div class="tp"><span>جرام عيار 24</span><b id="tp24">...</b></div>
   </div>
   <p class="tpnote" id="tpNote">سعر الشرا النهارده من الصاغة<span id="tpTime"></span> <button class="tpmore" id="tpMore">تفاصيل السعر ↓</button></p>
+  <button class="tpref" id="tpRef" type="button">↻ حدّث السعر دلوقتي</button>
   <div class="a2hsSlot top hide" id="topA2"></div>
   <button class="bell hide" id="pushLnk" type="button">🔔 فكّرني بسعر الدهب كل يوم</button>
   <div id="pushTop"></div>
@@ -607,19 +610,35 @@ function showPrice(){
   try{ renderOwn(); }catch(e){}
   try{ renderBack(); }catch(e){}
 }
-function loadPrice(){
-  if (!window.fetch) { loading = false; showPrice(); return; }
+function loadPrice(fresh, done){
+  if (!window.fetch) { loading = false; showPrice(); if (done) done(false); return; }
   var ctl = window.AbortController ? new AbortController() : null;
   var tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 9000);
-  fetch("/api/gold", {cache:"no-store", signal: ctl ? ctl.signal : undefined}).then(function(r){ return r.json(); }).then(function(j){
-    clearTimeout(tm); loading = false;
+  fetch("/api/gold" + (fresh ? "?fresh=1" : ""), {cache:"no-store", signal: ctl ? ctl.signal : undefined}).then(function(r){ return r.json(); }).then(function(j){
+    clearTimeout(tm); loading = false; var ok = false;
     if (j && j.ok && j.k24 && j.k24.sell > 1000) {
       P = {k24:j.k24, k21:j.k21, srcTime:j.srcTime, hist:(j.hist && j.hist.length ? j.hist : P.hist), at:j.at};
-      live = !j.stale; LS.setItem("gold_price", JSON.stringify(P)); once(live ? "price_live" : "price_old");
+      live = !j.stale; ok = live; LS.setItem("gold_price", JSON.stringify(P)); once(live ? "price_live" : "price_old");
     } else { once("price_old"); }
     showPrice(); if (last) calc(last.amount, true);
-  }).catch(function(){ clearTimeout(tm); loading = false; once("price_old"); showPrice(); });
+    if (done) done(ok);
+  }).catch(function(){ clearTimeout(tm); loading = false; once("price_old"); showPrice(); if (done) done(false); });
 }
+// «حدّث السعر دلوقتي»: بيجيب أحدث سعر من غير ما الصفحة تتقفل، والحسبة اللي على الشاشة بتتحسب تاني بالسعر الجديد
+(function(){
+  var b = $("tpRef"); if (!b) return;
+  var label = b.textContent, busyTill = 0;
+  b.addEventListener("click", function(){
+    if (Date.now() < busyTill) { toast(T("لسه محدّثينه، ده آخر سعر")); return; }
+    busyTill = Date.now() + 30000;
+    var before = P && P.srcTime; b.disabled = true; b.textContent = T("بنجيب أحدث سعر...");
+    bump("price_refresh");
+    loadPrice(true, function(ok){
+      b.disabled = false; b.textContent = label;
+      toast(!ok ? T("ما عرفناش نجيب أحدث سعر دلوقتي، جرّب كمان شوية") : (P.srcTime && P.srcTime !== before) ? T("اتحدّث السعر") : T("ده آخر سعر لحد دلوقتي"));
+    });
+  });
+})();
 showPrice(); loadPrice();
 
 /* ===== الحساب ===== */
