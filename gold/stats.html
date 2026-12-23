@@ -41,6 +41,7 @@ button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;backg
 <div id="srcBtns" style="display:flex;gap:6px;flex-wrap:wrap"></div>
 <div style="overflow-x:auto"><table id="days" style="font-size:.92rem"></table></div>
 <h2>كارت الإعلان: الأرقام قدام الأهداف</h2>
+<p style="margin:0 0 8px"><small>الكارت بيعد زوار الإعلان بس، من يوم بداية الإعلان:</small> <input id="adStart" type="date" style="padding:6px;border-radius:8px;border:0;font-family:inherit;font-size:1rem"></p>
 <div class="verdict" id="score">بنحمّل...</div>
 <h2>الحملة في سطور</h2>
 <table id="camp"></table>
@@ -55,10 +56,10 @@ button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;backg
 (function(){
 var NS="gold_mm_2026";
 var GROUPS=[
- ["جروبات فيسبوك لوحدها (العدّ بدأ 20 ديسمبر 6:45 مساءً)",[["dev_fbg","أجهزة"],["visit__fbg","زيارات"],["calc_dev__fbg","أجهزة حسبت"],["calc__fbg","مرات الحساب"],["share__fbg","شير"],["buy_tap_dev__fbg","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__fbg","سابوا منطقتهم"],["buy_send_phone__fbg","سابوا رقمهم"],["own_dev__fbg","أجهزة حفظت سبايكها"],["a2hs_tap_dev__fbg","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__fbg","حطوها فعلا (أندرويد بس)"],["return_dev__fbg","أجهزة رجعت في يوم تاني"]]],
- ["إعلان جوجل لوحده (بدأ 20 ديسمبر 6:45 مساءً)",[["dev_gads","أجهزة"],["visit__gads","زيارات"],["calc_dev__gads","أجهزة حسبت"],["calc__gads","مرات الحساب"],["share__gads","شير"],["buy_tap_dev__gads","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__gads","سابوا منطقتهم"],["buy_send_phone__gads","سابوا رقمهم"],["own_dev__gads","أجهزة حفظت سبايكها"],["a2hs_tap_dev__gads","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__gads","حطوها فعلا (أندرويد بس)"],["return_dev__gads","أجهزة رجعت في يوم تاني"]]],
- ["فيسبوك من غير لينك الجروبات (بدأ 20 ديسمبر 6:45 مساءً)",[["dev_fb","أجهزة"],["visit__fb","زيارات"],["calc_dev__fb","أجهزة حسبت"],["calc__fb","مرات الحساب"],["share__fb","شير"],["buy_tap_dev__fb","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__fb","سابوا منطقتهم"],["buy_send_phone__fb","سابوا رقمهم"],["own_dev__fb","أجهزة حفظت سبايكها"],["a2hs_tap_dev__fb","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__fb","حطوها فعلا (أندرويد بس)"],["return_dev__fb","أجهزة رجعت في يوم تاني"]]],
- ["باقي المصادر (بدأ 20 ديسمبر 6:45 مساءً)",[["dev_oth","أجهزة"],["visit__oth","زيارات"],["calc_dev__oth","أجهزة حسبت"],["calc__oth","مرات الحساب"],["share__oth","شير"],["buy_tap_dev__oth","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__oth","سابوا منطقتهم"],["buy_send_phone__oth","سابوا رقمهم"],["own_dev__oth","أجهزة حفظت سبايكها"],["a2hs_tap_dev__oth","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__oth","حطوها فعلا (أندرويد بس)"],["return_dev__oth","أجهزة رجعت في يوم تاني"]]],
+ ["جروبات فيسبوك لوحدها (العدّ بدأ 20 ديسمبر 6:45 مساءً)",[["dev_fbg","أجهزة"],["visit__fbg","زيارات"],["calc_dev__fbg","أجهزة حسبت"],["calc__fbg","مرات الحساب"],["share__fbg","شير"],["buy_tap_dev__fbg","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__fbg","سابوا منطقتهم"],["buy_send_phone__fbg","سابوا رقمهم"],["shop_view_dev__fbg","أجهزة شافت صندوق المحل"],["shop_go_dev__fbg","أجهزة ضغطت «وديني هناك»"],["shop_wa_dev__fbg","أجهزة ضغطت واتساب المحل"],["own_dev__fbg","أجهزة حفظت سبايكها"],["a2hs_tap_dev__fbg","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__fbg","حطوها فعلا (أندرويد بس)"],["return_dev__fbg","أجهزة رجعت في يوم تاني"]]],
+ ["إعلان جوجل لوحده (بدأ 20 ديسمبر 6:45 مساءً)",[["dev_gads","أجهزة"],["visit__gads","زيارات"],["calc_dev__gads","أجهزة حسبت"],["calc__gads","مرات الحساب"],["share__gads","شير"],["buy_tap_dev__gads","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__gads","سابوا منطقتهم"],["buy_send_phone__gads","سابوا رقمهم"],["shop_view_dev__gads","أجهزة شافت صندوق المحل"],["shop_go_dev__gads","أجهزة ضغطت «وديني هناك»"],["shop_wa_dev__gads","أجهزة ضغطت واتساب المحل"],["own_dev__gads","أجهزة حفظت سبايكها"],["a2hs_tap_dev__gads","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__gads","حطوها فعلا (أندرويد بس)"],["return_dev__gads","أجهزة رجعت في يوم تاني"]]],
+ ["فيسبوك من غير لينك الجروبات (بدأ 20 ديسمبر 6:45 مساءً)",[["dev_fb","أجهزة"],["visit__fb","زيارات"],["calc_dev__fb","أجهزة حسبت"],["calc__fb","مرات الحساب"],["share__fb","شير"],["buy_tap_dev__fb","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__fb","سابوا منطقتهم"],["buy_send_phone__fb","سابوا رقمهم"],["shop_view_dev__fb","أجهزة شافت صندوق المحل"],["shop_go_dev__fb","أجهزة ضغطت «وديني هناك»"],["shop_wa_dev__fb","أجهزة ضغطت واتساب المحل"],["own_dev__fb","أجهزة حفظت سبايكها"],["a2hs_tap_dev__fb","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__fb","حطوها فعلا (أندرويد بس)"],["return_dev__fb","أجهزة رجعت في يوم تاني"]]],
+ ["باقي المصادر (بدأ 20 ديسمبر 6:45 مساءً)",[["dev_oth","أجهزة"],["visit__oth","زيارات"],["calc_dev__oth","أجهزة حسبت"],["calc__oth","مرات الحساب"],["share__oth","شير"],["buy_tap_dev__oth","أجهزة ضغطت «عايز تشتري؟»"],["buy_send__oth","سابوا منطقتهم"],["buy_send_phone__oth","سابوا رقمهم"],["shop_view_dev__oth","أجهزة شافت صندوق المحل"],["shop_go_dev__oth","أجهزة ضغطت «وديني هناك»"],["shop_wa_dev__oth","أجهزة ضغطت واتساب المحل"],["own_dev__oth","أجهزة حفظت سبايكها"],["a2hs_tap_dev__oth","أجهزة ضغطت «حطها على الشاشة»"],["a2hs_ok__oth","حطوها فعلا (أندرويد بس)"],["return_dev__oth","أجهزة رجعت في يوم تاني"]]],
  ["أول ضغطة في الزيارة (بدأ 22 ديسمبر الضهر)",[["ft_calc_btn","زرار «احسب»"],["ft_chip","مبلغ جاهز"],["ft_amt","خانة المبلغ"],["ft_price_top","السعر اللي فوق"],["ft_price_more","«تفاصيل السعر»"],["ft_own_btn","زرار «عندك سبايك؟»"],["ft_cert_btn","زرار «دهب ولا شهادة؟»"],["ft_brand","اختيار الشركة"],["ft_a2_top","«نزّل الحاسبة» اللي فوق"],["ft_back","كارت «أهلا بيك تاني»"],["ft_price_card","كارت السعر اللي تحت"],["ft_result","حاجة في النتيجة"],["ft_own_card","حاجة في «عندك سبايك»"],["ft_cert_card","حاجة في الشهادة"],["ft_other","حاجة تانية"],["tp_more","زيارات داست «تفاصيل السعر» (أي وقت)"]]],
  ["التذكير اليومي بالسعر ",[["push_top","ضغطات على زرار «🔔 فكّرني» فوق"],["push_ask","أجهزة شافت «تحب نبعتلك السعر كل يوم؟»"],["push_ask_ios","أجهزة آيفون اتقالها تحطها على الشاشة الأول"],["push_on_dev","أجهزة فعّلت التذكير"],["push_no","رفضوا الإذن"],["push_err","التفعيل فشل"],["push_off","وقّفوا التذكير"],["push_time","غيّروا ساعة التذكير"],["push_sent","إشعارات اتبعتت"],["push_shown","إشعارات ظهرت على الموبايل"],["src_push","زيارات جت من الإشعار"],["push_gone","اشتراكات اتشالت (الموبايل لغاها)"]]],
  ["زكاة الدهب (بدأت 22 ديسمبر بالليل)",[["zak_open","زيارات فتحت «زكاة مالك»"],["zak_from_res","داسوا سطر الزكاة تحت النتيجة"],["zak_calc","مرات حساب الزكاة"],["zak_calc_dev","أجهزة حسبت الزكاة"],["zak_calc_money","حسبات فيها فلوس أو ديون (مش دهب بس)"],["zak_due","مرات طلع عليها زكاة"],["zak_owed","حسبات فيها فلوس ليهم عند ناس"],["zak_rem_ask","أجهزة شافت «تحب نفكّرك بميعاد زكاتك؟»"],["zak_rem_dev","أجهزة فعّلت تذكير الزكاة"],["zak_rem_on","مرات حفظ ميعاد الزكاة"],["zak_rem_ios","أجهزة آيفون اتقالها تحطها على الشاشة الأول"],["zak_rem_no","رفضوا إذن الإشعارات"],["zak_rem_err","التفعيل فشل"],["zak_rem_off","وقّفوا تذكير الزكاة"],["zak_sent","إشعارات زكاة اتبعتت"],["zak_shown","إشعارات زكاة ظهرت على الموبايل"],["src_pushz","زيارات جت من إشعار الزكاة"],["ft_zakat","أول ضغطة كانت على «زكاة مالك»"]]],
@@ -144,13 +145,19 @@ function drawReal(){
 function drawAreas(){
  var el=document.getElementById("areas"); if(!A){ el.textContent="بنحمّل..."; return; }
  var m={}; Object.keys(A).forEach(function(f){ var i=f.lastIndexOf("__"); if(i<1) return; var a=f.slice(0,i), s=f.slice(i+2); if(s==="qa") return; (m[a]=m[a]||{})[s]=A[f]; });
+ var G=(cur==="gads");
+ if(G){ var gl=Object.keys(m).filter(function(a){ return m[a].gads; }).sort(function(a,b){ return m[b].gads-m[a].gads; }).slice(0,40);
+  if(!gl.length){ el.innerHTML="لسه محدش من الإعلان ساب منطقته."; return; }
+  var gh="<div style='overflow-x:auto'><table class='rt' style='font-size:.92rem'><tr><th>المنطقة (زوار إعلان جوجل بس)</th><th>العدد</th></tr>";
+  gl.forEach(function(a){ gh+="<tr><td>"+esc(a)+"</td><td>"+m[a].gads+"</td></tr>"; });
+  el.innerHTML=gh+"</table></div><small>اختار «كل المصادر» فوق عشان تشوف باقي المصادر.</small>"; return; }
  var list=Object.keys(m).filter(function(a){ return m[a].all; }).sort(function(a,b){ return m[b].all-m[a].all; }).slice(0,40);
  if(!list.length){ el.innerHTML="لسه محدش ساب منطقته من ساعة ما العدّ بدأ."; return; }
  var h="<div style='overflow-x:auto'><table class='rt' style='font-size:.92rem'><tr><th>المنطقة</th><th>الكل</th><th>إعلان جوجل</th><th>جروبات فيسبوك</th><th>فيسبوك</th><th>غيره</th></tr>";
  list.forEach(function(a){ var o=m[a]; h+="<tr><td>"+esc(a)+"</td><td>"+(o.all||0)+"</td><td>"+(o.gads||0)+"</td><td>"+(o.fbg||0)+"</td><td>"+(o.fb||0)+"</td><td>"+(o.oth||0)+"</td></tr>"; });
  el.innerHTML=h+"</table></div><small>الكتابة بتتوحّد عشان نفس المنطقة ما تتعدّش مرتين (مثلا «مدينة نصر» و«مدينه نصر» واحد)، فممكن تلاقي ة مكتوبة ه.</small>";
 }
-var COLS=[["visitor","أجهزة جديدة"],["visit","زيارات"],["calc_dev","حسبوا"],["%","نسبة اللي حسبوا"],["push_on_dev","فعّلوا التذكير"],["a2hs_ok","نزّلوها"],["share","شير"],["return_dev","رجعوا في يوم تاني"],["buy_tap_dev","عايزين يشتروا"],["buy_send","سابوا منطقتهم"]];
+var COLS=[["visitor","أجهزة جديدة"],["visit","زيارات"],["calc_dev","حسبوا"],["%","نسبة اللي حسبوا"],["push_on_dev","فعّلوا التذكير"],["a2hs_ok","نزّلوها"],["share","شير"],["return_dev","رجعوا في يوم تاني"],["buy_tap_dev","عايزين يشتروا"],["buy_send","سابوا منطقتهم"],["shop_view_dev","شافوا صندوق المحل"],["shop_go_dev","ضغطوا «وديني هناك»"],["shop_wa_dev","كلّموا المحل واتساب"]];
 function v(o,k){ return Number((o||{})[k+"__"+cur]||0); }
 function pc(a,b){ return b>0? Math.round(a*100/b)+"%":"-"; }
 function draw(){
@@ -170,18 +177,31 @@ function draw(){
  score(tot); drawReal(); drawAreas();
 }
 function lvl(x,good,ok,low){ return x==null? "" : (low? (x<=good?"g":x<=ok?"o":"r") : (x>=good?"g":x>=ok?"o":"r")); }
+// الكارت بيعد من يوم بداية الإعلان بس، عشان زيارات التجربة القديمة ما تدخلش في الحساب
+function adStart(){ var v=""; try{ v=localStorage.getItem("gold_ad_start")||""; }catch(e){} return /^\d{4}-\d\d-\d\d$/.test(v)? v : "2026-12-24"; }
+function sumA(k){ var t=0, st=adStart(); if(!D) return 0; Object.keys(D).forEach(function(d){ if(d>=st) t+=Number(D[d][k+"__gads"]||0); }); return t; }
 function score(tot){
  if(cur!=="gads"){ document.getElementById("score").innerHTML="اختار «إعلان جوجل» فوق عشان تشوف الكارت."; return; }
- var dev=tot.visitor||0, cd=tot.calc_dev||0, ps=tot.push_on_dev||0, sh=tot.share||0, rt=tot.return_dev||0, bt=tot.buy_tap_dev||0;
+ var dev=sumA("visitor"), cd=sumA("calc_dev"), ps=sumA("push_on_dev"), sh=sumA("share"), rt=sumA("return_dev"), bt=sumA("buy_tap_dev");
  var sp=Number(localStorage.getItem("gold_spend")||0);
- var od=sum("open_dev","gads"), rl=sum("real_dev","gads"), rp=od? rl*100/od : null, rc=(sp&&rl)? sp/rl : null;
- var rlv = rp==null? "" : (rp>=35? "g" : rp>=15? "o" : od>=50? "r" : "o");
+ var od=sumA("open_dev"), rl=sumA("real_dev"), rp=od? rl*100/od : null, rc=(sp&&rl)? sp/rl : null;
+ // خط الإيقاف: أول مراجعة عند 25 جهاز من الإعلان (وقّف لو 2 مستخدمين فعليين أو أقل)، وتاني مراجعة عند 50 (وقّف لو أقل من 15%)
+ var stop = (od>=25 && rl<=2) || (od>=50 && rp<15);
+ var rlv = rp==null? "" : stop? "r" : (rp>=35? "g" : rp>=15? "o" : "o");
+ // لكل 100 جهاز من الإعلان: كويس لو وصل الحد، مقبول لو فيه واحد على الأقل
+ function per100(n){ return od? Math.round(n*1000/od)/10 : null; }
+ function lv100(n,good){ if(!od) return ""; var r=n*100/od; return r>=good? "g" : n>=1? "o" : od>=50? "r" : ""; }
+ var sg=sumA("shop_go_dev"), sv=sumA("shop_view_dev"), bsd=sumA("buy_send");
  var rows=[
-  ["المستخدم الفعلي من الإعلان", od? Math.round(rp)+"% ("+rl+" من "+od+")" : null, rlv, "كويس 35% أو أكتر، مقبول من 15% لـ 35%، وقّف لو أقل من 15% بعد 50 جهاز"],
+  ["المستخدم الفعلي من الإعلان", od? Math.round(rp)+"% ("+rl+" من "+od+")" : null, rlv, (stop? "وقّف الإعلان وراجع الصفحة. " : "")+"أول مراجعة عند 25 جهاز: وقّف لو 2 مستخدمين فعليين أو أقل. تاني مراجعة عند 50 جهاز: وقّف لو أقل من 15%. كويس 35% أو أكتر"],
   ["تكلفة المستخدم الفعلي", rc==null? null : Math.round(rc), lvl(rc,30,70,true), "كويس 30 جنيه أو أقل، مقبول لحد 70، وقّف لو أكتر من 70 (الميزانية "+BUDGET+" جنيه)", " ج"],
-  ["أجهزة جت من الإعلان", od, "", "70 لـ 175 في الـ 5 أيام (تقدير)"],
+  ["أجهزة جت من الإعلان", od, "", "من 83 لـ 248 في 30 يوم (تقدير)"],
   ["عايزين يشتروا (ناحية الشرا)", bt, lvl(bt,4,1), "أجهزة ضغطت «عايز تشتري؟». كويس 4 أو أكتر"],
-  ["عندهم سبايك وقيّموها (ناحية البيع)", sum("u_own_dev","gads"), "", "أجهزة حسبت قيمة سبايكها، دول ممكن يبيعوا"],
+  ["شافوا صندوق المحل", sumA("shop_view_dev"), "", "أجهزة شافت صندوق المحلات بعد النتيجة (شرا "+sumA("shop_view_buy")+" زيارة، بيع "+sumA("shop_view_sell")+" زيارة)"],
+  ["ضغطوا «وديني هناك» (طريق المحل)", sg, lv100(sg,3), (od? "يعني "+per100(sg)+" لكل 100 جهاز. " : "")+"أجهزة فتحت طريق أي محل على الخريطة"+(sv? " ("+Math.round(sg*100/sv)+"% من اللي شافوا الصندوق)" : "")+". ده ضغط على الزرار، مش زيارة للمحل. كويس 3 أو أكتر لكل 100 جهاز من الإعلان، ومقبول لو فيه ضغطة واحدة على الأقل"],
+  ["كلّموا المحل على واتساب", sumA("shop_wa_dev"), lv100(sumA("shop_wa_dev"),2), (od? "يعني "+per100(sumA("shop_wa_dev"))+" لكل 100 جهاز. " : "")+"أجهزة ضغطت «كلّمهم على واتساب» في صندوق المحلات (شرا "+sumA("shop_wa_buy")+" مرة، بيع "+sumA("shop_wa_sell")+" مرة). ده فتح الواتساب، مش إن الرسالة اتبعتت. كويس 2 أو أكتر لكل 100 جهاز (تقدير)"],
+  ["سابوا طلب (منطقتهم)", bsd, lv100(bsd,2), (od? "يعني "+per100(bsd)+" لكل 100 جهاز. " : "")+"مرات اتبعت فيها طلب «سيب منطقتك ونرد عليك». كويس 2 أو أكتر لكل 100 جهاز من الإعلان، ومقبول لو فيه طلب واحد على الأقل"],
+  ["عندهم سبايك وقيّموها (ناحية البيع)", sumA("u_own_dev"), "", "أجهزة حسبت قيمة سبايكها، دول ممكن يبيعوا"],
   ["نسبة اللي حسبوا", dev? Math.round(cd*100/dev):null, lvl(dev?cd*100/dev:null,35,15), "كويس 35% أو أكتر، وقّف لو أقل من 15% بعد 50 جهاز", "%"],
   ["تكلفة الجهاز اللي حسب", sp&&cd? Math.round(sp/cd):null, lvl(sp&&cd?sp/cd:null,30,70,true), "كويس 30 جنيه أو أقل، وقّف لو أكتر من 70", " ج"],
   ["فعّلوا التذكير اليومي", ps, lvl(dev?ps*100/dev:null,10,3), "كويس 10% من الأجهزة أو أكتر"],
@@ -189,12 +209,16 @@ function score(tot){
   ["شير", sh, lvl(sh,3,1), "كويس 3 أو أكتر"],
   ["رجعوا في يوم تاني", rt, lvl(dev?rt*100/dev:null,10,3), "كويس 10% من الأجهزة أو أكتر"]
  ];
- document.getElementById("score").innerHTML="<table>"+rows.map(function(r){ return "<tr><td>"+r[0]+"<br><small>"+r[3]+"</small></td><td class='n "+r[2]+"'>"+(r[1]==null?"-":r[1]+(r[4]||""))+"</td></tr>"; }).join("")+"</table><small>المصروف بيتاخد من خانة «صرفت كام على الإعلان» تحت. الأخضر كويس، الأصفر مقبول، الأحمر وقّف وصلّح.</small>";
+ var SHN=[["ghorab","غراب جولري"],["arcelia","أرسيليا جولري"],["durrah","مجوهرات الدُرة"],["jodie","جودي جولري"],["rehan","مجوهرات ريحان"]];
+ var shr=SHN.filter(function(x){ return sumA("shop_first_"+x[0])||sumA("shop_go_dev_"+x[0])||sumA("shop_wa_dev_"+x[0]); });
+ var shtab = shr.length ? "<h3>كل محل لوحده (زوار الإعلان من يوم البداية)</h3><table><tr><th>المحل</th><th>ظهر أول</th><th>وديني هناك</th><th>واتساب</th></tr>"+shr.map(function(x){ return "<tr><td>"+x[1]+"</td><td class='n'>"+sumA("shop_first_"+x[0])+"</td><td class='n'>"+sumA("shop_go_dev_"+x[0])+"</td><td class='n'>"+sumA("shop_wa_dev_"+x[0])+"</td></tr>"; }).join("")+"</table><small>«ظهر أول» = عدد الزيارات اللي المحل كان فيها أول واحد في الترتيب. الترتيب بيتغير كل زيارة. «وديني هناك» و«واتساب» = أجهزة ضغطت، كل جهاز مرة لكل محل. ضغطة مش معناها زيارة للمحل أو رسالة اتبعتت.</small>" : "";
+ document.getElementById("score").innerHTML="<table>"+rows.map(function(r){ return "<tr><td>"+r[0]+"<br><small>"+r[3]+"</small></td><td class='n "+r[2]+"'>"+(r[1]==null?"-":r[1]+(r[4]||""))+"</td></tr>"; }).join("")+"</table><small>المصروف بيتاخد من خانة «صرفت كام على الإعلان» تحت. الأخضر كويس، الأصفر مقبول، الأحمر وقّف وصلّح.</small>"+shtab;
 }
 draw();
 function load(){ fetch("/api/m?a=days&n=21",{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){ D=j.days||{}; A=j.areas||{}; draw(); }).catch(function(){ document.getElementById("days").innerHTML="<tr><td>ما عرفناش نحمّل الأرقام اليومية</td></tr>"; }); }
 load(); document.getElementById("re").addEventListener("click",load);
 var sp=document.getElementById("spend"); if(sp) sp.addEventListener("input",function(){ setTimeout(draw,0); });
+var asEl=document.getElementById("adStart"); if(asEl){ asEl.value=adStart(); asEl.addEventListener("change",function(){ try{ localStorage.setItem("gold_ad_start",asEl.value); }catch(e){} draw(); }); }
 })();
 </script>
 </body>

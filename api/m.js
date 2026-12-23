@@ -4,7 +4,7 @@
 const { send } = require("./_lib");
 const { storeReady, run, cairoNow } = require("./_push");
 
-const KEYS = new Set(["visit","visitor","calc","calc_dev","share","push_on_dev","a2hs_ok","a2hs_tap_dev","return","return_dev","buy_tap_dev","buy_send","own_dev","back_show","link_open_dev","lang_en","open_dev","real_dev","u_money_dev","u_own_dev","u_cert_dev","u_zak_dev"]);
+const KEYS = new Set(["visit","visitor","calc","calc_dev","share","push_on_dev","a2hs_ok","a2hs_tap_dev","return","return_dev","buy_tap_dev","buy_send","own_dev","back_show","link_open_dev","lang_en","open_dev","real_dev","u_money_dev","u_own_dev","u_cert_dev","u_zak_dev","shop_go","shop_go_dev","shop_go_buy","shop_go_sell","shop_view","shop_view_dev","shop_view_buy","shop_view_sell","shop_wa","shop_wa_dev","shop_wa_buy","shop_wa_sell","shop_go_ghorab","shop_go_dev_ghorab","shop_wa_ghorab","shop_wa_dev_ghorab","shop_first_ghorab","shop_go_arcelia","shop_go_dev_arcelia","shop_wa_arcelia","shop_wa_dev_arcelia","shop_first_arcelia","shop_go_durrah","shop_go_dev_durrah","shop_wa_durrah","shop_wa_dev_durrah","shop_first_durrah","shop_go_jodie","shop_go_dev_jodie","shop_wa_jodie","shop_wa_dev_jodie","shop_first_jodie","shop_go_rehan","shop_go_dev_rehan","shop_wa_rehan","shop_wa_dev_rehan","shop_first_rehan"]);
 // qa = جهاز تجربة: بيتعد لوحده وما بيدخلش في «الكل»
 const SRCS = new Set(["gads","fbg","fb","oth","qa"]);
 // المناطق اللي الناس بتسيبها في «سيب منطقتك»، بعد ما نوحّد الكتابة (أ/إ/آ = ا، ة = ه، ى = ي)
