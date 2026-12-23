@@ -832,7 +832,7 @@ if (location.hash === "#test") LS.setItem("gold_me","1");
 // ?probe=1 بيبعت الطلب للجدول والإيميل كتجربة من غير ما يتعدّ في الأرقام
 var PROBE = params.get("probe") === "1";
 // ?qa=1 على جهاز تجربة (#test): بيبعت الأرقام اليومية لمصدر «qa» بس، عشان نتأكد إن العدّادات شغالة من غير ما نلخبط الأرقام الحقيقية
-var QA = false; try{ if (params.get("qa") === "1") sessionStorage.setItem("gold_qa","1"); QA = sessionStorage.getItem("gold_qa") === "1"; }catch(e){}
+var QA = false; try{ if (params.get("qa") === "reset") { [localStorage, sessionStorage].forEach(function(st){ Object.keys(st).forEach(function(k){ if (k.indexOf("gold_qa_once_") === 0) st.removeItem(k); }); }); sessionStorage.setItem("gold_qa","1"); } if (params.get("qa") === "1") sessionStorage.setItem("gold_qa","1"); QA = sessionStorage.getItem("gold_qa") === "1"; }catch(e){}
 var ME = PROBE || LS.getItem("gold_me") === "1" || !/(\.vercel\.app|(^|\.)eldahab\.org)$/i.test(location.hostname);
 // تاريخ النهارده بتوقيت الموبايل نفسه (مش جرينتش)
 function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
