@@ -489,7 +489,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{
 .bchips .chip{min-width:0!important;white-space:normal!important;line-height:1.25;padding:6px 4px!important;text-align:center}
 .clist{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s2)}
 .clist .chip{min-width:0!important;display:flex;flex-direction:column;align-items:flex-start;text-align:start;white-space:normal!important;padding:10px 12px!important;min-height:56px;line-height:1.35;flex:none}
-.clist .chip .cn{font-weight:700}.clist .chip .cr{font-size:.9rem;font-weight:500;color:var(--md-on-surface-variant)}
+.clist .chip .cn{font-weight:800;font-size:1.05rem}.clist .chip .cb{font-size:.8rem;font-weight:500;color:var(--md-on-surface-variant);opacity:.85}.clist .chip .cr{font-size:.9rem;font-weight:500;color:var(--md-on-surface-variant)}
 .clist .chip.on::before{position:absolute;inset-inline-end:12px;top:12px;margin:0;font-size:1.1rem}.clist .chip{position:relative;padding-inline-end:36px!important}
 .clist .chip:disabled{opacity:.55;cursor:not-allowed}
 .zdate{display:flex;gap:var(--s2)}
@@ -677,12 +677,12 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
   <h2 class="usd-h" id="usdH">سعر الدولار النهارده</h2>
   <div class="urow"><span>الدولار في البنك</span><b id="uBank">…</b></div>
   <div class="urow"><span>دولار الصاغة</span><b id="uGold">…</b></div>
-  <div class="urow"><span>أونصة الدهب عالميًا</span><b id="uOz">…</b></div>
+  <div class="urow"><span>سعر الدهب عالميًا (الأونصة)</span><b id="uOz">…</b></div>
   <p class="small" id="uNote">دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. لما يكون أعلى من البنك، يبقى الدهب عندنا أغلى من سعره العالمي بالفرق ده.</p>
  </section>
  <section class="card hide" id="cert">
   <h2>الدهب ولا الشهادة الإسلامية؟</h2>
-  <p class="small" style="margin:0">الشهادات والصكوك الإسلامية مالهاش فايدة ثابتة. ليها عائد متوقع من أرباح البنك، وممكن الربح الفعلي يزيد أو يقل.</p>
+  <p class="small" style="margin:0">الشهادة الإسلامية مالهاش فايدة ثابتة زي البنوك العادية. البنك بيقولك ربح متوقع، والربح الفعلي ممكن يزيد أو يقل.</p>
   <p class="clab">اختار البنك</p>
   <div class="chips bchips" id="bchips" role="group" aria-label="البنك">
    <button class="chip" type="button" data-b="adib">أبوظبي الإسلامي</button>
@@ -692,16 +692,16 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
   <p class="clab">اختار الشهادة</p>
   <div class="clist" id="clist" role="group" aria-label="الشهادة"></div>
   <p class="small" id="cSrc" style="margin:6px 0 0"></p>
-  <div class="ratein"><label for="rate" class="small">أو اكتب عائد تاني:</label><input type="text" id="rate" inputmode="decimal" value="15.25" maxlength="5" aria-label="العائد في السنة"><span>% في السنة</span></div>
+  <div class="ratein"><label for="rate" class="small">أو اكتب ربح تاني في السنة:</label><input type="text" id="rate" inputmode="decimal" value="15.25" maxlength="5" aria-label="الربح في السنة"><span>% في السنة</span></div>
   <div class="note" id="certOut" style="background:#2d2212"></div>
   <p class="cta">قرار زي ده محتاج كلمة من اللي بتثق فيهم. <b>ابعت المقارنة لحد من أهلك وشوفوا مع بعض.</b></p>
   <button class="btn wa" id="shCert"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعت المقارنة لحد من أهلك</button>
   <ul class="facts">
-   <li>فلوس الشهادة بتفضل في البنك طول مدتها، ولو احتجتها بدري كل بنك ليه شروطه في الاسترداد.</li>
+   <li>فلوس الشهادة بتفضل في البنك طول مدتها، ولو احتجتها بدري كل بنك ليه شروطه لو عايز تكسرها قبل معادها.</li>
    <li>الدهب تقدر تبيعه أي يوم، بس بتخسر فرق البيع والشرا والمصنعية، فهو مناسب للمدة الطويلة.</li>
    <li>الشهادة بالجنيه، وسعر الدهب ماشي مع السعر العالمي وسعر الدولار، يطلع وينزل.</li>
   </ul>
-  <p class="small">العائد المتوقع مش مضمون، البنك بيحدد الربح الفعلي وقت التوزيع، وكل شهادة ليها شروطها. ده حساب تقريبي مش نصيحة استثمار.</p>
+  <p class="small">الربح المتوقع مش مضمون، البنك بيحدد الربح الفعلي لما يصرفه، وكل شهادة ليها شروطها. ده حساب تقريبي مش نصيحة استثمار.</p>
  </section>
 
  
@@ -739,7 +739,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
     <div class="zrow zm"><label for="zCash">كاش وفي البنك</label><input type="text" id="zCash" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
     <p class="small zhelp">بالجنيه وبأي عملة تانية بسعرها النهارده، ومعاها الإيجار اللي حوّشته وأي سلفة رجعتلك.</p>
     <div class="zrow zm"><label for="zCert">شهادات وودايع</label><input type="text" id="zCert" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
-    <p class="small zhelp">اكتب أصلها، ومعاه العائد لو بتحوّشه. العائد اللي بتصرفه أول بأول مالوش زكاة.</p>
+    <p class="small zhelp">اكتب أصلها، ومعاه الربح لو بتحوّشه. الربح اللي بتصرفه أول بأول مالوش زكاة.</p>
     <div class="zrow zm"><label for="zStock">أسهم وصناديق للبيع</label><input type="text" id="zStock" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0"><span>جنيه</span></div>
     <p class="small zhelp">الأسهم اللي بتشتريها عشان تبيعها: بقيمتها في البورصة النهارده. لو شايلها للأرباح بس، زكاتها على الأرباح اللي بتحوّشها مع فلوسك.</p>
     <h3 class="zh">التجارة</h3>
@@ -1137,21 +1137,21 @@ function calc(amount, quiet){
 }
 // الشهادات الإسلامية في 3 بنوك (اتراجعت 23 ديسمبر 2026 من موقع البنك + مصدر أخبار بنوك تاني). r = العائد في السنة
 var CERTS = {
-  adib: { s: "من موقع مصرف أبوظبي الإسلامي مصر، ونفس الأرقام في مواقع أخبار البنوك يوم 23 ديسمبر 2026. الصك المتغير عائده بيتغير مع فايدة البنك المركزي، والباقي عائد متوقع للمدة كلها.", c: [
-    { k: "adib_r3", n: "صك التجزئة، 3 سنين", r: 13.5, d: "العائد بيتصرف كل سنة", m: 1000 },
-    { k: "adib_v", n: "الصك المتغير", r: 20.5, d: "العائد بيتصرف كل شهر وبيتغير مع البنك المركزي", m: 100000 },
-    { k: "adib_d3", n: "الصك الماسي، 3 سنين", r: 15.25, d: "العائد بيتصرف كل سنة", m: 1000000 },
-    { k: "adib_g3", n: "صك الغنى، 3 سنين", r: 19, d: "العائد بيتصرف كل سنة", m: 2500000 } ] },
-  baraka: { s: "من مواقع أخبار البنوك يوم 19 و23 ديسمبر 2026، لأن موقع بنك البركة ما بيكتبش العوائد الحالية. كل العوائد متغيرة وممكن تقل لو البنك المركزي نزّل الفايدة.", c: [
-    { k: "bk_p", n: "شهادة البركة البلاتينية، 3 سنين", r: 19.5, d: "العائد بيتصرف كل شهر", m: 1000 },
-    { k: "bk_ep", n: "شهادة إيليت بلس، 3 سنين", r: 17.5, d: "العائد بيتصرف كل شهر", m: 50000 },
-    { k: "bk_d", n: "الشهادة الماسية، 3 سنين", r: 17.25, d: "العائد بيتصرف كل سنة", m: 1000 },
-    { k: "bk_e", n: "شهادة البركة إيليت، 3 سنين", r: 17, d: "العائد بيتصرف كل شهر", m: 1000 } ] },
-  faisal: { s: "من موقع بنك فيصل الإسلامي: ده العائد اللي اتوزّع فعلا عن الربع التالت 2026، محسوب في السنة (مثلا الثلاثية 4.30% في الربع = حوالي 17.2% في السنة). عائد الربع الرابع بيتعلن في يناير 2027.", c: [
-    { k: "fs_3", n: "الشهادة الثلاثية، 3 سنين", r: 17.2, d: "العائد بيتصرف كل 3 شهور (4.30% في الربع)", m: 1000 },
-    { k: "fs_4", n: "الشهادة الرباعية، 4 سنين", r: 13, d: "آخر توزيع 3.25% في الربع", m: 0, y: 4 },
-    { k: "fs_5", n: "شهادة ازدهار، 5 سنين", r: 18, d: "آخر توزيع 4.50% في الربع", m: 0, y: 5 },
-    { k: "fs_7", n: "شهادة نماء، 7 سنين", r: 18.4, d: "آخر توزيع 4.60% في الربع", m: 0, y: 7 } ] }
+  adib: { s: "الأرقام من موقع مصرف أبوظبي الإسلامي ومن أخبار البنوك، يوم 23 ديسمبر 2026. «ربح ثابت» يعني الربح المتوقع هيفضل زي ما هو طول المدة، و«بيتغير» يعني بيطلع وينزل مع فايدة البنك المركزي.", c: [
+    { k: "adib_r3", r: 13.5, d: "ربح ثابت لمدة 3 سنين، بيتصرف كل سنة", m: 1000, n: "صك التجزئة الثلاثي" },
+    { k: "adib_v", r: 20.5, d: "ربح بيتغير مع البنك المركزي، بيتصرف كل شهر", m: 100000, n: "الصك المتغير" },
+    { k: "adib_d3", r: 15.25, d: "ربح ثابت لمدة 3 سنين، بيتصرف كل سنة", m: 1000000, n: "الصك الماسي الثلاثي" },
+    { k: "adib_g3", r: 19, d: "ربح ثابت لمدة 3 سنين، بيتصرف كل سنة", m: 2500000, n: "صك الغنى الثلاثي" } ] },
+  baraka: { s: "الأرقام من أخبار البنوك يوم 19 و23 ديسمبر 2026، لأن موقع بنك البركة ما بيكتبش الأرباح الحالية. كل أرباح البركة بتتغير، وممكن تقل لو البنك المركزي نزّل الفايدة.", c: [
+    { k: "bk_p", r: 19.5, d: "3 سنين، الربح بيتصرف كل شهر وبيتغير", m: 1000, n: "شهادة البركة البلاتينية" },
+    { k: "bk_ep", r: 17.5, d: "3 سنين، الربح بيتصرف كل شهر وبيتغير", m: 50000, n: "شهادة إيليت بلس" },
+    { k: "bk_d", r: 17.25, d: "3 سنين، الربح بيتصرف كل سنة وبيتغير", m: 1000, n: "الشهادة الماسية" },
+    { k: "bk_e", r: 17, d: "3 سنين، الربح بيتصرف كل شهر وبيتغير", m: 1000, n: "شهادة البركة إيليت" } ] },
+  faisal: { s: "الأرقام من موقع بنك فيصل الإسلامي: ده الربح اللي البنك صرفه فعلا عن آخر 3 شهور (يوليو لسبتمبر 2026)، ومحسوب على السنة كلها. الربح الجاي بيتعلن في يناير 2027.", c: [
+    { k: "fs_3", r: 17.2, d: "3 سنين، الربح بيتصرف كل 3 شهور، وآخر مرة كان 4.30%", m: 1000, n: "الشهادة الثلاثية" },
+    { k: "fs_4", r: 13, d: "4 سنين، آخر ربح اتصرف كان 3.25% عن 3 شهور", m: 0, y: 4, n: "الشهادة الرباعية" },
+    { k: "fs_5", r: 18, d: "5 سنين، آخر ربح اتصرف كان 4.50% عن 3 شهور", m: 0, y: 5, n: "شهادة ازدهار" },
+    { k: "fs_7", r: 18.4, d: "7 سنين، آخر ربح اتصرف كان 4.60% عن 3 شهور", m: 0, y: 7, n: "شهادة نماء" } ] }
 };
 var CB = "adib", CK = "", CPICK = false;
 function certOk(c){ return !last || last.none || !c.m || last.amount >= c.m; }
@@ -1169,8 +1169,8 @@ function renderCerts(){
   var big = bank.c.filter(function(c){ return !certOk(c); });
   list.innerHTML = bank.c.filter(certOk).map(function(c){
     var on = c.k === CK;
-    return '<button class="chip' + (on ? ' on' : '') + '" type="button" data-k="' + c.k + '" aria-pressed="' + (on ? "true" : "false") + '"><span class="cn">' + T(c.n) + '</span><span class="cr">' + c.r.toLocaleString("en-US") + T("% في السنة · ") + T(c.d) + (c.m ? T(" · من ") + fmt(c.m) + T(" جنيه") : "") + '</span></button>';
-  }).join("") + (big.length ? '<p class="small" style="margin:0">' + T("محتاجة مبلغ أكبر: ") + big.map(function(c){ return T(c.n) + " (" + c.r.toLocaleString("en-US") + "%" + T("، من ") + fmt(c.m) + T(" جنيه") + ")"; }).join(T("، ")) + '</p>' : "");
+    return '<button class="chip' + (on ? ' on' : '') + '" type="button" data-k="' + c.k + '" aria-pressed="' + (on ? "true" : "false") + '"><span class="cn">' + T("ربح ") + c.r.toLocaleString("en-US") + T("% في السنة") + '</span><span class="cr">' + T(c.d) + (c.m ? T("، تبدأ من ") + fmt(c.m) + T(" جنيه") : "") + '</span><span class="cb">' + T("اسمها في البنك: ") + T(c.n) + '</span></button>';
+  }).join("") + (big.length ? '<p class="small" style="margin:0">' + T("وفيه كمان لمبلغ أكبر: ") + big.map(function(c){ return T("ربح ") + c.r.toLocaleString("en-US") + "%" + T(" تبدأ من ") + fmt(c.m) + T(" جنيه"); }).join(T("، ")) + '</p>' : "");
   $("cSrc").textContent = T(bank.s);
 }
 function certCalc(){
@@ -1178,17 +1178,17 @@ function certCalc(){
   if (!last || last.none) return;
   var r = toNum($("rate").value) / 100;
   var out = $("certOut");
-  if (!(r > 0 && r < 1)) { out.textContent = T("اكتب العائد رقم، مثلا 15.25"); return; }
+  if (!(r > 0 && r < 1)) { out.textContent = T("اكتب الربح رقم، مثلا 15.25"); return; }
   var gain = last.cost * r;
   var need = ((last.cost*(1+r) - last.cb)/last.g)/P.k24.buy - 1;
   var gain3 = gain * 3, need3 = ((last.cost + gain3 - last.cb)/last.g)/P.k24.buy - 1;
-  out.innerHTML = T("لو حطيت نفس الـ ") + fmt(last.cost) + T(" جنيه في شهادة إسلامية بعائد ") + (Math.round(r*10000)/100).toLocaleString("en-US") + "%:" +
+  out.innerHTML = T("لو حطيت نفس الـ ") + fmt(last.cost) + T(" جنيه في الشهادة دي بربح ") + (Math.round(r*10000)/100).toLocaleString("en-US") + "%:" +
     '<table class="lines" style="margin-top:6px"><tbody>' +
     T("<tr><td>بعد سنة الشهادة تديك حوالي</td><td>") + ej(gain) + "</td></tr>" +
     T("<tr><td>والدهب عشان يكسبها لازم يطلع</td><td>") + pct(need) + "</td></tr>" +
     T("<tr><td>بعد 3 سنين الشهادة تديك حوالي</td><td>") + ej(gain3) + "</td></tr>" +
     T("<tr><td>والدهب عشان يكسبها لازم يطلع في الـ 3 سنين كلهم</td><td>") + pct(need3) + "</td></tr></tbody></table>" +
-    T('<p class="small" style="margin:6px 0 0">يعني بعد 3 سنين الجرام لازم يتباع للصاغة بأكتر من حوالي ') + fmt(P.k24.buy*(1+need3)) + T(" جنيه. الحساب ده على إن عائد الشهادة بيتصرف كل سنة وما بيتحطش تاني فيها.</p>");
+    T('<p class="small" style="margin:6px 0 0">يعني بعد 3 سنين الجرام لازم يتباع للصاغة بأكتر من حوالي ') + fmt(P.k24.buy*(1+need3)) + T(" جنيه. الحساب ده على إنك بتصرف الربح وما بترجعهوش في الشهادة.</p>");
 }
 function fillTable(){
   var s=P.k24.sell, buy=P.k24.buy, h="";
@@ -1934,7 +1934,7 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
     if (owed) rows += row(T("سلف هترجعلك أكيد"), fmt(owed) + T(" جنيه"));
     if (debt) rows += row(T("ناقص الديون اللي عليك"), fmt(Math.min(debt, total)) + T(" جنيه"));
     rows += row(T("المال اللي عليه زكاة"), fmt(net) + T(" جنيه"), "tot");
-    rows += row(T("النصاب النهارده (85 جرام دهب صافي)"), fmt(nis) + T(" جنيه"));
+    rows += row(T("النصاب النهارده، يعني أقل مبلغ عليه زكاة (85 جرام دهب صافي)"), fmt(nis) + T(" جنيه"));
     bump("zak_calc"); once("zak_calc_dev", LS); use("zak");
     if (cash || cert || trade || debt || owed || silver || stock || land) bump("zak_calc_money");
     var owedLine = doubt ? T('<p class="small">والـ ') + fmt(doubt) + T(" جنيه اللي صعب ترجع: لما ترجعلك طلّع عنها ") + fmt(doubt * 0.025) + T(" جنيه مرة واحدة.</p>") : "";
@@ -1953,7 +1953,7 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
         h += T("<p>ولو حابب تطلعها دهب: ") + gl.join(" + ") + ".</p>";
       }
       h += "<table><tbody>" + rows + "</tbody></table>";
-      h += T('<p class="small">بتطلعها لما يعدّي على مالك سنة هجرية كاملة وهو فوق النصاب.</p>') + owedLine;
+      h += T('<p class="small">بتطلعها لما يعدّي على مالك سنة هجرية كاملة وهو فوق النصاب (أقل مبلغ عليه زكاة).</p>') + owedLine;
     } else {
       h += T('<p class="zbig"><b>مفيش عليك زكاة النهارده</b></p>');
       h += T("<p>مالك بعد الديون أقل من النصاب. فاضل ") + fmt(nis - net) + T(" جنيه ويوصل له.</p>");
