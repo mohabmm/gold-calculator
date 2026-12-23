@@ -577,6 +577,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
 .shoptop{margin-top:var(--s3,12px)!important;border:1.5px solid var(--md-success,#146c2e)!important}
 .shoptop .shq{display:flex;align-items:center;gap:8px;font-size:1.15rem!important}
 .shoptop .shq svg{width:22px;height:22px;flex:none;color:var(--md-success,#146c2e)}
+#res .rfor{margin:0 0 4px;font-size:.95rem;font-weight:700;color:var(--md-success,#146c2e)}
 #go.done{background:var(--md-success,#146c2e)!important;color:#fff!important}
 #res.flash{animation:resflash 1.4s ease-out 1}
 @keyframes resflash{0%{box-shadow:0 0 0 0 rgba(20,108,46,.55)}25%{box-shadow:0 0 0 6px rgba(20,108,46,.35)}100%{box-shadow:0 0 0 0 rgba(20,108,46,0)}}
@@ -648,6 +649,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
 
  <section class="card hide" id="res">
   <p class="note good hide" id="sharedNote" style="margin:0 0 10px"></p>
+  <p class="rfor" id="rFor"></p>
   <p class="big-res" id="rBig" aria-live="polite"></p>
   <p class="combo" id="rCombo"></p>
   <p class="rshort" id="rShort"></p>
@@ -1198,6 +1200,7 @@ function calc(amount, quiet){
   try{ pushOffer(); }catch(e){}
   var sc = getJ("gold_calc"); $("calcSaved").classList.toggle("hide", !(sc && sc.amount === amount));
   if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); use("money"); }
+  try{ $("rFor").textContent = T("✓ حسبنا لـ ") + fmt(amount) + T(" جنيه بسعر النهارده"); }catch(e){}
   try{ syncTop(); }catch(e){}
   if (!quiet) calcDone();
 }

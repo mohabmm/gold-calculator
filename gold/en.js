@@ -416,6 +416,8 @@ window.GOLD_EN = {
 "أقرب محلات دهب ليك في الرحاب، اسألهم على السعر من غير أي التزام": "Gold shops near you in Al Rehab. Ask their price, no commitment",
 "أقرب محل ليك في الرحاب، اسألهم على السعر من غير أي التزام": "A gold shop near you in Al Rehab. Ask their price, no commitment",
 "✓ اتحسبت": "✓ Done",
+"✓ حسبنا لـ ": "✓ Calculated for ",
+" جنيه بسعر النهارده": " EGP at today's price",
 "أقرب محلات دهب ليك في الرحاب": "Gold shops near you in Al Rehab",
 "أرسيليا جولري": "Arcelia Jewellery",
 "مجوهرات الدُرة": "Durrah Jewellery",
