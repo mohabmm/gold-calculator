@@ -12,6 +12,8 @@
     try {
       if (!/\.vercel\.app$/i.test(location.hostname)) return;
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      // كل منتج بأرقامه: امتحان كيريو كله تحت /qureo
+      window.va("beforeSend", function (e) { try { var u = new URL(e.url); u.pathname = "/qureo" + (u.pathname === "/" || u.pathname === "/index.html" ? "" : u.pathname); var o = {}; for (var k in e) o[k] = e[k]; o.url = u.toString(); return o; } catch (x) { return e; } });
       var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js";
       document.head.appendChild(s);
     } catch (e) {}

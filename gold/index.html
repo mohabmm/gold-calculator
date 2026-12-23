@@ -11,7 +11,7 @@
 </script>
 <script>
 // عدّاد زوار Vercel (على Vercel بس)
-(function(){try{if(!/(\.vercel\.app|(^|\.)eldahab\.org)$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();
+(function(){try{if(!/(\.vercel\.app|(^|\.)eldahab\.org)$/i.test(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){try{var u=new URL(e.url);if(u.hash==="#test"||u.searchParams.get("probe")==="1"||localStorage.getItem("gold_me")==="1")return null;var p=u.pathname.replace(/^\/gold(\/index\.html|\/)?$/,"/").replace(/^\/gold\//,"/");u.pathname="/calc"+(p==="/"?"":p);var o={};for(var k in e)o[k]=e[k];o.url=u.toString();return o;}catch(x){return e;}});var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);}catch(e){}})();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
