@@ -837,6 +837,8 @@ var params = new URLSearchParams(location.search);
 if (location.hash === "#test") LS.setItem("gold_me","1");
 // ?probe=1 بيبعت الطلب للجدول والإيميل كتجربة من غير ما يتعدّ في الأرقام
 var PROBE = params.get("probe") === "1";
+// ?qa=1 على جهاز تجربة (#test): بيبعت الأرقام اليومية لمصدر «qa» بس، عشان نتأكد إن العدّادات شغالة من غير ما نلخبط الأرقام الحقيقية
+var QA = false; try{ if (params.get("qa") === "1") sessionStorage.setItem("gold_qa","1"); QA = sessionStorage.getItem("gold_qa") === "1"; }catch(e){}
 var ME = PROBE || LS.getItem("gold_me") === "1" || !/(\.vercel\.app|(^|\.)eldahab\.org)$/i.test(location.hostname);
 // تاريخ النهارده بتوقيت الموبايل نفسه (مش جرينتش)
 function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
@@ -851,15 +853,19 @@ function hit(k){
 // كل رقم مهم بيتعد كمان حسب أول مصدر الجهاز جه منه (جروبات فيسبوك / إعلان جوجل / فيسبوك / غيره). العدّ ده بدأ 20 ديسمبر بالليل
 var DSRC = "", SPLIT = {visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
 // أرقام يوم بيوم حسب المصدر (لصفحة الأرقام وللمستثمر)
-var DAILY = {visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1};
-function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + DSRC, {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
+var DAILY = {visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
+function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + (QA ? "qa" : DSRC), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
 function bump(k){
+  if (ME && QA && window.fetch && DAILY[k]) { day1(DAILY[k] === 1 ? k : DAILY[k]); return; }
   if (ME || !window.fetch) return;
   hit(k);
   if (DSRC && SPLIT[k]) hit((SPLIT[k] === 1 ? k : SPLIT[k]) + "__" + DSRC);
   if (DSRC && DAILY[k]) day1(DAILY[k] === 1 ? k : DAILY[k]);
 }
-function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; try{ if(s.getItem(key)) return; s.setItem(key,"1"); }catch(e){} bump(k); }
+function areaHit(a){ if ((ME && !QA) || !window.fetch) return; try{ fetch("/api/m?a=area&s=" + (QA ? "qa" : DSRC) + "&v=" + encodeURIComponent(a), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
+function once(k, store){ var key=(QA ? "gold_qa_once_" : "gold_once_")+k; var s = store||sessionStorage; try{ if(s.getItem(key)) return; s.setItem(key,"1"); }catch(e){} bump(k); }
+// المستخدم الفعلي = جهاز عمل حاجة من الأربعة دول مرة على الأقل: حسب بفلوسه، قيّم سبايكه، قارن بالشهادة، حسب زكاته (العدّ بدأ 23 ديسمبر)
+function use(k){ once("u_" + k + "_dev", LS); once("real_dev", LS); }
 (function(){
   var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
   if (!src && (params.get("gclid") || params.get("gbraid") || params.get("wbraid"))) src = "gads";
@@ -869,7 +875,7 @@ function once(k, store){ var key="gold_once_"+k; var s = store||sessionStorage; 
   }
   var first = LS.getItem("gold_src1"); if (!first) { first = src; try{ LS.setItem("gold_src1", src); }catch(e){} }
   DSRC = first === "fbgroups" ? "fbg" : first === "gads" ? "gads" : first === "fb" ? "fb" : "oth";
-  once("dev_" + DSRC, LS);
+  once("dev_" + DSRC, LS); once("open_dev", LS);
   if (!RELANG) bump("visit");
   if (!LS.getItem("gold_seen")) { LS.setItem("gold_seen","1"); bump("visitor"); }
   // زيارة راجعة = الجهاز ده جه قبل كده في يوم تاني (العدّ ده بدأ 20 ديسمبر)
@@ -1110,7 +1116,7 @@ function calc(amount, quiet){
   if (!quiet) { once("cta_seen_v" + CTAV, LS); setJ("gold_calc", {amount:amount, g:Math.round(g*10)/10, day:TODAY}); showTopA2(); }
   try{ pushOffer(); }catch(e){}
   var sc = getJ("gold_calc"); $("calcSaved").classList.toggle("hide", !(sc && sc.amount === amount));
-  if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); if (MODE === "cert") bump("calc_cert"); }
+  if (!quiet && amount !== lastCounted) { lastCounted = amount; bump("calc"); once("calc_dev", LS); if (MODE === "cert") bump("calc_cert"); use(MODE === "cert" ? "cert" : "money"); }
   if (!quiet) setTimeout(function(){ var el = MODE === "cert" ? $("cert") : $("res"); try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(); } }, 60);
 }
 function certCalc(){
@@ -1274,7 +1280,7 @@ $("buyForm").addEventListener("submit", function(e){
   if (area.length < 2) { h.textContent = T("اكتب منطقتك الأول"); h.className = "hint err"; try{$("bArea").focus()}catch(e2){} return; }
   if (raw && !phoneOk(p)) { h.textContent = T("الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي"); h.className = "hint err"; try{$("bPhone").focus()}catch(e2){} return; }
   if (!raw) p = "";
-  if (!buySent) bump("buy_send"); if (p) bump("buy_send_phone"); buySent = true;
+  if (!buySent) { bump("buy_send"); areaHit(area); } if (p) bump("buy_send_phone"); buySent = true;
   var a = last && !last.none ? last : null;
   var what = a ? (T("حسب ") + fmt(a.amount) + T(" جنيه = ") + g1(a.g) + T(" جرام")) : "-";
   var tag = (PROBE ? T("تجربة · ") : "");
@@ -1304,6 +1310,7 @@ function setMode(m, quiet){
   var own = m === "own";
   $("ownCard").classList.toggle("hide", !own);
   $("calcCard").classList.toggle("hide", own);
+  try{ if (own && P && bars().length) use("own"); }catch(e){}
   var has = last && !last.none;
   $("res").classList.toggle("hide", own || !last);
   $("cert").classList.toggle("hide", own || !has || m !== "cert");
@@ -1353,6 +1360,7 @@ function renderOwn(){
   $("ownH").textContent = has ? T("سبايكك النهارده") : T("سبايكك تتباع بكام النهارده؟");
   $("oGo").textContent = has ? T("ضيفها") : T("احسب واحفظ");
   more.classList.toggle("hide", !has);
+  if (has && MODE === "own" && P) use("own");
   if (has) { if (add.classList.contains("bare")) { add.classList.remove("bare"); add.open = false; } }
   else { add.classList.add("bare"); add.open = true; more.open = false; }
   if (!has) { out.classList.add("hide"); return; }
@@ -1389,7 +1397,7 @@ $("ownForm").addEventListener("submit", function(e){
   if (pv && !(p >= 500 && p < 1e9)) { h.textContent = T("اكتب المبلغ اللي دفعته كله بالجنيه، أو سيبه فاضي"); h.className = "hint err"; return; }
   h.textContent = ""; h.className = "hint";
   var bs = bars(); bs.push({i:i, w:BARS[i][0], b:BRAND, n:n, p:Math.round(p)||0, day:TODAY}); setJ("gold_bars", bs);
-  bump("own_save"); once("own_dev", LS); if (p) once("own_paid_dev", LS);
+  bump("own_save"); once("own_dev", LS); use("own"); if (p) once("own_paid_dev", LS);
   $("oN").value = "1"; $("oP").value = "";
   renderOwn(); renderBack();
   try{ $("ownAdd").open = false; $("ownCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e2){}
@@ -1864,7 +1872,7 @@ if (getJ("gold_zak") || LS.getItem("gold_push_daily") === "0") zSync();
     if (debt) rows += row(T("ناقص الديون اللي عليك"), fmt(Math.min(debt, total)) + T(" جنيه"));
     rows += row(T("المال اللي عليه زكاة"), fmt(net) + T(" جنيه"), "tot");
     rows += row(T("النصاب النهارده (85 جرام دهب صافي)"), fmt(nis) + T(" جنيه"));
-    bump("zak_calc"); once("zak_calc_dev", LS);
+    bump("zak_calc"); once("zak_calc_dev", LS); use("zak");
     if (cash || cert || trade || debt || owed || silver || stock || land) bump("zak_calc_money");
     var owedLine = doubt ? T('<p class="small">والـ ') + fmt(doubt) + T(" جنيه اللي صعب ترجع: لما ترجعلك طلّع عنها ") + fmt(doubt * 0.025) + T(" جنيه مرة واحدة.</p>") : "";
     if (owed || doubt) bump("zak_owed");
