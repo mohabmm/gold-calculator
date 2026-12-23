@@ -632,11 +632,11 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
   <p class="combo" id="rCombo"></p>
   <p class="rshort" id="rShort"></p>
   <div class="shopbox hide" id="shopBox">
-   <p class="shq">عايز تشتري أو تبيع دهب أو سبايك؟</p>
+   <p class="shq">عايز تشتري دهب أو سبايك؟</p>
    <p class="shk">أقرب محل ليك في الرحاب</p>
    <p class="shn">غراب جولري</p>
    <p class="sha">جيتواي مول، مبنى B، الدور الأول، القاهرة الجديدة جنب الرحاب</p>
-   <a class="btn shgo" id="shopGo" href="https://www.google.com/maps/search/?api=1&amp;query=Ghorab+Jewellery+Gateway+Mall&amp;query_place_id=ChIJnYWvHAAZWBQRt2M3dg3cc9U" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>وديني هناك</a>
+   <a class="btn shgo" data-w="buy" id="shopGo" href="https://www.google.com/maps/search/?api=1&amp;query=Ghorab+Jewellery+Gateway+Mall&amp;query_place_id=ChIJnYWvHAAZWBQRt2M3dg3cc9U" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>وديني هناك</a>
   </div>
   <div class="buy" id="buyBox">
    <button class="btn buy1" id="buyGo">عايز تشتري؟ سيب منطقتك ونرد عليك</button>
@@ -866,9 +866,9 @@ function hit(k){
   try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
 }
 // كل رقم مهم بيتعد كمان حسب أول مصدر الجهاز جه منه (جروبات فيسبوك / إعلان جوجل / فيسبوك / غيره). العدّ ده بدأ 20 ديسمبر بالليل
-var DSRC = "", SPLIT = {shop_go_dev:1,visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
+var DSRC = "", SPLIT = {shop_go_dev:1,shop_view_dev:1,visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
 // أرقام يوم بيوم حسب المصدر (لصفحة الأرقام وللمستثمر)
-var DAILY = {shop_go:1,shop_go_dev:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
+var DAILY = {shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
 function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + (QA ? "qa" : DSRC), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
 function bump(k){
   if (ME && QA && window.fetch && DAILY[k]) { day1(DAILY[k] === 1 ? k : DAILY[k]); return; }
@@ -883,7 +883,10 @@ function once(k, store){ var key=(QA ? "gold_qa_once_" : "gold_once_")+k; var s 
 // صندوق أقرب محل: لزوار إعلان جوجل (الإعلان على الرحاب بس)، أو ?shop=1 للتجربة
 var SHOP = false;
 function shopOn(){ try{ if (params.get("shop") === "1") sessionStorage.setItem("gold_shop","1"); }catch(e){} var t=false; try{ t = sessionStorage.getItem("gold_shop") === "1"; }catch(e){} return t || DSRC === "gads"; }
-function showShop(){ if (!SHOP) return; $("shopBox").classList.remove("hide"); $("buyBox").classList.add("quiet"); var g=$("buyGo"); if (g && g.textContent.indexOf(T("عايز تشتري؟"))===0) g.textContent = T("أو سيب منطقتك ونرد عليك"); }
+// شاف الصندوق: زيارة واحدة = مرة واحدة، وكل جهاز مرة واحدة بس
+function shopSeen(w){ once("shop_view"); once("shop_view_dev", LS); once("shop_view_" + w); }
+function shopHTML(){ var b=$("shopBox"); if(!b) return ""; var a=b.querySelector(".shgo"); return '<div class="shopbox">' + T('<p class="shq">ناوي تبيع سبايكك؟ اسأل في أقرب محل دهب ليك</p>') + '<p class="shk">' + T("أقرب محل ليك في الرحاب") + '</p><p class="shn">' + T("غراب جولري") + '</p><p class="sha">' + T("جيتواي مول، مبنى B، الدور الأول، القاهرة الجديدة جنب الرحاب") + '</p><a class="btn shgo" data-w="sell" href="' + a.getAttribute("href").replace(/&/g,"&amp;") + '" target="_blank" rel="noopener">' + a.querySelector("svg").outerHTML + T("وديني هناك") + '</a></div>'; }
+function showShop(){ if (!SHOP) return; shopSeen("buy"); $("shopBox").classList.remove("hide"); $("buyBox").classList.add("quiet"); var g=$("buyGo"); if (g && g.textContent.indexOf(T("عايز تشتري؟"))===0) g.textContent = T("أو سيب منطقتك ونرد عليك"); }
 function use(k){ once("u_" + k + "_dev", LS); once("real_dev", LS); }
 (function(){
   var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
@@ -902,7 +905,7 @@ function use(k){ once("u_" + k + "_dev", LS); once("real_dev", LS); }
   if (lastDay && lastDay !== TODAY) { bump("return"); once("return_dev", LS); }
   LS.setItem("gold_day", TODAY);
   if (STANDALONE) { once("home_open"); }
-  SRC = src; once("src_"+src); SHOP = shopOn();
+  SRC = src; once("src_"+src); SHOP = shopOn(); if (SHOP) { var h1 = document.querySelector("h1"); if (h1) h1.textContent = T("سعر السبيكة النهارده"); }
 })();
 
 /* ===== أدوات ===== */
@@ -1288,7 +1291,7 @@ function cleanPhone(v){ return String(v||"").replace(/[٠-٩]/g,function(d){retu
 /* ===== عايز تشتري؟ ===== */
 var buySent = false;
 var bSrc = SRC || "-";
-$("shopGo").addEventListener("click", function(){ bump("shop_go"); once("shop_go_dev", LS); });
+document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shgo") : null; if (!a) return; bump("shop_go"); once("shop_go_dev", LS); bump("shop_go_" + (a.getAttribute("data-w") === "sell" ? "sell" : "buy")); });
 $("buyGo").addEventListener("click", function(){
   bump("buy_tap"); once("buy_tap_dev", LS);
   $("buyGo").classList.add("hide"); $("buyForm").classList.remove("hide");
@@ -1405,6 +1408,7 @@ function renderOwn(){
   d += "</tbody></table>";
   d += T('<p class="small" style="margin:8px 0">ده سعر بيعها للصاغة وهي في غلافها المقفول شامل الكاش باك، بجدول كل شركة، والمحل ممكن يفرق شوية.</p>');
   $("ownDet").innerHTML = d;
+  if (SHOP && MODE === "own") { h += shopHTML(); shopSeen("sell"); }
   out.innerHTML = h; out.classList.remove("hide");
 }
 $("ownList").addEventListener("click", function(e){
