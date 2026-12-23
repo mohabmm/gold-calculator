@@ -139,7 +139,11 @@ const TRACKS = [
  {id:'m3', name:{ar:'طريق السخنة',en:'Sokhna desert road'}, sky:['#2F86D6','#8EC9F0','#F3E3B5'], grass:['#E8C987','#E1C07C'], rumble:['#17140F','#F5B301'], road:['#5E5A55','#625E58'], lane:'#FFFBF1', side:['palm','dune','bill','dune','sign'], sky2:'dunes', hills:.6, curves:1.2, wind:3,
   flav:{ar:'رياح من كذا اتجاه: المحصلة هي اللي بتزقك',en:'Winds from many sides: their resultant pushes you'}},
  {id:'m4', name:{ar:'كوبري أكتوبر على النيل',en:'October Bridge over the Nile'}, sky:['#22305E','#C1587A','#F6B26B'], grass:['#1F6E8C','#236F8E'], rumble:['#FFFBF1','#2747E8'], road:['#45424A','#4A464F'], lane:'#FFD84D', side:['rail','boat','lamp','rail','bill'], sky2:'nile', hills:.4, curves:1, wind:2,
-  flav:{ar:'خلي محصلة القوى عليك صفر وانت ماشي: كده انت متزن',en:'Keep the forces on you at zero sideways: that is equilibrium'}}
+  flav:{ar:'خلي محصلة القوى عليك صفر وانت ماشي: كده انت متزن',en:'Keep the forces on you at zero sideways: that is equilibrium'}},
+ {id:'m5', name:{ar:'كورنيش القنال في بورسعيد',en:'Canal corniche, Port Said'}, sky:['#1D5C8C','#6FB3D9','#F4D9A6'], grass:['#2A7FA8','#2C84AE'], rumble:['#E4412E','#FFFBF1'], road:['#4E4B52','#535057'], lane:'#FFFBF1', side:['rail','boat','lamp','rail','bill'], sky2:'nile', hills:.2, curves:1.1, wind:1,
+  flav:{ar:'الاحتكاك بين العجل والأسفلت هو اللي بيخليك تقف وتتحرك',en:'Friction between tyres and road lets you grip, stop and go'}},
+ {id:'m6', name:{ar:'طلعة جبل القرنة في الأقصر',en:'Qurna hill climb, Luxor'}, sky:['#2B1E4F','#B5576E','#F2A65A'], grass:['#C79A5B','#BE9152'], rumble:['#17140F','#F5B301'], road:['#5A534C','#5F5850'], lane:'#FFD84D', side:['rock','palm','house','rock','bill'], sky2:'cliff', hills:1.5, curves:.9, wind:0,
+  flav:{ar:'على الطلعة الاحتكاك بيمسكك، ولو الميل زاد عن زاوية الاحتكاك تزحلق',en:'On the slope friction holds you; steeper than the angle of friction and you slide'}}
 ];
 const RIVALS = [
  {n:{ar:'زيزو',en:'Zizo'}, c:'#E4412E', h:'#FFFBF1', pace:.975},
@@ -556,7 +560,9 @@ const CTX = {
  m1:{ar:'قبل البوابة: احسب المحصلة صح والنيترو يشتغل',en:'Before the gate: get the resultant right and the nitro fires'},
  m2:{ar:'الطلعة جاية: حلّل القوة صح وتطلعها طيران',en:'Climb ahead: resolve it right and fly up'},
  m3:{ar:'رياح من كل ناحية: اجمع المركبات صح',en:'Winds from every side: add the components right'},
- m4:{ar:'على الكوبري: لازم تتزن عشان تعدّي',en:'On the bridge: balance to get across'}
+ m4:{ar:'على الكوبري: لازم تتزن عشان تعدّي',en:'On the bridge: balance to get across'},
+ m5:{ar:'على الكورنيش: احسب الاحتكاك صح والعجل يمسك',en:'On the corniche: get the friction right and the tyres grip'},
+ m6:{ar:'الطلعة الخشنة: الاحتكاك يمسكك لو حسبته صح',en:'Rough climb: friction holds you if you get it right'}
 };
 function ask(g){
  const r = R; r.frozen = true; engine(false); render(); touches.clear(); keys.l = keys.r = 0; r.steer = 0;
@@ -646,7 +652,7 @@ let CH = null;
 function home(){
  document.body.classList.add('home'); RNG = Math.random;
  const tot = totalStars(), wi = weakest(), dailyDone = MS.daily === today();
- const chq = new URLSearchParams(location.search).get('ch'); if(chq && !CH){ CH = unb64(chq); if(CH && !(CH.tr>=0 && CH.tr<4 && CH.t>0)) CH = null; }
+ const chq = new URLSearchParams(location.search).get('ch'); if(chq && !CH){ CH = unb64(chq); if(CH && !(CH.tr>=0 && CH.tr<TRACKS.length && CH.t>0)) CH = null; }
  app.innerHTML = K.topBar({back:true, title:W().title}) + `
   <div class="hero2"><canvas id="heroC"></canvas><div class="tx"><h1>${W().title}</h1><p>${W().sub}</p></div></div>
   ${CH ? `<div class="chall"><b>⚔️ ${esc(W().chIn(CH.n||'?', K.t(TRACKS[CH.tr].name), fmtT(CH.t)))}</b><button class="btn red" data-a="ch" style="margin-top:10px">${W().chGo}</button></div>` : ''}
