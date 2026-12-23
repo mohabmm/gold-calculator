@@ -914,10 +914,12 @@ var WAICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColo
 function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 function shopMap(x){ return "https://www.google.com/maps/search/?api=1&query=" + x.q + "&query_place_id=" + x.p; }
 function shopWaText(w){
-  var t = T("جاي من موقع الدهب. ");
-  if (w === "sell") { try{ var tt = ownTotals(); if (tt && tt.g) t += T("عندي سبايك وزنها ") + g1(tt.g) + T(" جرام، وعايز أعرف تشتروها بكام."); else t += T("عندي سبايك وعايز أعرف تشتروها بكام."); }catch(e){ t += T("عندي سبايك وعايز أعرف تشتروها بكام."); } }
-  else if (last && !last.none && last.g) t += T("حسبت إن ") + fmt(last.amount) + T(" جنيه تجيب ") + g1(last.g) + T(" جرام دهب عيار 24، وعايز أعرف عندكم إيه.");
-  else t += T("عايز أسأل على الدهب والسبايك عندكم.");
+  // الرسالة بيبعتها الزبون بنفسه للمحل. من غير أي رقم تاني، واسم الموقع بيعرّف المحل الزبون جاي منين
+  var t = T("السلام عليكم، أنا جاي من موقع الدهب eldahab.org، الموقع هو اللي دلني عليكم.") + "\n";
+  if (w === "sell") { var g = 0; try{ var tt = ownTotals(); g = tt && tt.g; }catch(e){}
+    t += g ? T("عندي سبايك وزنها ") + g1(g) + T(" جرام عيار 24 وحابب أعرف بتشتروا بكام.") : T("عندي سبايك وحابب أعرف بتشتروا بكام."); }
+  else if (last && !last.none && last.parts && last.parts.length) t += T("كنت بحسب ") + last.parts.join(T(" و")) + T(" عيار 24 وحابب أسأل على سعرها عندكم.");
+  else t += T("حابب أسأل على الدهب والسبايك عندكم.");
   return t;
 }
 function shopWaHref(w, x){ return "https://wa.me/" + x.wa + "?text=" + encodeURIComponent(shopWaText(w)); }
@@ -1158,7 +1160,7 @@ function calc(amount, quiet){
   var cost = Math.round(b.cost); mk = Math.round(mk); cb = Math.round(cb);
   var gold = cost - mk, resale = Math.round(buy*g + b.cnt.reduce(function(a,n,i){ return a + n*BARS[i][0]*BARS[i][2]; }, 0));
   var loss = cost - resale, left = Math.round(amount) - cost, avgMk = mk / g;
-  last = {amount:amount, g:g, mk:mk, cb:cb, cost:cost, loss:loss, even:even, left:left};
+  last = {amount:amount, g:g, mk:mk, cb:cb, cost:cost, loss:loss, even:even, left:left, parts:parts};
   $("rBig").innerHTML = T("تقدر تجيب <em>") + g1(g) + T(" جرام</em> دهب عيار 24");
   $("rCombo").innerHTML = parts.join(" + ") + "<br>" + T("شركة السبيكة: ") + bName();
   $("rShort").innerHTML = T("هتدفع <b>") + fmt(cost) + T(" جنيه</b>، ويفضل معاك ") + fmt(left) + T(" جنيه.");
