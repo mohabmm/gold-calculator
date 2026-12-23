@@ -51,5 +51,5 @@ module.exports = async (req, res) => {
     if (s !== "qa") cmds.push(["HINCRBY", h, k + "__all", 1]);
     await run(cmds);
     return send(res, 200, { ok: true });
-  } catch (e) { return send(res, 200, { ok: false }); }
+  } catch (e) { return send(res, 200, { ok: false, err: String((e && e.message) || e).replace(/[^A-Za-z _:-]/g, "").slice(0, 40) }); }
 };
