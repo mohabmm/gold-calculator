@@ -560,6 +560,8 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
 .shopbox .sha{margin:2px 0 10px;font-size:.95rem;color:var(--md-on-surface-variant,#4d4639);line-height:1.5}
 .shopbox .shgo{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--md-primary)!important;color:var(--md-on-primary,#fff)!important;min-height:48px;border-radius:999px;font-weight:800;margin:0}
 .shopbox .shgo svg{width:20px;height:20px;flex:none}
+.shopbox .shwa{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:transparent!important;color:var(--md-primary)!important;border:1px solid var(--md-outline)!important;min-height:48px;border-radius:999px;font-weight:700;margin:8px 0 0}
+.shopbox .shwa svg{width:20px;height:20px;color:var(--md-success,#1a9e4b)}
 .buy.quiet .btn.buy1{background:transparent!important;box-shadow:none!important;animation:none!important;color:var(--md-primary)!important;font-size:.98rem!important;font-weight:700!important;min-height:44px;text-decoration:underline;border:0!important}
 </style>
 </head>
@@ -637,6 +639,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
    <p class="shn">غراب جولري</p>
    <p class="sha">جيتواي مول، مبنى B، الدور الأول، القاهرة الجديدة جنب الرحاب</p>
    <a class="btn shgo" data-w="buy" id="shopGo" href="https://www.google.com/maps/search/?api=1&amp;query=Ghorab+Jewellery+Gateway+Mall&amp;query_place_id=ChIJnYWvHAAZWBQRt2M3dg3cc9U" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>وديني هناك</a>
+   <a class="btn shwa hide" data-w="buy" href="#" target="_blank" rel="noopener"></a>
   </div>
   <div class="buy" id="buyBox">
    <button class="btn buy1" id="buyGo">عايز تشتري؟ سيب منطقتك ونرد عليك</button>
@@ -866,9 +869,9 @@ function hit(k){
   try{ fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){}
 }
 // كل رقم مهم بيتعد كمان حسب أول مصدر الجهاز جه منه (جروبات فيسبوك / إعلان جوجل / فيسبوك / غيره). العدّ ده بدأ 20 ديسمبر بالليل
-var DSRC = "", SPLIT = {shop_go_dev:1,shop_view_dev:1,visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
+var DSRC = "", SPLIT = {shop_wa_dev:1,shop_go_dev:1,shop_view_dev:1,visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
 // أرقام يوم بيوم حسب المصدر (لصفحة الأرقام وللمستثمر)
-var DAILY = {shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
+var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
 function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + (QA ? "qa" : DSRC), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
 function bump(k){
   if (ME && QA && window.fetch && DAILY[k]) { day1(DAILY[k] === 1 ? k : DAILY[k]); return; }
@@ -885,8 +888,20 @@ var SHOP = false;
 function shopOn(){ try{ if (params.get("shop") === "1") sessionStorage.setItem("gold_shop","1"); }catch(e){} var t=false; try{ t = sessionStorage.getItem("gold_shop") === "1"; }catch(e){} return t || DSRC === "gads"; }
 // شاف الصندوق: زيارة واحدة = مرة واحدة، وكل جهاز مرة واحدة بس
 function shopSeen(w){ once("shop_view"); once("shop_view_dev", LS); once("shop_view_" + w); }
-function shopHTML(){ var b=$("shopBox"); if(!b) return ""; var a=b.querySelector(".shgo"); return '<div class="shopbox">' + T('<p class="shq">ناوي تبيع سبايكك؟ اسأل في أقرب محل دهب ليك</p>') + '<p class="shk">' + T("أقرب محل ليك في الرحاب") + '</p><p class="shn">' + T("غراب جولري") + '</p><p class="sha">' + T("جيتواي مول، مبنى B، الدور الأول، القاهرة الجديدة جنب الرحاب") + '</p><a class="btn shgo" data-w="sell" href="' + a.getAttribute("href").replace(/&/g,"&amp;") + '" target="_blank" rel="noopener">' + a.querySelector("svg").outerHTML + T("وديني هناك") + '</a></div>'; }
-function showShop(){ if (!SHOP) return; shopSeen("buy"); $("shopBox").classList.remove("hide"); $("buyBox").classList.add("quiet"); var g=$("buyGo"); if (g && g.textContent.indexOf(T("عايز تشتري؟"))===0) g.textContent = T("أو سيب منطقتك ونرد عليك"); }
+function shopHTML(){ var b=$("shopBox"); if(!b) return ""; var a=b.querySelector(".shgo"); return '<div class="shopbox">' + T('<p class="shq">ناوي تبيع سبايكك؟ اسأل في أقرب محل دهب ليك</p>') + '<p class="shk">' + T("أقرب محل ليك في الرحاب") + '</p><p class="shn">' + T("غراب جولري") + '</p><p class="sha">' + T("جيتواي مول، مبنى B، الدور الأول، القاهرة الجديدة جنب الرحاب") + '</p><a class="btn shgo" data-w="sell" href="' + a.getAttribute("href").replace(/&/g,"&amp;") + '" target="_blank" rel="noopener">' + a.querySelector("svg").outerHTML + T("وديني هناك") + '</a>' + (shopWaOn()? '<a class="btn shwa" data-w="sell" href="' + shopWaHref("sell").replace(/&/g,"&amp;").replace(/"/g,"&quot;") + '" target="_blank" rel="noopener">' + WAICO + T("كلّمهم على واتساب") + '</a>' : '') + '</div>'; }
+// واتساب المحل: الرقم بيتحط بس بعد ما يتأكد من مصدرين. فاضي = الزرار مش بيظهر. ?shopwa=demo في التجربة بيفتح واتساب من غير رقم عشان تشوف الرسالة
+var SHOP_WA = "";
+function shopWaOn(){ var d=false; try{ d = params.get("shopwa") === "demo"; }catch(e){} return !!SHOP_WA || d; }
+function shopWaText(w){
+  var t = T("جاي من موقع الدهب. ");
+  if (w === "sell") { try{ var tt = ownTotals(); if (tt && tt.g) t += T("عندي سبايك وزنها ") + g1(tt.g) + T(" جرام، وعايز أعرف تشتروها بكام."); else t += T("عندي سبايك وعايز أعرف تشتروها بكام."); }catch(e){ t += T("عندي سبايك وعايز أعرف تشتروها بكام."); } }
+  else if (last && !last.none && last.g) t += T("حسبت إن ") + fmt(last.amount) + T(" جنيه تجيب ") + g1(last.g) + T(" جرام دهب عيار 24، وعايز أعرف عندكم إيه.");
+  else t += T("عايز أسأل على الدهب والسبايك عندكم.");
+  return t;
+}
+function shopWaHref(w){ return "https://wa.me/" + (SHOP_WA || "") + "?text=" + encodeURIComponent(shopWaText(w)); }
+var WAICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+function showShop(){ if (!SHOP) return; shopSeen("buy"); $("shopBox").classList.remove("hide"); var wb=$("shopBox").querySelector(".shwa"); if (wb) { if (shopWaOn()) { wb.innerHTML = WAICO + T("كلّمهم على واتساب"); wb.href = shopWaHref("buy"); wb.classList.remove("hide"); } else wb.classList.add("hide"); } $("buyBox").classList.add("quiet"); var g=$("buyGo"); if (g && g.textContent.indexOf(T("عايز تشتري؟"))===0) g.textContent = T("أو سيب منطقتك ونرد عليك"); }
 function use(k){ once("u_" + k + "_dev", LS); once("real_dev", LS); }
 (function(){
   var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
@@ -1291,6 +1306,7 @@ function cleanPhone(v){ return String(v||"").replace(/[٠-٩]/g,function(d){retu
 /* ===== عايز تشتري؟ ===== */
 var buySent = false;
 var bSrc = SRC || "-";
+document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shwa") : null; if (!a) return; if (!SHOP_WA && a.getAttribute("href") === "#") { e.preventDefault(); return; } a.href = shopWaHref(a.getAttribute("data-w") === "sell" ? "sell" : "buy"); bump("shop_wa"); once("shop_wa_dev", LS); bump("shop_wa_" + (a.getAttribute("data-w") === "sell" ? "sell" : "buy")); });
 document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shgo") : null; if (!a) return; bump("shop_go"); once("shop_go_dev", LS); bump("shop_go_" + (a.getAttribute("data-w") === "sell" ? "sell" : "buy")); });
 $("buyGo").addEventListener("click", function(){
   bump("buy_tap"); once("buy_tap_dev", LS);
