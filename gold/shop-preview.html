@@ -890,7 +890,7 @@ function shopOn(){ try{ if (params.get("shop") === "1") sessionStorage.setItem("
 function shopSeen(w){ once("shop_view"); once("shop_view_dev", LS); once("shop_view_" + w); }
 function shopHTML(){ var b=$("shopBox"); if(!b) return ""; var a=b.querySelector(".shgo"); return '<div class="shopbox">' + T('<p class="shq">ناوي تبيع سبايكك؟ اسأل في أقرب محل دهب ليك</p>') + '<p class="shk">' + T("أقرب محل ليك في الرحاب") + '</p><p class="shn">' + T("غراب جولري") + '</p><p class="sha">' + T("جيتواي مول، مبنى B، الدور الأول، القاهرة الجديدة جنب الرحاب") + '</p><a class="btn shgo" data-w="sell" href="' + a.getAttribute("href").replace(/&/g,"&amp;") + '" target="_blank" rel="noopener">' + a.querySelector("svg").outerHTML + T("وديني هناك") + '</a>' + (shopWaOn()? '<a class="btn shwa" data-w="sell" href="' + shopWaHref("sell").replace(/&/g,"&amp;").replace(/"/g,"&quot;") + '" target="_blank" rel="noopener">' + WAICO + T("كلّمهم على واتساب") + '</a>' : '') + '</div>'; }
 // واتساب المحل: الرقم بيتحط بس بعد ما يتأكد من مصدرين. فاضي = الزرار مش بيظهر. ?shopwa=demo في التجربة بيفتح واتساب من غير رقم عشان تشوف الرسالة
-var SHOP_WA = "";
+var SHOP_WA = "201002424992";
 function shopWaOn(){ var d=false; try{ d = params.get("shopwa") === "demo"; }catch(e){} return !!SHOP_WA || d; }
 function shopWaText(w){
   var t = T("جاي من موقع الدهب. ");
