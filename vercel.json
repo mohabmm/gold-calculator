@@ -48,6 +48,28 @@
       ],
       "destination": "/gold/stats.html",
       "permanent": false
+    },
+    {
+      "source": "/solutions.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "qureo-practice-zeyo.vercel.app"
+        }
+      ],
+      "destination": "https://qureo-practice.vercel.app/solutions.html",
+      "permanent": false
+    },
+    {
+      "source": "/stats.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "qureo-practice-zeyo.vercel.app"
+        }
+      ],
+      "destination": "https://qureo-practice.vercel.app/stats.html",
+      "permanent": false
     }
   ],
   "crons": [

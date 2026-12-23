@@ -2,11 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
   <script>
-    // الموقع الأساسي دلوقتي على Vercel. لينكات GitHub القديمة بتحوّل له على طول بنفس الصفحة،
+    // الموقع اتنقل لمشروعه لوحده على qureo-practice.vercel.app (٢٣ ديسمبر). اللينكات القديمة (GitHub ومشروع الحاسبة) بتحوّل له،
+    // إلا لو الطالب في نص امتحان أو عنده تسجيل لسه ما اتبعتش، فيكمّل هنا.
+    // لينكات GitHub القديمة بتحوّل له على طول بنفس الصفحة،
     // ولو مفيش src في اللينك بنحط اسم الموقع اللي جه منه عشان "جاي منين" يفضل صح
     (function () {
       try {
-        if (!/(^|\.)mohabmm\.github\.io$/i.test(location.hostname)) return;
+        if (!/(^|\.)mohabmm\.github\.io$|^qureo-practice-zeyo\.vercel\.app$/i.test(location.hostname)) return;
         // اللي في نص امتحان، أو عنده تسجيل لسه ما اتبعتش، يكمّل هنا عشان ما يضيعش حاجة
         try {
           var box = JSON.parse(localStorage.getItem("barwa_outbox") || "[]");
@@ -22,7 +24,7 @@
           if (r && !/github\.io$|vercel\.app$/i.test(r)) q.set("src", r);
         }
         var qs = q.toString();
-        location.replace("https://qureo-practice-zeyo.vercel.app" + tail + (qs ? "?" + qs : "") + location.hash);
+        location.replace("https://qureo-practice.vercel.app" + tail + (qs ? "?" + qs : "") + location.hash);
       } catch (e) {}
     })();
   </script>
