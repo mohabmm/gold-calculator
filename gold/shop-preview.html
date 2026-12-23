@@ -561,6 +561,11 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
 .shopbox .shgo{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--md-primary)!important;color:var(--md-on-primary,#fff)!important;min-height:48px;border-radius:999px;font-weight:800;margin:0}
 .shopbox .shgo svg{width:20px;height:20px;flex:none}
 .shopbox .shwa{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:transparent!important;color:var(--md-primary)!important;border:1px solid var(--md-outline)!important;min-height:48px;border-radius:999px;font-weight:700;margin:8px 0 0}
+.shopbox .shrow{padding:10px 0 0;margin:10px 0 0;border-top:1px solid var(--md-outline-variant,rgba(0,0,0,.12))}
+.shopbox .shk + .shrow{border-top:0;margin-top:4px;padding-top:0}
+.shopbox .shbtns{display:flex;gap:8px;margin-top:8px}
+.shopbox .shbtns .btn{flex:1 1 0;margin:0!important;min-width:0}
+.shopbox .shbtns .shwa{flex:0 0 auto;padding:0 18px}
 .shopbox .shwa svg{width:20px;height:20px;color:var(--md-success,#1a9e4b)}
 .buy.quiet .btn.buy1{background:transparent!important;box-shadow:none!important;animation:none!important;color:var(--md-primary)!important;font-size:.98rem!important;font-weight:700!important;min-height:44px;text-decoration:underline;border:0!important}
 </style>
@@ -633,14 +638,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
   <p class="big-res" id="rBig"></p>
   <p class="combo" id="rCombo"></p>
   <p class="rshort" id="rShort"></p>
-  <div class="shopbox hide" id="shopBox">
-   <p class="shq">عايز تشتري دهب أو سبايك؟</p>
-   <p class="shk">أقرب محل ليك في الرحاب</p>
-   <p class="shn">غراب جولري</p>
-   <p class="sha">جيتواي مول، مبنى B، الدور الأول، القاهرة الجديدة جنب الرحاب</p>
-   <a class="btn shgo" data-w="buy" id="shopGo" href="https://www.google.com/maps/search/?api=1&amp;query=Ghorab+Jewellery+Gateway+Mall&amp;query_place_id=ChIJnYWvHAAZWBQRt2M3dg3cc9U" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>وديني هناك</a>
-   <a class="btn shwa hide" data-w="buy" href="#" target="_blank" rel="noopener"></a>
-  </div>
+  <div class="shopbox hide" id="shopBox"></div>
   <div class="buy" id="buyBox">
    <button class="btn buy1" id="buyGo">عايز تشتري؟ سيب منطقتك ونرد عليك</button>
    <form id="buyForm" class="hide" novalidate>
@@ -888,10 +886,32 @@ var SHOP = false;
 function shopOn(){ try{ if (params.get("shop") === "1") sessionStorage.setItem("gold_shop","1"); }catch(e){} var t=false; try{ t = sessionStorage.getItem("gold_shop") === "1"; }catch(e){} return t || DSRC === "gads"; }
 // شاف الصندوق: زيارة واحدة = مرة واحدة، وكل جهاز مرة واحدة بس
 function shopSeen(w){ once("shop_view"); once("shop_view_dev", LS); once("shop_view_" + w); }
-function shopHTML(){ var b=$("shopBox"); if(!b) return ""; var a=b.querySelector(".shgo"); return '<div class="shopbox">' + T('<p class="shq">ناوي تبيع سبايكك؟ اسأل في أقرب محل دهب ليك</p>') + '<p class="shk">' + T("أقرب محل ليك في الرحاب") + '</p><p class="shn">' + T("غراب جولري") + '</p><p class="sha">' + T("جيتواي مول، مبنى B، الدور الأول، القاهرة الجديدة جنب الرحاب") + '</p><a class="btn shgo" data-w="sell" href="' + a.getAttribute("href").replace(/&/g,"&amp;") + '" target="_blank" rel="noopener">' + a.querySelector("svg").outerHTML + T("وديني هناك") + '</a>' + (shopWaOn()? '<a class="btn shwa" data-w="sell" href="' + shopWaHref("sell").replace(/&/g,"&amp;").replace(/"/g,"&quot;") + '" target="_blank" rel="noopener">' + WAICO + T("كلّمهم على واتساب") + '</a>' : '') + '</div>'; }
-// واتساب المحل: الرقم بيتحط بس بعد ما يتأكد من مصدرين. فاضي = الزرار مش بيظهر. ?shopwa=demo في التجربة بيفتح واتساب من غير رقم عشان تشوف الرسالة
-var SHOP_WA = "201002424992";
-function shopWaOn(){ var d=false; try{ d = params.get("shopwa") === "demo"; }catch(e){} return !!SHOP_WA || d; }
+// المحلات: ok=1 يعني صاحب الموقع أكد الرقم والمحل، وبيظهر للناس. ok=0 بيظهر بس في التجربة بـ ?shops=demo
+var SHOPS = [
+ {id:"ghorab", n:"غراب جولري", a:"جيتواي مول، مبنى B، الدور الأول", q:"Ghorab+Jewellery+Gateway+Mall", p:"ChIJnYWvHAAZWBQRt2M3dg3cc9U", wa:"201002424992", ok:1},
+ {id:"arcelia", n:"أرسيليا جولري", a:"جيتواي مول، الدور الأول", q:"Arcelia+Jewellery+Gateway+Mall", p:"ChIJSyPyDP8ZWBQRShu4n7ORqxk", wa:"", ok:0},
+ {id:"durrah", n:"مجوهرات الدُرة", a:"أفينيو مول، الرحاب", q:"Durrah+Jewlery+Avenue+AlRehab", p:"ChIJmzhf_TkZWBQRmdtA-XgCKUc", wa:"", ok:0},
+ {id:"jodie", n:"جودي جولري", a:"ذا يارد مول، بوابة 6 الرحاب", q:"Jodie+Jewellery+The+Yard+Rehab", p:"ChIJwXtUEAAZWBQRlvrjnnyhyuE", wa:"", ok:0},
+ {id:"rehan", n:"مجوهرات ريحان", a:"أفينيو مول، الدور التاني", q:"Rehan+Jewelry+Avenue+Mall", p:"ChIJuTrD-Q8ZWBQRCI1tfdoOb_8", wa:"", ok:0}
+];
+SHOPS.forEach(function(x){ ["shop_go_","shop_go_dev_","shop_wa_","shop_wa_dev_","shop_first_"].forEach(function(k){ DAILY[k+x.id]=1; }); });
+function shopDemo(){ try{ return params.get("shops") === "demo"; }catch(e){ return false; } }
+function shopById(id){ for (var i=0;i<SHOPS.length;i++) if (SHOPS[i].id===id) return SHOPS[i]; return null; }
+// الترتيب بيتلخبط مرة لكل زيارة ويفضل ثابت جوه الزيارة، عشان كل محل ياخد فرصته
+function shopList(){
+  var L = SHOPS.filter(function(x){ return x.ok || shopDemo(); }).slice(0,3), ids = L.map(function(x){ return x.id; }), o = "";
+  try{ o = sessionStorage.getItem("gold_shop_order") || ""; }catch(e){}
+  var oo = o ? o.split(",") : [];
+  if (oo.length !== ids.length || ids.some(function(i){ return oo.indexOf(i) < 0; })) {
+    oo = ids.slice(); for (var i=oo.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=oo[i]; oo[i]=oo[j]; oo[j]=t; }
+    try{ sessionStorage.setItem("gold_shop_order", oo.join(",")); }catch(e){}
+  }
+  return oo.map(shopById);
+}
+var PINICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+var WAICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+function shopMap(x){ return "https://www.google.com/maps/search/?api=1&query=" + x.q + "&query_place_id=" + x.p; }
 function shopWaText(w){
   var t = T("جاي من موقع الدهب. ");
   if (w === "sell") { try{ var tt = ownTotals(); if (tt && tt.g) t += T("عندي سبايك وزنها ") + g1(tt.g) + T(" جرام، وعايز أعرف تشتروها بكام."); else t += T("عندي سبايك وعايز أعرف تشتروها بكام."); }catch(e){ t += T("عندي سبايك وعايز أعرف تشتروها بكام."); } }
@@ -899,9 +919,23 @@ function shopWaText(w){
   else t += T("عايز أسأل على الدهب والسبايك عندكم.");
   return t;
 }
-function shopWaHref(w){ return "https://wa.me/" + (SHOP_WA || "") + "?text=" + encodeURIComponent(shopWaText(w)); }
-var WAICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
-function showShop(){ if (!SHOP) return; shopSeen("buy"); $("shopBox").classList.remove("hide"); var wb=$("shopBox").querySelector(".shwa"); if (wb) { if (shopWaOn()) { wb.innerHTML = WAICO + T("كلّمهم على واتساب"); wb.href = shopWaHref("buy"); wb.classList.remove("hide"); } else wb.classList.add("hide"); } $("buyBox").classList.add("quiet"); var g=$("buyGo"); if (g && g.textContent.indexOf(T("عايز تشتري؟"))===0) g.textContent = T("أو سيب منطقتك ونرد عليك"); }
+function shopWaHref(w, x){ return "https://wa.me/" + x.wa + "?text=" + encodeURIComponent(shopWaText(w)); }
+function shopInner(w){
+  var L = shopList(); if (!L.length) return "";
+  var h = w === "sell" ? T('<p class="shq">ناوي تبيع سبايكك؟ اسأل في أقرب محل دهب ليك</p>') : '<p class="shq">' + T("عايز تشتري دهب أو سبايك؟") + '</p>';
+  h += '<p class="shk">' + T(L.length > 1 ? "أقرب محلات دهب ليك في الرحاب" : "أقرب محل ليك في الرحاب") + '</p>';
+  L.forEach(function(x){
+    h += '<div class="shrow"><p class="shn">' + esc(T(x.n)) + '</p><p class="sha">' + esc(T(x.a)) + '</p><div class="shbtns">'
+      + '<a class="btn shgo" data-w="' + w + '" data-s="' + x.id + '" href="' + esc(shopMap(x)) + '" target="_blank" rel="noopener">' + PINICO + T("وديني هناك") + '</a>'
+      + (x.wa ? '<a class="btn shwa" data-w="' + w + '" data-s="' + x.id + '" href="' + esc(shopWaHref(w, x)) + '" target="_blank" rel="noopener" aria-label="' + esc(T("كلّمهم على واتساب") + " " + T(x.n)) + '">' + WAICO + T("واتساب") + '</a>' : '')
+      + '</div></div>';
+  });
+  return h;
+}
+// أول محل في الترتيب بيتعد مرة لكل زيارة، عشان نعرف لو الترتيب أثّر
+function shopFirst(){ var L = shopList(); if (L.length) once("shop_first_" + L[0].id); }
+function shopHTML(){ var h = shopInner("sell"); return h ? '<div class="shopbox">' + h + '</div>' : ""; }
+function showShop(){ if (!SHOP) return; var h = shopInner("buy"); if (!h) return; shopSeen("buy"); shopFirst(); var b=$("shopBox"); b.innerHTML = h; b.classList.remove("hide"); $("buyBox").classList.add("quiet"); var g=$("buyGo"); if (g && g.textContent.indexOf(T("عايز تشتري؟"))===0) g.textContent = T("أو سيب منطقتك ونرد عليك"); }
 function use(k){ once("u_" + k + "_dev", LS); once("real_dev", LS); }
 (function(){
   var src = (params.get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
@@ -1306,8 +1340,8 @@ function cleanPhone(v){ return String(v||"").replace(/[٠-٩]/g,function(d){retu
 /* ===== عايز تشتري؟ ===== */
 var buySent = false;
 var bSrc = SRC || "-";
-document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shwa") : null; if (!a) return; if (!SHOP_WA && a.getAttribute("href") === "#") { e.preventDefault(); return; } a.href = shopWaHref(a.getAttribute("data-w") === "sell" ? "sell" : "buy"); bump("shop_wa"); once("shop_wa_dev", LS); bump("shop_wa_" + (a.getAttribute("data-w") === "sell" ? "sell" : "buy")); });
-document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shgo") : null; if (!a) return; bump("shop_go"); once("shop_go_dev", LS); bump("shop_go_" + (a.getAttribute("data-w") === "sell" ? "sell" : "buy")); });
+document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shwa") : null; if (!a) return; var x = shopById(a.getAttribute("data-s")); if (!x || !x.wa) { e.preventDefault(); return; } var w = a.getAttribute("data-w") === "sell" ? "sell" : "buy"; a.href = shopWaHref(w, x); bump("shop_wa"); once("shop_wa_dev", LS); bump("shop_wa_" + w); bump("shop_wa_" + x.id); once("shop_wa_dev_" + x.id, LS); });
+document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shgo") : null; if (!a) return; var x = shopById(a.getAttribute("data-s")); var w = a.getAttribute("data-w") === "sell" ? "sell" : "buy"; bump("shop_go"); once("shop_go_dev", LS); bump("shop_go_" + w); if (x) { bump("shop_go_" + x.id); once("shop_go_dev_" + x.id, LS); } });
 $("buyGo").addEventListener("click", function(){
   bump("buy_tap"); once("buy_tap_dev", LS);
   $("buyGo").classList.add("hide"); $("buyForm").classList.remove("hide");
@@ -1424,7 +1458,7 @@ function renderOwn(){
   d += "</tbody></table>";
   d += T('<p class="small" style="margin:8px 0">ده سعر بيعها للصاغة وهي في غلافها المقفول شامل الكاش باك، بجدول كل شركة، والمحل ممكن يفرق شوية.</p>');
   $("ownDet").innerHTML = d;
-  if (SHOP && MODE === "own") { h += shopHTML(); shopSeen("sell"); }
+  if (SHOP && MODE === "own") { var shh = shopHTML(); if (shh) { h += shh; shopSeen("sell"); shopFirst(); } }
   out.innerHTML = h; out.classList.remove("hide");
 }
 $("ownList").addEventListener("click", function(e){
