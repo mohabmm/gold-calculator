@@ -1351,7 +1351,7 @@ function setMode(m, quiet){
   $("lnkBuy").classList.add("hide");
   if (!quiet && m !== "buy") once("tab_" + m);
 }
-Array.prototype.forEach.call(document.querySelectorAll(".lnk[data-t]"), function(t){
+Array.prototype.forEach.call(document.querySelectorAll(".lnk[data-t], .lnk2[data-t]"), function(t){
   t.addEventListener("click", function(){
     var m = t.getAttribute("data-t"); setMode(m);
     var card = m === "own" ? $("ownCard") : $("calcCard");
