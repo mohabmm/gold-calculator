@@ -33,10 +33,24 @@ function parse(buf, i) {
   throw new Error("bad reply");
 }
 
+// لو الرابط اتلصق بمسافة أو علامات تنصيص أو بكلمة REDIS_URL= قدامه، بننضفه
+function cleanUrl(v) {
+  let x = String(v || "").trim();
+  x = x.replace(/^export\s+/i, "").replace(/^REDIS_URL\s*=\s*/i, "").trim();
+  if ((x[0] === '"' && x.slice(-1) === '"') || (x[0] === "'" && x.slice(-1) === "'")) x = x.slice(1, -1).trim();
+  return x;
+}
+// وصف لشكل الرابط من غير ما نكشفه: بيبدأ بإيه وطوله وفيه مسافات ولا لأ
+function shape(x) {
+  const m = /^[a-z]+:\/\//i.exec(x);
+  return "start " + (m ? m[0].replace(/[^a-z]/gi, "") : "none") + " len " + x.length + (/\s/.test(x) ? " space" : "");
+}
+
 function run(cmds) {
-  const url = process.env.REDIS_URL;
+  const url = cleanUrl(process.env.REDIS_URL);
   if (!url) return Promise.reject(new Error("no store"));
-  const u = new URL(url);
+  let u;
+  try { u = new URL(url); } catch (e) { return Promise.reject(new Error("Invalid URL " + shape(url))); }
   const pre = [];
   if (u.password) pre.push(u.username && u.username !== "default" ? ["AUTH", decodeURIComponent(u.username), decodeURIComponent(u.password)] : ["AUTH", decodeURIComponent(u.password)]);
   const all = pre.concat(cmds);
@@ -62,4 +76,4 @@ function run(cmds) {
   });
 }
 
-module.exports = { run, ready: () => !!process.env.REDIS_URL };
+module.exports = { run, ready: () => !!cleanUrl(process.env.REDIS_URL) };
