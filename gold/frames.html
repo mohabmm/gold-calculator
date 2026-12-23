@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>مقاسات</title>
 <style>body{margin:0;font:13px sans-serif;background:#ccc}.row{display:flex;gap:8px;padding:6px;align-items:flex-start}.c{display:flex;flex-direction:column;gap:2px}iframe{border:1px solid #333;background:#fff;height:900px}</style></head><body>
-<div class="row" id="row"></div>
+<div class="row" id="row" aria-hidden="true"></div>
 <script>
 // صفحة داخلية لتجربة المقاسات بس: كل إطار بعرض موبايل
 var q=new URLSearchParams(location.search), page=q.get("p")||"fix-preview.html", st=q.get("s")||"top", z=+(q.get("z")||1);
@@ -10,7 +10,7 @@ else localStorage.removeItem("gold_bars");
 localStorage.setItem("gold_me","1");
 ws.forEach(function(w){
   var c=document.createElement("div");c.className="c";c.innerHTML="<b>"+w+(z!==1?" × "+z:"")+"</b>";
-  var f=document.createElement("iframe");f.style.width=w+"px";
+  var f=document.createElement("iframe");f.style.width=w+"px";f.setAttribute("aria-hidden","true");f.tabIndex=-1;
   f.src=(page.charAt(0)==="/"?page:"/gold/"+page)+"?probe=1"+(st==="own"||st==="ownform"?"&backtest=1":"")+"#test";
   f.onload=function(){setTimeout(function(){try{
     var d=f.contentDocument,W=f.contentWindow,$=function(i){return d.getElementById(i)};
