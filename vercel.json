@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/ghorab/status.json",
+      "destination": "https://ghorab-dahab.vercel.app/status.json",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -55,6 +60,10 @@
     {
       "source": "/privacy",
       "destination": "/gold/privacy.html"
+    },
+    {
+      "source": "/ghorab/:path+",
+      "destination": "/ghorab/index.html"
     }
   ],
   "headers": [
