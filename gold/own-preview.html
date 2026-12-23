@@ -517,6 +517,7 @@ select::-ms-expand{display:none}
 img,svg,table{max-width:100%}
 .wrap{overflow-wrap:break-word}
 span[dir=ltr]{white-space:nowrap}
+@media (max-width:340px){ .ownmore{padding:0 var(--s2)!important} select{padding:10px 12px!important;padding-inline-end:38px!important;background-position:left 8px center!important} html[dir=ltr] select{background-position:right 8px center!important} }
 .ownhero .ov{white-space:normal!important;font-size:clamp(1.75rem,9vw,2.25rem)!important}
 .big-res em{font-size:clamp(1.6rem,8.5vw,2.25rem)!important}
 .zout .zbig{font-size:clamp(1.25rem,6vw,1.5rem)}
@@ -1344,7 +1345,7 @@ function ownTotals(){
 function jn(n){ return '<span dir="ltr">' + fmt(n) + "</span>" + T(" جنيه"); }
 function renderOwn(){
   var sel = $("oW");
-  if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = T("سبيكة ") + g1(b[0]) + T(" جرام"); if (b[0] === 10) o.selected = true; sel.appendChild(o); });
+  if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = g1(b[0]) + T(" جرام"); if (b[0] === 10) o.selected = true; sel.appendChild(o); });
   var wl = $("oWl"); if (wl) wl.textContent = T("وزن سبيكة ") + bName();
   var bs = bars(), out = $("ownOut"), has = bs.length > 0, add = $("ownAdd"), more = $("ownMore");
   $("ownList").innerHTML = bs.map(function(x,k){ return "<li><span>" + x.n + T(" × سبيكة ") + g1(bBars(x)[x.i][0]) + T(" جرام ") + (BRANDS[x.b] || BRANDS.btc).n + (x.p > 0 ? T(' <span class="small">(اشتريتها بـ ') + fmt(x.p) + ")</span>" : "") + '</span><button class="x" data-k="' + k + T('" aria-label="امسح">امسح</button></li>'); }).join("");
