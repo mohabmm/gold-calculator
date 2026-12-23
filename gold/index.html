@@ -502,6 +502,57 @@ html[dir=ltr] .zout td:last-child{text-align:right}
 .urow span{color:var(--md-on-surface-variant);font-size:var(--t-body-l)}
 .urow b{font-size:var(--t-title-m);font-weight:800;color:var(--md-on-surface);white-space:nowrap;font-variant-numeric:tabular-nums}
 #uNote{margin:var(--s2) 0 0!important}
+/* القوايم المنسدلة (23 ديسمبر): شكل واحد على آيفون وأندرويد، سهم بتاعنا، والكلام مايتقصّش على الموبايلات الصغيرة */
+select{-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:56px!important;height:auto!important;line-height:1.5!important;font-size:1.0625rem!important;padding:12px 16px!important;padding-inline-end:44px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%234d4639' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:left 12px center!important;background-size:22px 22px!important}
+html[dir=ltr] select{background-position:right 12px center!important}
+select::-ms-expand{display:none}
+.brandrow{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important}
+.brandrow span{white-space:normal!important}
+.brandrow select,#rMore .brandrow select,#calcCard .brandrow select{flex:0 0 auto!important;width:100%!important;min-width:0!important}
+.ownrow{display:flex!important;flex-direction:column!important;gap:var(--s3)!important}
+.ownrow>*{flex:0 0 auto!important;width:100%!important}
+.ownrow label,.ownrow .small{display:block}
+.ownrow input[type=text]{width:100%!important}
+.zdate select#zD{flex:0 0 96px!important;padding-inline-start:12px!important}
+img,svg,table{max-width:100%}
+.wrap{overflow-wrap:break-word}
+span[dir=ltr]{white-space:nowrap}
+@media (max-width:340px){ .ownmore{padding:0 var(--s2)!important} select{padding:10px 12px!important;padding-inline-end:38px!important;background-position:left 8px center!important} html[dir=ltr] select{background-position:right 8px center!important} }
+.ownhero .ov{white-space:normal!important;font-size:clamp(1.75rem,9vw,2.25rem)!important}
+.big-res em{font-size:clamp(1.6rem,8.5vw,2.25rem)!important}
+.zout .zbig{font-size:clamp(1.25rem,6vw,1.5rem)}
+.ochg{display:inline-block!important;line-height:1.5;border-radius:16px!important}
+/* الجداول على الموبايلات الضيقة: العنوان فوق والرقم تحته بدل ما الكلام يتكسر كلمة كلمة */
+@media (max-width:379px){
+ .lines tbody,.lines tr,.zout table tbody,.zout table tr{display:block;width:100%}
+ .lines tr,.zout table tr{padding:var(--s2) 0;border-top:1px solid var(--md-outline-variant)}
+ .lines td,.zout td{display:block;border:0!important;padding:0!important;width:auto!important;text-align:start!important;white-space:normal!important}
+ .lines td:last-child,.zout td:last-child{font-weight:700;margin-top:2px}
+}
+/* صاحب السبايك لما يرجع: الرقم الكبير والتغيير بس، والباقي جوه قوايم مقفولة (زي تطبيقات المحافظ) */
+#ownCard h2{margin-bottom:var(--s2)!important}
+.ownhero{margin:0}
+.ownhero .ov{display:block;font-size:2.25rem;font-weight:800;color:var(--md-primary);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ownhero .ow{display:block;margin-top:var(--s1);font-size:var(--t-body-l);color:var(--md-on-surface-variant)}
+.ochg{display:inline-flex;align-items:center;gap:6px;margin-top:var(--s3);padding:6px 12px;border-radius:999px;font-weight:700;font-size:var(--t-body-l);background:var(--md-surface-2,#f3ecdf);color:var(--md-on-surface)}
+.ochg.up{background:#e3f3e6;color:#1d6b33}.ochg.down{background:#fbe6e2;color:#a3301c}
+.opl{margin:var(--s3) 0 0;font-size:var(--t-body-l);color:var(--md-on-surface)}
+.opl b.up{color:#1d6b33}.opl b.down{color:#a3301c}
+.ownmore{margin-top:var(--s3)!important;border:1px solid var(--md-outline-variant)!important;border-radius:var(--r-m);padding:0 var(--s4)!important}
+.ownmore[open]{border-color:var(--md-primary)!important}
+.ownmore[open]>summary .sumt b{color:var(--md-primary)}
+.ownmore>summary{min-height:56px!important}
+.ownmore[open]>summary{margin-bottom:var(--s2)}
+.ownmore.bare{border:0!important;padding:0!important}
+.ownmore.bare>summary{display:none!important}
+.ownmore .lines{width:100%;border-collapse:collapse;font-size:var(--t-body-m)}
+.ownmore .lines td{padding:var(--s2) 0;border-top:1px solid var(--md-outline-variant)}
+.ownmore .lines td:last-child{text-align:left;font-weight:700;white-space:nowrap}
+html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
+.ownmore .ownlist{margin-bottom:var(--s3)}
+.ownmore form{padding-bottom:var(--s3)}
+.ownlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s2)}
+.ownlinks .lnk2{background:none;border:0;padding:12px 4px;min-height:48px;color:var(--md-primary);text-decoration:underline;font:inherit;font-size:var(--t-body-m);font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
@@ -521,11 +572,14 @@ html[dir=ltr] .zout td:last-child{text-align:right}
  <label class="brandrow"><span>الحسبة على سبايك</span><select id="brand" aria-label="شركة السبيكة"></select><small class="bhint">مش عارف الشركة؟ سيبها زي ما هي، الفرق بين الشركات في المصنعية والكاش باك بس.</small></label>
 
  <section class="card hide" id="ownCard">
-  <h2>سبايكك تتباع بكام النهارده؟</h2>
-  <div id="brandSlotOwn"></div>
+  <h2 id="ownH">سبايكك تتباع بكام النهارده؟</h2>
   <div class="ownout hide" id="ownOut"></div>
-  <ul class="ownlist" id="ownList"></ul>
-  <p class="small hide" id="ownAddT" style="margin:10px 0 0;font-weight:700">عندك سبيكة تانية؟ ضيفها:</p>
+  <details class="rmore ownmore hide" id="ownMore"><summary><span class="sumt"><b>تفاصيل سبايكك</b><small>الكاش باك، وسعر الجرام اللي يرجّعلك فلوسك</small></span></summary>
+   <div id="ownDet"></div>
+   <ul class="ownlist" id="ownList"></ul>
+  </details>
+  <details class="rmore ownmore bare" id="ownAdd" open><summary><span class="sumt"><b>ضيف سبيكة تانية</b><small>وزنها وعددها وشركتها</small></span></summary>
+  <div id="brandSlotOwn"></div>
   <form id="ownForm" novalidate>
    <div class="ownrow">
     <label><span class="small" id="oWl">وزن السبيكة</span><select id="oW" aria-label="وزن السبيكة"></select></label>
@@ -536,11 +590,13 @@ html[dir=ltr] .zout td:last-child{text-align:right}
    <p class="hint" id="oHint"></p>
    <button class="btn" type="submit" id="oGo">احسب واحفظ</button>
   </form>
-  <p class="saved hide" id="ownSaved">سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك. ارجع أي يوم تلاقي قيمتها بسعر اليوم.</p>
+  </details>
+  <p class="saved hide" id="ownSaved">سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك.</p>
   <div class="a2hsSlot"></div>
-  <p class="cta">لو حد من أهلك عنده سبايك، <b>ابعتله الحاسبة</b> يعرف سبايكه بقت بكام النهارده.</p>
-  <button class="btn alt" id="shApp">ابعت الحاسبة لأهلك (من غير أرقامك)</button>
-  <div class="modelinks"><button class="lnk back1" data-t="buy">← ارجع احسب بفلوسك</button></div>
+  <div class="ownlinks">
+   <button class="lnk2" id="shApp" type="button">ابعت الحاسبة لأهلك</button>
+   <button class="lnk2 back1" data-t="buy" type="button">احسب بفلوسك</button>
+  </div>
  </section>
 
  <section class="card" id="calcCard">
@@ -1286,29 +1342,40 @@ function ownTotals(){
     t.g += g; t.val += v; t.cb += B[2]*g; if (x.p > 0) { t.paid += x.p; t.gPaid += g; t.valPaid += v; t.cbPaid += B[2]*g; } });
   return t;
 }
+function jn(n){ return '<span dir="ltr">' + fmt(n) + "</span>" + T(" جنيه"); }
 function renderOwn(){
   var sel = $("oW");
-  if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = T("سبيكة ") + g1(b[0]) + T(" جرام"); if (b[0] === 10) o.selected = true; sel.appendChild(o); });
+  if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = g1(b[0]) + T(" جرام"); if (b[0] === 10) o.selected = true; sel.appendChild(o); });
   var wl = $("oWl"); if (wl) wl.textContent = T("وزن سبيكة ") + bName();
-  var bs = bars(), out = $("ownOut");
+  var bs = bars(), out = $("ownOut"), has = bs.length > 0, add = $("ownAdd"), more = $("ownMore");
   $("ownList").innerHTML = bs.map(function(x,k){ return "<li><span>" + x.n + T(" × سبيكة ") + g1(bBars(x)[x.i][0]) + T(" جرام ") + (BRANDS[x.b] || BRANDS.btc).n + (x.p > 0 ? T(' <span class="small">(اشتريتها بـ ') + fmt(x.p) + ")</span>" : "") + '</span><button class="x" data-k="' + k + T('" aria-label="امسح">امسح</button></li>'); }).join("");
-  $("ownAddT").classList.toggle("hide", !bs.length);
-  $("ownSaved").classList.toggle("hide", !bs.length);
-  $("oGo").textContent = bs.length ? T("ضيفها") : T("احسب واحفظ");
-  if (!bs.length) { out.classList.add("hide"); return; }
-  var t = ownTotals(), pd = prevDay(), h = "";
-  h += T('<p class="big-res">سبايكك (') + g1(t.g) + T(" جرام) تتباع النهارده بحوالي <em>") + fmt(t.val) + T(" ج</em></p>");
-  h += '<table class="lines"><tbody>';
-  h += T('<tr class="cb"><td>منهم كاش باك<span class="small">لو في غلافها المقفول ومعاك الفاتورة</span></td><td>') + ej(t.cb) + "</td></tr>";
-  if (pd) h += T("<tr><td>من ") + (pd.yest ? T("امبارح") : T("يوم ") + arD(pd.d)) + "</td><td>" + changeTxt((P.k24.sell - pd.k24) * t.g, T(" ج")) + "</td></tr>";
+  $("ownSaved").classList.toggle("hide", !has);
+  $("ownH").textContent = has ? T("سبايكك النهارده") : T("سبايكك تتباع بكام النهارده؟");
+  $("oGo").textContent = has ? T("ضيفها") : T("احسب واحفظ");
+  more.classList.toggle("hide", !has);
+  if (has) { if (add.classList.contains("bare")) { add.classList.remove("bare"); add.open = false; } }
+  else { add.classList.add("bare"); add.open = true; more.open = false; }
+  if (!has) { out.classList.add("hide"); return; }
+  var t = ownTotals(), h = "", ch = null, lbl = "";
+  // تغيير واحد بس: من آخر زيارة لو راجع، وإلا من امبارح
+  if (BACK && BACK.b > 1000) { ch = (P.k24.buy - BACK.b) * t.g; lbl = T(" من آخر زيارة (") + dayLabel(BACK.day) + ")"; }
+  else { var pd = prevDay(); if (pd) { ch = (P.k24.sell - pd.k24) * t.g; lbl = pd.yest ? T(" من امبارح") : T(" من يوم ") + arD(pd.d); } }
+  var cnt = {}; bs.forEach(function(x){ var k = g1(bBars(x)[x.i][0]) + "|" + (BRANDS[x.b] || BRANDS.btc).n; cnt[k] = (cnt[k] || 0) + x.n; });
+  var what = Object.keys(cnt).map(function(k){ var p = k.split("|"); return cnt[k] + T(" سبيكة ") + p[0] + T(" جرام ") + p[1]; }).join(T("، و"));
+  h += '<p class="ownhero"><span class="ov">' + jn(t.val) + '</span><span class="ow">' + what + (bs.length > 1 || cnt[Object.keys(cnt)[0]] > 1 ? T("، يعني ") + g1(t.g) + T(" جرام") : "") + "</span></p>";
+  if (ch !== null) h += Math.abs(ch) < 0.5 ? '<span class="ochg">' + T("ما اتغيرتش") + lbl + "</span>"
+    : '<span class="ochg ' + (ch < 0 ? "down" : "up") + '">' + (ch < 0 ? "▼ " + T("نزلت ") : "▲ " + T("زادت ")) + jn(Math.abs(ch)) + lbl + "</span>";
+  var d = "";
+  d += T('<table class="lines"><tbody><tr><td>منهم كاش باك<br><span class="small">لو في غلافها المقفول ومعاك الفاتورة</span></td><td>') + jn(t.cb) + "</td></tr>";
   if (t.paid > 0) {
     var pr = t.valPaid - t.paid;
-    h += T("<tr><td>اشتريتها بـ</td><td>") + ej(t.paid) + "</td></tr>";
-    h += "<tr" + (pr < 0 ? ' class="loss"' : "") + T("><td>لو بعت النهارده</td><td>") + (pr >= 0 ? T("تكسب ") : T("تخسر ")) + ej(Math.abs(pr)) + " (" + pct(Math.abs(pr)/t.paid) + ")</td></tr>";
-    if (pr < 0) h += T("<tr><td>عشان ترجّع فلوسك، الجرام 24 لازم يتباع للصاغة بـ</td><td>") + ej((t.paid - t.cbPaid)/t.gPaid) + "</td></tr>";
+    h += '<p class="opl">' + T("لو بعتها النهارده ") + (pr >= 0 ? T('<b class="up">تكسب ') : T('<b class="down">تخسر ')) + jn(Math.abs(pr)) + "</b> (" + pct(Math.abs(pr)/t.paid) + ")" + (t.gPaid < t.g ? T(" في اللي كتبت سعرها") : "") + ".</p>";
+    d += T("<tr><td>اشتريتها بـ</td><td>") + jn(t.paid) + "</td></tr>";
+    if (pr < 0) d += T("<tr><td>عشان ترجّع فلوسك، الجرام 24 لازم يتباع للصاغة بـ</td><td>") + jn((t.paid - t.cbPaid)/t.gPaid) + "</td></tr>";
   }
-  h += "</tbody></table>";
-  h += T('<p class="small" style="margin:6px 0 0">ده سعر بيعها للصاغة وهي في غلافها المقفول شامل الكاش باك، بجدول كل شركة، والمحل ممكن يفرق شوية.</p>');
+  d += "</tbody></table>";
+  d += T('<p class="small" style="margin:8px 0">ده سعر بيعها للصاغة وهي في غلافها المقفول شامل الكاش باك، بجدول كل شركة، والمحل ممكن يفرق شوية.</p>');
+  $("ownDet").innerHTML = d;
   out.innerHTML = h; out.classList.remove("hide");
 }
 $("ownList").addEventListener("click", function(e){
@@ -1325,7 +1392,7 @@ $("ownForm").addEventListener("submit", function(e){
   bump("own_save"); once("own_dev", LS); if (p) once("own_paid_dev", LS);
   $("oN").value = "1"; $("oP").value = "";
   renderOwn(); renderBack();
-  try{ $("ownOut").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e2){}
+  try{ $("ownAdd").open = false; $("ownCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e2){}
 });
 
 /* ===== أهلا بيك تاني ===== */
@@ -1338,7 +1405,7 @@ var backShown = false;
 function renderBack(){
   if (live) setJ("gold_last", {day:TODAY, s:P.k24.sell, b:P.k24.buy});
   var box = $("back"); if (!box) return;
-  if (!BACK) { if (!box.getAttribute("data-keep")) box.classList.add("hide"); return; }
+  if (!BACK || (MODE === "own" && bars().length)) { if (!box.getAttribute("data-keep")) box.classList.add("hide"); return; }
   var t = ownTotals(), C = getJ("gold_calc"), h = "";
   h += T("<p><b>أهلا بيك تاني.</b> من آخر زيارة (") + dayLabel(BACK.day) + T(") الجرام 24 ") + changeTxt(P.k24.sell - BACK.s, T(" جنيه")) + ".</p>";
   if (t.g > 0) {

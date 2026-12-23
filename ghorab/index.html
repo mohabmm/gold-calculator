@@ -115,6 +115,18 @@ footer{margin-top:18px;font-size:.82rem;color:#a8987a;text-align:center}
 .dbtns .yes{background:#1fa855;border-color:#1fa855;color:#fff}
 .dbtns .no{color:#ffcfa8}
 .done{color:#9be3b4;font-weight:800;margin:8px 0 0}
+
+/* 23 ديسمبر: القوايم والصفوف على الموبايلات الصغيرة (آيفون وأندرويد نفس الشكل) */
+select{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:10px 12px!important;padding-inline-end:36px!important;min-height:48px;line-height:1.4;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%231b1408' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 8px center;background-size:20px 20px}
+select::-ms-expand{display:none}
+.tab{white-space:nowrap}
+@media (max-width:400px){
+ .item .row{flex-wrap:wrap}
+ .item .row>div{flex:1 1 calc(50% - 4px)}
+ .item .row>div:nth-child(3){flex-basis:100%}
+ .item .row label{white-space:normal}
+ .tab{font-size:.92rem;padding:10px 2px}
+}
 </style>
 </head>
 <body>
