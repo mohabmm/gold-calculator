@@ -516,6 +516,13 @@ select::-ms-expand{display:none}
 .zdate select#zD{flex:0 0 96px!important;padding-inline-start:12px!important}
 img,svg,table{max-width:100%}
 .wrap{overflow-wrap:anywhere}
+/* الجداول على الموبايلات الضيقة: العنوان فوق والرقم تحته بدل ما الكلام يتكسر كلمة كلمة */
+@media (max-width:379px){
+ .lines tbody,.lines tr,.zout table tbody,.zout table tr{display:block;width:100%}
+ .lines tr,.zout table tr{padding:var(--s2) 0;border-top:1px solid var(--md-outline-variant)}
+ .lines td,.zout td{display:block;border:0!important;padding:0!important;width:auto!important;text-align:start!important;white-space:normal!important}
+ .lines td:last-child,.zout td:last-child{font-weight:700;margin-top:2px}
+}
 /* صاحب السبايك لما يرجع: الرقم الكبير والتغيير بس، والباقي جوه قوايم مقفولة (زي تطبيقات المحافظ) */
 #ownCard h2{margin-bottom:var(--s2)!important}
 .ownhero{margin:0}

@@ -1,21 +1,24 @@
 <!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>مقاسات</title>
 <style>body{margin:0;font:13px sans-serif;background:#ccc}.row{display:flex;gap:8px;padding:6px;align-items:flex-start}.c{display:flex;flex-direction:column;gap:2px}iframe{border:1px solid #333;background:#fff;height:900px}</style></head><body>
-<div class="row" id="row" aria-hidden="true"></div>
+<h1 id="lbl" style="margin:4px 8px;font-size:22px"></h1><div class="row" id="row" aria-hidden="true"></div>
 <script>
 // صفحة داخلية لتجربة المقاسات بس: كل إطار بعرض موبايل
 var q=new URLSearchParams(location.search), page=q.get("p")||"fix-preview.html", st=q.get("s")||"top", z=+(q.get("z")||1);
 var ws=(q.get("w")||"320,360,375,390").split(",").map(Number);
-if(st==="own"||st==="ownform"){localStorage.setItem("gold_bars",JSON.stringify([{i:3,w:10,b:"btc",n:2,p:140000,day:"2026-12-20"},{i:2,w:5,b:"master",n:1,p:0,day:"2026-12-21"}]));}
+var BARS_ON=st==="own"||st==="ownform"||q.get("bars")==="1";
+if(BARS_ON){localStorage.setItem("gold_bars",JSON.stringify([{i:3,w:10,b:"btc",n:2,p:140000,day:"2026-12-20"},{i:2,w:5,b:"master",n:1,p:0,day:"2026-12-21"}]));}
 else localStorage.removeItem("gold_bars");
 localStorage.setItem("gold_me","1");
 ws.forEach(function(w){
   var c=document.createElement("div");c.className="c";c.innerHTML="<b>"+w+(z!==1?" × "+z:"")+"</b>";
   var f=document.createElement("iframe");f.style.width=w+"px";f.setAttribute("aria-hidden","true");f.tabIndex=-1;
-  f.src=(page.charAt(0)==="/"?page:"/gold/"+page)+"?probe=1"+(st==="own"||st==="ownform"?"&backtest=1":"")+"#test";
-  f.onload=function(){setTimeout(function(){try{
-    var d=f.contentDocument,W=f.contentWindow,$=function(i){return d.getElementById(i)};
+  f.src=(page.charAt(0)==="/"?page:"/gold/"+page)+"?probe=1"+(BARS_ON?"&backtest=1":"")+"#test";
+  f.onload=function(){if(st==="cycle"){f._go=go;return;}setTimeout(function(){go(st);},1800);};
+  function go(st){try{
+    if(z!==1)0;var d=f.contentDocument,W=f.contentWindow,$=function(i){return d.getElementById(i)};
     if(z!==1)d.documentElement.style.fontSize=(z*100)+"%";
     var tgt=null;
+    if(st==="top")W.scrollTo(0,0);
     if(st==="calc"){$("amt").value="250000";$("amt").dispatchEvent(new Event("input"));$("go").click();var m=$("rMore");if(m)m.open=true;tgt=$("res");}
     if(st==="own"){tgt=$("ownCard");}
     if(st==="ownform"){var a=$("ownAdd");if(a)a.open=true;var mo=$("ownMore");if(mo)mo.open=true;tgt=a||$("ownForm");}
@@ -24,7 +27,9 @@ ws.forEach(function(w){
     if(st==="tools"){tgt=d.querySelector(".tools")||$("tools");}
     if(st==="bottom"){W.scrollTo(0,d.body.scrollHeight);}
     if(tgt){tgt.scrollIntoView();setTimeout(function(){tgt.scrollIntoView();},1500);}
-  }catch(e){console.log(e)}},1800)};
+  }catch(e){console.log(e)}}
   c.appendChild(f);document.getElementById("row").appendChild(c);
 });
+if(st==="cycle"){var seq=(q.get("seq")||"top,calc,zakat,dollar,tools,bottom").split(","),k=0;
+ setTimeout(function step(){var s2=seq[k%seq.length];document.getElementById("lbl").textContent=(k+1)+" "+s2;Array.prototype.forEach.call(document.querySelectorAll("iframe"),function(fr){if(fr._go)fr._go(s2);});k++;if(k<seq.length)setTimeout(step,+(q.get("t")||12000));},3000);}
 </script></body></html>
