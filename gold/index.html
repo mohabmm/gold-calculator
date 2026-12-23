@@ -1138,6 +1138,7 @@ function calc(amount, quiet){
   var gold = cost - mk, resale = Math.round(buy*g + b.cnt.reduce(function(a,n,i){ return a + n*BARS[i][0]*BARS[i][2]; }, 0));
   var loss = cost - resale, left = Math.round(amount) - cost, avgMk = mk / g;
   last = {amount:amount, g:g, mk:mk, cb:cb, cost:cost, loss:loss, even:even, left:left, parts:parts};
+  if (SHOP) { var sbx = $("shopBox"); if (sbx && !sbx.classList.contains("hide")) sbx.innerHTML = shopInner("buy"); } // رسالة الواتساب بالحسبة الجديدة
   $("rBig").innerHTML = T("تقدر تجيب <em>") + g1(g) + T(" جرام</em> دهب عيار 24");
   $("rCombo").innerHTML = parts.join(" + ") + "<br>" + T("شركة السبيكة: ") + bName();
   $("rShort").innerHTML = T("هتدفع <b>") + fmt(cost) + T(" جنيه</b>، ويفضل معاك ") + fmt(left) + T(" جنيه.");
