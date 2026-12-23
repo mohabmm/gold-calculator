@@ -145,7 +145,7 @@ function score(tot){
  var dev=tot.visitor||0, cd=tot.calc_dev||0, ps=tot.push_on_dev||0, sh=tot.share||0, rt=tot.return_dev||0, bt=tot.buy_tap_dev||0;
  var sp=Number(localStorage.getItem("gold_spend")||0);
  var rows=[
-  ["أجهزة جت من الإعلان", dev, "", "80 لـ 200 في الـ 5 أيام (تقدير)"],
+  ["أجهزة جت من الإعلان", dev, "", "70 لـ 175 في الـ 5 أيام (تقدير)"],
   ["نسبة اللي حسبوا", dev? Math.round(cd*100/dev):null, lvl(dev?cd*100/dev:null,35,15), "كويس 35% أو أكتر، وقّف لو أقل من 15% بعد 50 جهاز", "%"],
   ["تكلفة الجهاز اللي حسب", sp&&cd? Math.round(sp/cd):null, lvl(sp&&cd?sp/cd:null,30,70,true), "كويس 30 جنيه أو أقل، وقّف لو أكتر من 70", " ج"],
   ["فعّلوا التذكير اليومي", ps, lvl(dev?ps*100/dev:null,10,3), "كويس 10% من الأجهزة أو أكتر"],
