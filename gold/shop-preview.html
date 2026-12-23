@@ -890,10 +890,10 @@ function shopSeen(w){ once("shop_view"); once("shop_view_dev", LS); once("shop_v
 // المحلات: ok=1 يعني صاحب الموقع أكد الرقم والمحل، وبيظهر للناس. ok=0 بيظهر بس في التجربة بـ ?shops=demo
 var SHOPS = [
  {id:"ghorab", n:"غراب جولري", a:"جيتواي مول، مبنى B، الدور الأول", q:"Ghorab+Jewellery+Gateway+Mall", p:"ChIJnYWvHAAZWBQRt2M3dg3cc9U", wa:"201002424992", ok:1},
- {id:"arcelia", n:"أرسيليا جولري", a:"جيتواي مول، الدور الأول", q:"Arcelia+Jewellery+Gateway+Mall", p:"ChIJSyPyDP8ZWBQRShu4n7ORqxk", wa:"", ok:0},
- {id:"durrah", n:"مجوهرات الدُرة", a:"أفينيو مول، الرحاب", q:"Durrah+Jewlery+Avenue+AlRehab", p:"ChIJmzhf_TkZWBQRmdtA-XgCKUc", wa:"", ok:0},
  {id:"jodie", n:"جودي جولري", a:"ذا يارد مول، بوابة 6 الرحاب", q:"Jodie+Jewellery+The+Yard+Rehab", p:"ChIJwXtUEAAZWBQRlvrjnnyhyuE", wa:"", ok:0},
- {id:"rehan", n:"مجوهرات ريحان", a:"أفينيو مول، الدور التاني", q:"Rehan+Jewelry+Avenue+Mall", p:"ChIJuTrD-Q8ZWBQRCI1tfdoOb_8", wa:"", ok:0}
+ {id:"rehan", n:"مجوهرات ريحان", a:"أفينيو مول، الدور التاني", q:"Rehan+Jewelry+Avenue+Mall", p:"ChIJuTrD-Q8ZWBQRCI1tfdoOb_8", wa:"", ok:0},
+ {id:"arcelia", n:"أرسيليا جولري", a:"جيتواي مول، الدور الأول", q:"Arcelia+Jewellery+Gateway+Mall", p:"ChIJSyPyDP8ZWBQRShu4n7ORqxk", wa:"", ok:0},
+ {id:"durrah", n:"مجوهرات الدُرة", a:"أفينيو مول، الرحاب", q:"Durrah+Jewlery+Avenue+AlRehab", p:"ChIJmzhf_TkZWBQRmdtA-XgCKUc", wa:"", ok:0}
 ];
 SHOPS.forEach(function(x){ ["shop_go_","shop_go_dev_","shop_wa_","shop_wa_dev_","shop_first_"].forEach(function(k){ DAILY[k+x.id]=1; }); });
 function shopDemo(){ try{ return params.get("shops") === "demo"; }catch(e){ return false; } }
