@@ -430,7 +430,7 @@ window.GOLD_EN = {
 "أقرب محل ليك في الرحاب. الرسالة بتتكتب لوحدها، ومن غير أي التزام.": "A gold shop near you in Al Rehab. The message is written for you, no commitment.",
 "عايز أشتري": "I want to buy",
 "ناوي تبيع سبايكك؟ اسأل في أقرب محل دهب ليك": "Planning to sell your bars? Ask at the nearest gold shop",
-"عندي سبايك وعايز أبيع": "I have bars to sell",
+"عايز أبيع": "I want to sell",
 "✓ حسبنا لـ ": "✓ Calculated for ",
 " جنيه بسعر النهارده": " EGP at today's price",
 "أقرب محلات دهب ليك في الرحاب": "Gold shops near you in Al Rehab",
