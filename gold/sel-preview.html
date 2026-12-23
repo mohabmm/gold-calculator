@@ -1154,7 +1154,7 @@ var CERTS = {
     { k: "fs_4", n: "الشهادة الرباعية، 4 سنين", r: 13, d: "آخر توزيع 3.25% في الربع", m: 0 } ] }
 };
 var CB = "adib", CK = "", CPICK = false;
-function certOk(c){ return !last || last.none || !c.m || last.cost >= c.m; }
+function certOk(c){ return !last || last.none || !c.m || last.amount >= c.m; }
 function renderCerts(){
   var bank = CERTS[CB], list = $("clist"); if (!bank || !list) return;
   Array.prototype.forEach.call(document.querySelectorAll("#bchips .chip"), function(b){ var on = b.getAttribute("data-b") === CB; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
@@ -1164,10 +1164,12 @@ function renderCerts(){
     var ok = bank.c.filter(certOk).sort(function(a, b){ return b.r - a.r; });
     cur = ok[0] || bank.c[0]; CK = cur.k; $("rate").value = String(cur.r);
   }
-  list.innerHTML = bank.c.map(function(c){
-    var ok = certOk(c), on = c.k === CK;
-    return '<button class="chip' + (on ? ' on' : '') + '" type="button" data-k="' + c.k + '" aria-pressed="' + (on ? "true" : "false") + '"' + (ok ? '' : ' disabled') + '><span class="cn">' + T(c.n) + '</span><span class="cr">' + c.r.toLocaleString("en-US") + T("% في السنة · ") + T(c.d) + (c.m ? T(" · من ") + fmt(c.m) + T(" جنيه") : "") + (ok ? "" : T(" · مبلغك أقل من كده")) + '</span></button>';
-  }).join("");
+  // الشهادات اللي مبلغه أقل من حدها الأدنى بتتكتب في سطر واحد تحت، عشان القايمة تفضل بسيطة
+  var big = bank.c.filter(function(c){ return !certOk(c); });
+  list.innerHTML = bank.c.filter(certOk).map(function(c){
+    var on = c.k === CK;
+    return '<button class="chip' + (on ? ' on' : '') + '" type="button" data-k="' + c.k + '" aria-pressed="' + (on ? "true" : "false") + '"><span class="cn">' + T(c.n) + '</span><span class="cr">' + c.r.toLocaleString("en-US") + T("% في السنة · ") + T(c.d) + (c.m ? T(" · من ") + fmt(c.m) + T(" جنيه") : "") + '</span></button>';
+  }).join("") + (big.length ? '<p class="small" style="margin:0">' + T("محتاجة مبلغ أكبر: ") + big.map(function(c){ return T(c.n) + " (" + c.r.toLocaleString("en-US") + "%" + T("، من ") + fmt(c.m) + T(" جنيه") + ")"; }).join(T("، ")) + '</p>' : "");
   $("cSrc").textContent = T(bank.s);
 }
 function certCalc(){

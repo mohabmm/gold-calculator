@@ -601,4 +601,7 @@ window.GOLD_EN = {
 "من موقع مصرف أبوظبي الإسلامي مصر، ونفس الأرقام في مواقع أخبار البنوك يوم 23 ديسمبر 2026. الصك المتغير عائده بيتغير مع فايدة البنك المركزي، والباقي عائد متوقع للمدة كلها.": "From Abu Dhabi Islamic Bank Egypt's website, with the same figures in banking news on 23 December 2026. The floating sukuk moves with the Central Bank rate; the others are an expected return for the whole term.",
 "من مواقع أخبار البنوك يوم 19 و23 ديسمبر 2026، لأن موقع بنك البركة ما بيكتبش العوائد الحالية. كل العوائد متغيرة وممكن تقل لو البنك المركزي نزّل الفايدة.": "From banking news on 19 and 23 December 2026, because Al Baraka's website doesn't list current returns. All returns are variable and may drop if the Central Bank cuts rates.",
 "من موقع بنك فيصل الإسلامي: ده العائد اللي اتوزّع فعلا عن الربع التالت 2026، محسوب في السنة (مثلا الثلاثية 4.30% في الربع = حوالي 17.2% في السنة). عائد الربع الرابع بيتعلن في يناير 2027.": "From Faisal Islamic Bank's website: this is the return actually paid for Q3 2026, shown per year (e.g. the 3-year certificate paid 4.30% for the quarter = about 17.2% a year). The Q4 return is announced in January 2027.",
+"محتاجة مبلغ أكبر: ": "Need a bigger amount: ",
+"، من ": ", from ",
+"، ": ", ",
 };
