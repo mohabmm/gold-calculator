@@ -789,6 +789,19 @@ body.rd .card select,body.rd .brandrow select,body.rd select{min-height:52px;bor
   body.rd .card{padding:16px!important}
   body.rd .segb{font-size:.95rem!important;padding-inline:8px!important}
 }
+/* الأرقام في الكروت بتتقاس على عرض الكارت نفسه (مش الشاشة) */
+@supports (container-type:inline-size){
+  body.rd #todayP{container-type:inline-size}
+  body.rd #todayP .tp b{font-size:clamp(.95rem,5.6cqw,1.3rem)!important}
+  body.rd #todayP .tp:first-child b{font-size:clamp(1.8rem,12cqw,2.5rem)!important}
+  @media (max-width:1023px){
+    body.rd.rdtabs:not([data-tab=calc]) #todayP .tp b,body.rd.rdtabs:not([data-tab=calc]) #todayP .tp:first-child b{font-size:clamp(.85rem,4.4cqw,1.1rem)!important;white-space:normal!important;line-height:1.25!important}
+  }
+  @media (min-width:1024px){
+    body.rd #todayP .tp b{font-size:clamp(1.1rem,2.6cqw,1.5rem)!important}
+    body.rd #todayP .tp:first-child b{font-size:clamp(1.6rem,4cqw,2.3rem)!important}
+  }
+}
 </style>
 </head>
 <body>
