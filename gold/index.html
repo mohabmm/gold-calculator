@@ -1002,12 +1002,17 @@ function shopHTML(){ var h = shopInner("sell"); return h ? '<div class="shopbox"
 function showShop(){ if (!SHOP) return; var h = shopInner("buy"); if (!h) return; shopSeen("buy"); shopFirst(); var b=$("shopBox"); b.innerHTML = h; b.classList.remove("hide"); $("buyBox").classList.add("quiet"); try{ nearLabel(); }catch(e){} var g=$("buyGo"); if (g && !buySent) g.textContent = T("أو سيب منطقتك ونرد عليك"); try{ $("buyQ").classList.add("hide"); }catch(e){} }
 // صندوق المحلات فوق تحت السعر على طول: بيظهر من غير حسبة، ولما يحسب بيتنقل تحت النتيجة (عشان ما يتكررش)
 function syncTop(){
-  try{ Array.prototype.forEach.call(document.querySelectorAll(".seg"), function(g){ g.classList.toggle("hide", !SHOP); }); }catch(e){}
-  if (SHOP) { try{ $("lnkOwn").classList.add("hide"); Array.prototype.forEach.call(document.querySelectorAll("#ownCard .lnk2.back1"), function(b){ b.classList.add("hide"); }); }catch(e){} }
+  // زرار «عايز أشتري / عايز أبيع» للكل (زي شكل الإعلان)
+  try{ Array.prototype.forEach.call(document.querySelectorAll(".seg"), function(g){ g.classList.remove("hide"); }); }catch(e){}
+  { try{ $("lnkOwn").classList.add("hide"); Array.prototype.forEach.call(document.querySelectorAll("#ownCard .lnk2.back1"), function(b){ b.classList.add("hide"); }); }catch(e){} }
   var t = $("shopTop"); if (!t) return;
+  try{ placeBuy(MODE === "own"); }catch(e){} // فورم الشرا بترجع مكانها قبل ما نغير اللي فوق
   var hasRes = MODE !== "own" && last;
   var hasOwn = MODE === "own" && bars().length;
-  if (!SHOP || hasRes || hasOwn) { t.classList.add("hide"); return; }
+  if (hasRes || hasOwn) { t.classList.add("hide"); return; }
+  // برا القاهرة والجيزة: نفس المكان فوق، بس فيه فورم «عايز تشتري دهب؟» بدل محلات الرحاب
+  if (!SHOP && GEO === "far" && MODE !== "own") { var bx = $("buyBox"); if (bx) { t.innerHTML = ""; t.appendChild(bx); bx.classList.remove("hide", "quiet"); t.classList.remove("hide"); try{ if ($("buyForm").classList.contains("hide") && !buySent) { $("buyQ").classList.remove("hide"); $("buyGo").textContent = T("لاقيلي محل قريب مني"); } }catch(e){} } return; }
+  if (!SHOP) { t.classList.add("hide"); return; }
   var h = shopInner("top"); if (!h) { t.classList.add("hide"); return; }
   t.innerHTML = h; t.classList.remove("hide"); shopSeen("top"); shopFirst();
 }
@@ -1415,7 +1420,7 @@ function placeBuy(own){
   var g = $("buyGo"); if (g && !buySent) g.textContent = q ? T("أو سيب منطقتك ونرد عليك") : T("لاقيلي محل قريب مني");
 }
 $("buyGo").addEventListener("click", function(){
-  bump("buy_tap"); once("buy_tap_dev", LS); if (MODE === "own") { bump("buy_tap_own"); once("buy_tap_dev_own", LS); }
+  bump("buy_tap"); once("buy_tap_dev", LS); try{ if ($("shopTop").contains($("buyGo"))) { bump("buy_tap_top"); once("buy_tap_dev_top", LS); } }catch(e){} if (MODE === "own") { bump("buy_tap_own"); once("buy_tap_dev_own", LS); }
   openBuy();
 });
 // محلات الرحاب لغير زوار الإعلان: مكان النت بيقولنا المحافظة بس (مش الحي)، فلو برا القاهرة والجيزة ما بنوريش حاجة عن الرحاب خالص،
@@ -1425,13 +1430,26 @@ var nearDone = false;
 function nearLabel(){ var n = $("nearGo"); if (!n) return; var open = !$("bShops").classList.contains("hide");
   n.innerHTML = PINICO + T("محلات دهب في الرحاب") + ' <span aria-hidden="true">' + (open ? "▴" : "▾") + '</span>'; n.setAttribute("aria-expanded", open ? "true" : "false");
   n.classList.toggle("hide", SHOP || GEO === "far" || !GEO || nearDone); }
-function geoSet(g){ GEO = g; if (g === "far") once("geo_far_dev", LS); else if (g === "cai") once("geo_cai_dev", LS); else once("geo_unk_dev", LS); try{ nearLabel(); }catch(e){} }
+function geoSet(g){ GEO = g; if (g === "far") once("geo_far_dev", LS); else if (g === "cai") once("geo_cai_dev", LS); else once("geo_unk_dev", LS);
+  if (g !== "far") enableShop(); else { try{ syncTop(); }catch(e){} }
+  try{ nearLabel(); }catch(e){} }
+// القاهرة والجيزة أو مكان مش معروف: نفس شكل زوار الإعلان بالظبط (كارت غراب فوق، زرار أشتري/أبيع، المحلات بعد النتيجة). العدّ بيفضل حسب مصدر الزائر
+function enableShop(){
+  if (SHOP) return; SHOP = true;
+  try{ var h1 = document.querySelector("h1"); if (h1) h1.textContent = T("سعر السبيكة النهارده"); }catch(e){}
+  try{ syncTop(); }catch(e){}
+  try{ if (MODE !== "own" && last && !last.none) showShop(); }catch(e){}
+  try{ if (MODE === "own") renderOwn(); }catch(e){}
+  try{ placeBuy(MODE === "own"); }catch(e){}
+}
 (function(){
+  // بنأجل التطبيق لحد ما الصفحة تخلص تجهيز، عشان ما نعدّش كارت اتشال قبل ما حد يشوفه
+  function geoLater(g){ setTimeout(function(){ geoSet(g); }, 0); }
   var o = params.get("geo"); // للتجربة بس: ?geo=C أو ?geo=MN أو ?geo=x
-  if (o) return geoSet(o === "x" ? "unk" : (o === "C" || o === "GZ" ? "cai" : "far"));
+  if (o) return geoLater(o === "x" ? "unk" : (o === "C" || o === "GZ" ? "cai" : "far"));
   var c = ""; try{ c = sessionStorage.getItem("gold_geo") || ""; }catch(e){}
-  if (c) return geoSet(c);
-  if (!window.fetch) return geoSet("unk");
+  if (c) return geoLater(c);
+  if (!window.fetch) return geoLater("unk");
   fetch("/api/m?a=geo", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     var g = !j || !j.c ? "unk" : (j.c !== "EG" ? "far" : (j.r === "C" || j.r === "GZ" ? "cai" : (j.r ? "far" : "unk")));
     try{ sessionStorage.setItem("gold_geo", g); }catch(e){} geoSet(g);
@@ -1529,7 +1547,7 @@ function ownTotals(){
   return t;
 }
 function jn(n){ return '<span dir="ltr">' + fmt(n) + "</span>" + T(" جنيه"); }
-function renderOwn(){ try{ if (MODE === "own") setTimeout(function(){ placeBuy(true); }, 0); }catch(e){}
+function renderOwn(){ try{ if (MODE === "own") setTimeout(function(){ try{ syncTop(); }catch(e){ placeBuy(true); } }, 0); }catch(e){}
   var sel = $("oW");
   if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = g1(b[0]) + T(" جرام"); if (b[0] === 10) o.selected = true; sel.appendChild(o); });
   var wl = $("oWl"); if (wl) wl.textContent = T("وزن سبيكة ") + bName();
