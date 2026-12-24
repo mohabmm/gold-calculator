@@ -847,6 +847,12 @@ body.rd header h1{text-wrap:balance}
 @media (max-width:359px){.rdbar{padding:0 12px}}
 body.rd #todayP .tp{overflow:visible}
 body.rd #todayP .tp:not(:first-child) b{white-space:normal!important;word-break:keep-all}
+/* صفوف الأدوات (الزكاة وجدول الأوزان) ما تكبرش عن عرض الشاشة لو اللي جواها عريض */
+body.rd .tools .trow{min-width:0;max-width:100%;contain:inline-size}
+body.rd #tblBox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.rd .zrow{min-width:0}
+body.rd .zrow input[type=text]{min-width:0;width:100%}
+body.rd .zrow label{min-width:0}
 </style>
 </head>
 <body>
