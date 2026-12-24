@@ -1002,8 +1002,9 @@ function shopHTML(){ var h = shopInner("sell"); return h ? '<div class="shopbox"
 function showShop(){ if (!SHOP) return; var h = shopInner("buy"); if (!h) return; shopSeen("buy"); shopFirst(); var b=$("shopBox"); b.innerHTML = h; b.classList.remove("hide"); $("buyBox").classList.add("quiet"); try{ nearLabel(); }catch(e){} var g=$("buyGo"); if (g && !buySent) g.textContent = T("أو سيب منطقتك ونرد عليك"); try{ $("buyQ").classList.add("hide"); }catch(e){} }
 // صندوق المحلات فوق تحت السعر على طول: بيظهر من غير حسبة، ولما يحسب بيتنقل تحت النتيجة (عشان ما يتكررش)
 function syncTop(){
-  try{ Array.prototype.forEach.call(document.querySelectorAll(".seg"), function(g){ g.classList.toggle("hide", !SHOP); }); }catch(e){}
-  if (SHOP) { try{ $("lnkOwn").classList.add("hide"); Array.prototype.forEach.call(document.querySelectorAll("#ownCard .lnk2.back1"), function(b){ b.classList.add("hide"); }); }catch(e){} }
+  // زرار «عايز أشتري / عايز أبيع» للكل (زي شكل الإعلان)
+  try{ Array.prototype.forEach.call(document.querySelectorAll(".seg"), function(g){ g.classList.remove("hide"); }); }catch(e){}
+  { try{ $("lnkOwn").classList.add("hide"); Array.prototype.forEach.call(document.querySelectorAll("#ownCard .lnk2.back1"), function(b){ b.classList.add("hide"); }); }catch(e){} }
   var t = $("shopTop"); if (!t) return;
   try{ placeBuy(MODE === "own"); }catch(e){} // فورم الشرا بترجع مكانها قبل ما نغير اللي فوق
   var hasRes = MODE !== "own" && last;
