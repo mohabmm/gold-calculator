@@ -770,6 +770,25 @@ body.rd .zrow input[type=text]{min-height:48px;font-size:1.15rem!important}
   body.rd.rdtabs[data-tab=zakat] #zakBox:not([open])>summary{border:1.5px solid var(--md-outline);border-radius:var(--r-l);background:var(--md-primary-container);padding:var(--s4)!important}
 }
 .rdzi{display:none}
+/* مقاسات الموبايل الصغيرة (آيفون SE لحد 430): الأرقام والخانات بتصغر مع الشاشة وعمرها ما تخرج من مكانها */
+body.rd #todayP .tp{min-width:0;overflow:hidden}
+body.rd #todayP .tp b{font-size:clamp(1rem,4.6vw,1.3rem)!important;white-space:nowrap!important}
+body.rd #todayP .tp:first-child b{font-size:clamp(2rem,10vw,2.5rem)!important}
+body.rd .big-res em{font-size:clamp(2rem,9vw,2.6rem)!important}
+body.rd input[type=text],body.rd input[type=tel]{font-size:clamp(1.1rem,5vw,1.45rem)!important;text-overflow:ellipsis}
+body.rd input::placeholder{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+body.rd .zrow input[type=text]{font-size:clamp(1rem,4.4vw,1.15rem)!important}
+body.rd .card select,body.rd .brandrow select,body.rd select{min-height:52px;border-radius:16px!important;background-color:var(--md-surface-low)!important;border:1.5px solid transparent!important;border-bottom:2px solid var(--md-outline)!important;font-size:1.05rem!important;font-family:inherit;max-width:100%}
+@media (max-width:1023px){
+  body.rd.rdtabs:not([data-tab=calc]) #todayP .tp b,body.rd.rdtabs:not([data-tab=calc]) #todayP .tp:first-child b{font-size:clamp(.85rem,3.7vw,1.1rem)!important}
+  body.rd.rdtabs:not([data-tab=calc]) #todayP .tp span{font-size:clamp(.72rem,3vw,.8rem)!important}
+}
+@media (max-width:359px){
+  body.rd .wrap{padding:0 12px 32px!important}
+  body.rd header{margin:0 -12px!important;padding-inline:12px!important}
+  body.rd .card{padding:16px!important}
+  body.rd .segb{font-size:.95rem!important;padding-inline:8px!important}
+}
 </style>
 </head>
 <body>
