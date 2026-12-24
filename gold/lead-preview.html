@@ -109,7 +109,7 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .buy form input[type=text]{direction:rtl;font-size:1.15rem}
 .buy form input[type=tel]{font-size:1.15rem;margin-top:8px}
 #nearGo svg{width:20px;height:20px;flex:none}
-#nearGo{margin:6px auto 0}
+#nearGo{display:flex;align-items:center;gap:6px;margin:8px auto 0;padding:8px 4px;min-height:44px;background:none;border:0;color:var(--md-primary);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 .wabox{margin-top:10px;padding:12px;border-radius:12px;background:#e6f4ea;border:1px solid var(--md-success,#146c2e)}
 .wat{margin:0 0 2px;font-weight:800;display:flex;align-items:center;gap:6px;color:#1f1b13}
 .wat .waic{width:22px;height:22px;flex:0 0 22px;color:var(--md-success,#146c2e)}
@@ -402,6 +402,9 @@ details summary{color:var(--md-primary)}
 .tp span{white-space:nowrap}
 .tp b{margin-inline-start:auto}
 .btn.wa{padding:var(--s3) var(--s4)!important}
+#shWa{background:#e6f4ea!important;border:1.5px solid var(--md-success,#146c2e)!important;color:#0f3d1c!important;font-weight:800!important;min-height:52px}
+#shWa .waic{width:22px;height:22px}
+.shnote{margin:6px 2px 0;text-align:center;font-size:.9rem;color:var(--md-on-surface-variant,#4d4639)}
 #calcCard .chips{display:grid!important;grid-template-columns:1fr 1fr}
 #calcCard .chip{min-width:0}
 .btn.buy1,#go{padding:var(--s3) var(--s4)!important}
@@ -647,7 +650,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
   <p class="saved hide" id="ownSaved">سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك.</p>
   <div class="a2hsSlot"></div>
   <div class="ownlinks">
-   <button class="lnk2" id="shApp" type="button">ابعت الحاسبة لأهلك</button>
+   <button class="lnk2" id="shApp" type="button">ابعت الحاسبة لحد يستفيد منها</button>
    <button class="lnk2 back1" data-t="buy" type="button">احسب بفلوسك</button>
   </div>
  </section>
@@ -679,9 +682,8 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
   <p class="rshort" id="rShort"></p>
   <div class="shopbox hide" id="shopBox"></div>
   <div class="buy" id="buyBox">
-   <button class="btn buy1" id="buyGo">عايز تشتري؟ سيب منطقتك ونرد عليك</button>
-   <button class="shmore hide" id="nearGo" type="button"></button>
-   <p class="note hide" id="nearMsg" style="margin:8px 0 0"></p>
+   <button class="btn buy1" id="buyGo">عايز تشتري؟ نساعدك تلاقي محل كويس قريب منك</button>
+   <button class="shmore hide" id="nearGo" type="button" aria-controls="bShops"></button>
    <form id="buyForm" class="hide" novalidate>
     <p class="small" style="margin:0 0 6px">قولنا انت فين:</p>
     <input type="text" id="bArea" maxlength="40" autocomplete="address-level2" placeholder="منطقتك، مثلا مدينة نصر" aria-label="المنطقة">
@@ -691,14 +693,15 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
      <input type="tel" id="bPhone" inputmode="tel" maxlength="14" autocomplete="tel" placeholder="01xxxxxxxxx" aria-label="رقم الواتساب">
     </div>
     <p class="hint" id="bHint"></p>
-    <p class="small" style="margin:0">رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نرد عليك. إحنا مش بنبيع دهب ولا بنحجز سعر.</p>
+    <p class="small" style="margin:0">من غير أي التزام. رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نرد عليك. إحنا مش بنبيع دهب ولا بنحجز سعر.</p>
     <button class="btn" type="submit" id="bSend">ابعت الطلب</button>
    </form>
    <p class="note good hide" id="bDone"></p>
    <div class="shopbox shoptop hide" id="bShops" role="region" aria-label="محلات دهب في الرحاب" style="margin-top:12px"></div>
   </div>
   <p class="cta" id="ctaRes"></p>
-  <button class="btn wa" id="shWa"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعتها لأهلك على واتساب</button>
+  <button class="btn wa" id="shWa"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعت الحاسبة لحد يستفيد منها</button>
+  <p class="shnote" id="shNote">اللي هيوصله لينك الحاسبة بس، ومحدش هيعرف انت حسبت كام.</p>
   <details class="rmore" id="rMore"><summary><span class="sumt"><b>تفاصيل الحسبة</b><small>المصنعية والكاش باك وشركة السبيكة</small></span></summary>
   <div id="brandSlotCalc"></div>
   <table class="lines"><tbody id="rLines"></tbody></table>
@@ -893,7 +896,7 @@ function hit(k){
 // كل رقم مهم بيتعد كمان حسب أول مصدر الجهاز جه منه (جروبات فيسبوك / إعلان جوجل / فيسبوك / غيره). العدّ ده بدأ 20 ديسمبر بالليل
 var DSRC = "", SPLIT = {shop_wa_dev:1,shop_go_dev:1,shop_view_dev:1,visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
 // أرقام يوم بيوم حسب المصدر (لصفحة الأرقام وللمستثمر)
-var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_view_area:1,shop_wa_area:1,shop_go_area:1,shop_view_near:1,shop_wa_near:1,shop_go_near:1,near_tap:1,near_tap_dev:1,near_in:1,near_in_dev:1,near_out:1,near_out_dev:1,near_deny:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,buy_tap_own:1,buy_tap_dev_own:1,buy_send_own:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
+var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_view_area:1,shop_wa_area:1,shop_go_area:1,shop_view_near:1,shop_wa_near:1,shop_go_near:1,near_open:1,near_open_dev:1,geo_far_dev:1,geo_cai_dev:1,geo_unk_dev:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,buy_tap_own:1,buy_tap_dev_own:1,buy_send_own:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
 function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + (QA ? "qa" : DSRC), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
 function bump(k){
   if (ME && QA && window.fetch && DAILY[k]) { day1(DAILY[k] === 1 ? k : DAILY[k]); return; }
@@ -1313,9 +1316,8 @@ function shareLink(src, withCalc){
 }
 // نص المشاركة: قصير، من غير «معايا»، والرقم بيتقال كمثال مش كفلوس اللي بيبعت
 function shareText(src){
-  src = src || "share";
-  if (!last || last.none) return T("شوف سعر سبيكة الدهب النهارده، واحسب فلوسك تجيب كام جرام بالمصنعية:\n") + shareLink(src, false);
-  return T("النهارده الـ ") + fmt(last.amount) + T(" جنيه تجيب ") + g1(last.g) + T(" جرام سبايك ") + bName() + T(" بالمصنعية. احسبها بفلوسك:\n") + shareLink(src, true);
+  // المشاركة فيها لينك الحاسبة بس، من غير المبلغ ولا الجرامات، عشان محدش يعرف الزائر حسب كام
+  return T("لقيت حاسبة دهب مفيدة: سعر السبيكة النهارده، وفلوسك تجيب كام جرام بالمصنعية، ببلاش ومن غير تسجيل:\n") + shareLink(src || "share", false);
 }
 function priceText(){
   var b10 = BARS[wIdx(10)] || BARS[3];
@@ -1400,35 +1402,37 @@ function placeBuy(own){
   var q = SHOP && (own || !sb.classList.contains("hide"));
   bx.classList.toggle("quiet", q);
   nearLabel();
-  var g = $("buyGo"); if (g && !buySent) g.textContent = q ? T("أو سيب منطقتك ونرد عليك") : T("عايز تشتري؟ سيب منطقتك ونرد عليك");
+  var g = $("buyGo"); if (g && !buySent) g.textContent = q ? T("أو سيب منطقتك ونرد عليك") : T("عايز تشتري؟ نساعدك تلاقي محل كويس قريب منك");
 }
 $("buyGo").addEventListener("click", function(){
   bump("buy_tap"); once("buy_tap_dev", LS); if (MODE === "own") { bump("buy_tap_own"); once("buy_tap_dev_own", LS); }
   openBuy();
 });
-// «فيه محل دهب قريب مني؟»: بنسأل الموبايل عن مكانه بس لما الزائر يدوس، والمسافة بتتحسب على الموبايل نفسه ومش بنبعت المكان لأي حد
-var NEAR = {lat:30.0642, lon:31.4796, km:7}; // جيتواي مول الرحاب، نفس دايرة الإعلان
-function kmTo(a, b){ var r = Math.PI/180, dl = (b - NEAR.lat)*r, dn = (a - NEAR.lon)*r; var x = Math.sin(dl/2)*Math.sin(dl/2) + Math.cos(NEAR.lat*r)*Math.cos(b*r)*Math.sin(dn/2)*Math.sin(dn/2); return 12742*Math.atan2(Math.sqrt(x), Math.sqrt(1-x)); }
-function nearLabel(){ var n = $("nearGo"); if (!n) return; n.innerHTML = PINICO + T("فيه محل دهب قريب مني؟"); n.disabled = false; n.classList.toggle("hide", SHOP || !!nearDone); }
+// محلات الرحاب لغير زوار الإعلان: مكان النت بيقولنا المحافظة بس (مش الحي)، فلو برا القاهرة والجيزة ما بنوريش حاجة عن الرحاب خالص،
+// ولو القاهرة أو الجيزة أو مش معروف، بنحط سطر صغير مقفول «محلات دهب في الرحاب ▾» واللي عايز يفتحه
+var GEO = ""; // far = برا القاهرة والجيزة، cai = القاهرة أو الجيزة، unk = مش معروف
 var nearDone = false;
-function nearNo(why){
-  nearDone = true; $("nearGo").classList.add("hide");
-  var m = $("nearMsg"); m.textContent = why === "far" ? T("لسه معندناش محل قريب منك. سيب منطقتك ورقمك، ولو عرفنا محل كويس في منطقتك هنبعتلك.") : T("من غير مكانك مش هنعرف المحل الأقرب. سيب منطقتك ورقمك ونرد عليك."); m.classList.remove("hide");
-  if (!buySent) openBuy();
-}
+function nearLabel(){ var n = $("nearGo"); if (!n) return; var open = !$("bShops").classList.contains("hide");
+  n.innerHTML = PINICO + T("محلات دهب في الرحاب") + ' <span aria-hidden="true">' + (open ? "▴" : "▾") + '</span>'; n.setAttribute("aria-expanded", open ? "true" : "false");
+  n.classList.toggle("hide", SHOP || GEO === "far" || !GEO || nearDone); }
+function geoSet(g){ GEO = g; if (g === "far") once("geo_far_dev", LS); else if (g === "cai") once("geo_cai_dev", LS); else once("geo_unk_dev", LS); try{ nearLabel(); }catch(e){} }
+(function(){
+  var o = params.get("geo"); // للتجربة بس: ?geo=C أو ?geo=MN أو ?geo=x
+  if (o) return geoSet(o === "x" ? "unk" : (o === "C" || o === "GZ" ? "cai" : "far"));
+  var c = ""; try{ c = sessionStorage.getItem("gold_geo") || ""; }catch(e){}
+  if (c) return geoSet(c);
+  if (!window.fetch) return geoSet("unk");
+  fetch("/api/m?a=geo", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
+    var g = !j || !j.c ? "unk" : (j.c !== "EG" ? "far" : (j.r === "C" || j.r === "GZ" ? "cai" : (j.r ? "far" : "unk")));
+    try{ sessionStorage.setItem("gold_geo", g); }catch(e){} geoSet(g);
+  }).catch(function(){ geoSet("unk"); });
+})();
+function showNear(w){ var bs = $("bShops"), sh = shopInner(w); if (!bs || !sh) return false; bs.innerHTML = sh; bs.classList.remove("hide"); shopSeen(w); shopFirst(); return true; }
 $("nearGo").addEventListener("click", function(){
-  var n = $("nearGo"); bump("near_tap"); once("near_tap_dev", LS);
-  if (!navigator.geolocation) { bump("near_deny"); nearNo("deny"); return; }
-  n.disabled = true; n.textContent = T("بنشوف مكانك...");
-  var got = false; setTimeout(function(){ if (!got && !nearDone) { bump("near_deny"); nearNo("deny"); } }, 25000);
-  navigator.geolocation.getCurrentPosition(function(pos){
-    if (got || nearDone) return; got = true;
-    var d = kmTo(pos.coords.longitude, pos.coords.latitude);
-    if (d <= NEAR.km) {
-      bump("near_in"); once("near_in_dev", LS); nearDone = true; n.classList.add("hide");
-      var bs = $("bShops"), sh = shopInner("near"); if (bs && sh) { bs.innerHTML = sh; bs.classList.remove("hide"); shopSeen("near"); shopFirst(); try{ bs.scrollIntoView({behavior:"smooth", block:"nearest"}); }catch(e){} }
-    } else { bump("near_out"); once("near_out_dev", LS); nearNo("far"); }
-  }, function(){ if (got || nearDone) return; got = true; bump("near_deny"); nearNo("deny"); }, {enableHighAccuracy:false, timeout:12000, maximumAge:600000});
+  var bs = $("bShops");
+  if (bs.classList.contains("hide")) { if (showNear("near")) { bump("near_open"); once("near_open_dev", LS); } }
+  else bs.classList.add("hide");
+  nearLabel();
 });
 function openBuy(){
   $("buyGo").classList.add("hide"); $("buyForm").classList.remove("hide");
@@ -1465,7 +1469,7 @@ $("buyForm").addEventListener("submit", function(e){
   d.innerHTML = d.textContent.replace(/</g,"&lt;") + T('<br><br><b>قبل ما تشتري:</b><br>• اتأكد إن السبيكة في غلافها المقفول ومعاها فاتورة.<br>• اسأل المحل هيشتريها منك تاني بكام، وهيرجعلك كام من المصنعية.<br>• قارن سعر الجرام اللي في المحل بالسعر اللي فوق.');
   if (!p) { $("buyGo").textContent = T("سيب رقمك ونرد عليك"); $("buyGo").classList.remove("hide"); }
   // محلات الرحاب بتظهر بس للي كتب إن منطقته الرحاب (اللي برا الرحاب ما يشوفش أي حاجة عنها)
-  if (!SHOP && /رحاب|rehab|rihab/i.test(area) && $("bShops").classList.contains("hide")) { var bs = $("bShops"), sh = shopInner("area"); if (bs && sh) { bs.innerHTML = sh; bs.classList.remove("hide"); shopSeen("area"); shopFirst(); } }
+  if (!SHOP && /رحاب|تجمع|مدينتي|rehab|rihab|tagam|madinaty/i.test(area) && $("bShops").classList.contains("hide")) { if (showNear("area")) { nearDone = true; nearLabel(); } }
   LS.setItem("gold_buy","1");
 });
 
