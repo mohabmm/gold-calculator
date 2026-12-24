@@ -31,6 +31,10 @@ button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;backg
 <body>
 <div class="wrap">
 <h1>أرقام حاسبة الدهب</h1>
+<h2>كل الناس اللي دخلت (من كل المصادر، من غير أجهزتك)</h2>
+<div class="verdict" id="allv">بنحمّل...</div>
+<div style="overflow-x:auto"><table id="allDays" class="rt" style="font-size:.92rem"></table></div>
+<p style="margin:6px 0 0"><small id="meNote"></small></p>
 <p class="verdict" id="verdict">بنحمّل الأرقام...</p>
 <h2>أهم رقم: المستخدم الفعلي (العدّ بدأ 23 ديسمبر الضهر)</h2>
 <div class="verdict" id="real">بنحمّل...</div>
@@ -220,6 +224,31 @@ function load(){ fetch("/api/m?a=days&n=21",{cache:"no-store"}).then(function(r)
 load(); document.getElementById("re").addEventListener("click",load);
 var sp=document.getElementById("spend"); if(sp) sp.addEventListener("input",function(){ setTimeout(draw,0); });
 var asEl=document.getElementById("adStart"); if(asEl){ asEl.value=adStart(); asEl.addEventListener("change",function(){ try{ localStorage.setItem("gold_ad_start",asEl.value); }catch(e){} draw(); }); }
+})();
+</script>
+<script>
+// كل الزوار من كل المصادر (فيسبوك، الجروبات، الإعلان، واتساب، اللينك المباشر...) من مخزن الموقع، من غير أجهزة صاحب الموقع
+(function(){
+// اللي بيفتح صفحة الأرقام هو صاحب الموقع، فالجهاز ده (والمتصفح ده) ما بيتعدّش في الحاسبة من دلوقتي
+var marked=false; try{ marked = localStorage.getItem("gold_me")==="1"; localStorage.setItem("gold_me","1"); }catch(e){}
+document.getElementById("meNote").textContent = (marked? "الجهاز ده متعلّم إنه بتاعك، فزياراتك منه ما بتتعدّش." : "علّمنا الجهاز ده إنه بتاعك، فزياراتك منه من دلوقتي ما بتتعدّش.")+" أي متصفح فتحت منه لينك التجربة (#test) أو صفحة الأرقام دي ما بيتعدّش. لو بتفتح الموقع من جوه فيسبوك أو واتساب، افتح صفحة الأرقام مرة من نفس المكان عشان يتعلّم هو كمان. الزيارات اللي اتعدّت من أجهزتك قبل ما تتعلّم ما ينفعش تتشال، لأننا ما بنسجلش مين الجهاز.";
+var C=[["day_dev","أجهزة دخلت","بدأ 24 ديسمبر"],["visitor","أجهزة جديدة",""],["visit","زيارات",""],["calc_dev","حسبوا",""],["real_dev","مستخدم فعلي","بدأ 23 ديسمبر"],["buy_tap_dev","عايزين يشتروا",""],["buy_send","سابوا طلب",""],["buy_send_phone","سابوا رقم","بدأ 24 ديسمبر"],["shop_wa_dev","كلّموا محل واتساب",""],["shop_go_dev","وديني هناك",""],["share","شير",""],["return_dev","رجعوا في يوم تاني",""]];
+function n(o,k){ return Number((o||{})[k+"__all"]||0); }
+function draw(D,today){
+ var days=Object.keys(D).sort().reverse().filter(function(d){ return Object.keys(D[d]).some(function(f){ return /__all$/.test(f); }); });
+ if(!days.length){ document.getElementById("allv").textContent="لسه مفيش أرقام."; return; }
+ var tot={}, T=D[today]||{};
+ var h="<tr><th>اليوم</th>"+C.map(function(c){ return "<th>"+c[1]+"</th>"; }).join("")+"</tr>";
+ days.forEach(function(d){ h+="<tr><td>"+d.slice(8)+"/"+d.slice(5,7)+"</td>"+C.map(function(c){ var x=n(D[d],c[0]); tot[c[0]]=(tot[c[0]]||0)+x; return "<td>"+x+"</td>"; }).join("")+"</tr>"; });
+ h+="<tr><th>المجموع</th>"+C.map(function(c){ return "<th>"+(c[0]==="day_dev"?"-":(tot[c[0]]||0))+"</th>"; }).join("")+"</tr>";
+ document.getElementById("allDays").innerHTML=h;
+ var od=days[days.length-1], fd=Number(od.slice(8))+" "+(["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"][Number(od.slice(5,7))-1]);
+ document.getElementById("allv").innerHTML=(today<="2026-12-24"? "<span class='big'>"+n(T,"visitor")+"</span>جهاز جديد دخل النهارده، و"+n(T,"calc_dev")+" حسبوا لأول مرة." : "<span class='big'>"+n(T,"day_dev")+"</span>جهاز دخل النهارده، منهم "+n(T,"visitor")+" جديد، و"+n(T,"calc_dev")+" حسبوا لأول مرة.")+
+  "<table style='margin-top:8px'><tr><td>أجهزة جديدة من "+fd+"</td><td class='n'>"+(tot.visitor||0)+"</td></tr><tr><td>زيارات</td><td class='n'>"+(tot.visit||0)+"</td></tr><tr><td>أجهزة حسبت</td><td class='n'>"+(tot.calc_dev||0)+"</td></tr><tr><td>مستخدم فعلي (من 23 ديسمبر)</td><td class='n'>"+(tot.real_dev||0)+"</td></tr><tr><td>سابوا طلب «عايز تشتري»</td><td class='n'>"+(tot.buy_send||0)+"</td></tr><tr><td>أجهزة كلّمت محل على واتساب</td><td class='n'>"+(tot.shop_wa_dev||0)+"</td></tr><tr><td>أجهزة فتحت طريق محل</td><td class='n'>"+(tot.shop_go_dev||0)+"</td></tr><tr><td>رجعوا في يوم تاني</td><td class='n'>"+(tot.return_dev||0)+"</td></tr></table>"+
+  "<small>«أجهزة دخلت» بيعد كل جهاز مرة واحدة في اليوم، وبدأ 24 ديسمبر الضهر. «أجهزة جديدة» أول مرة الجهاز يفتح الحاسبة خالص.</small>";
+}
+function load(){ fetch("/api/m?a=days&n=30",{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){ draw(j.days||{}, j.today); }).catch(function(){ document.getElementById("allv").textContent="ما عرفناش نحمّل الأرقام."; }); }
+load(); document.getElementById("re").addEventListener("click",load);
 })();
 </script>
 </body>

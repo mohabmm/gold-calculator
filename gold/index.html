@@ -906,7 +906,7 @@ function hit(k){
 // كل رقم مهم بيتعد كمان حسب أول مصدر الجهاز جه منه (جروبات فيسبوك / إعلان جوجل / فيسبوك / غيره). العدّ ده بدأ 20 ديسمبر بالليل
 var DSRC = "", SPLIT = {shop_wa_dev:1,shop_go_dev:1,shop_view_dev:1,visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
 // أرقام يوم بيوم حسب المصدر (لصفحة الأرقام وللمستثمر)
-var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_view_area:1,shop_wa_area:1,shop_go_area:1,shop_view_near:1,shop_wa_near:1,shop_go_near:1,near_open:1,near_open_dev:1,geo_far_dev:1,geo_cai_dev:1,geo_unk_dev:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,buy_tap_own:1,buy_tap_dev_own:1,buy_send_own:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
+var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_view_area:1,shop_wa_area:1,shop_go_area:1,shop_view_near:1,shop_wa_near:1,shop_go_near:1,near_open:1,near_open_dev:1,geo_far_dev:1,geo_cai_dev:1,geo_unk_dev:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,day_dev:1,buy_tap_own:1,buy_tap_dev_own:1,buy_send_own:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
 function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + (QA ? "qa" : DSRC), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
 function bump(k){
   if (ME && QA && window.fetch && DAILY[k]) { day1(DAILY[k] === 1 ? k : DAILY[k]); return; }
@@ -1027,6 +1027,8 @@ function use(k){ once("u_" + k + "_dev", LS); once("real_dev", LS); }
   var first = LS.getItem("gold_src1"); if (!first) { first = src; try{ LS.setItem("gold_src1", src); }catch(e){} }
   DSRC = first === "fbgroups" ? "fbg" : first === "gads" ? "gads" : first === "fb" ? "fb" : "oth";
   once("dev_" + DSRC, LS); once("open_dev", LS);
+  // جهاز دخل النهارده: بيتعد مرة واحدة في اليوم لكل جهاز (العدّ بدأ 24 ديسمبر)
+  try{ var tdk = dayKey(); try{ tdk = new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()); }catch(e){} if (!ME && LS.getItem("gold_day_dev") !== tdk) { LS.setItem("gold_day_dev", tdk); bump("day_dev"); } }catch(e){}
   if (!RELANG) bump("visit");
   if (!LS.getItem("gold_seen")) { LS.setItem("gold_seen","1"); bump("visitor"); }
   // زيارة راجعة = الجهاز ده جه قبل كده في يوم تاني (العدّ ده بدأ 20 ديسمبر)
@@ -1476,7 +1478,7 @@ $("buyForm").addEventListener("submit", function(e){
   if (raw && !phoneOk(p)) { h.textContent = T("الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي"); h.className = "hint err"; try{$("bPhone").focus()}catch(e2){} return; }
   if (!raw && !bNudged) { bNudged = true; h.textContent = T("من غير رقم مش هنعرف نبعتلك حاجة. اكتب رقمك، أو دوس تاني وابعت من غيره."); h.className = "hint err"; $("bSend").textContent = T("ابعت من غير رقم"); $("bSend").classList.add("sec"); try{$("bPhone").focus()}catch(e2){} return; }
   if (!raw) p = "";
-  if (!buySent) { bump("buy_send"); areaHit(area); if (MODE === "own") bump("buy_send_own"); } if (p) bump("buy_send_phone"); buySent = true;
+  if (!buySent) { bump("buy_send"); areaHit(area); if (MODE === "own") bump("buy_send_own"); } if (p && !window.gPhoneSent) { window.gPhoneSent = true; bump("buy_send_phone"); } buySent = true;
   var a = MODE !== "own" && last && !last.none ? last : null;
   var what = a ? (T("حسب ") + fmt(a.amount) + T(" جنيه = ") + g1(a.g) + T(" جرام")) : (MODE === "own" ? T("من صفحة سبايكه") : "-");
   var tag = (PROBE ? T("تجربة · ") : "");
