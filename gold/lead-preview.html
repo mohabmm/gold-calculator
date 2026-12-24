@@ -110,6 +110,13 @@ details summary{cursor:pointer;font-weight:700;color:#f6d77a}
 .buy form input[type=tel]{font-size:1.15rem;margin-top:8px}
 #nearGo svg{width:20px;height:20px;flex:none}
 #nearGo{display:flex;align-items:center;gap:6px;margin:8px auto 0;padding:8px 4px;min-height:44px;background:none;border:0;color:var(--md-primary);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+
+/* مراجعة دليل جوجل (Material 3): زرار أساسي واحد مليان في كل جزء، التاني محدد أو نص، كل الأزرار 48 على الأقل، والنص من غير خط تحته */
+.buyq{margin:0 0 8px;font-size:var(--t-body-m,.95rem);line-height:1.55;color:var(--md-on-surface-variant,#4d4639)}
+.buyq b{display:block;font-size:var(--t-title-m,1.1rem);color:var(--md-on-surface,#1f1b13);margin-bottom:2px}
+#bSend.sec{background:transparent!important;color:var(--md-primary)!important;border:1px solid var(--md-outline)!important;box-shadow:none!important}
+.btn.a2b{border:1px solid var(--md-outline)!important;min-height:48px}
+.ownlinks .lnk2,.zq{text-decoration:none!important;min-height:48px}
 .wabox{margin-top:10px;padding:12px;border-radius:12px;background:#e6f4ea;border:1px solid var(--md-success,#146c2e)}
 .wat{margin:0 0 2px;font-weight:800;display:flex;align-items:center;gap:6px;color:#1f1b13}
 .wat .waic{width:22px;height:22px;flex:0 0 22px;color:var(--md-success,#146c2e)}
@@ -402,8 +409,9 @@ details summary{color:var(--md-primary)}
 .tp span{white-space:nowrap}
 .tp b{margin-inline-start:auto}
 .btn.wa{padding:var(--s3) var(--s4)!important}
-#shWa{background:#e6f4ea!important;border:1.5px solid var(--md-success,#146c2e)!important;color:#0f3d1c!important;font-weight:800!important;min-height:52px}
-#shWa .waic{width:22px;height:22px}
+#shWa,#shApp{background:#e6f4ea!important;border:1.5px solid var(--md-success,#146c2e)!important;color:#0f3d1c!important;font-weight:800!important;min-height:52px}
+#shWa .waic,#shApp .waic{width:22px;height:22px}
+#shApp .waic{color:var(--md-success,#146c2e)!important}
 .shnote{margin:6px 2px 0;text-align:center;font-size:.9rem;color:var(--md-on-surface-variant,#4d4639)}
 #calcCard .chips{display:grid!important;grid-template-columns:1fr 1fr}
 #calcCard .chip{min-width:0}
@@ -649,9 +657,10 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
   <div id="buySlotOwn"></div>
   <p class="saved hide" id="ownSaved">سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك.</p>
   <div class="a2hsSlot"></div>
+  <button class="btn wa" id="shApp" type="button"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.3-2.9-2.8-2.9z"/></svg>ابعت الحاسبة لحد يستفيد منها</button>
+  <p class="shnote">اللي هيوصله لينك الحاسبة بس، ومحدش هيعرف سبايكك.</p>
   <div class="ownlinks">
-   <button class="lnk2" id="shApp" type="button">ابعت الحاسبة لحد يستفيد منها</button>
-   <button class="lnk2 back1" data-t="buy" type="button">احسب بفلوسك</button>
+   <button class="lnk2 back1" data-t="buy" type="button">احسب بفلوسك ←</button>
   </div>
  </section>
 
@@ -682,7 +691,8 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
   <p class="rshort" id="rShort"></p>
   <div class="shopbox hide" id="shopBox"></div>
   <div class="buy" id="buyBox">
-   <button class="btn buy1" id="buyGo">عايز تشتري؟ نساعدك تلاقي محل كويس قريب منك</button>
+   <p class="buyq" id="buyQ"><b>عايز تشتري دهب؟</b> نساعدك تلاقي محل كويس قريب منك، من غير أي التزام.</p>
+   <button class="btn buy1" id="buyGo">لاقيلي محل قريب مني</button>
    <button class="hide" id="nearGo" type="button" aria-controls="bShops"></button>
    <form id="buyForm" class="hide" novalidate>
     <p class="small" style="margin:0 0 6px">قولنا انت فين:</p>
@@ -989,7 +999,7 @@ function shopInner(w){
 // أول محل في الترتيب بيتعد مرة لكل زيارة، عشان نعرف لو الترتيب أثّر
 function shopFirst(){ var L = shopList(); if (L.length) once("shop_first_" + L[0].id); }
 function shopHTML(){ var h = shopInner("sell"); return h ? '<div class="shopbox">' + h + '</div>' : ""; }
-function showShop(){ if (!SHOP) return; var h = shopInner("buy"); if (!h) return; shopSeen("buy"); shopFirst(); var b=$("shopBox"); b.innerHTML = h; b.classList.remove("hide"); $("buyBox").classList.add("quiet"); try{ nearLabel(); }catch(e){} var g=$("buyGo"); if (g && g.textContent.indexOf(T("عايز تشتري؟"))===0) g.textContent = T("أو سيب منطقتك ونرد عليك"); }
+function showShop(){ if (!SHOP) return; var h = shopInner("buy"); if (!h) return; shopSeen("buy"); shopFirst(); var b=$("shopBox"); b.innerHTML = h; b.classList.remove("hide"); $("buyBox").classList.add("quiet"); try{ nearLabel(); }catch(e){} var g=$("buyGo"); if (g && !buySent) g.textContent = T("أو سيب منطقتك ونرد عليك"); try{ $("buyQ").classList.add("hide"); }catch(e){} }
 // صندوق المحلات فوق تحت السعر على طول: بيظهر من غير حسبة، ولما يحسب بيتنقل تحت النتيجة (عشان ما يتكررش)
 function syncTop(){
   try{ Array.prototype.forEach.call(document.querySelectorAll(".seg"), function(g){ g.classList.toggle("hide", !SHOP); }); }catch(e){}
@@ -1400,9 +1410,9 @@ function placeBuy(own){
   if (own) { if (bx.parentNode !== slot) slot.appendChild(bx); bx.classList.remove("hide"); }
   else if (bx.previousElementSibling !== sb) sb.parentNode.insertBefore(bx, sb.nextSibling);
   var q = SHOP && (own || !sb.classList.contains("hide"));
-  bx.classList.toggle("quiet", q);
+  bx.classList.toggle("quiet", q); try{ $("buyQ").classList.toggle("hide", q || buySent || !$("buyForm").classList.contains("hide")); }catch(e){}
   nearLabel();
-  var g = $("buyGo"); if (g && !buySent) g.textContent = q ? T("أو سيب منطقتك ونرد عليك") : T("عايز تشتري؟ نساعدك تلاقي محل كويس قريب منك");
+  var g = $("buyGo"); if (g && !buySent) g.textContent = q ? T("أو سيب منطقتك ونرد عليك") : T("لاقيلي محل قريب مني");
 }
 $("buyGo").addEventListener("click", function(){
   bump("buy_tap"); once("buy_tap_dev", LS); if (MODE === "own") { bump("buy_tap_own"); once("buy_tap_dev_own", LS); }
@@ -1435,18 +1445,18 @@ $("nearGo").addEventListener("click", function(){
   nearLabel();
 });
 function openBuy(){
-  $("buyGo").classList.add("hide"); $("buyForm").classList.remove("hide");
+  $("buyGo").classList.add("hide"); $("buyQ").classList.add("hide"); $("buyForm").classList.remove("hide");
   var gl = MODE !== "own" && last && !last.none && last.g ? T("سعر الـ ") + g1(last.g) + T(" جرام بتوعك النهارده") : T("سعر الدهب النهارده"); $("bGr").textContent = gl;
   try{ $("bArea").focus(); }catch(e){}
 }
-$("bPhone").addEventListener("input", function(){ if (bNudged) { $("bSend").textContent = T($("bPhone").value.trim() ? "ابعت الطلب" : "ابعت من غير رقم"); var h=$("bHint"); if (h.className.indexOf("err")>=0 && $("bPhone").value.trim()) { h.textContent=""; h.className="hint"; } } });
+$("bPhone").addEventListener("input", function(){ if (bNudged) { var hv = !!$("bPhone").value.trim(); $("bSend").textContent = T(hv ? "ابعت الطلب" : "ابعت من غير رقم"); $("bSend").classList.toggle("sec", !hv); var h=$("bHint"); if (h.className.indexOf("err")>=0 && $("bPhone").value.trim()) { h.textContent=""; h.className="hint"; } } });
 $("buyForm").addEventListener("submit", function(e){
   e.preventDefault();
   var area = $("bArea").value.replace(/[<>=+@]/g,"").replace(/\s+/g," ").trim().slice(0,40), h = $("bHint");
   var raw = $("bPhone").value.trim(), p = cleanPhone(raw);
   if (area.length < 2) { h.textContent = T("اكتب منطقتك الأول"); h.className = "hint err"; try{$("bArea").focus()}catch(e2){} return; }
   if (raw && !phoneOk(p)) { h.textContent = T("الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي"); h.className = "hint err"; try{$("bPhone").focus()}catch(e2){} return; }
-  if (!raw && !bNudged) { bNudged = true; h.textContent = T("من غير رقم مش هنعرف نبعتلك حاجة. اكتب رقمك، أو دوس تاني وابعت من غيره."); h.className = "hint err"; $("bSend").textContent = T("ابعت من غير رقم"); try{$("bPhone").focus()}catch(e2){} return; }
+  if (!raw && !bNudged) { bNudged = true; h.textContent = T("من غير رقم مش هنعرف نبعتلك حاجة. اكتب رقمك، أو دوس تاني وابعت من غيره."); h.className = "hint err"; $("bSend").textContent = T("ابعت من غير رقم"); $("bSend").classList.add("sec"); try{$("bPhone").focus()}catch(e2){} return; }
   if (!raw) p = "";
   if (!buySent) { bump("buy_send"); areaHit(area); if (MODE === "own") bump("buy_send_own"); } if (p) bump("buy_send_phone"); buySent = true;
   var a = MODE !== "own" && last && !last.none ? last : null;
@@ -1735,7 +1745,7 @@ function fillA2(){ Array.prototype.forEach.call(document.querySelectorAll(".a2hs
   if (STANDALONE || LS.getItem("gold_a2hs") || slot.getAttribute("data-f")) return;
   slot.setAttribute("data-f", "1");
   var top = slot.classList.contains("top"), where = PC ? T("جهازك") : T("موبايلك");
-  slot.innerHTML = '<button class="btn a2b">' + ICO.phone + T("<span>نزّل الحاسبة على ") + where + (top ? "" : T("، وتابع السعر بضغطة")) + "</span></button>";
+  slot.innerHTML = '<button class="btn a2b">' + ICO.phone + T("<span>نزّل الحاسبة على ") + where + "</span></button>";
   var btn = slot.querySelector(".a2b");
   btn.addEventListener("click", function(){
     bump("a2hs_tap"); once("a2hs_tap_dev", LS);
