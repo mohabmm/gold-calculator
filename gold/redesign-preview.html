@@ -766,6 +766,11 @@ body.rd .zrow input[type=text]{min-height:48px;font-size:1.15rem!important}
 }
 @media (min-width:1024px){ .rdbar{padding:0 max(24px,calc((100vw - 1200px)/2 + 24px))} }
 @media (max-width:1023px){ body.rd.rdtabs[data-tab=zakat] h2#rd-zakat{display:none!important} }
+@media (max-width:1023px){
+  body.rd.rdtabs[data-tab=zakat] .rdzi{display:block!important;margin:var(--s5) var(--s1) var(--s3);font-size:1.02rem;line-height:1.7;color:var(--md-on-surface-variant)}
+  body.rd.rdtabs[data-tab=zakat] #zakBox:not([open])>summary{border:1.5px solid var(--rd-gold-lo);border-radius:var(--r-l);background:#fff8e6;padding:var(--s4)!important}
+}
+.rdzi{display:none}
 </style>
 </head>
 <body>
@@ -2532,6 +2537,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   if(pc){ pc.setAttribute("data-p","prices"); if(uc && uc.parentNode===side) side.insertBefore(pc, uc); } if(uc) uc.setAttribute("data-p","prices"); if(tb) tb.setAttribute("data-p","prices");
   var hz=head("rd-zakat",L("زكاة مالك","Your zakat")); hz.setAttribute("data-p","zakat"); tools.insertBefore(hz, tools.firstChild);
   if(zk) zk.setAttribute("data-p","zakat");
+  var zi=d.createElement("p"); zi.className="rdzi"; zi.setAttribute("data-p","zakat"); zi.textContent=L("احسب زكاة دهبك وفلوسك بسعر النهارده، على رأي جمهور العلماء. دوس على «زكاة مالك» وابدأ، وسيب اللي مش عندك فاضي.","Work out the zakat on your gold and money at today's price, following the majority of scholars. Tap «Your zakat» to start."); if(zk) tools.insertBefore(zi, zk);
   var hm=head("rd-more",L("أسئلة بتتسأل كتير","Common questions")); hm.setAttribute("data-p","more"); tools.insertBefore(hm, fq||null);
   if(fq) fq.setAttribute("data-p","more");
   Array.prototype.forEach.call(tools.querySelectorAll(".lnk.trow[data-t]"),function(b){ b.setAttribute("data-p","more"); if(fq) tools.insertBefore(b, fq.nextSibling); });
