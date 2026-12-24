@@ -708,7 +708,12 @@ body.rd footer{padding-bottom:var(--s4)}
   body.rd.rdtabs:not([data-tab=calc]) header .h1sub{display:none}
   body.rd.rdtabs .tools{margin-top:var(--s5)!important}
   body.rd.rdtabs .tools .trow{border-radius:var(--r-l)!important;border-bottom:0!important;box-shadow:var(--rd-elev)!important}
-  body.rd.rdtabs[data-tab=zakat] #zakBox>summary,body.rd.rdtabs[data-tab=prices] #tblBox>summary{pointer-events:none}
+  body.rd.rdtabs[data-tab=zakat] #zakBox>summary,body.rd.rdtabs[data-tab=more] #faqBox>summary{display:none!important}
+  body.rd.rdtabs[data-tab=more] #faqBox{background:none!important;box-shadow:none!important;padding:0!important}
+  body.rd.rdtabs[data-tab=more] #faqBox details{background:#fff;border-radius:20px;box-shadow:var(--rd-elev);padding:6px 16px;margin:0 0 10px}
+  body.rd.rdtabs[data-tab=more] #faqBox details summary{min-height:52px;display:flex;align-items:center;font-weight:700;color:var(--md-on-surface)!important;font-size:1rem}
+  body.rd.rdtabs[data-tab=more] #faqBox details p{font-size:.98rem!important;line-height:1.75;color:var(--md-on-surface-variant)!important}
+  body.rd.rdtabs[data-tab=more] .tools .lnk.trow{margin-top:var(--s4)!important}
   body.rd.rdtabs .rdpanel-h{display:block}
   .toast{bottom:calc(var(--rd-nav-h) + 16px + env(safe-area-inset-bottom))!important}
 }
@@ -723,7 +728,7 @@ body.rd footer{padding-bottom:var(--s4)}
   .rdlinks a:hover{background:rgba(255,255,255,.08);color:var(--rd-on-ink)}
   body.rd .wrap{max-width:1200px!important;padding:0 24px 48px!important}
   body.rd header{margin:0 calc(-1 * max(24px,(100vw - 1200px)/2 + 24px))!important;padding:40px max(24px,calc((100vw - 1200px)/2 + 24px)) 48px!important;border-radius:0 0 40px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:48px;align-items:center}
-  body.rd header h1{font-size:2.1rem!important;line-height:1.3!important;grid-column:1;margin-top:0!important}
+  body.rd header h1{font-size:1.9rem!important;line-height:1.35!important;grid-column:1;margin-top:0!important;text-wrap:balance}
   body.rd header .h1sub{grid-column:1;font-size:1rem!important}
   body.rd #tpNote{grid-column:1}
   body.rd #todayP{grid-column:2;grid-row:1/span 3;grid-template-columns:1.3fr 1fr 1fr}
@@ -2503,12 +2508,12 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   function head(id,txt){ var h=d.createElement("h2"); h.className="rdpanel-h"; h.id=id; h.textContent=txt; return h; }
   var hp=head("rd-prices",L("الأسعار بالتفصيل","Price details")); hp.setAttribute("data-p","prices"); side.insertBefore(hp, side.firstChild);
   var pc=$("priceCard"), uc=$("usdCard"), tb=$("tblBox"), zk=$("zakBox"), fq=$("faqBox");
-  if(pc) pc.setAttribute("data-p","prices"); if(uc) uc.setAttribute("data-p","prices"); if(tb) tb.setAttribute("data-p","prices");
+  if(pc){ pc.setAttribute("data-p","prices"); if(uc && uc.parentNode===side) side.insertBefore(pc, uc); } if(uc) uc.setAttribute("data-p","prices"); if(tb) tb.setAttribute("data-p","prices");
   var hz=head("rd-zakat",L("زكاة مالك","Your zakat")); hz.setAttribute("data-p","zakat"); tools.insertBefore(hz, tools.firstChild);
   if(zk) zk.setAttribute("data-p","zakat");
-  var hm=head("rd-more",L("أسئلة وأكتر","Questions and more")); hm.setAttribute("data-p","more"); tools.insertBefore(hm, fq||null);
+  var hm=head("rd-more",L("أسئلة بتتسأل كتير","Common questions")); hm.setAttribute("data-p","more"); tools.insertBefore(hm, fq||null);
   if(fq) fq.setAttribute("data-p","more");
-  Array.prototype.forEach.call(tools.querySelectorAll(".lnk.trow[data-t]"),function(b){ b.setAttribute("data-p","more"); });
+  Array.prototype.forEach.call(tools.querySelectorAll(".lnk.trow[data-t]"),function(b){ b.setAttribute("data-p","more"); if(fq) tools.insertBefore(b, fq.nextSibling); });
   if(foot) foot.setAttribute("data-p","more");
   /* لما أي جزء يطلب يظهر (زرار جوه الصفحة بيودّي لمكان)، نروح للتبويب بتاعه الأول */
   var navEl=d.createElement("nav"); navEl.className="rdnav"; navEl.setAttribute("aria-label",L("التنقل","Navigation"));
@@ -2518,8 +2523,8 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   function panelOf(el){ while(el && el!==B){ if(el.classList && el.classList.contains("rdmain")) return "calc"; var p=el.getAttribute&&el.getAttribute("data-p"); if(p) return p.split(" ")[0]; el=el.parentNode; } return ""; }
   function reveal(t){
     if(t==="prices" && pc) pc.classList.remove("hide");
-    if(t==="prices" && tb && !tb.open) tb.open=true;
     if(t==="zakat" && zk && !zk.open) zk.open=true;
+    if(t==="more" && fq && !fq.open && mq.matches) fq.open=true;
   }
   function setTab(t, how){
     cur=t; B.setAttribute("data-tab",t);
