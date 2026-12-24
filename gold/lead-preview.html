@@ -1445,7 +1445,7 @@ $("nearGo").addEventListener("click", function(){
   nearLabel();
 });
 function openBuy(){
-  $("buyGo").classList.add("hide"); $("buyQ").classList.add("hide"); $("buyForm").classList.remove("hide");
+  $("buyGo").classList.add("hide"); $("buyQ").classList.add("hide"); nearDone = true; try{ nearLabel(); }catch(e){} $("buyForm").classList.remove("hide");
   var gl = MODE !== "own" && last && !last.none && last.g ? T("سعر الـ ") + g1(last.g) + T(" جرام بتوعك النهارده") : T("سعر الدهب النهارده"); $("bGr").textContent = gl;
   try{ $("bArea").focus(); }catch(e){}
 }
