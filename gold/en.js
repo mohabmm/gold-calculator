@@ -124,6 +124,7 @@ window.GOLD_EN = {
 "اضغط على الصورة مطوّل واحفظها": "Press and hold the image to save it",
 "مقدرناش نفتح الصورة، جرّب زرار الواتساب": "We couldn't open the image, try the WhatsApp button",
 "الصورة اتحفظت عندك": "Image saved",
+"من صفحة سبايكه": "From his saved-bars page",
 "قولنا انت فين:": "Tell us where you are:",
 "سيب رقم الواتساب ونبعتلك:": "Leave your WhatsApp number and we'll send you:",
 "سعر الدهب النهارده": "Today's gold price",

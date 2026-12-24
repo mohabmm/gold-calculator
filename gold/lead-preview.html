@@ -641,6 +641,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
    <button class="btn" type="submit" id="oGo">احسب واحفظ</button>
   </form>
   </details>
+  <div id="buySlotOwn"></div>
   <p class="saved hide" id="ownSaved">سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك.</p>
   <div class="a2hsSlot"></div>
   <div class="ownlinks">
@@ -887,7 +888,7 @@ function hit(k){
 // كل رقم مهم بيتعد كمان حسب أول مصدر الجهاز جه منه (جروبات فيسبوك / إعلان جوجل / فيسبوك / غيره). العدّ ده بدأ 20 ديسمبر بالليل
 var DSRC = "", SPLIT = {shop_wa_dev:1,shop_go_dev:1,shop_view_dev:1,visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
 // أرقام يوم بيوم حسب المصدر (لصفحة الأرقام وللمستثمر)
-var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
+var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,buy_tap_own:1,buy_tap_dev_own:1,buy_send_own:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
 function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + (QA ? "qa" : DSRC), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
 function bump(k){
   if (ME && QA && window.fetch && DAILY[k]) { day1(DAILY[k] === 1 ? k : DAILY[k]); return; }
@@ -1386,10 +1387,19 @@ var bSrc = SRC || "-";
 document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shwa") : null; if (!a) return; var x = shopById(a.getAttribute("data-s")); if (!x || !x.wa) { e.preventDefault(); return; } var w0 = a.getAttribute("data-w"), w = w0 === "sell" || w0 === "top" ? w0 : "buy"; a.href = shopWaHref(w, x); bump("shop_wa"); once("shop_wa_dev", LS); bump("shop_wa_" + w); bump("shop_wa_" + x.id); once("shop_wa_dev_" + x.id, LS); });
 document.addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest(".shmore") : null; if (!b) return; var r = b.nextElementSibling; if (!r) return; var open = r.classList.toggle("hide") === false; b.setAttribute("aria-expanded", open ? "true" : "false"); var ar = b.querySelector("span"); if (ar) ar.textContent = open ? "▴" : "▾"; if (open) once("shop_top_more"); });
 document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shgo") : null; if (!a) return; var x = shopById(a.getAttribute("data-s")); var w0 = a.getAttribute("data-w"), w = w0 === "sell" || w0 === "top" ? w0 : "buy"; bump("shop_go"); once("shop_go_dev", LS); bump("shop_go_" + w); if (x) { bump("shop_go_" + x.id); once("shop_go_dev_" + x.id, LS); } });
+// زرار «عايز تشتري؟» بيظهر كمان في صفحة «سبايكك النهارده»، نفس الفورم ونفس العدّ، وبنعدّ منه لوحده كمان
+function placeBuy(own){
+  var bx = $("buyBox"), slot = $("buySlotOwn"), sb = $("shopBox"); if (!bx || !slot || !sb) return;
+  if (own) { if (bx.parentNode !== slot) slot.appendChild(bx); bx.classList.remove("hide"); }
+  else if (bx.previousElementSibling !== sb) sb.parentNode.insertBefore(bx, sb.nextSibling);
+  var q = SHOP && (own || !sb.classList.contains("hide"));
+  bx.classList.toggle("quiet", q);
+  var g = $("buyGo"); if (g && !buySent) g.textContent = q ? T("أو سيب منطقتك ونرد عليك") : T("عايز تشتري؟ سيب منطقتك ونرد عليك");
+}
 $("buyGo").addEventListener("click", function(){
-  bump("buy_tap"); once("buy_tap_dev", LS);
+  bump("buy_tap"); once("buy_tap_dev", LS); if (MODE === "own") { bump("buy_tap_own"); once("buy_tap_dev_own", LS); }
   $("buyGo").classList.add("hide"); $("buyForm").classList.remove("hide");
-  var gl = last && !last.none && last.g ? T("سعر الـ ") + g1(last.g) + T(" جرام بتوعك النهارده") : T("سعر الدهب النهارده"); $("bGr").textContent = gl;
+  var gl = MODE !== "own" && last && !last.none && last.g ? T("سعر الـ ") + g1(last.g) + T(" جرام بتوعك النهارده") : T("سعر الدهب النهارده"); $("bGr").textContent = gl;
   try{ $("bArea").focus(); }catch(e){}
 });
 $("bPhone").addEventListener("input", function(){ if (bNudged) { $("bSend").textContent = T($("bPhone").value.trim() ? "ابعت الطلب" : "ابعت من غير رقم"); var h=$("bHint"); if (h.className.indexOf("err")>=0 && $("bPhone").value.trim()) { h.textContent=""; h.className="hint"; } } });
@@ -1401,9 +1411,9 @@ $("buyForm").addEventListener("submit", function(e){
   if (raw && !phoneOk(p)) { h.textContent = T("الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي"); h.className = "hint err"; try{$("bPhone").focus()}catch(e2){} return; }
   if (!raw && !bNudged) { bNudged = true; h.textContent = T("من غير رقم مش هنعرف نبعتلك حاجة. اكتب رقمك، أو دوس تاني وابعت من غيره."); h.className = "hint err"; $("bSend").textContent = T("ابعت من غير رقم"); try{$("bPhone").focus()}catch(e2){} return; }
   if (!raw) p = "";
-  if (!buySent) { bump("buy_send"); areaHit(area); } if (p) bump("buy_send_phone"); buySent = true;
-  var a = last && !last.none ? last : null;
-  var what = a ? (T("حسب ") + fmt(a.amount) + T(" جنيه = ") + g1(a.g) + T(" جرام")) : "-";
+  if (!buySent) { bump("buy_send"); areaHit(area); if (MODE === "own") bump("buy_send_own"); } if (p) bump("buy_send_phone"); buySent = true;
+  var a = MODE !== "own" && last && !last.none ? last : null;
+  var what = a ? (T("حسب ") + fmt(a.amount) + T(" جنيه = ") + g1(a.g) + T(" جرام")) : (MODE === "own" ? T("من صفحة سبايكه") : "-");
   var tag = (PROBE ? T("تجربة · ") : "");
   if (SHEET && window.fetch && (!ME || PROBE)) {
     fetch(SHEET, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
@@ -1443,6 +1453,7 @@ function setMode(m, quiet){
   try{ br.querySelector(".bhint").classList.toggle("hide", own); }catch(e){}
   $("lnkOwn").classList.toggle("hide", own);
   $("lnkBuy").classList.add("hide");
+  try{ placeBuy(own); }catch(e){}
   if (!quiet && m !== "buy") once("tab_" + m);
   try{ syncTop(); }catch(e){}
 }
