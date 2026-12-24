@@ -135,7 +135,7 @@ window.GOLD_EN = {
 "من غير أي التزام. رقمك مش هيظهر لحد ومش هيتباع، وهنستخدمه بس عشان نرد عليك. إحنا مش بنبيع دهب ولا بنحجز سعر.": "No commitment. Your number won't be shown to anyone or sold; we only use it to reply to you. We don't sell gold or lock prices.",
 "لاقيلي محل قريب مني": "Find me a shop nearby",
 "اللي هيوصله لينك الحاسبة بس، ومحدش هيعرف سبايكك.": "They only get the calculator link. No one will see your bars.",
-"احسب بفلوسك ←": "Calculate with your money ←",
+"احسب بفلوسك ←": "Calculate with your money →",
 "عايز تشتري دهب؟": "Want to buy gold?",
 "نساعدك تلاقي محل كويس قريب منك، من غير أي التزام.": "We'll help you find a good shop near you, no commitment.",
 "قولنا انت فين:": "Tell us where you are:",
