@@ -161,7 +161,7 @@ select{width:100%;font-size:1.15rem;padding:11px;border-radius:12px;border:2px s
 .iosg .sheet{border-radius:18px;margin:10px auto 0;width:calc(100% - 20px);max-height:calc(100vh - 120px)}
 .iarrow{position:fixed;bottom:4px;width:140px;z-index:21;display:flex;flex-direction:column;align-items:center;color:#f6d77a;font-weight:900;font-size:1.05rem;text-shadow:0 1px 3px #000;animation:ibounce 1s ease-in-out infinite;pointer-events:none}
 .iarrow svg{width:56px;height:56px}
-.iarrow.up{bottom:auto;top:2px;flex-direction:column-reverse;width:auto}.iarrow.up.r{right:0;align-items:flex-end}.iarrow.up.l{left:0;align-items:flex-start}.iarrow.up svg{transform:rotate(180deg)}
+.iarrow.up{bottom:auto;top:2px;flex-direction:column-reverse;width:auto;direction:ltr}.iarrow.up svg{margin:0 -4px}.iarrow.up.r{right:0;align-items:flex-end}.iarrow.up.l{left:0;align-items:flex-start}.iarrow.up svg{transform:rotate(180deg)}
 .iarrow span{background:#f6d77a;color:#1b1408;border-radius:999px;padding:3px 12px;font-size:.95rem;text-shadow:none;white-space:nowrap}
 .mpill .mi{display:inline-flex;vertical-align:middle;border-radius:8px;padding:2px 4px}
 .mpill.big{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#333}
@@ -1724,7 +1724,7 @@ function openSheet(){
   if (d.copy) h += '<button class="btn' + (ENV === "fb_and" ? " alt" : "") + '" id="a2copy">' + T("انسخ اللينك") + '</button>';
   // سهم فوق بيشاور على التلات نقط (كروم أندرويد) أو زرار المشاركة (كروم آيفون). لو لغة الموبايل عربي القايمة بتبقى على الشمال
   var chromeA = ENV === "ios_chrome" || (ENV === "android" && (/Chrome\//.test(UA) && !/OPR|EdgA|Firefox|Miui|Huawei|YaBrowser|SamsungBrowser/.test(UA) || (ME && params.get("ua") === "android")));
-  var upArrow = chromeA ? '<div class="iarrow up ' + (AR_UI ? "l" : "r") + '"><span>' + (ENV === "android" ? T("دوس ⋮ هنا فوق") : T("دوس المشاركة هنا فوق")) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="#f6d77a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="M5 12l7 7 7-7"/></svg></div>' : "";
+  var upArrow = chromeA ? '<div class="iarrow up ' + (AR_UI ? "l" : "r") + '"><span dir="rtl">' + (ENV === "android" ? T("دوس ⋮ هنا فوق") : T("دوس المشاركة هنا فوق")) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="#f6d77a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="M5 12l7 7 7-7"/></svg></div>' : "";
   h += '<button class="btn ' + (d.copy ? "alt" : "") + '" id="a2ok">' + (d.copy ? T("رجوع") : T("تمام، فهمت")) + "</button></div>";
   var bg = document.createElement("div"); bg.className = "sheetbg"; bg.id = "a2sheet"; bg.innerHTML = h + upArrow;
   document.body.appendChild(bg); document.body.style.overflow = "hidden";
