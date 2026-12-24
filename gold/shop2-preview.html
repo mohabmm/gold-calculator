@@ -573,6 +573,10 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
 .shopbox .shbtns .shwa svg{color:#fff}
 .shopbox .shbtns .shgo{flex:0 0 auto;padding:0 16px;background:transparent!important;color:var(--md-primary)!important;border:1px solid var(--md-outline)!important;font-weight:700}
 .shopbox .shbtns .shgo:only-child{flex:1 1 auto;background:var(--md-primary)!important;color:var(--md-on-primary,#fff)!important;border:0!important}
+/* 24 ديسمبر: على الموبايلات الضيقة الزرارين ما كانوش بيكفّوا جنب بعض، والكلام كان بيطلع برة الزرار الأخضر. دلوقتي كل زرار على قد كلامه، ولو ما كفّوش «وديني هناك» بينزل سطر لوحده بعرض كامل */
+.shopbox .shbtns{flex-wrap:wrap}
+.shopbox .shbtns .btn{min-width:max-content;overflow:hidden}
+.shopbox .shbtns .shwa,.shopbox .shbtns .shgo{flex:1 1 auto;padding:0 14px}
 .shopbox .shsub{margin:0 0 4px;font-size:.95rem;line-height:1.55;color:var(--md-on-surface-variant,#4d4639)}
 .shoptop{margin-top:var(--s3,12px)!important;border:1.5px solid var(--md-success,#146c2e)!important}
 .shoptop .shq{display:flex;align-items:center;gap:8px;font-size:1.15rem!important}
