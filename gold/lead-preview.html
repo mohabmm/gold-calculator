@@ -691,6 +691,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
     <button class="btn" type="submit" id="bSend">ابعت الطلب</button>
    </form>
    <p class="note good hide" id="bDone"></p>
+   <div class="shopbox hide" id="bShops"></div>
   </div>
   <p class="cta" id="ctaRes"></p>
   <button class="btn wa" id="shWa"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>ابعتها لأهلك على واتساب</button>
@@ -888,7 +889,7 @@ function hit(k){
 // كل رقم مهم بيتعد كمان حسب أول مصدر الجهاز جه منه (جروبات فيسبوك / إعلان جوجل / فيسبوك / غيره). العدّ ده بدأ 20 ديسمبر بالليل
 var DSRC = "", SPLIT = {shop_wa_dev:1,shop_go_dev:1,shop_view_dev:1,visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
 // أرقام يوم بيوم حسب المصدر (لصفحة الأرقام وللمستثمر)
-var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,buy_tap_own:1,buy_tap_dev_own:1,buy_send_own:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
+var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_view_area:1,shop_wa_area:1,shop_go_area:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,buy_tap_own:1,buy_tap_dev_own:1,buy_send_own:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
 function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + (QA ? "qa" : DSRC), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
 function bump(k){
   if (ME && QA && window.fetch && DAILY[k]) { day1(DAILY[k] === 1 ? k : DAILY[k]); return; }
@@ -937,7 +938,7 @@ function shopMap(x){ return "https://www.google.com/maps/search/?api=1&query=" +
 function shopWaText(w){
   // الرسالة بيبعتها الزبون بنفسه للمحل. من غير أي رقم تاني، واسم الموقع بيعرّف المحل الزبون جاي منين
   var t = T("السلام عليكم، أنا جاي من موقع الدهب eldahab.org، الموقع هو اللي دلني عليكم.") + "\n";
-  if (w === "top") t += T("حابب أسأل على سعر الدهب والسبايك عندكم النهارده.");
+  if (w === "top" || w === "area") t += T("حابب أسأل على سعر الدهب والسبايك عندكم النهارده.");
   else if (w === "sell") { var g = 0; try{ var tt = ownTotals(); g = tt && tt.g; }catch(e){}
     t += g ? T("عندي سبايك وزنها ") + g1(g) + T(" جرام عيار 24 وحابب أعرف بتشتروا بكام.") : T("عندي سبايك وحابب أعرف بتشتروا بكام."); }
   else if (last && !last.none && last.parts && last.parts.length) t += T("كنت بحسب ") + last.parts.join(T(" و")) + T(" عيار 24 وحابب أسأل على سعرها عندكم.");
@@ -954,16 +955,16 @@ function shopRow(w, x){
 function shopInner(w){
   var L = shopList(); if (!L.length) return "";
   var h, x0 = L[0];
-  if (w === "top") {
+  if (w === "top" || w === "area") {
     // فوق: كارت صغير لأول محل بس (غراب)، والباقي بيتفتح بدوسة، عشان الحاسبة تفضل باينة للي جاي يعرف سعر سبايكه الأول
     h = '<p class="shq">' + PINICO + T("عايز تبيع أو تشتري دهب في الرحاب؟") + '</p>'
       + '<p class="shsub">' + T("اسأل ") + esc(T(x0.n)) + T(" على سعر النهارده، في ") + esc(T(x0.a)) + T(". الرسالة جاهزة، وانت بس تبعتها.") + '</p>'
       + '<div class="shbtns">'
-      + (x0.wa ? '<a class="btn shwa" data-w="top" data-s="' + x0.id + '" href="' + esc(shopWaHref("top", x0)) + '" target="_blank" rel="noopener" aria-label="' + esc(T("اسأل على واتساب") + " " + T(x0.n)) + '">' + WAICO + T("اسأل على واتساب") + '</a>' : '')
-      + '<a class="btn shgo" data-w="top" data-s="' + x0.id + '" href="' + esc(shopMap(x0)) + '" target="_blank" rel="noopener" aria-label="' + esc(T("وديني هناك") + " " + T(x0.n)) + '">' + PINICO + T("وديني هناك") + '</a></div>';
+      + (x0.wa ? '<a class="btn shwa" data-w="' + w + '" data-s="' + x0.id + '" href="' + esc(shopWaHref("top", x0)) + '" target="_blank" rel="noopener" aria-label="' + esc(T("اسأل على واتساب") + " " + T(x0.n)) + '">' + WAICO + T("اسأل على واتساب") + '</a>' : '')
+      + '<a class="btn shgo" data-w="' + w + '" data-s="' + x0.id + '" href="' + esc(shopMap(x0)) + '" target="_blank" rel="noopener" aria-label="' + esc(T("وديني هناك") + " " + T(x0.n)) + '">' + PINICO + T("وديني هناك") + '</a></div>';
     if (L.length > 1) {
       h += '<button type="button" class="shmore" aria-expanded="false">' + (L.length === 2 ? T("شوف محل تاني قريب منك") : T("شوف محلين كمان قريبين منك")) + ' <span aria-hidden="true">▾</span></button><div class="shrest hide">';
-      L.slice(1).forEach(function(x){ h += shopRow("top", x); });
+      L.slice(1).forEach(function(x){ h += shopRow(w, x); });
       h += '</div>';
     }
     return h;
@@ -1384,9 +1385,9 @@ function cleanPhone(v){ return String(v||"").replace(/[٠-٩]/g,function(d){retu
 /* ===== عايز تشتري؟ ===== */
 var buySent = false; var bNudged = false;
 var bSrc = SRC || "-";
-document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shwa") : null; if (!a) return; var x = shopById(a.getAttribute("data-s")); if (!x || !x.wa) { e.preventDefault(); return; } var w0 = a.getAttribute("data-w"), w = w0 === "sell" || w0 === "top" ? w0 : "buy"; a.href = shopWaHref(w, x); bump("shop_wa"); once("shop_wa_dev", LS); bump("shop_wa_" + w); bump("shop_wa_" + x.id); once("shop_wa_dev_" + x.id, LS); });
+document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shwa") : null; if (!a) return; var x = shopById(a.getAttribute("data-s")); if (!x || !x.wa) { e.preventDefault(); return; } var w0 = a.getAttribute("data-w"), w = w0 === "sell" || w0 === "top" || w0 === "area" ? w0 : "buy"; a.href = shopWaHref(w, x); bump("shop_wa"); once("shop_wa_dev", LS); bump("shop_wa_" + w); bump("shop_wa_" + x.id); once("shop_wa_dev_" + x.id, LS); });
 document.addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest(".shmore") : null; if (!b) return; var r = b.nextElementSibling; if (!r) return; var open = r.classList.toggle("hide") === false; b.setAttribute("aria-expanded", open ? "true" : "false"); var ar = b.querySelector("span"); if (ar) ar.textContent = open ? "▴" : "▾"; if (open) once("shop_top_more"); });
-document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shgo") : null; if (!a) return; var x = shopById(a.getAttribute("data-s")); var w0 = a.getAttribute("data-w"), w = w0 === "sell" || w0 === "top" ? w0 : "buy"; bump("shop_go"); once("shop_go_dev", LS); bump("shop_go_" + w); if (x) { bump("shop_go_" + x.id); once("shop_go_dev_" + x.id, LS); } });
+document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shgo") : null; if (!a) return; var x = shopById(a.getAttribute("data-s")); var w0 = a.getAttribute("data-w"), w = w0 === "sell" || w0 === "top" || w0 === "area" ? w0 : "buy"; bump("shop_go"); once("shop_go_dev", LS); bump("shop_go_" + w); if (x) { bump("shop_go_" + x.id); once("shop_go_dev_" + x.id, LS); } });
 // زرار «عايز تشتري؟» بيظهر كمان في صفحة «سبايكك النهارده»، نفس الفورم ونفس العدّ، وبنعدّ منه لوحده كمان
 function placeBuy(own){
   var bx = $("buyBox"), slot = $("buySlotOwn"), sb = $("shopBox"); if (!bx || !slot || !sb) return;
@@ -1431,6 +1432,8 @@ $("buyForm").addEventListener("submit", function(e){
     : T("تمام، وصلنا إنك في ") + area + T(". لو عايز نرد عليك، اضغط تاني وسيب رقمك.");
   d.innerHTML = d.textContent.replace(/</g,"&lt;") + T('<br><br><b>قبل ما تشتري:</b><br>• اتأكد إن السبيكة في غلافها المقفول ومعاها فاتورة.<br>• اسأل المحل هيشتريها منك تاني بكام، وهيرجعلك كام من المصنعية.<br>• قارن سعر الجرام اللي في المحل بالسعر اللي فوق.');
   if (!p) { $("buyGo").textContent = T("سيب رقمك ونرد عليك"); $("buyGo").classList.remove("hide"); }
+  // محلات الرحاب بتظهر بس للي كتب إن منطقته الرحاب (اللي برا الرحاب ما يشوفش أي حاجة عنها)
+  if (!SHOP && /رحاب|rehab|rihab/i.test(area)) { var bs = $("bShops"), sh = shopInner("area"); if (bs && sh) { bs.innerHTML = sh; bs.classList.remove("hide"); shopSeen("area"); shopFirst(); } }
   LS.setItem("gold_buy","1");
 });
 
