@@ -109,6 +109,261 @@
           "value": "public, max-age=0, s-maxage=600"
         }
       ]
+    },
+    {
+      "source": "/solutions.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/stats.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/questions.js",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/app.js",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/config.js",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/game/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/game",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/statics/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/statics",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/extra/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/gate/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/extension/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/gold/ext-shots.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/gold/frames.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/gold/stats.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/ghorab/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "eldahab.org"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }
