@@ -1,5 +1,8 @@
 // ترجمة الحاسبة للإنجليزي (بتتحمل بس لما الزائر يختار English)
 window.GOLD_EN = {
+"أسعار سبائك الذهب اليوم بالمصنعية: سبيكة 1 و5 و10 جرام BTC وكل الشركات.": "Gold bar prices today with making charges: 1, 5 and 10 gram BTC bars and every maker.",
+"أسعار سبائك الذهب بكل الأوزان": "Gold bar prices for every weight",
+"سبيكة 1 و2.5 و5 و10 و20 و50 جرام وأكتر": "1, 2.5, 5, 10, 20 and 50 gram bars and more",
 "سعر سبيكة الدهب النهارده في مصر": "Gold bar price today in Egypt",
 "سعر السبيكة والمصنعية والكاش باك والزكاة": "Bar price, making charges, cashback and zakat",
 "سعر سبيكة 10 جرام النهارده كام؟": "What is the price of a 10 gram bar today?",
@@ -392,7 +395,7 @@ window.GOLD_EN = {
 "لو اشتريت سبيكة وبعتها بكرة هخسر كام؟": "If I buy a bar and sell it tomorrow, how much will I lose?",
 "هتخسر الفرق بين سعر البيع والشرا، والمصنعية اللي مش بترجع غير جزء منها. الحاسبة بتحسبلك المبلغ ده بالظبط بسعر النهارده.": "You'll lose the difference between the selling and buying price, plus the making charge, of which only part comes back. The calculator works out this exact amount at today's price.",
 "يعني إيه كاش باك السبيكة؟": "What does bar cashback mean?",
-"جزء من المصنعية الشركة بترجعهولك لما تبيع السبيكة. في بي تي سي النهارده 28.5 جنيه للجرام في السبايك من 1 لحد 100 جرام، وحوالي 12 جنيه للجرام في 250 جرام والأكبر. بيرجع لو السبيكة في غلافها المقفول ومعاك الفاتورة، وبعتها لمحل بيتعامل مع الشركة. الحاسبة بتطرحه من المصنعية عشان تعرف بتدفع كام فعلا.": "It's part of the making charge that the company pays you back when you sell the bar. At BTC today it's 28.5 EGP per gram for bars from 1 to 100 grams, and about 12 EGP per gram for 250 grams and up. You get it if the bar is in its sealed pack, you have the invoice, and you sell it to a shop that deals with the company. The calculator subtracts it from the making charge so you know what you're really paying.",
+"جزء من المصنعية الشركة بترجعهولك لما تبيع السبيكة. في بي تي سي، حسب آخر جدول للشركة عندنا، 28.5 جنيه للجرام في السبايك من 1 لحد 100 جرام، وحوالي 12 جنيه للجرام في 250 جرام والأكبر. بيرجع لو السبيكة في غلافها المقفول ومعاك الفاتورة، وبعتها لمحل بيتعامل مع الشركة. الحاسبة بتطرحه من المصنعية عشان تعرف بتدفع كام فعلا.": "It's part of the making charge that the company pays you back when you sell the bar. At BTC today it's 28.5 EGP per gram for bars from 1 to 100 grams, and about 12 EGP per gram for 250 grams and up. You get it if the bar is in its sealed pack, you have the invoice, and you sell it to a shop that deals with the company. The calculator subtracts it from the making charge so you know what you're really paying.",
 "الحاسبة بتجيب سعر الدهب منين؟": "Where does the calculator get the gold price?",
 "السعر استرشادي من مواقع أسعار الصاغة وبيتحدث طول اليوم، والمصنعية والكاش باك حسب جدول الشركة اللي تختارها (بي تي سي، ماستر جولد، جولد ايرا، سويس جولد، نجم الدين، ذهب الأجيال)، والسعر في المحل ممكن يفرق شوية.": "The price is indicative, from jewelers' price sites, and updates throughout the day. Making charge and cashback follow the price list of the company you choose (BTC, Master Gold, Gold Era, Swiss Gold, Nagm El Din, Dahab El Agyal), and the price in the shop may differ a little.",
 "الأسعار استرشادية من مواقع أسعار الصاغة وبتتحدث طول اليوم، والسعر في المحل ممكن يفرق شوية.": "Prices are indicative, from jewelers' price sites, and update throughout the day. The price in the shop may differ a little.",
