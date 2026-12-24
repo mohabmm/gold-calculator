@@ -1,5 +1,13 @@
 // ترجمة الحاسبة للإنجليزي (بتتحمل بس لما الزائر يختار English)
 window.GOLD_EN = {
+"انسخ اللينك": "Copy the link",
+"تمام، سعر الدهب هيوصلك كل يوم الساعة ": "Done, the gold price will reach you every day at ",
+"دوس ⋮ هنا فوق": "Tap ⋮ up here",
+"دوس المشاركة هنا فوق": "Tap Share up here",
+"افتحها في كروم": "Open it in Chrome",
+"<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"a2t\"><h3 id=\"a2t\">فاضل ضغطة واحدة</h3><p class=\"why\">دوس على الزرار، وبعدين «تثبيت»، والحاسبة هتبقى على شاشة موبايلك زي أي تطبيق.</p><button class=\"btn\" id=\"a2go\">نزّل الحاسبة على موبايلك</button><button class=\"btn alt\" id=\"a2ok\">بعدين</button></div>": "<div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"a2t\"><h3 id=\"a2t\">One tap left</h3><p class=\"why\">Tap the button, then «Install», and the calculator will sit on your home screen like any app.</p><button class=\"btn\" id=\"a2go\">Get the calculator on your phone</button><button class=\"btn alt\" id=\"a2ok\">Later</button></div>",
+"<p class=\"small\" style=\"margin:8px 0 4px\">يوصلك الساعة كام؟</p><div class=\"chips\" id=\"pushPick\">": "<p class=\"small\" style=\"margin:8px 0 4px\">What time should it reach you?</p><div class=\"chips\" id=\"pushPick\">",
+"<button class=\"btn\" id=\"pushYes\" style=\"margin-top:10px\">أيوه، فكّرني كل يوم</button>": "<button class=\"btn\" id=\"pushYes\" style=\"margin-top:10px\">Yes, remind me every day</button>",
 "بي تي سي": "BTC",
 "ماستر جولد": "Master Gold",
 "جولد ايرا": "Gold Era",

@@ -161,6 +161,7 @@ select{width:100%;font-size:1.15rem;padding:11px;border-radius:12px;border:2px s
 .iosg .sheet{border-radius:18px;margin:10px auto 0;width:calc(100% - 20px);max-height:calc(100vh - 120px)}
 .iarrow{position:fixed;bottom:4px;width:140px;z-index:21;display:flex;flex-direction:column;align-items:center;color:#f6d77a;font-weight:900;font-size:1.05rem;text-shadow:0 1px 3px #000;animation:ibounce 1s ease-in-out infinite;pointer-events:none}
 .iarrow svg{width:56px;height:56px}
+.iarrow.up{bottom:auto;top:2px;flex-direction:column-reverse;width:auto}.iarrow.up.r{right:0;align-items:flex-end}.iarrow.up.l{left:0;align-items:flex-start}.iarrow.up svg{transform:rotate(180deg)}
 .iarrow span{background:#f6d77a;color:#1b1408;border-radius:999px;padding:3px 12px;font-size:.95rem;text-shadow:none;white-space:nowrap}
 .mpill .mi{display:inline-flex;vertical-align:middle;border-radius:8px;padding:2px 4px}
 .mpill.big{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#333}
@@ -1024,19 +1025,26 @@ function use(k){ once("u_" + k + "_dev", LS); once("real_dev", LS); }
     var r = ""; try{ r = document.referrer ? new URL(document.referrer).hostname : ""; }catch(e){}
     src = /google\./.test(r) ? "google" : /facebook|fb\./.test(r) ? "fb" : /(^|\.)t\.co$|twitter|x\.com/.test(r) ? "x" : /tiktok/.test(r) ? "tiktok" : /instagram/.test(r) ? "ig" : r ? "other" : "direct";
   }
+  // جاي من زرار «افتح في كروم»: نفس الشخص اللي اتعد في متصفح فيسبوك، فبنعلّم عليه إنه اتعد بدل ما نعدّه تاني
+  var a2l = params.get("a2") === "1" && !LS.getItem("gold_seen");
+  if (a2l) { try{
+    LS.setItem("gold_seen","1"); LS.setItem("gold_day", TODAY);
+    LS.setItem("gold_day_dev", new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()));
+    (params.get("d")||"").split(".").forEach(function(k){ if (/^[a-z0-9_]{2,40}$/.test(k)) LS.setItem("gold_once_" + k, "1"); });
+  }catch(e){} }
   var first = LS.getItem("gold_src1"); if (!first) { first = src; try{ LS.setItem("gold_src1", src); }catch(e){} }
   DSRC = first === "fbgroups" ? "fbg" : first === "gads" ? "gads" : first === "fb" ? "fb" : "oth";
   once("dev_" + DSRC, LS); once("open_dev", LS);
   // جهاز دخل النهارده: بيتعد مرة واحدة في اليوم لكل جهاز (العدّ بدأ 24 ديسمبر)
   try{ var tdk = dayKey(); try{ tdk = new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()); }catch(e){} if (!ME && LS.getItem("gold_day_dev") !== tdk) { LS.setItem("gold_day_dev", tdk); bump("day_dev"); } }catch(e){}
-  if (!RELANG) bump("visit");
+  if (!RELANG && !a2l) bump("visit");
   if (!LS.getItem("gold_seen")) { LS.setItem("gold_seen","1"); bump("visitor"); }
   // زيارة راجعة = الجهاز ده جه قبل كده في يوم تاني (العدّ ده بدأ 20 ديسمبر)
   var lastDay = LS.getItem("gold_day");
   if (lastDay && lastDay !== TODAY) { bump("return"); once("return_dev", LS); }
   LS.setItem("gold_day", TODAY);
   if (STANDALONE) { once("home_open"); }
-  SRC = src; once("src_"+src); SHOP = shopOn(); if (SHOP) { var h1 = document.querySelector("h1"); if (h1) h1.textContent = T("سعر السبيكة النهارده"); }
+  SRC = src; if (!a2l) once("src_"+src); SHOP = shopOn(); if (SHOP) { var h1 = document.querySelector("h1"); if (h1) h1.textContent = T("سعر السبيكة النهارده"); }
 })();
 
 /* ===== أدوات ===== */
@@ -1712,12 +1720,17 @@ function openSheet(){
   if (d.warn) h += '<p class="warn">' + d.warn + "</p>";
   h += '<ol class="steps">' + d.steps.map(function(t,i){ return '<li><span class="num">' + (i+1) + "</span><span>" + t + "</span></li>"; }).join("") + "</ol>";
   if (d.sm) h += '<p class="sm">' + d.sm + "</p>";
-  if (d.copy) h += T('<button class="btn" id="a2copy">انسخ اللينك</button>');
+  if (ENV === "fb_and") h += '<button class="btn" id="a2chrome">' + T("افتحها في كروم") + '</button>';
+  if (d.copy) h += '<button class="btn' + (ENV === "fb_and" ? " alt" : "") + '" id="a2copy">' + T("انسخ اللينك") + '</button>';
+  // سهم فوق بيشاور على التلات نقط (كروم أندرويد) أو زرار المشاركة (كروم آيفون). لو لغة الموبايل عربي القايمة بتبقى على الشمال
+  var chromeA = ENV === "ios_chrome" || (ENV === "android" && (/Chrome\//.test(UA) && !/OPR|EdgA|Firefox|Miui|Huawei|YaBrowser|SamsungBrowser/.test(UA) || (ME && params.get("ua") === "android")));
+  var upArrow = chromeA ? '<div class="iarrow up ' + (AR_UI ? "l" : "r") + '"><span>' + (ENV === "android" ? T("دوس ⋮ هنا فوق") : T("دوس المشاركة هنا فوق")) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="#f6d77a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="M5 12l7 7 7-7"/></svg></div>' : "";
   h += '<button class="btn ' + (d.copy ? "alt" : "") + '" id="a2ok">' + (d.copy ? T("رجوع") : T("تمام، فهمت")) + "</button></div>";
-  var bg = document.createElement("div"); bg.className = "sheetbg"; bg.id = "a2sheet"; bg.innerHTML = h;
+  var bg = document.createElement("div"); bg.className = "sheetbg"; bg.id = "a2sheet"; bg.innerHTML = h + upArrow;
   document.body.appendChild(bg); document.body.style.overflow = "hidden";
   bg.addEventListener("click", function(e){ if (e.target === bg) closeSheet(); });
   $("a2ok").addEventListener("click", closeSheet);
+  var ch = $("a2chrome"); if (ch) ch.addEventListener("click", function(){ closeSheet(); openInChrome(); });
   var cp = $("a2copy"); if (cp) cp.addEventListener("click", function(){ bump("a2hs_copy"); copy(SITE + "?src=home_copy"); cp.textContent = T("اتنسخ. افتح المتصفح والزقه"); });
   once("a2hs_sheet_" + ENV.replace(/[^a-z_]/g,""));
 }
@@ -1775,9 +1788,51 @@ function fillA2(){ Array.prototype.forEach.call(document.querySelectorAll(".a2hs
       (dp.userChoice || Promise.resolve({})).then(function(c){ if (c && c.outcome === "accepted") a2Done(); });
       return;
     }
+    if (ENV === "fb_and") { openInChrome(); return; }
+    if (ENV === "android" || ENV === "samsung") {
+      if (btn.disabled) return; btn.disabled = true; var lb = btn.querySelector("span"), ot = lb.textContent; lb.textContent = T("لحظة...");
+      waitPrompt(1500).then(function(dp){ btn.disabled = false; lb.textContent = ot; if (dp) runPrompt(dp); else openSheet(); }); return;
+    }
     if (ENV === "ios" || ENV === "ios26") openIOS(); else openSheet();
   });
 }); }
+function runPrompt(dp){
+  deferredPrompt = null; dp.prompt(); once("a2hs_prompt", LS);
+  (dp.userChoice || Promise.resolve({})).then(function(c){ if (c && c.outcome === "accepted") a2Done(); });
+}
+// كروم ساعات بيبعت إذن التنزيل بعد ما الصفحة تفتح بشوية، فبنستناه ثانية ونص قبل ما نعرض الخطوات
+function waitPrompt(ms){
+  return new Promise(function(ok){
+    if (deferredPrompt) return ok(deferredPrompt);
+    var t = setTimeout(function(){ window.removeEventListener("beforeinstallprompt", f); ok(deferredPrompt); }, ms);
+    function f(){ setTimeout(function(){ clearTimeout(t); ok(deferredPrompt); }, 0); }
+    window.addEventListener("beforeinstallprompt", f, {once:true});
+  });
+}
+// أندرويد من جوه فيسبوك أو انستجرام: بنفتح الصفحة في كروم على طول بضغطة، وهناك زرار التنزيل بيشتغل
+function openInChrome(){
+  bump("a2hs_chrome");
+  var s1 = (LS.getItem("gold_src1") || SRC || "fb").replace(/[^a-z0-9_-]/g,"").slice(0,20) || "fb";
+  var dn = []; try{ Object.keys(LS).forEach(function(k){ if (k.indexOf("gold_once_") === 0) dn.push(k.slice(10)); }); }catch(e){}
+  dn.push("dev_" + DSRC, "open_dev");
+  var path = "/?src=" + s1 + "&a2=1&d=" + dn.filter(function(k,i){ return /^[a-z0-9_]{2,40}$/.test(k) && dn.indexOf(k) === i; }).join(".");
+  location.href = "intent://" + location.host + path + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent("https://" + location.host + path) + ";end";
+  // لو كروم ما فتحش (مش متسطب أو التطبيق منعه)، نوريه الخطوات ونسخ اللينك
+  setTimeout(function(){ if (!document.hidden) openSheet(); }, 1800);
+}
+// جاي من زرار «افتح في كروم»: نعرضله زرار التنزيل في نص الشاشة على طول
+if (params.get("a2") === "1" && !STANDALONE && !LS.getItem("gold_a2hs") && (ENV === "android" || ENV === "samsung")) {
+  once("a2hs_land", LS);
+  try{ var cu = new URL(location.href); cu.searchParams.delete("a2"); cu.searchParams.delete("d"); history.replaceState(null, "", cu.toString()); }catch(e){}
+  waitPrompt(4000).then(function(){
+    closeSheet();
+    var h = T('<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a2t"><h3 id="a2t">فاضل ضغطة واحدة</h3><p class="why">دوس على الزرار، وبعدين «تثبيت»، والحاسبة هتبقى على شاشة موبايلك زي أي تطبيق.</p><button class="btn" id="a2go">نزّل الحاسبة على موبايلك</button><button class="btn alt" id="a2ok">بعدين</button></div>');
+    var bg = document.createElement("div"); bg.className = "sheetbg"; bg.id = "a2sheet"; bg.innerHTML = h;
+    document.body.appendChild(bg); document.body.style.overflow = "hidden";
+    $("a2ok").addEventListener("click", closeSheet);
+    $("a2go").addEventListener("click", function(){ bump("a2hs_tap"); once("a2hs_tap_dev", LS); var dp = deferredPrompt; closeSheet(); if (dp) runPrompt(dp); else openSheet(); });
+  });
+}
 fillA2();
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
 
@@ -1861,6 +1916,14 @@ function pushOffer(force){
     pushSub().then(function(sub){ if (done && !sub) return; done = true; pushDraw(sub && LS.getItem("gold_push_daily") !== "0" ? "on" : "ask"); }).catch(function(){ if (!done) { done = true; pushDraw("ask"); } });
   });
 }
+if (STANDALONE && pushOK() && !LS.getItem("gold_push_was") && !LS.getItem("gold_push_app")) {
+  try{ LS.setItem("gold_push_app", "1"); }catch(e){}
+  setTimeout(function(){
+    var box = $("pushBox"), st = $("shopTop"); if (!box || !st) return;
+    var pt = $("pushTop"); if (!pt) { pt = document.createElement("div"); pt.id = "pushTop"; st.parentNode.insertBefore(pt, st); }
+    pt.appendChild(box); once("push_app_offer", LS); pushOffer(true);
+  }, 600);
+}
 // زرار التذكير فوق: ظاهر على طول، ويفتح صندوق التذكير تحت السعر
 (function(){
   var b = $("pushLnk"); if (!b) return;
@@ -1883,7 +1946,15 @@ function pushDraw(st){
     // بنربط التذكير بحسبته هو: «فلوسك بقت تجيب كام» أقرب له من «سعر الدهب» وخلاص
     var mine = last && !last.none && last.amount ? fmt(last.amount) : "";
     box.innerHTML = (mine ? T('<p><b>تحب نقولك كل يوم الـ ') + mine + T(' جنيه بتوعك بقت تجيب كام جرام؟</b> إشعار واحد في اليوم بسعر الدهب، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p>')
-      : T('<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p>')) + T('<button class="btn" id="pushYes">أيوه، فكّرني كل يوم</button>');
+      : T('<p><b>تحب نبعتلك سعر الدهب كل يوم؟</b> إشعار واحد بس في اليوم، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p>')) +
+      // بيختار الساعة قبل ما يفعّل، والزرار الكبير بيفعّل على الساعة المختارة بضغطة واحدة
+      T('<p class="small" style="margin:8px 0 4px">يوصلك الساعة كام؟</p><div class="chips" id="pushPick">') +
+      [["09:00",T("9 الصبح")],["13:00",T("1 الضهر")],["20:00",T("8 بالليل")]].map(function(x){ var c = (LS.getItem("gold_push_t") || "09:00") === x[0]; return '<button class="chip' + (c ? ' on' : '') + '" data-t="' + x[0] + '" aria-pressed="' + c + '">' + (c ? "✓ " : "") + x[1] + '</button>'; }).join("") + '</div>' +
+      T('<button class="btn" id="pushYes" style="margin-top:10px">أيوه، فكّرني كل يوم</button>');
+    Array.prototype.forEach.call(box.querySelectorAll("#pushPick .chip"), function(c){ c.onclick = function(){
+      try{ LS.setItem("gold_push_t", c.getAttribute("data-t")); }catch(e){} bump("push_pick");
+      Array.prototype.forEach.call(box.querySelectorAll("#pushPick .chip"), function(x){ var on = x === c; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); x.textContent = (on ? "✓ " : "") + x.textContent.replace(/^✓ /, ""); });
+    }; });
     $("pushYes").onclick = pushOn;
   } else if (st === "on") {
     try{ LS.setItem("gold_push_was", "1"); }catch(e){}
@@ -1937,7 +2008,7 @@ function pushOn(){
     }).then(function(r){
       if (!r.ok) throw 0;
       LS.setItem("gold_push_daily", "1"); zSync();
-      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast(had ? T("تمام، سعر الدهب هيوصلك كل يوم. اختار الساعة اللي تحبها تحت") : T("تمام، بعتنالك أول إشعار دلوقتي. اختار الساعة اللي تحبها تحت"));
+      once("push_on_dev", LS); bump("push_on"); LS.setItem("gold_push_day", TODAY); pushDraw("on"); toast(T("تمام، سعر الدهب هيوصلك كل يوم الساعة ") + tLabel(LS.getItem("gold_push_t") || "09:00"));
     });
   }).catch(function(){ bump("push_err"); if (b) { b.disabled = false; b.textContent = T("أيوه، فكّرني كل يوم"); } toast(T("ما عرفناش نفعّل التذكير، جرّب تاني")); });
 }
