@@ -1959,16 +1959,14 @@ function pushDraw(st){
     $("pushYes").onclick = pushOn;
   } else if (st === "on") {
     try{ LS.setItem("gold_push_was", "1"); }catch(e){}
-    var t = LS.getItem("gold_push_t") || "09:00";
+    // التذكير بيتبعت 3 مرات بس في اليوم (9 الصبح و1 الضهر و8 بالليل)، فأي وقت قديم بنعرضه على أقرب مرة بعده
+    var t = LS.getItem("gold_push_t") || "09:00"; t = t <= "09:00" ? "09:00" : t <= "13:00" ? "13:00" : t <= "20:00" ? "20:00" : "09:00";
     box.innerHTML = T('<p>✓ <b>التذكير شغال.</b> هيوصلك سعر الدهب كل يوم الساعة <b>') + tLabel(t) + '</b>.</p>' +
       T('<p class="small" style="margin:8px 0 4px">تحب يوصلك إمتى؟</p><div class="chips" id="pushT">') +
       [["09:00",T("9 الصبح")],["13:00",T("1 الضهر")],["20:00",T("8 بالليل")]].map(function(x){ return '<button class="chip' + (x[0] === t ? ' on' : '') + '" data-t="' + x[0] + '">' + x[1] + '</button>'; }).join("") +
-      T('<button class="chip" id="pushOther">وقت تاني</button></div>') +
-      '<div class="hide" id="pushOtherBox" style="margin-top:8px"><input type="time" id="pushTime" value="' + t + T('" style="font-size:1.3rem;padding:10px;border-radius:12px;border:2px solid #c9a24a;width:100%"><button class="btn alt" id="pushTimeSave" style="margin-top:8px">احفظ الوقت ده</button></div>') +
+      '</div>' +
       T('<button class="lnk back1" id="pushOff" style="margin-top:8px">وقّف التذكير اليومي</button>');
     Array.prototype.forEach.call(box.querySelectorAll("#pushT .chip[data-t]"), function(c){ c.onclick = function(){ pushTime(c.getAttribute("data-t")); }; });
-    $("pushOther").onclick = function(){ $("pushOtherBox").classList.remove("hide"); try{ $("pushTime").focus(); }catch(e){} };
-    $("pushTimeSave").onclick = function(){ var v = $("pushTime").value; if (/^\d\d:\d\d$/.test(v)) pushTime(v); };
     $("pushOff").onclick = pushOff;
   } else if (st === "ios") {
     once("push_ask_ios", LS);
