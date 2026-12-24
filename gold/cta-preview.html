@@ -1387,7 +1387,7 @@ $("shImg").addEventListener("click", function(){
   x.fillStyle = "#e3b341"; x.fillRect(60,60,960,10);
   x.direction = "rtl"; x.textAlign = "right";
   var F = 'system-ui, "Noto Sans Arabic", Tahoma, sans-serif';
-  function line(t, y, size, color, weight){ x.font = (weight||"700") + " " + size + "px " + F; x.fillStyle = color; x.fillText(t, 1020, y); }
+  function line(t, y, size, color, weight){ x.font = (weight||"700") + " " + size + "px " + F; x.fillStyle = color; x.fillText(t, 1020, y, 960); }
   // الصورة فيها سعر النهارده بس، من غير المبلغ ولا الجرامات ولا أي حاجة من حسبة الزائر
   var dd = new Date(), b10 = BARS[wIdx(10)] || BARS[3];
   line(T("سعر الدهب النهارده ") + dd.getDate() + " " + AR_M[dd.getMonth()], 190, 64, "#f5efe3", "800");
@@ -1486,7 +1486,7 @@ function openBuy(){
   var gl = MODE !== "own" && last && !last.none && last.g ? T("سعر الـ ") + g1(last.g) + T(" جرام بتوعك النهارده") : T("سعر الدهب النهارده"); $("bGr").textContent = gl;
   try{ $("bArea").focus(); }catch(e){}
 }
-$("bPhone").addEventListener("input", function(){ if (bNudged) { var hv = !!$("bPhone").value.trim(); $("bSend").textContent = T(hv ? "ابعتلي على الواتساب" : "ابعت من غير رقم"); $("bSend").classList.toggle("sec", !hv); var h=$("bHint"); if (h.className.indexOf("nudge")>=0 && $("bPhone").value.trim()) { h.textContent=""; h.className="hint"; } } });
+$("bPhone").addEventListener("input", function(){ if (bNudged) { var hv = !!$("bPhone").value.trim(); $("bSend").textContent = T(hv ? "ابعتلي على الواتساب" : "ابعت من غير رقم"); $("bSend").classList.toggle("sec", !hv); var h=$("bHint"); if (/err|nudge/.test(h.className) && $("bPhone").value.trim()) { h.textContent=""; h.className="hint"; } } });
 $("buyForm").addEventListener("submit", function(e){
   e.preventDefault();
   var area = $("bArea").value.replace(/[<>=+@]/g,"").replace(/\s+/g," ").trim().slice(0,40), h = $("bHint");
