@@ -618,7 +618,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
 @media (prefers-reduced-motion:reduce){#res.flash{animation:none;outline:3px solid var(--md-success,#146c2e)}}
 .buy.quiet .btn.buy1{background:transparent!important;box-shadow:none!important;animation:none!important;color:var(--md-primary)!important;font-size:.98rem!important;font-weight:700!important;min-height:44px;text-decoration:underline;border:0!important}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="rdcss">
 /* ===== التصميم الجديد (ديسمبر 2026): موبايل زي التطبيق، وكمبيوتر بعمودين. نفس نظام Material 3، بأسطح دهبي وأسود دافي ===== */
 :root{
@@ -639,7 +639,7 @@ body.rd :focus-visible{outline:3px solid var(--rd-gold-lo)!important;outline-off
 body.rd .tp b,body.rd .big-res em,body.rd .urow b,body.rd .tbl td.n{font-variant-numeric:tabular-nums}
 
 /* شريط فوق */
-.rdbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:var(--s3);height:60px;padding:0 var(--s4);background:var(--rd-ink);color:var(--rd-on-ink)}
+.rdbar{position:relative;z-index:40;display:flex;align-items:center;gap:var(--s3);height:60px;padding:0 var(--s4);background:var(--rd-ink);color:var(--rd-on-ink)}
 .rdlogo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-height:48px}
 .rdlogo i{width:34px;height:34px;border-radius:10px;background:var(--rd-goldgrad);display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
 .rdlogo i svg{width:20px;height:20px;color:#3a2806}
@@ -667,14 +667,14 @@ body.rd #todayP .tp:first-child span::before{content:"";display:inline-block;wid
 @keyframes rdLive{0%{box-shadow:0 0 0 0 rgba(91,212,124,.55)}70%{box-shadow:0 0 0 8px rgba(91,212,124,0)}100%{box-shadow:0 0 0 0 rgba(91,212,124,0)}}
 @media (prefers-reduced-motion:reduce){body.rd #todayP .tp:first-child span::before{animation:none}}
 body.rd #tpNote{color:var(--rd-on-ink2)!important;margin:var(--s3) 0 0!important;position:relative;z-index:1}
-body.rd #tpNote .tpref{color:var(--rd-gold)!important;border:1px solid rgba(233,196,106,.35);border-radius:999px;padding:0 14px!important;min-height:40px}
+body.rd #tpNote .tpref{color:var(--rd-gold)!important;border:1px solid rgba(233,196,106,.35);border-radius:999px;padding:0 16px!important;min-height:48px}
 body.rd .ptime.old,body.rd #tpNote .old{color:#ffb4a2!important}
 
 /* الكروت والزراير */
 body.rd .card{border-radius:var(--r-l)!important;box-shadow:var(--rd-elev)!important;padding:20px!important}
 body.rd #calcCard{margin-top:var(--s5)!important}
 body.rd label.big,body.rd #amtLabel{font-size:1.3rem!important}
-body.rd input[type=text],body.rd input[type=tel]{border-radius:16px!important;min-height:60px;font-size:1.45rem!important;background:var(--md-surface-low)!important;border:1.5px solid transparent!important}
+body.rd input[type=text],body.rd input[type=tel]{border-radius:16px!important;min-height:60px;font-size:1.45rem!important;background:var(--md-surface-low)!important;border:1.5px solid transparent!important;border-bottom:2px solid var(--md-outline)!important}
 body.rd input[type=text]:focus,body.rd input[type=tel]:focus{background:#fff!important;border:2px solid var(--rd-gold-lo)!important}
 body.rd #go,body.rd .btn.buy1,body.rd .pushbox #pushYes{background:var(--rd-ink)!important;color:var(--rd-gold-hi)!important;min-height:56px;font-size:1.08rem!important;font-weight:700!important;box-shadow:0 6px 18px rgba(21,16,10,.18)!important}
 body.rd #go:hover,body.rd .btn.buy1:hover{background:var(--rd-ink3)!important}
@@ -682,7 +682,7 @@ body.rd .seg{background:var(--md-surface-low);border-radius:999px;padding:4px;ga
 body.rd .segb{border-radius:999px!important;min-height:48px}
 body.rd .segb.on{background:var(--rd-ink)!important;color:var(--rd-gold-hi)!important}
 body.rd #calcCard .chip{border-radius:14px!important;min-height:48px;background:var(--md-surface-low)!important;border-color:transparent!important;font-weight:600}
-body.rd .big-res em{background:linear-gradient(135deg,#c99a2e 0%,#9a6c00 55%,#6e4c00 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;font-size:2.6rem!important;filter:drop-shadow(0 1px 0 rgba(120,80,0,.25))}
+body.rd .big-res em{background:linear-gradient(135deg,#8a6100 0%,#5e4100 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;font-size:2.6rem!important;filter:drop-shadow(0 1px 0 rgba(120,80,0,.25))}
 body.rd .note,body.rd .pushbox,body.rd .back{border-radius:var(--r-m)!important}
 body.rd .usdcard .urow b{font-weight:700}
 body.rd .tools .trow{min-height:64px}
@@ -695,7 +695,7 @@ body.rd footer{padding-bottom:var(--s4)}
 @media (max-width:1023px){
   body.rd{padding-bottom:calc(var(--rd-nav-h) + env(safe-area-inset-bottom))}
   .rdnav{display:flex;position:fixed;inset:auto 0 0 0;z-index:50;height:calc(var(--rd-nav-h) + env(safe-area-inset-bottom));padding:6px 4px env(safe-area-inset-bottom);background:#fffdf9;box-shadow:0 -1px 0 rgba(40,28,6,.08),0 -6px 20px rgba(40,28,6,.06)}
-  .rdnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;border:0;background:none;font:inherit;color:#4d4639;font-size:.82rem;font-weight:500;cursor:pointer;padding:6px 0 0;min-height:56px;-webkit-tap-highlight-color:transparent}
+  .rdnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;border:0;background:none;font:inherit;color:#4d4639;font-size:.92rem;font-weight:500;cursor:pointer;padding:6px 0 0;min-height:56px;-webkit-tap-highlight-color:transparent}
   .rdnav button i{display:grid;place-items:center;width:64px;height:32px;border-radius:999px;transition:background .2s}
   .rdnav button svg{width:24px;height:24px}
   .rdnav button[aria-current=page]{color:#1f1606;font-weight:700}
@@ -708,7 +708,9 @@ body.rd footer{padding-bottom:var(--s4)}
   body.rd.rdtabs:not([data-tab=calc]) header .h1sub{display:none}
   body.rd.rdtabs .tools{margin-top:var(--s5)!important}
   body.rd.rdtabs .tools .trow{border-radius:var(--r-l)!important;border-bottom:0!important;box-shadow:var(--rd-elev)!important}
-  body.rd.rdtabs[data-tab=zakat] #zakBox>summary,body.rd.rdtabs[data-tab=more] #faqBox>summary{display:none!important}
+  body.rd.rdtabs[data-tab=more] #faqBox>summary{display:none!important}
+  body.rd.rdtabs[data-tab=more] .tools button.trow[data-p]{display:flex!important}
+  body.rd.rdtabs[data-tab=calc] footer{display:block!important}
   body.rd.rdtabs[data-tab=more] #faqBox{background:none!important;box-shadow:none!important;padding:0!important}
   body.rd.rdtabs[data-tab=more] #faqBox details{background:#fff;border-radius:20px;box-shadow:var(--rd-elev);padding:6px 16px;margin:0 0 10px}
   body.rd.rdtabs[data-tab=more] #faqBox details summary{min-height:52px;display:flex;align-items:center;font-weight:700;color:var(--md-on-surface)!important;font-size:1rem}
@@ -722,7 +724,7 @@ body.rd footer{padding-bottom:var(--s4)}
 /* ===== الكمبيوتر: شريط روابط فوق وعمودين ===== */
 @media (min-width:1024px){
   body.rd{background:var(--md-surface)!important}
-  .rdbar{height:68px;padding:0 max(24px,calc((100vw - 1200px)/2))}
+  .rdbar{height:68px}
   .rdlinks{display:flex;gap:4px;margin-inline-start:24px}
   .rdlinks a{color:var(--rd-on-ink2);text-decoration:none;font-weight:500;padding:0 16px;min-height:48px;display:inline-flex;align-items:center;border-radius:999px}
   .rdlinks a:hover{background:rgba(255,255,255,.08);color:var(--rd-on-ink)}
@@ -745,6 +747,25 @@ body.rd footer{padding-bottom:var(--s4)}
   body.rd #tpMore{display:none!important}
   body.rd footer{max-width:760px;margin-inline:auto!important}
 }
+
+body.rd{overflow-x:clip}
+body.rd .sheetbg,body.rd .iosg{z-index:100!important}
+body.rd:has(#tpTime:empty) #todayP .tp:first-child span::before{display:none}
+@media (forced-colors:active){body.rd #todayP .tp:first-child b,body.rd .big-res em{background:none!important;-webkit-text-fill-color:CanvasText;color:CanvasText!important}}
+body.rd .zrow input[type=text]{min-height:48px;font-size:1.15rem!important}
+@media (max-width:1023px){
+  body.rd.rdtabs:not([data-tab=calc]) header{padding-bottom:var(--s3)!important;border-radius:0 0 24px 24px}
+  body.rd.rdtabs:not([data-tab=calc]) header h1{font-size:1rem!important;margin-top:var(--s2)!important}
+  body.rd.rdtabs:not([data-tab=calc]) #todayP{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  body.rd.rdtabs:not([data-tab=calc]) #todayP .tp{padding:10px!important}
+  body.rd.rdtabs:not([data-tab=calc]) #todayP .tp:first-child{grid-column:auto;padding:10px!important}
+  body.rd.rdtabs:not([data-tab=calc]) #todayP .tp span{font-size:.8rem!important}
+  body.rd.rdtabs:not([data-tab=calc]) #todayP .tp b,body.rd.rdtabs:not([data-tab=calc]) #todayP .tp:first-child b{font-size:1.1rem!important}
+  body.rd.rdtabs:not([data-tab=calc]) #tpNote{display:none!important}
+  body.rd.rdtabs[data-tab=zakat] #zakBox>summary{min-height:72px}
+}
+@media (min-width:1024px){ .rdbar{padding:0 max(24px,calc((100vw - 1200px)/2 + 24px))} }
+@media (max-width:1023px){ body.rd.rdtabs[data-tab=zakat] h2#rd-zakat{display:none!important} }
 </style>
 </head>
 <body>
@@ -2485,9 +2506,9 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     calc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v3h12V5a1 1 0 0 0-1-1H7zm-1 6v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9H6zm2 2h2v2H8v-2zm4 0h2v2h-2v-2zm-4 4h2v2H8v-2zm4 0h2v2h-2v-2zm4-4h2v6h-2v-6z"/></svg>',
     prices:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 17.5 9 11.5l4 4 6.6-6.6L21 10.3V5h-5.3l1.4 1.4L13 12.5l-4-4-7.4 7.5L3 17.5zM3 20h18v2H3z"/></svg>',
     zakat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c3.9 0 7 1.6 7 3.5S15.9 9 12 9 5 7.4 5 5.5 8.1 2 12 2zm7 6.1v2.4C19 12.4 15.9 14 12 14s-7-1.6-7-3.5V8.1C6.4 9.3 9 10 12 10s5.6-.7 7-1.9zm0 5v2.4C19 17.4 15.9 19 12 19s-7-1.6-7-3.5v-2.4C6.4 14.3 9 15 12 15s5.6-.7 7-1.9zm0 5v.4C19 20.4 15.9 22 12 22s-7-1.6-7-3.5v-.4C6.4 19.3 9 20 12 20s5.6-.7 7-1.9z"/></svg>',
-    more:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2H4V5zm0 6h16v2H4v-2zm0 6h16v2H4v-2z"/></svg>'
+    more:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-.1 11.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 6c2.2 0 3.8 1.4 3.8 3.3 0 1.4-.8 2.3-2 3-.7.4-.9.7-.9 1.3v.4h-2v-.6c0-1.2.6-1.9 1.6-2.5.9-.5 1.3-.9 1.3-1.6 0-.8-.7-1.4-1.8-1.4-1 0-1.8.6-1.9 1.6H8.2C8.3 7.4 9.8 6 12 6z"/></svg>'
   };
-  var TABS=[["calc",L("الحاسبة","Calculator")],["prices",L("الأسعار","Prices")],["zakat",L("الزكاة","Zakat")],["more",L("أسئلة وأكتر","More")]];
+  var TABS=[["calc",L("الحاسبة","Calculator")],["prices",L("الأسعار","Prices")],["zakat",L("الزكاة","Zakat")],["more",L("أسئلة","Questions")]];
 
   /* شريط فوق */
   var bar=d.createElement("div"); bar.className="rdbar";
@@ -2520,17 +2541,20 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   navEl.innerHTML=TABS.map(function(t){return '<button type="button" data-go="'+t[0]+'"><i>'+IC[t[0]]+'</i><span>'+t[1]+'</span></button>';}).join("");
   B.appendChild(navEl);
   var mq=window.matchMedia("(max-width:1023px)"), cur="calc";
+  try{ var sv=sessionStorage.getItem("rd_tab"); if(sv && /^(calc|prices|zakat|more)$/.test(sv)) cur=sv; sessionStorage.removeItem("rd_tab"); }catch(e){}
   function panelOf(el){ while(el && el!==B){ if(el.classList && el.classList.contains("rdmain")) return "calc"; var p=el.getAttribute&&el.getAttribute("data-p"); if(p) return p.split(" ")[0]; el=el.parentNode; } return ""; }
   function reveal(t){
     if(t==="prices" && pc) pc.classList.remove("hide");
-    if(t==="zakat" && zk && !zk.open) zk.open=true;
+    if(t==="prices"){ var hb=$("histBox"); if(hb && !hb.open) hb.open=true; }
     if(t==="more" && fq && !fq.open && mq.matches) fq.open=true;
   }
+  var pos={};
   function setTab(t, how){
+    if(how==="tap"){ if(t===cur){ try{ window.scrollTo({top:0,behavior:"smooth"}); }catch(e){} return; } pos[cur]=window.scrollY; }
     cur=t; B.setAttribute("data-tab",t);
     Array.prototype.forEach.call(navEl.querySelectorAll("button"),function(b){ if(b.getAttribute("data-go")===t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
     reveal(t);
-    if(how==="tap"){ try{ window.scrollTo({top:0,behavior:"instant"}); }catch(e){ window.scrollTo(0,0); } }
+    if(how==="tap"){ var y=pos[t]||0; try{ window.scrollTo({top:y,behavior:"instant"}); }catch(e){ window.scrollTo(0,y); } }
   }
   function apply(){ if(mq.matches){ B.classList.add("rdtabs"); setTab(cur); } else { B.classList.remove("rdtabs"); if(pc) pc.classList.remove("hide"); } }
   if(mq.addEventListener) mq.addEventListener("change",apply); else if(mq.addListener) mq.addListener(apply);
@@ -2544,7 +2568,11 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   }
   navEl.addEventListener("click",function(e){ var b=e.target.closest("button[data-go]"); if(b) go(b.getAttribute("data-go"),"m"); });
   bar.addEventListener("click",function(e){ var a=e.target.closest("a[data-go]"); if(a){ e.preventDefault(); go(a.getAttribute("data-go"),"d"); } });
-  var lb=$("rdLang"); if(lb) lb.addEventListener("click",function(){ var o=$("langBtn"); if(o) o.click(); });
+  var lb=$("rdLang"); if(lb) lb.addEventListener("click",function(){ try{ sessionStorage.setItem("rd_tab",cur); }catch(e){} var o=$("langBtn"); if(o) o.click(); });
+  var ob=$("langBtn"); if(ob) ob.addEventListener("click",function(){ try{ sessionStorage.setItem("rd_tab",cur); }catch(e){} },true);
+  /* أول ضغطة في الزيارة على شريط التنقل بتتعد «nav» بدل «other» (عدّاد جديد) */
+  window.addEventListener("click",function(e){ try{ if(!e.target.closest(".rdnav,.rdbar")) return; if(sessionStorage.getItem("gold_ft")) return; sessionStorage.setItem("gold_ft","nav"); if(window.gOnce) window.gOnce("ft_nav"); }catch(x){} },true);
+  try{ var tc=d.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute("content","#15100a"); }catch(e){}
 })();
 </script>
 </body>
