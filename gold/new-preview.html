@@ -935,6 +935,15 @@ html[data-theme=dark] body.d2 .chip.on{background:var(--tint)!important;color:va
 body.d2 #res,body.d2 #d2alt{container-type:inline-size}
 body.d2 #res .big-res em,body.d2 #d2alt .big-res em{font-size:clamp(28px,12cqw,46px)!important;white-space:nowrap}
 @container (max-width:340px){ body.d2 #todayP .tp{padding:8px 3px!important} }
+/* من نتيجة القياس: الرسمة وجدول الأوزان مع الكلام الكبير */
+@media (max-width:859px){.d2split2{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:300px){ .desk{zoom:.82} }
+@container (max-width:262px){ .desk{zoom:.7} }
+body.d2 #tblBox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.d2 #tblBox .tbl{width:100%;border-collapse:collapse}
+body.d2 #tblBox .tbl th,body.d2 #tblBox .tbl td{padding:8px 4px!important;font-size:15px!important;white-space:normal}
+@container (max-width:300px){ body.d2 #tblBox .tbl th,body.d2 #tblBox .tbl td{font-size:13.5px!important;padding:6px 2px!important} }
+.d2band{container-type:inline-size}
 </style>
 </head>
 <body>
