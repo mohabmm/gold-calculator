@@ -768,10 +768,14 @@ body.d2 .d2foot footer .langbtn{margin:0 0 10px!important;display:inline-flex!im
 body.d2 .toast{bottom:calc(16px + env(safe-area-inset-bottom))!important}
 body.d2 .sheetbg,body.d2 .iosg{z-index:100!important}
 
-@media (max-width:379px){
+.d2hero,.d2band{container-type:inline-size}
+@container (max-width:340px){
  body.d2 .d2head header h1{font-size:26px!important}
  body.d2 #calcCard .chips{grid-template-columns:1fr 1fr}
- .desk{gap:14px} .scale{width:160px} .d2sbody{width:160px} .plate{width:130px} .calc{width:112px}
+ body.d2 #todayP{gap:6px}
+ body.d2 #todayP .tp{padding:8px 4px!important}
+ body.d2 #todayP .tp span{font-size:13px!important}
+ .desk{gap:14px} .scale{width:150px} .d2sbody{width:150px} .plate{width:124px} .calc{width:108px}
 }
 @media (min-width:620px){
  body.d2{font-size:18px!important}
