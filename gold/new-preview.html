@@ -664,7 +664,9 @@ body.d2 .d2box label.big,body.d2 .d2box #amtLabel{font-size:18px!important;font-
 .d2down svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
 
 /* ===== الاختيارات والخانات والزراير على طريقة الملف ===== */
-body.d2 .seg{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;background:none!important;border:0!important;padding:0!important;margin:0 0 4px!important}
+body.d2 .seg{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;background:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:0!important;margin:12px 0 6px!important}
+body.d2 .seg .segb.on::before{content:none!important}
+.d2steps[hidden]{display:none!important}
 body.d2 .seg .segb{position:relative;min-height:56px;border:1px solid var(--edge)!important;border-radius:14px!important;background:var(--card)!important;color:var(--ink)!important;font:600 17px/1.3 "Mada",sans-serif!important;padding:6px!important}
 body.d2 .seg .segb.on{background:var(--main)!important;border-color:var(--main)!important;color:#fff!important}
 body.d2 .seg .segb.on::after{content:"✓";position:absolute;top:-10px;inset-inline-start:-6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#21170a;border:2px solid var(--card);font:700 14px/1 Tahoma,sans-serif}
