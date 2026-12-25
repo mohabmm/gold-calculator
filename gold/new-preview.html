@@ -2906,13 +2906,13 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   function vis(e){ if(!e.getClientRects().length) return false; var cs=getComputedStyle(e); if(cs.visibility==="hidden"||cs.display==="none") return false; if(e.clientWidth<=1&&e.clientHeight<=1&&cs.overflow==="hidden") return false; return true; }
   function hiddenUp(e){ while(e){ var cs=getComputedStyle(e); if(cs.clipPath&&cs.clipPath!=="none") return true; e=e.parentElement; } return false; }
   function measure(tag,acc){
-    var W=H.clientWidth; if(H.style.width) W=parseFloat(H.style.width);
+    var hr=H.getBoundingClientRect(), L0=hr.left, R0=hr.right;
     var root=document.querySelector("dialog[open]")||document.body, n0=0;
     Array.prototype.forEach.call(root.querySelectorAll("*"),function(e){
       if(e.closest("#d2audit,svg,.d2pic,option,select")) return;
       if(!vis(e)||hiddenUp(e)) return; n0++;
       var cs=getComputedStyle(e), r=e.getBoundingClientRect(), ox=cs.overflowX;
-      if(cs.position!=="fixed" && r.width>0 && (r.right>W+1||r.left<-1) && !(root.tagName==="DIALOG")) add(acc,"VIEW "+path(e),tag);
+      if(cs.position!=="fixed" && r.width>0 && (r.right>R0+1||r.left<L0-1) && !(root.tagName==="DIALOG")) add(acc,"VIEW "+path(e),tag);
       if(e.scrollWidth>e.clientWidth+1 && e.clientWidth>1 && ox!=="auto" && ox!=="scroll" && !/^(path|html|body)$/i.test(e.tagName)) add(acc,"SCROLLW+"+(e.scrollWidth-e.clientWidth)+" "+path(e)+" «"+(e.textContent||"").trim().slice(0,24)+"»",tag);
     });
     var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, rg=document.createRange();
@@ -2954,6 +2954,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     }
     var dl=document.querySelector("dialog[open]"); if(dl) dl.close();
     var keys=Object.keys(acc);
+    keys.sort(function(a,b){ var o=function(k){ return k.indexOf("TEXT")===0?0:k.indexOf("SCROLLW")===0?1:2; }; return o(a)-o(b); });
     var lines=keys.map(function(k){ var v=acc[k]; return k+"  ["+v.length+"x: "+v.slice(0,4).join(", ")+(v.length>4?"…":"")+"]"; });
     var d=document.createElement("pre"); d.id="d2audit";
     d.textContent="AUDIT "+location.search+" lang="+H.lang+" theme="+(H.getAttribute("data-theme")||"light")+" configs="+cnt+" issues="+keys.length+" secs="+Math.round((Date.now()-t0)/1000)+"\n"+lines.slice(0,60).join("\n");
