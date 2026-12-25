@@ -2856,7 +2856,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
           (KIND==="coin"
             ? '<p class="big-res" tabindex="-1">'+L("تقدر تجيب ","You can get ")+'<em>'+it.map(function(x){ return x[1]+" "+CN[x[0]]; }).join(L(" و"," + "))+'</em></p><p class="small">'+L("يعني ","That is ")+nf(g)+L(" جرام دهب عيار 21"," g of 21K gold")+'</p>'
             : '<p class="big-res" tabindex="-1">'+L("تقدر تجيب حوالي ","You can get about ")+'<em>'+nf(g,1)+L(" جرام"," g")+'</em> '+L("دهب عيار ","gold ")+kar+(EN?"K":"")+'</p>')+
-          (KIND==="coin" ? '<div class="d2pieces">'+it.map(function(x){ return '<div><span class="d2coin d2c'+x[0]+'" aria-hidden="true">×'+x[1]+'</span><span>'+CN[x[0]]+'<small> ('+x[0]+L(" جرام"," g")+')</small></span></div>'; }).join("")+'</div>'
+          (KIND==="coin" ? '<div class="d2pieces">'+it.map(function(x){ return '<div><span class="d2coin d2c'+x[0]+'" aria-hidden="true" dir="ltr">×'+x[1]+'</span><span>'+CN[x[0]]+'<small> ('+x[0]+L(" جرام"," g")+')</small></span></div>'; }).join("")+'</div>'
             : '<div class="d2jw">'+SVG.jewel+'<p>'+L("كل قطعة ليها وزنها. اختار قطعة أو أكتر في حدود الوزن ده، والسعر النهائي على ميزان المحل.","Each piece has its own weight. Pick one or more within this weight; the final price is on the shop's scale.")+'</p></div>')+
           '<dl class="d2facts"><div><dt>'+L("هتدفع حوالي","You'd pay about")+'</dt><dd><b>'+nf(cost)+L(" جنيه"," EGP")+'</b></dd></div>'+
           '<div><dt>'+(ty?L("منها مصنعية ودمغة (رقم المحل)","Of which making and hallmark (shop's figure)"):L("منها مصنعية ودمغة (تقدير)","Of which making and hallmark (estimate)"))+'</dt><dd>'+nf(mk)+L(" جنيه"," EGP")+'</dd></div>'+
