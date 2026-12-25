@@ -618,6 +618,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
 @media (prefers-reduced-motion:reduce){#res.flash{animation:none;outline:3px solid var(--md-success,#146c2e)}}
 .buy.quiet .btn.buy1{background:transparent!important;box-shadow:none!important;animation:none!important;color:var(--md-primary)!important;font-size:.98rem!important;font-weight:700!important;min-height:44px;text-decoration:underline;border:0!important}
 </style>
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kufam:wght@600;700&family=Mada:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>try{var _w=+new URLSearchParams(location.search).get("w");if(_w>=300&&_w<=480)document.write("<style>html{width:"+_w+"px!important;overflow-x:hidden}</style>");}catch(e){}</script>
 <style id="d2css">
@@ -630,17 +631,18 @@ html{scroll-padding:20px 0 40px}
 body.d2{background:var(--bg)!important;color:var(--ink)!important;font:400 17px/1.7 "Mada",Tahoma,"Noto Sans Arabic",sans-serif!important;overflow-x:clip}
 html[lang=en] body.d2{font-family:"Mada","Segoe UI",system-ui,sans-serif!important}
 body.d2 h1,body.d2 h2,body.d2 .d2logo,body.d2 .big-res,body.d2 .tp b{font-family:"Kufam",Tahoma,sans-serif!important}
-body.d2 :focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+body.d2 :focus-visible{outline:3px solid var(--main)!important;outline-offset:3px}
+.d2bar :focus-visible,.d2head :focus-visible,.d2down:focus-visible,.d2dark :focus-visible{outline-color:var(--gold)!important}
 body.d2 input::placeholder{color:var(--ph);opacity:1;font-weight:400}
 
 /* ===== الجزء اللي فوق: صورة السبايك ===== */
 .d2hero{position:relative;isolation:isolate;color:#fff;background:#140d04;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));min-height:100svh;display:flex;flex-direction:column}
 .d2pic{position:absolute;inset:0;z-index:-1;background:linear-gradient(#140d04e6,#140d04c2 55%,#140d0477),url(/gold/img/d2-hero.jpg) center/cover}
 .d2bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.d2logo{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:700;color:#fff;text-decoration:none;line-height:1.4;min-height:44px}
+.d2logo{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:700;color:#fff;text-decoration:none;line-height:1.4;min-height:48px}
 .d2logo svg{width:44px;height:30px;flex:none}
 .d2tools{display:flex;gap:8px;flex:none}
-.d2tools button{min-width:44px;height:44px;display:grid;place-items:center;padding:0 12px;border-radius:22px;border:1px solid #ffffff8c;background:#140d04a6;color:#fff;font:700 15px/1 "Mada",sans-serif;cursor:pointer}
+.d2tools button{min-width:48px;height:48px;display:grid;place-items:center;padding:0 12px;border-radius:24px;border:1px solid #ffffff8c;background:#140d04a6;color:#fff;font:700 16px/1 "Mada",sans-serif;cursor:pointer}
 .d2intro{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-top:18px}
 /* العنوان والأسعار (هو هو عنوان جوجل بتاعنا) */
 body.d2 .d2head header{background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;text-align:center!important;color:#fff}
@@ -649,18 +651,18 @@ body.d2 .d2head header .h1sub{color:#f1e6cf!important;font-size:16px!important;m
 body.d2 #todayP{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:none!important;box-shadow:none!important;padding:0!important;margin:0 auto!important;max-width:620px;container-type:inline-size}
 body.d2 #todayP .tp{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center!important;background:#140d04a6!important;border:1px solid #ffffff59!important;border-radius:16px!important;padding:10px 6px!important;min-height:0}
 body.d2 #todayP .tp+.tp{border-top:1px solid #ffffff59!important}
-body.d2 #todayP .tp span{color:#f1e6cf!important;font-size:14px!important;font-weight:500!important;white-space:nowrap!important}
+body.d2 #todayP .tp span{color:#f1e6cf!important;font-size:15px!important;font-weight:500!important;white-space:nowrap!important}
 body.d2 #todayP .tp b{color:#fff!important;font-size:clamp(15px,5.2cqw,22px)!important;margin:0!important;white-space:nowrap!important;line-height:1.35!important}
 body.d2 #todayP .tp:first-child{background:var(--gold)!important;border-color:var(--gold)!important}
 body.d2 #todayP .tp:first-child span,body.d2 #todayP .tp:first-child b{color:#21170a!important}
-body.d2 #tpNote{justify-content:center!important;gap:8px;color:#f1e6cf!important;margin:8px 0 0!important;font-size:14px!important}
-body.d2 #tpNote .tpref{color:#fff!important;border:1px solid #ffffff8c!important;border-radius:22px!important;min-height:44px;padding:0 14px!important;background:#140d04a6!important}
+body.d2 #tpNote{justify-content:center!important;gap:8px;color:#f1e6cf!important;margin:8px auto 0!important;font-size:15px!important;max-width:620px}
+body.d2 #tpNote .tpref{color:#fff!important;border:1px solid #ffffff8c!important;border-radius:24px!important;min-height:48px;padding:0 16px!important;background:#140d04a6!important;margin:0!important}
 body.d2 #tpNote .old,body.d2 .ptime.old{color:#ffcdbf!important}
 /* البوكس الأبيض */
 .d2box{background:var(--card);color:var(--ink);border-radius:22px;padding:20px 16px;box-shadow:0 14px 40px #0007;width:100%}
 body.d2 .d2box>.card{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important}
 body.d2 .d2box label.big,body.d2 .d2box #amtLabel{font-size:18px!important;font-weight:700!important;margin:14px 0 8px!important;color:var(--ink)!important}
-.d2down{align-self:center;display:flex;flex-direction:column;align-items:center;margin-top:14px;padding:6px 18px;min-height:44px;border:0;background:none;color:#fff;font:600 16px/1.4 "Mada",sans-serif;text-shadow:0 1px 6px #000;cursor:pointer}
+.d2down{align-self:center;display:flex;flex-direction:column;align-items:center;margin-top:14px;padding:6px 18px;min-height:48px;border:0;background:none;color:#fff;font:600 16px/1.4 "Mada",sans-serif;text-shadow:0 1px 6px #000;cursor:pointer}
 .d2down svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
 
 /* ===== الاختيارات والخانات والزراير على طريقة الملف ===== */
@@ -672,7 +674,7 @@ body.d2 .seg .segb.on{background:var(--main)!important;border-color:var(--main)!
 body.d2 .seg .segb.on::after{content:"✓";position:absolute;top:-10px;inset-inline-start:-6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#21170a;border:2px solid var(--card);font:700 14px/1 Tahoma,sans-serif}
 body.d2 .segb+.segb{border-inline-start:1px solid var(--edge)!important}
 body.d2 input[type=text],body.d2 input[type=tel]{min-height:54px;border:1px solid var(--edge)!important;border-radius:14px!important;background:var(--card)!important;color:var(--ink)!important;padding:10px 16px!important;font:700 19px/1.4 "Mada",sans-serif!important;box-shadow:none!important}
-body.d2 input[type=text]:focus,body.d2 input[type=tel]:focus{border-color:var(--main)!important;outline:3px solid var(--gold)!important;outline-offset:2px}
+body.d2 input[type=text]:focus,body.d2 input[type=tel]:focus{border-color:var(--main)!important;outline:3px solid var(--main)!important;outline-offset:2px}
 body.d2 select{min-height:54px;border:1px solid var(--edge)!important;border-radius:14px!important;background-color:var(--card)!important;color:var(--ink)!important;font:600 17px/1.4 "Mada",sans-serif!important;max-width:100%}
 body.d2 .zrow input[type=text]{min-height:50px;font-size:17px!important}
 body.d2 .btn{min-height:56px;border-radius:16px!important;background:var(--main)!important;color:#fff!important;font:700 17px/1.4 "Mada",sans-serif!important;border:0!important;box-shadow:none!important}
@@ -695,7 +697,7 @@ body.d2 .big-res em{color:var(--main)!important;font-size:clamp(34px,10vw,46px)!
 body.d2 .note,body.d2 .pushbox,body.d2 .back,body.d2 #rBrand{background:var(--tint)!important;border-radius:16px!important;color:var(--ink)!important}
 body.d2 .shopbox{border-radius:18px!important;border:1px solid var(--line)!important}
 body.d2 .lines td{border-top:1px solid var(--line)!important}
-.d2steps{display:flex;align-items:flex-start;justify-content:center;gap:8px;list-style:none;padding:0;margin:22px auto 4px;max-width:620px;font:600 14px/1.5 "Mada",sans-serif;color:var(--soft)}
+.d2steps{display:flex;align-items:flex-start;justify-content:center;gap:8px;list-style:none;padding:0;margin:22px auto 4px;max-width:620px;font:600 15px/1.5 "Mada",sans-serif;color:var(--soft)}
 .d2steps li{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;position:relative;text-align:center}
 .d2steps li+li::before{content:"";height:3px;border-radius:3px;background:var(--main);position:absolute;top:17px;inset-inline-start:calc(-50% + 20px);width:calc(100% - 32px)}
 .d2steps i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--main);color:#fff;font-weight:700}
@@ -705,7 +707,7 @@ body.d2 .lines td{border-top:1px solid var(--line)!important}
 /* ===== أقسام الشرح (من الملف) ===== */
 .d2band{padding:48px 0}
 .d2w{max-width:1290px;margin:auto;padding:0 max(16px,3vw)}
-.d2band h2,.d2price h2{font:700 clamp(26px,3.6vw,42px)/1.5 "Kufam",Tahoma,sans-serif!important;color:inherit!important;margin:0!important}
+.d2band>.d2w>h2,.d2band>.d2w>div>h2{font:700 clamp(26px,3.6vw,42px)/1.5 "Kufam",Tahoma,sans-serif!important;color:inherit!important;margin:0!important}
 .lead2{max-width:60ch;margin:6px 0 0}
 .karats{display:grid;gap:24px;margin-top:26px}
 .karats b{font:700 24px/1.5 "Kufam",Tahoma,sans-serif}
@@ -746,14 +748,9 @@ body.d2 .lines td{border-top:1px solid var(--line)!important}
 body.d2 .d2price #priceCard,body.d2 .d2price #usdCard{display:block!important;margin-top:18px!important}
 body.d2 .d2zak #zakBox,body.d2 .d2price #tblBox,body.d2 .d2faq #faqBox{display:block;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:22px!important;margin-top:18px!important;padding:6px 18px!important;box-shadow:none!important;width:100%}
 body.d2 .d2faq #faqBox{background:none!important;border:0!important;padding:0!important}
-body.d2 .d2faq #faqBox>summary{display:none}
+body.d2 .d2faq #faqBox>summary{display:none!important}
 body.d2 .d2faq #faqBox details{border-bottom:1px solid var(--line)}
-body.d2 .d2faq #faqBox details summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0 16px 34px;list-style:none;position:relative;color:var(--ink)!important}
-body.d2 .d2faq #faqBox details summary::-webkit-details-marker{display:none}
-body.d2 .d2faq #faqBox details summary::after{content:"+";position:absolute;left:4px;top:10px;font-size:26px;font-weight:400;color:var(--main)}
-html[dir=ltr] body.d2 .d2faq #faqBox details summary{padding:16px 34px 16px 0}
-html[dir=ltr] body.d2 .d2faq #faqBox details summary::after{left:auto;right:4px}
-body.d2 .d2faq #faqBox details[open] summary::after{content:"−"}
+body.d2 .d2faq #faqBox details summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;color:var(--ink)!important}
 body.d2 .d2faq #faqBox details p{padding-bottom:18px;max-width:64ch;font-size:17px!important;color:var(--ink)!important}
 .d2cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 body.d2 .d2cta .btn{margin:0!important;flex:1 1 220px}
@@ -762,16 +759,22 @@ body.d2 .tools,body.d2 #tpMore{display:none!important}
 .d2foot{border-top:1px solid var(--line);padding:18px max(16px,3vw) max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:15px;max-width:1290px;margin:28px auto 0}
 .d2foot>span{display:flex;gap:10px;align-items:flex-start}
 .d2foot nav{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:8px}
-.d2foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--main);font-weight:600;text-decoration:none;padding:0 6px}
+.d2foot nav a{display:inline-flex;align-items:center;min-height:48px;color:var(--soft);font-weight:600;text-decoration:none;padding:0 6px}
 body.d2 .d2foot footer{margin:10px 0 0!important;text-align:start!important;color:var(--soft)!important}
-body.d2 .d2foot footer .langbtn{margin:0 0 10px!important;display:inline-flex!important;min-height:44px;border:1px solid var(--edge)!important;color:var(--main)!important;border-radius:22px!important}
+body.d2 .d2foot footer .langbtn{margin:0 0 10px!important;display:inline-flex!important;min-height:48px;border:1px solid var(--edge)!important;color:var(--main)!important;border-radius:22px!important}
 body.d2 .toast{bottom:calc(16px + env(safe-area-inset-bottom))!important}
 body.d2 .sheetbg,body.d2 .iosg{z-index:100!important}
 
 .d2hero,.d2band{container-type:inline-size}
+@container (max-width:400px){ body.d2 #calcCard .chips{grid-template-columns:1fr 1fr} }
+@container (max-width:480px){
+ .d2intro{gap:14px;padding-top:6px}
+ body.d2 .d2head header h1{font-size:27px!important;margin-bottom:10px!important}
+ body.d2 .d2head header .h1sub{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;margin:0!important}
+ body.d2 #tpNote{margin-top:4px!important}
+}
 @container (max-width:340px){
- body.d2 .d2head header h1{font-size:26px!important}
- body.d2 #calcCard .chips{grid-template-columns:1fr 1fr}
+ body.d2 .d2head header h1{font-size:25px!important}
  body.d2 #todayP{gap:6px}
  body.d2 #todayP .tp{padding:8px 4px!important}
  body.d2 #todayP .tp span{font-size:13px!important}
@@ -805,6 +808,19 @@ body.d2 .sheetbg,body.d2 .iosg{z-index:100!important}
  .d2foot nav{margin:0}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* بعد مراجعة فيبل */
+:root{color-scheme:light}
+#res{scroll-margin-top:120px}
+body.d2 #d2box>.card{border:0!important;box-shadow:none!important;border-radius:0!important}
+.d2q{font:700 18px/1.5 "Mada",sans-serif;color:var(--ink);margin:0}
+body.d2 #ownCard h2{margin-top:18px!important}
+body.d2 #usdCard h2{font-size:21px!important;font-family:"Mada",sans-serif!important}
+body.d2 #res .pushbox #pushYes,body.d2 #res .a2hsSlot .btn{background:var(--card)!important;color:var(--main)!important;border:2px solid var(--main)!important}
+.d2price>.d2w>h2,.d2price>.d2w>.lead2{text-align:center;margin-inline:auto}
+#d2ownx{margin-top:18px}
+#d2ownx[hidden]{display:none!important}
+@media (min-width:860px){.d2hero{padding:max(28px,env(safe-area-inset-top)) max(4vw,calc((100vw - 1240px)/2),env(safe-area-inset-right)) 16px max(4vw,calc((100vw - 1240px)/2),env(safe-area-inset-left))}}
 </style>
 </head>
 <body>
@@ -2554,6 +2570,15 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   B.insertBefore(hero, B.firstChild);
   hero.querySelector(".d2head").appendChild(hdr);
   var box=$("d2box"); if(own) box.appendChild(own); box.appendChild(calc);
+  // سؤال واضح فوق الاختيارين زي الملف
+  Array.prototype.forEach.call(box.querySelectorAll(".seg"),function(sg){ var q=d.createElement("p"); q.className="d2q"; q.textContent=L("عايز تعمل إيه؟","What do you want to do?"); sg.parentNode.insertBefore(q,sg); });
+  // في وضع «عندي سبايك»: المحل والتنزيل والمشاركة يطلعوا برّه البوكس الأبيض في كارت تحته
+  if(own){ var ox=d.createElement("section"); ox.className="card"; ox.id="d2ownx";
+    ["buySlotOwn"].forEach(function(id){ var e=$(id); if(e) ox.appendChild(e); });
+    Array.prototype.forEach.call(own.querySelectorAll(".a2hsSlot,#shApp,.shnote"),function(e){ ox.appendChild(e); });
+    wrap.insertBefore(ox, wrap.firstChild);
+    var syncO=function(){ ox.hidden=own.classList.contains("hide"); };
+    new MutationObserver(syncO).observe(own,{attributes:true,attributeFilter:["class"]}); syncO(); }
 
   /* 2) خطوات زي الملف فوق النتيجة */
   var res=$("res");
@@ -2589,7 +2614,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     var up=d.createElement("button"); up.type="button"; up.className="btn"; up.id="d2up"; up.textContent=L("احسب دهبك دلوقتي","Work out your gold now");
     up.addEventListener("click",function(){ cnt("nav_up"); try{ hero.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ window.scrollTo(0,0); } setTimeout(function(){ var a=$("amt"); if(a && !calc.classList.contains("hide")) try{ a.focus({preventScroll:true}); }catch(e){} },500); });
     cta.appendChild(up);
-    Array.prototype.forEach.call(tools.querySelectorAll(".lnk.trow[data-t]"),function(b){ b.classList.remove("trow"); b.classList.add("btn","alt"); cta.appendChild(b); });
+    Array.prototype.forEach.call(tools.querySelectorAll(".lnk.trow[data-t]"),function(b){ b.classList.remove("trow"); b.classList.add("btn","alt"); b.textContent=L("عندك سبايك؟ اعرف تتباع بكام","Have bars? See what they sell for"); cta.appendChild(b); });
   }
   // الميزان والآلة الحاسبة بسعر سبيكة 10 جرام بتاعتنا
   var t21=$("tp21"), ctot=$("d2ctot"), csum=$("d2csum");
