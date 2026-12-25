@@ -909,6 +909,12 @@ html[data-theme=dark] body.d2 .wrap :is(h2,h3,.sumt b){color:var(--ink)!importan
 html[data-theme=dark] body.d2 :is(.small,.hint,.sumt small,.shnote){color:var(--soft)!important}
 html[data-theme=dark] body.d2 .big-res em{color:var(--main)!important}
 html[data-theme=dark] .d2foot{border-color:var(--line)}
+html[data-theme=dark] body.d2 .ochg.up{background:var(--ok-bg)!important;color:var(--ok-ink)!important}
+html[data-theme=dark] body.d2 .ochg.down{background:var(--bad-bg)!important;color:var(--bad)!important}
+html[data-theme=dark] body.d2 :is(.pbox,.barrow,.mock,.lnk,.btn.a2b,.bell){background:var(--low)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme=dark] body.d2 .sheet{background:var(--card)!important;color:var(--ink)!important}
+html[data-theme=dark] body.d2 .sheet .warn{background:var(--tint)!important}
+html[data-theme=dark] body.d2 .chip.on{background:var(--tint)!important;color:var(--ink)!important}
 </style>
 </head>
 <body>
@@ -2753,7 +2759,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     fee.innerHTML='<p class="d2feeh"><b id="d2feen"></b></p><p class="d2feew" id="d2feew"></p>'+
       '<details id="d2feed"><summary><span class="sumt"><b>'+L("المحل قالك رقم تاني؟ اكتبه","Shop gave you another figure? Type it")+'</b></span></summary>'+
       '<label class="d2money"><span>'+L("المصنعية والدمغة لكل جرام","Making and hallmark per gram")+'</span><span class="d2mbox"><input type="text" id="d2feei" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="'+L("المصنعية لكل جرام بالجنيه","Making charge per gram in EGP")+'"><i>'+L("جنيه","EGP")+'</i></span></label></details>';
-    var go2=d.createElement("button"); go2.type="button"; go2.className="btn"; go2.id="d2go"; go2.hidden=true; go2.textContent=L("شوف هتجيب إيه","See what you can get");
+    var go2=d.createElement("button"); go2.type="button"; go2.className="btn"; go2.id="d2go"; go2.classList.add("d2off"); go2.textContent=L("شوف هتجيب إيه","See what you can get");
     goB.parentNode.insertBefore(fee, goB); goB.parentNode.insertBefore(go2, goB.nextSibling);
     var alt=d.createElement("section"); alt.className="card hide"; alt.id="d2alt"; alt.setAttribute("aria-live","polite");
     if(res) res.parentNode.insertBefore(alt,res);
@@ -2767,7 +2773,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
           : L("تقدير من الموقع مش من محل: المشغولات العادية مصنعيتها غالبًا من 100 لـ 200 جنيه للجرام، والشغل اليدوي أكتر. اسأل المحل على رقمه.","Our estimate, not a shop's: ordinary jewellery usually carries 100 to 200 EGP per gram, handmade more. Ask the shop for its figure.")); }
     function setKind(k, quiet){ KIND=k;
       Array.prototype.forEach.call(kd.querySelectorAll("[data-k]"),function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-k")===k)); });
-      var a=k!=="bar"; $("d2kar").hidden = k!=="jewel"; fee.hidden=!a; go2.hidden=!a; goB.classList.toggle("d2off",a);
+      var a=k!=="bar"; $("d2kar").hidden = k!=="jewel"; fee.hidden=!a; go2.classList.toggle("d2off",!a); goB.classList.toggle("d2off",a);
       var orp=calc.querySelector(".orpick"); if(orp) orp.classList.toggle("d2off",a);
       var br=calc.querySelector(".brandrow"); if(br) br.classList.toggle("d2off",a);
       if(!a){ alt.classList.add("hide"); if(res) res.classList.remove("d2off"); }
