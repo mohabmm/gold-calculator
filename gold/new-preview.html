@@ -654,7 +654,7 @@ body.d2 #todayP{display:grid!important;grid-template-columns:repeat(3,minmax(0,1
 body.d2 #todayP .tp{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center!important;background:#140d04a6!important;border:1px solid #ffffff59!important;border-radius:16px!important;padding:10px 6px!important;min-height:0}
 body.d2 #todayP .tp+.tp{border-top:1px solid #ffffff59!important}
 body.d2 #todayP .tp span{color:#f1e6cf!important;font-size:15px!important;font-weight:500!important;white-space:nowrap!important}
-body.d2 #todayP .tp b{color:#fff!important;font-size:clamp(15px,5.2cqw,22px)!important;margin:0!important;white-space:nowrap!important;line-height:1.35!important}
+body.d2 #todayP .tp b{color:#fff!important;font-size:clamp(14px,4.9cqw,22px)!important;margin:0!important;white-space:nowrap!important;line-height:1.35!important}
 body.d2 #todayP .tp:first-child{background:var(--gold)!important;border-color:var(--gold)!important}
 body.d2 #todayP .tp:first-child span,body.d2 #todayP .tp:first-child b{color:#21170a!important}
 body.d2 #tpNote{justify-content:center!important;gap:8px;color:#f1e6cf!important;margin:8px auto 0!important;font-size:15px!important;max-width:620px}
@@ -930,6 +930,11 @@ html[data-theme=dark] body.d2 .chip.on{background:var(--tint)!important;color:va
  .d2facts dd{text-align:start}
  body.d2 .d2head header h1{font-size:23px!important}
 }
+
+/* رقم النتيجة على قد عرض الكارت */
+body.d2 #res,body.d2 #d2alt{container-type:inline-size}
+body.d2 #res .big-res em,body.d2 #d2alt .big-res em{font-size:clamp(28px,12cqw,46px)!important;white-space:nowrap}
+@container (max-width:340px){ body.d2 #todayP .tp{padding:8px 3px!important} }
 </style>
 </head>
 <body>
@@ -2887,70 +2892,75 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
 })();
 </script>
 <script>
-/* نسخة التجربة بس: ?audit=1 بيقيس أي كلام أو عنصر خارج من البوكس بتاعه */
+/* نسخة التجربة بس: ?audit=1 بيقيس أي كلام أو عنصر خارج من البوكس بتاعه، على كذا عرض وحجم كلام وخطوة */
 (function(){
   var q=new URLSearchParams(location.search); if(q.get("audit")!=="1") return;
   function $(i){return document.getElementById(i);}
-  function run(){
-    var H=document.documentElement;
-    if(q.get("z")) H.setAttribute("data-z",q.get("z"));
-    if(q.get("th")) H.setAttribute("data-theme",q.get("th"));
-    if(q.get("hc")==="1") H.setAttribute("data-hc","");
-    if(q.get("sp")==="1") H.setAttribute("data-space","");
-    var view=q.get("view")||"buy";
-    var seg=document.querySelector('#calcCard .segb[data-t="'+view+'"], #ownCard .segb[data-t="'+view+'"]');
-    if(view==="own"){ var b=document.querySelector('.lnk[data-t="own"]'); if(b) b.click(); } else { var b2=document.querySelector('#ownCard .segb[data-t="buy"]'); if(b2 && !$("ownCard").classList.contains("hide")) b2.click(); }
-    var kind=q.get("kind")||"bar";
-    setTimeout(function(){
-      if(view==="buy"){
-        var kb=document.querySelector('#d2kind [data-k="'+kind+'"]'); if(kb) kb.click();
-        if(q.get("kar")){ var kk=document.querySelector('#d2kind [data-kar="'+q.get("kar")+'"]'); if(kk) kk.click(); }
-        var a=$("amt"); a.value=q.get("m")||"9999999"; a.dispatchEvent(new Event("input"));
-        if(kind==="bar") $("go").click(); else $("d2go").click();
-        var fi=$("d2feei"); if(fi && kind!=="bar"){ fi.value="99999"; fi.dispatchEvent(new Event("input")); }
-      } else {
-        var oP=$("oP"); if(oP){ oP.value="9999999"; oP.dispatchEvent(new Event("input")); }
-      }
-      setTimeout(function(){
-        Array.prototype.forEach.call(document.querySelectorAll("details"),function(d){ d.open=true; });
-        var bg=$("buyGo"); if(bg && q.get("form")==="1") bg.click();
-        if(q.get("sheet")){ var dl=$(q.get("sheet")); if(dl) try{ dl.showModal(); }catch(e){} }
-        setTimeout(measure,700);
-      },900);
-    },500);
-  }
-  function path(e){ var s=[]; while(e&&e.nodeType===1&&s.length<4){ var t=e.tagName.toLowerCase(); if(e.id){ s.unshift(t+"#"+e.id); break; } var c=(e.className&&typeof e.className==="string")?"."+e.className.trim().split(/\s+/).slice(0,2).join("."):""; s.unshift(t+c); e=e.parentElement; } return s.join(">"); }
-  function vis(e){ if(!e.getClientRects().length) return false; var cs=getComputedStyle(e); return cs.visibility!=="hidden" && cs.display!=="none"; }
-  function measure(){
-    var W=document.documentElement.clientWidth, out=[], seen=0;
-    var root=document.querySelector("dialog[open]")||document.body;
-    var all=root.querySelectorAll("*");
-    Array.prototype.forEach.call(all,function(e){
-      if(e.id==="d2audit"||e.closest("#d2audit")||e.closest("svg")) return;
-      if(!vis(e)) return; seen++;
-      var cs=getComputedStyle(e), r=e.getBoundingClientRect();
-      if((r.right>W+1||r.left<-1) && r.width>0 && !e.closest(".d2pic") && cs.position!=="fixed") out.push("VIEW "+Math.round(r.left)+"/"+Math.round(r.right)+" "+path(e));
-      var ox=cs.overflowX;
-      if(e.scrollWidth>e.clientWidth+1 && e.clientWidth>0 && ox!=="auto" && ox!=="scroll" && !/^(svg|path|html|body)$/i.test(e.tagName)) out.push("SCROLLW "+e.scrollWidth+">"+e.clientWidth+" "+path(e)+" «"+(e.textContent||"").trim().slice(0,30)+"»");
+  var H=document.documentElement;
+  var WS=q.get("ws")==="none"?[0]:(q.get("ws")||"320,360,375,390,430").split(",").map(Number);
+  var ZS=(q.get("zs")||"1,1.15,1.3").split(",");
+  var SC=(q.get("sc")||"bar,coin,jewel,own,acc,priv").split(",");
+  if(q.get("th")) H.setAttribute("data-theme",q.get("th"));
+  function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+  function path(e){ var s=[]; while(e&&e.nodeType===1&&s.length<3){ var t=e.tagName.toLowerCase(); if(e.id){ s.unshift(t+"#"+e.id); break; } var c=(e.className&&typeof e.className==="string")?"."+e.className.trim().split(/\s+/)[0]:""; s.unshift(t+c); e=e.parentElement; } return s.join(">"); }
+  function vis(e){ if(!e.getClientRects().length) return false; var cs=getComputedStyle(e); if(cs.visibility==="hidden"||cs.display==="none") return false; if(e.clientWidth<=1&&e.clientHeight<=1&&cs.overflow==="hidden") return false; return true; }
+  function hiddenUp(e){ while(e){ var cs=getComputedStyle(e); if(cs.clipPath&&cs.clipPath!=="none") return true; e=e.parentElement; } return false; }
+  function measure(tag,acc){
+    var W=H.clientWidth; if(H.style.width) W=parseFloat(H.style.width);
+    var root=document.querySelector("dialog[open]")||document.body, n0=0;
+    Array.prototype.forEach.call(root.querySelectorAll("*"),function(e){
+      if(e.closest("#d2audit,svg,.d2pic,option,select")) return;
+      if(!vis(e)||hiddenUp(e)) return; n0++;
+      var cs=getComputedStyle(e), r=e.getBoundingClientRect(), ox=cs.overflowX;
+      if(cs.position!=="fixed" && r.width>0 && (r.right>W+1||r.left<-1) && !(root.tagName==="DIALOG")) add(acc,"VIEW "+path(e),tag);
+      if(e.scrollWidth>e.clientWidth+1 && e.clientWidth>1 && ox!=="auto" && ox!=="scroll" && !/^(path|html|body)$/i.test(e.tagName)) add(acc,"SCROLLW+"+(e.scrollWidth-e.clientWidth)+" "+path(e)+" «"+(e.textContent||"").trim().slice(0,24)+"»",tag);
     });
-    // نص خارج من البوكس اللي حواليه
     var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, rg=document.createRange();
     while((n=tw.nextNode())){
-      var t=n.nodeValue.trim(); if(!t) continue; var p=n.parentElement; if(!p||!vis(p)||p.closest("#d2audit,svg,script,style,option,select")) continue;
+      var t=n.nodeValue.trim(); if(!t) continue; var p=n.parentElement; if(!p||p.closest("#d2audit,svg,script,style,option,select")||!vis(p)||hiddenUp(p)) continue;
       rg.selectNodeContents(n); var tr=rg.getBoundingClientRect(); if(!tr.width) continue;
       var box=p; while(box && getComputedStyle(box).display==="inline") box=box.parentElement;
       var br=box.getBoundingClientRect(), bcs=getComputedStyle(box);
       var pl=parseFloat(bcs.borderLeftWidth)||0, pr=parseFloat(bcs.borderRightWidth)||0;
-      if(tr.right>br.right-pr+1.5||tr.left<br.left+pl-1.5) out.push("TEXT «"+t.slice(0,30)+"» "+Math.round(tr.left)+"-"+Math.round(tr.right)+" in "+Math.round(br.left)+"-"+Math.round(br.right)+" "+path(box));
-      if(tr.right>W+1||tr.left<-1) out.push("TEXTVIEW «"+t.slice(0,30)+"» "+path(box));
+      if(tr.right>br.right-pr+1.5||tr.left<br.left+pl-1.5) add(acc,"TEXT «"+t.slice(0,24)+"» +"+Math.round(Math.max(tr.right-br.right,br.left-tr.left))+"px "+path(box),tag);
     }
-    var u=[]; out.forEach(function(x){ if(u.indexOf(x)<0) u.push(x); });
-    var d=document.createElement("pre"); d.id="d2audit"; d.setAttribute("role","status");
-    d.textContent="AUDIT "+location.search+" W="+W+" checked="+seen+" issues="+u.length+"\n"+u.slice(0,40).join("\n");
-    d.style.cssText="position:fixed;inset:0 0 auto 0;z-index:9999;max-height:40vh;overflow:auto;background:#000;color:#0f0;font:11px/1.3 monospace;white-space:pre-wrap;direction:ltr;margin:0;padding:6px";
+    return n0;
+  }
+  function add(acc,k,tag){ (acc[k]=acc[k]||[]).push(tag); }
+  async function setup(sc){
+    var dl=document.querySelector("dialog[open]"); if(dl) dl.close();
+    var own=$("ownCard");
+    if(sc==="own"){ if(own.classList.contains("hide")){ var b=document.querySelector('.lnk[data-t="own"]'); if(b) b.click(); } await wait(300); var oP=$("oP"); if(oP){ oP.value="9999999"; oP.dispatchEvent(new Event("input")); } var bg=$("buyGo"); if(bg&&!bg.dataset.aud){ bg.dataset.aud=1; bg.click(); } }
+    else if(sc==="acc"||sc==="priv"){ try{ $(sc==="acc"?"d2accs":"d2priv").showModal(); }catch(e){} }
+    else {
+      if(!own.classList.contains("hide")){ var b2=own.querySelector('.segb[data-t="buy"]'); if(b2) b2.click(); await wait(300); }
+      var kb=document.querySelector('#d2kind [data-k="'+sc+'"]'); if(kb) kb.click();
+      var a=$("amt"); a.value="9999999"; a.dispatchEvent(new Event("input"));
+      if(sc==="bar") $("go").click(); else { var fi=$("d2feei"); if(fi){ fi.value="99999"; fi.dispatchEvent(new Event("input")); } $("d2go").click(); }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("details"),function(d){ d.open=true; });
+  }
+  async function run(){
+    var acc={}, cnt=0, t0=Date.now();
+    for(var i=0;i<WS.length;i++){
+      if(WS[i]) H.style.setProperty("width",WS[i]+"px","important");
+      for(var j=0;j<ZS.length;j++){
+        H.setAttribute("data-z",ZS[j]);
+        for(var k=0;k<SC.length;k++){
+          await setup(SC[k]); await wait(650);
+          cnt++; measure((WS[i]||"auto")+"/z"+ZS[j]+"/"+SC[k],acc);
+        }
+      }
+    }
+    var dl=document.querySelector("dialog[open]"); if(dl) dl.close();
+    var keys=Object.keys(acc);
+    var lines=keys.map(function(k){ var v=acc[k]; return k+"  ["+v.length+"x: "+v.slice(0,4).join(", ")+(v.length>4?"…":"")+"]"; });
+    var d=document.createElement("pre"); d.id="d2audit";
+    d.textContent="AUDIT "+location.search+" lang="+H.lang+" theme="+(H.getAttribute("data-theme")||"light")+" configs="+cnt+" issues="+keys.length+" secs="+Math.round((Date.now()-t0)/1000)+"\n"+lines.slice(0,60).join("\n");
+    d.style.cssText="position:fixed;inset:0 0 auto 0;z-index:99999;max-height:50vh;overflow:auto;background:#000;color:#0f0;font:11px/1.3 monospace;white-space:pre-wrap;direction:ltr;margin:0;padding:6px";
     document.body.appendChild(d);
   }
-  if(document.readyState==="complete") setTimeout(run,1500); else window.addEventListener("load",function(){ setTimeout(run,1500); });
+  window.addEventListener("load",function(){ setTimeout(run,2500); });
 })();
 </script>
 </body>
