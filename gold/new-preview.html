@@ -619,13 +619,15 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
 .buy.quiet .btn.buy1{background:transparent!important;box-shadow:none!important;animation:none!important;color:var(--md-primary)!important;font-size:.98rem!important;font-weight:700!important;min-height:44px;text-decoration:underline;border:0!important}
 </style>
 <meta name="color-scheme" content="light">
+<script>try{var _p=JSON.parse(localStorage.getItem("d2_prefs")||"{}"),_h=document.documentElement;if(_p.theme)_h.setAttribute("data-theme",_p.theme);if(_p.z)_h.setAttribute("data-z",_p.z);if(_p.hc)_h.setAttribute("data-hc","");if(_p.space)_h.setAttribute("data-space","");}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kufam:wght@600;700&family=Mada:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>try{var _w=+new URLSearchParams(location.search).get("w");if(_w>=300&&_w<=480)document.write("<style>html{width:"+_w+"px!important;overflow-x:hidden}</style>");}catch(e){}</script>
 <style id="d2css">
 /* ===== تصميم «مهاب سبيكة» (ملف موهاب 25 ديسمبر): خطوط Kufam وMada، ألوان كريمي وبني ودهبي، صورة سبايك فوق وبوكس أبيض للحسبة ===== */
 :root{--bg:#fcf8ef;--card:#fff;--ink:#2b1d0a;--soft:#6b5b42;--main:#5a3a08;--on:#fff;--hover:#412904;--gold:#d9a93c;--tint:#fbecc4;--line:#e8dec9;--edge:#a08e6c;--bar:#dccfb4;--ph:#7c6d54;--bad:#a3210f;--good:#1d6b35;
- --md-primary:#5a3a08;--md-on-primary:#fff;--md-primary-container:#fbecc4;--md-on-primary-container:#5a3a08;--md-secondary-container:#fbecc4;--md-on-secondary-container:#5a3a08;
- --md-surface:#fcf8ef;--md-surface-low:#f7f0e2;--md-surface-card:#fff;--md-on-surface:#2b1d0a;--md-on-surface-variant:#6b5b42;--md-outline:#a08e6c;--md-outline-variant:#e8dec9;--md-success:#1d6b35;
+ --md-primary:var(--main);--md-on-primary:var(--on);--md-primary-container:var(--tint);--md-on-primary-container:var(--main);--md-secondary-container:var(--tint);--md-on-secondary-container:var(--main);
+ --md-surface:var(--bg);--md-surface-low:var(--low);--md-surface-card:var(--card);--md-on-surface:var(--ink);--md-on-surface-variant:var(--soft);--md-outline:var(--edge);--md-outline-variant:var(--line);--md-success:var(--good);
+ --low:#f7f0e2;--ok-bg:#e5f0d8;--ok-ink:#1b3d0f;--bad-bg:#fde7e2;
  --r-l:22px;--r-m:16px;--r-s:14px}
 html{scroll-padding:20px 0 40px}
 body.d2{background:var(--bg)!important;color:var(--ink)!important;font:400 17px/1.7 "Mada",Tahoma,"Noto Sans Arabic",sans-serif!important;overflow-x:clip}
@@ -670,18 +672,18 @@ body.d2 .seg{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!impor
 body.d2 .seg .segb.on::before{content:none!important}
 .d2steps[hidden]{display:none!important}
 body.d2 .seg .segb{position:relative;min-height:56px;border:1px solid var(--edge)!important;border-radius:14px!important;background:var(--card)!important;color:var(--ink)!important;font:600 17px/1.3 "Mada",sans-serif!important;padding:6px!important}
-body.d2 .seg .segb.on{background:var(--main)!important;border-color:var(--main)!important;color:#fff!important}
+body.d2 .seg .segb.on{background:var(--main)!important;border-color:var(--main)!important;color:var(--on)!important}
 body.d2 .seg .segb.on::after{content:"✓";position:absolute;top:-10px;inset-inline-start:-6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#21170a;border:2px solid var(--card);font:700 14px/1 Tahoma,sans-serif}
 body.d2 .segb+.segb{border-inline-start:1px solid var(--edge)!important}
 body.d2 input[type=text],body.d2 input[type=tel]{min-height:54px;border:1px solid var(--edge)!important;border-radius:14px!important;background:var(--card)!important;color:var(--ink)!important;padding:10px 16px!important;font:700 19px/1.4 "Mada",sans-serif!important;box-shadow:none!important}
 body.d2 input[type=text]:focus,body.d2 input[type=tel]:focus{border-color:var(--main)!important;outline:3px solid var(--main)!important;outline-offset:2px}
 body.d2 select{min-height:54px;border:1px solid var(--edge)!important;border-radius:14px!important;background-color:var(--card)!important;color:var(--ink)!important;font:600 17px/1.4 "Mada",sans-serif!important;max-width:100%}
 body.d2 .zrow input[type=text]{min-height:50px;font-size:17px!important}
-body.d2 .btn{min-height:56px;border-radius:16px!important;background:var(--main)!important;color:#fff!important;font:700 17px/1.4 "Mada",sans-serif!important;border:0!important;box-shadow:none!important}
+body.d2 .btn{min-height:56px;border-radius:16px!important;background:var(--main)!important;color:var(--on)!important;font:700 17px/1.4 "Mada",sans-serif!important;border:0!important;box-shadow:none!important}
 body.d2 .btn:hover{background:var(--hover)!important}
 body.d2 .btn.alt,body.d2 .pushbox .btn:not(#pushYes),body.d2 .back .btn{background:var(--card)!important;color:var(--main)!important;border:2px solid var(--main)!important}
 body.d2 .btn.wa,body.d2 #shPrice{background:var(--card)!important;color:var(--main)!important;border:1px solid var(--edge)!important}
-body.d2 #shWa,body.d2 #shApp{background:#e5f0d8!important;color:#1b3d0f!important;border:1.5px solid var(--good)!important}
+body.d2 #shWa,body.d2 #shApp{background:var(--ok-bg)!important;color:var(--ok-ink)!important;border:1.5px solid var(--good)!important}
 body.d2 #calcCard .chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;margin-top:12px!important}
 body.d2 #calcCard .chip,body.d2 .chip{min-height:48px;border:1px solid var(--edge)!important;border-radius:14px!important;background:var(--card)!important;color:var(--ink)!important;font:600 16px/1.2 "Mada",sans-serif!important;padding:4px!important;white-space:nowrap}
 body.d2 .chip.on{background:var(--tint)!important;border-color:var(--main)!important}
@@ -700,7 +702,7 @@ body.d2 .lines td{border-top:1px solid var(--line)!important}
 .d2steps{display:flex;align-items:flex-start;justify-content:center;gap:8px;list-style:none;padding:0;margin:22px auto 4px;max-width:620px;font:600 15px/1.5 "Mada",sans-serif;color:var(--soft)}
 .d2steps li{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;position:relative;text-align:center}
 .d2steps li+li::before{content:"";height:3px;border-radius:3px;background:var(--main);position:absolute;top:17px;inset-inline-start:calc(-50% + 20px);width:calc(100% - 32px)}
-.d2steps i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--main);color:#fff;font-weight:700}
+.d2steps i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--main);color:var(--on);font-weight:700}
 .d2steps li{color:var(--main)}
 .d2steps .now i{background:var(--gold);color:#21170a}
 
@@ -801,7 +803,7 @@ body.d2 .sheetbg,body.d2 .iosg{z-index:100!important}
  .d2split2{grid-template-columns:1fr 1fr;gap:70px;align-items:center}
  .desk{zoom:1.35}
  .secrets{grid-template-columns:1fr 1fr;gap:40px 70px}
- .fees div{grid-template-columns:190px minmax(0,1fr) 110px;align-items:center}
+ .fees div{grid-template-columns:190px minmax(0,1fr) 170px;align-items:center}
  .fees i{grid-column:auto}
  .d2pricegrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
  .d2foot{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 32px;flex-wrap:wrap}
@@ -810,7 +812,14 @@ body.d2 .sheetbg,body.d2 .iosg{z-index:100!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 /* بعد مراجعة فيبل */
-:root{color-scheme:light}
+html{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark;--bg:#17110a;--card:#231a10;--ink:#f7ecd6;--soft:#cbba98;--main:#e8bd57;--on:#21170a;--hover:#f3cd70;--tint:#3a2b14;--line:#43341e;--edge:#94804f;--bar:#5a4a30;--ph:#ab9a7c;--bad:#ff9c86;--good:#8fd39d;--low:#2a2014;--ok-bg:#1f3318;--ok-ink:#cfeec0;--bad-bg:#3d1d16}
+html[data-hc]{--bg:#fff;--soft:#2b1d0a;--edge:#2b1d0a;--line:#6b5b42;--ph:#4b3a1e}
+html[data-hc][data-theme=dark]{--bg:#000;--card:#0d0904;--ink:#fff;--soft:#fff;--main:#ffd266;--edge:#fff;--line:#b5a582;--ph:#e0d3b8}
+html[data-hc] body.d2 a,html[data-hc] body.d2 .lnk,html[data-hc] body.d2 .lnk2{text-decoration:underline!important}
+html[data-space] body.d2 :is(p,dd,li,small,.hint,summary,.small){line-height:2.2!important;word-spacing:.12em}
+html[data-z="1.15"] body.d2 :is(.d2hero,.wrap,#d2bands),html[data-z="1.15"] .d2sheet{zoom:1.15}
+html[data-z="1.3"] body.d2 :is(.d2hero,.wrap,#d2bands),html[data-z="1.3"] .d2sheet{zoom:1.3}
 #res{scroll-margin-top:150px}
 body.d2 #d2box>.card{border:0!important;box-shadow:none!important;border-radius:0!important}
 .d2q{font:700 18px/1.5 "Mada",sans-serif;color:var(--ink);margin:0}
@@ -821,6 +830,85 @@ body.d2 #res .pushbox #pushYes,body.d2 #res .a2hsSlot .btn{background:var(--card
 #d2ownx{margin-top:18px}
 #d2ownx[hidden]{display:none!important}
 @media (min-width:860px){.d2hero{padding:max(28px,env(safe-area-inset-top)) max(4vw,calc((100vw - 1240px)/2),env(safe-area-inset-right)) 16px max(4vw,calc((100vw - 1240px)/2),env(safe-area-inset-left))}}
+
+/* ===== نوع الدهب (سبايك / جنيهات / مشغولات) ===== */
+.d2off{display:none!important}
+.d2kind{margin-top:14px}
+.d2opts{display:grid;gap:10px;margin-top:8px}
+.d2three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.d2two{grid-template-columns:1fr 1fr}
+.d2opts button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:10px 6px;border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);font:600 16px/1.35 "Mada",sans-serif;text-align:center;cursor:pointer}
+.d2opts button svg{width:64px;height:40px;flex:none}
+.d2opts button span{display:flex;flex-direction:column;align-items:center}
+.d2opts button small{font-weight:400;font-size:14px;color:var(--soft);line-height:1.4}
+.d2opts button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on)}
+.d2opts button[aria-pressed=true] small{color:var(--on);opacity:.9}
+.d2opts button[aria-pressed=true]::after{content:"✓";position:absolute;top:-10px;inset-inline-start:-6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#21170a;border:2px solid var(--card);font:700 14px/1 Tahoma,sans-serif}
+.d2kar{margin-top:14px}
+.d2fee{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--tint)}
+.d2fee p{margin:0}
+.d2feeh b{font-size:17px;color:var(--ink)}
+.d2feew{font-size:15.5px;color:var(--soft);margin-top:4px!important}
+.d2fee details{margin-top:6px}
+.d2fee summary{min-height:48px}
+.d2fee summary b{text-decoration:underline;color:var(--main)!important;font-size:16px!important}
+.d2money{display:block}
+.d2money>span:first-child{display:block;font-size:15.5px;color:var(--soft);margin-bottom:6px}
+.d2mbox{display:flex;align-items:center;border:1px solid var(--edge);border-radius:14px;background:var(--card);overflow:hidden}
+body.d2 .d2mbox input[type=text]{border:0!important;flex:1;min-width:0;min-height:52px;border-radius:0!important}
+.d2mbox i{font-style:normal;padding:0 14px;color:var(--soft);font-weight:600}
+#d2go{width:100%;margin-top:12px}
+#d2alt .d2altf{color:var(--good);font-weight:700;margin:0}
+#d2alt .d2altt{font-weight:700;font-size:20px;margin:0 0 6px}
+.d2pieces{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 22px;margin:18px 0 6px;text-align:center;font-weight:600}
+.d2pieces>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.d2coin{display:grid;place-items:center;border-radius:50%;aspect-ratio:1;color:#4d3503;font-weight:700;background:radial-gradient(circle at 35% 30%,#ffeeb0,#e2b13f 55%,#c78f1d);border:3px solid #b98419;box-shadow:inset 0 0 0 3px #ffe59a}
+.d2c8{width:72px}.d2c4{width:58px}.d2c2{width:46px}
+.d2jw{text-align:center;margin:14px 0}
+.d2jw svg{width:150px;height:94px}
+.d2jw p{margin:8px 0 0;color:var(--soft)}
+.d2facts{margin:14px 0;padding:0}
+.d2facts>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.d2facts dt{color:var(--soft)}
+.d2facts dd{margin:0;text-align:end;font-weight:600;white-space:nowrap}
+.d2facts dd b{font-size:20px;color:var(--ink)}
+.d2down2{display:block;color:var(--bad);font-size:14px;font-weight:600}
+#d2altshop{width:100%;margin-top:12px}
+@container (max-width:360px){ .d2opts button svg{width:52px;height:32px} .d2opts button{font-size:15px;padding:8px 3px} .d2opts button small{font-size:13px} }
+
+/* ===== زراير فوق + الشيتات ===== */
+.d2ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.d2sheet{border:0;border-radius:24px 24px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:100%;max-height:92dvh;color:var(--ink);background:var(--card);line-height:1.8;font-family:"Mada",sans-serif}
+.d2sheet::backdrop{background:#2b1d0a99}
+.d2sheet h2{font:700 22px/1.5 "Kufam",Tahoma,sans-serif;margin:0 0 8px}
+.d2sheet p{margin:8px 0}
+.d2sw{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;margin-top:14px;padding:10px 16px;border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);text-align:start;font:600 17px/1.4 "Mada",sans-serif;cursor:pointer}
+.d2sw span{display:flex;flex-direction:column}
+.d2sw small{font-weight:400;font-size:15px;color:var(--soft)}
+.d2sw i{flex:none;width:52px;height:30px;border-radius:15px;background:var(--bar);position:relative}
+.d2sw i::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006;transition:inset-inline-start .15s}
+.d2sw[aria-checked=true] i{background:var(--main)}
+.d2sw[aria-checked=true] i::after{inset-inline-start:26px}
+.d2sz button{min-height:52px}
+.d2shb{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+body.d2 .d2shb .btn{flex:1 1 140px;margin:0!important}
+@media (min-width:620px){.d2sheet{margin:auto;width:560px;border-radius:24px;padding:28px}}
+@media (prefers-reduced-motion:reduce){.d2sw i::after{transition:none}}
+
+/* ===== الوضع الغامق: حاجات في الصفحة الأصلية لونها ثابت ===== */
+html[data-theme=dark] body.d2 .card,html[data-theme=dark] body.d2 .d2box{background:var(--card)!important;color:var(--ink)!important}
+html[data-theme=dark] .d2box{box-shadow:0 14px 40px #000a}
+html[data-theme=dark] body.d2 .seg .segb{background:var(--card)!important;color:var(--ink)!important}
+html[data-theme=dark] body.d2 .seg .segb.on{background:var(--main)!important;color:var(--on)!important}
+html[data-theme=dark] .d2shop,html[data-theme=dark] .d2price{background:var(--tint)}
+html[data-theme=dark] .d2dark{background:#0e0a05}
+html[data-theme=dark] .see div{border-color:var(--line)}
+html[data-theme=dark] body.d2 .note,html[data-theme=dark] body.d2 .pushbox,html[data-theme=dark] body.d2 .back,html[data-theme=dark] body.d2 #rBrand{background:var(--tint)!important;color:var(--ink)!important}
+html[data-theme=dark] body.d2 :is(h1,h2,h3,b,strong,label,summary,.sumt b,td,th){color:inherit}
+html[data-theme=dark] body.d2 .wrap :is(h2,h3,.sumt b){color:var(--ink)!important}
+html[data-theme=dark] body.d2 :is(.small,.hint,.sumt small,.shnote){color:var(--soft)!important}
+html[data-theme=dark] body.d2 .big-res em{color:var(--main)!important}
+html[data-theme=dark] .d2foot{border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -1280,6 +1368,7 @@ var MODE = "buy";
 
 /* ===== السعر ===== */
 var P = null, live = false, loading = true;
+window.gP = function(){ return P; };
 try{ var c = JSON.parse(LS.getItem("gold_price")||"null"); if (c && c.k24 && c.k24.sell > 1000) P = c; }catch(e){}
 if (!P) P = FALLBACK;
 var AR_M = [T("يناير"),T("فبراير"),T("مارس"),T("أبريل"),T("مايو"),T("يونيو"),T("يوليو"),T("أغسطس"),T("سبتمبر"),T("أكتوبر"),T("نوفمبر"),T("ديسمبر")];
@@ -2556,7 +2645,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   var calc=$("calcCard"), own=$("ownCard"), tools=$("tools");
   if(!wrap||!hdr||!calc) return;
   B.classList.add("d2");
-  var EN=d.documentElement.lang==="en", ENMAP={"يعني إيه عيار 24 و21 و18؟": "What do 24K, 21K and 18K mean?", "العيار هو نسبة الدهب الصافي في القطعة. الباقي معادن تانية بتتحط عشان القطعة تبقى أصلب.": "The karat is how much of the piece is pure gold. The rest is other metals, added to make it harder.", "الأكثر تداولًا في مصر، ومنه الجنيه الدهب. دمغته 875.": "The most traded in Egypt, and what the gold pound is made of. Its hallmark is 875.", "أصلب وسعر جرامه أقل، وبيتعمل منه مشغولات كتير. دمغته 750.": "Harder, and cheaper per gram. A lot of jewellery is made of it. Its hallmark is 750.", "هتشوف إيه عند الصايغ؟": "What will you see at the jeweller's?", "الميزان": "The scale", "لازم يبدأ من 0.00 قبل ما القطعة تتحط، ويكون بالجرام، والشاشة قدامك. اقرا الرقم بنفسك.": "It should read 0.00 before the piece goes on, be set to grams, and face you. Read the number yourself.", "الآلة الحاسبة": "The calculator", "بيضرب الوزن في سعر الجرام ويضيف المصنعية. خليه يقول كل رقم:": "The jeweller multiplies the weight by the gram price and adds the making charge. Ask for each number out loud:", "الدمغة": "The hallmark", "رقم صغير محفور على القطعة بيقول العيار. اطلب تشوفه، ولو صغير اطلب عدسة.": "A small number stamped on the piece that tells you its karat. Ask to see it, and ask for a magnifier if it is tiny.", "الفاتورة": "The invoice", "لازم يكون فيها الوزن والعيار وسعر الجرام والمصنعية والضريبة والدمغة.": "It should list the weight, karat, gram price, making charge, tax and hallmark.", "حاجات ممكن الصايغ ما يقولهاش لك": "Things the jeweller might not tell you", "مش كل المحلات زي بعض. دي نقط اسأل عنها بنفسك قبل ما تدفع أو تبيع.": "Not every shop is the same. Ask about these yourself before you pay or sell.", "المصنعية غالبًا مش بترجع": "You rarely get the making charge back", "لما تبيع، بيتحسبلك الوزن في سعر الشراء بتاع اليوم. اللي دفعته مصنعية بيروح، إلا لو السبيكة ليها كاش باك.": "When you sell, you are paid the weight times that day's buying price. The making charge you paid is gone, unless the bar comes with cashback.", "«المصنعية كام على الجرام؟ وبيرجع منها كام؟»": "\"What is the making charge per gram, and how much of it do I get back?\"", "خصم الـ2% مش قانون": "The 2% deduction is not a law", "مفيش نسبة ثابتة بيفرضها القانون لما تبيع. ده عُرف في السوق، وبيختلف من تاجر للتاني.": "No law sets a fixed percentage when you sell. It is a market custom, and it differs from one dealer to another.", "«هتخصم كام؟ وليه؟»": "\"How much will you deduct, and why?\"", "الفصوص ممكن تتوزن مع الدهب": "Stones may be weighed with the gold", "يعني تدفع في الفص سعر دهب وإنت بتشتري، ويتخصم وزنه منك وإنت بتبيع.": "So you pay the gold price for a stone when you buy, and its weight is taken off when you sell.", "«الوزن ده من غير الفصوص؟»": "\"Is this weight without the stones?\"", "اللحام ممكن يكون عيار أقل": "Solder may be a lower karat", "بص على أماكن اللحام، وخد بالك من القطع المجوفة أو المحشية.": "Look at the soldered joints, and watch out for hollow or filled pieces.", "«القطعة دي مصمتة ولا مجوفة؟ وفيها لحام؟»": "\"Is this piece solid or hollow? Is it soldered anywhere?\"", "المصنعية بتفرق حسب اللي بتشتريه": "The making charge depends on what you buy", "نسبة تقريبية من سعر الدهب، وبتختلف من محل لمحل.": "A rough share of the gold price. It varies from shop to shop.", "سبايك وجنيهات": "Bars and gold pounds", "مشغولات عادية": "Ordinary jewellery", "شغل يدوي ومخصوص": "Handmade and custom", "75% دهب": "75% gold", "87.5% دهب": "87.5% gold", "1 إلى 4%": "1 to 4%", "10 إلى 25%": "10 to 25%", "3 إلى 8%": "3 to 8%", "عيار 24": "24K", "عيار 21": "21K", "عيار 18": "18K", "99.9% دهب أو أكتر": "99.9% gold or more", "أنقى عيار. ده عيار السبايك، وبتلاقي مكتوب عليها 999.9.": "The purest karat. Bars are 24K, stamped 999.9."};
+  var EN=d.documentElement.lang==="en", ENMAP={"يعني إيه عيار 24 و21 و18؟": "What do 24K, 21K and 18K mean?", "العيار هو نسبة الدهب الصافي في القطعة. الباقي معادن تانية بتتحط عشان القطعة تبقى أصلب.": "The karat is how much of the piece is pure gold. The rest is other metals, added to make it harder.", "الأكثر تداولًا في مصر، ومنه الجنيه الدهب. دمغته 875.": "The most traded in Egypt, and what the gold pound is made of. Its hallmark is 875.", "أصلب وسعر جرامه أقل، وبيتعمل منه مشغولات كتير. دمغته 750.": "Harder, and cheaper per gram. A lot of jewellery is made of it. Its hallmark is 750.", "هتشوف إيه عند الصايغ؟": "What will you see at the jeweller's?", "الميزان": "The scale", "لازم يبدأ من 0.00 قبل ما القطعة تتحط، ويكون بالجرام، والشاشة قدامك. اقرا الرقم بنفسك.": "It should read 0.00 before the piece goes on, be set to grams, and face you. Read the number yourself.", "الآلة الحاسبة": "The calculator", "بيضرب الوزن في سعر الجرام ويضيف المصنعية. خليه يقول كل رقم:": "The jeweller multiplies the weight by the gram price and adds the making charge. Ask for each number out loud:", "الدمغة": "The hallmark", "رقم صغير محفور على القطعة بيقول العيار. اطلب تشوفه، ولو صغير اطلب عدسة.": "A small number stamped on the piece that tells you its karat. Ask to see it, and ask for a magnifier if it is tiny.", "الفاتورة": "The invoice", "لازم يكون فيها الوزن والعيار وسعر الجرام والمصنعية والضريبة والدمغة.": "It should list the weight, karat, gram price, making charge, tax and hallmark.", "حاجات ممكن الصايغ ما يقولهاش لك": "Things the jeweller might not tell you", "مش كل المحلات زي بعض. دي نقط اسأل عنها بنفسك قبل ما تدفع أو تبيع.": "Not every shop is the same. Ask about these yourself before you pay or sell.", "المصنعية غالبًا مش بترجع": "You rarely get the making charge back", "لما تبيع، بيتحسبلك الوزن في سعر الشراء بتاع اليوم. اللي دفعته مصنعية بيروح، إلا لو السبيكة ليها كاش باك.": "When you sell, you are paid the weight times that day's buying price. The making charge you paid is gone, unless the bar comes with cashback.", "«المصنعية كام على الجرام؟ وبيرجع منها كام؟»": "\"What is the making charge per gram, and how much of it do I get back?\"", "خصم الـ2% مش قانون": "The 2% deduction is not a law", "مفيش نسبة ثابتة بيفرضها القانون لما تبيع. ده عُرف في السوق، وبيختلف من تاجر للتاني.": "No law sets a fixed percentage when you sell. It is a market custom, and it differs from one dealer to another.", "«هتخصم كام؟ وليه؟»": "\"How much will you deduct, and why?\"", "الفصوص ممكن تتوزن مع الدهب": "Stones may be weighed with the gold", "يعني تدفع في الفص سعر دهب وإنت بتشتري، ويتخصم وزنه منك وإنت بتبيع.": "So you pay the gold price for a stone when you buy, and its weight is taken off when you sell.", "«الوزن ده من غير الفصوص؟»": "\"Is this weight without the stones?\"", "اللحام ممكن يكون عيار أقل": "Solder may be a lower karat", "بص على أماكن اللحام، وخد بالك من القطع المجوفة أو المحشية.": "Look at the soldered joints, and watch out for hollow or filled pieces.", "«القطعة دي مصمتة ولا مجوفة؟ وفيها لحام؟»": "\"Is this piece solid or hollow? Is it soldered anywhere?\"", "المصنعية بتفرق حسب اللي بتشتريه": "The making charge depends on what you buy", "نسبة تقريبية من سعر الدهب، وبتختلف من محل لمحل.": "A rough share of the gold price. It varies from shop to shop.", "سبايك وجنيهات": "Bars and gold pounds", "مشغولات عادية": "Ordinary jewellery", "شغل يدوي ومخصوص": "Handmade and custom", "75% دهب": "75% gold", "87.5% دهب": "87.5% gold", "1 إلى 4%": "1 to 4%", "10 إلى 25%": "10 to 25%", "3 إلى 8%": "3 to 8%", "عيار 24": "24K", "عيار 21": "21K", "عيار 18": "18K", "99.9% دهب أو أكتر": "99.9% gold or more", "أنقى عيار. ده عيار السبايك، وبتلاقي مكتوب عليها 999.9.": "The purest karat. Bars are 24K, stamped 999.9.", "أرقام تقريبية من أخبار أسعار الدهب في ديسمبر 2026، وبتختلف من محل لمحل.": "Rough figures from Egyptian gold-price news, December 2026. They vary from shop to shop.", "1 إلى 3%": "1 to 3%", "100 لـ 200 ج للجرام": "100–200 EGP/g", "300 ج للجرام وأكتر": "300+ EGP/g"};
   var L=function(a,e){return EN?e:a;};
   function tr(html){ if(!EN) return html; return html.replace(/>([^<>]+)</g,function(m,t){ var k=t.trim(); return k&&ENMAP[k]?">"+t.replace(k,ENMAP[k])+"<":m; }); }
   function cnt(k){ try{ if(window.gOnce) window.gOnce(k); }catch(e){} }
@@ -2592,7 +2681,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
 
   /* 3) أقسام الشرح من الملف */
   var after=d.createElement("div"); after.id="d2bands";
-  after.innerHTML=tr("<section class=\"d2band\"><div class=\"d2w\">\n <h2 id=\"d2learn\" tabindex=\"-1\">يعني إيه عيار 24 و21 و18؟</h2>\n <p class=\"lead2\">العيار هو نسبة الدهب الصافي في القطعة. الباقي معادن تانية بتتحط عشان القطعة تبقى أصلب.</p>\n <div class=\"karats\">\n  <div><b>عيار 24</b><span class=\"pure\"><i style=\"width:99.9%\"></i></span><strong>99.9% دهب أو أكتر</strong><p>أنقى عيار. ده عيار السبايك، وبتلاقي مكتوب عليها 999.9.</p></div>\n  <div><b>عيار 21</b><span class=\"pure\"><i style=\"width:87.5%\"></i></span><strong>87.5% دهب</strong><p>الأكثر تداولًا في مصر، ومنه الجنيه الدهب. دمغته 875.</p></div>\n  <div><b>عيار 18</b><span class=\"pure\"><i style=\"width:75%\"></i></span><strong>75% دهب</strong><p>أصلب وسعر جرامه أقل، وبيتعمل منه مشغولات كتير. دمغته 750.</p></div>\n </div>\n</div></section>\n<section class=\"d2band d2shop\"><div class=\"d2w d2split2\">\n <div class=\"desk\" role=\"img\" aria-label=\"ميزان عليه سبيكة 10 جرام، وجنبه آلة حاسبة عليها السعر النهائي\">\n  <div class=\"scale\"><span class=\"ingot\">10</span><span class=\"plate\"></span><span class=\"d2sbody\"><span class=\"lcd\">10.00 g</span></span></div>\n  <div class=\"calc\"><span class=\"lcd\" id=\"d2ctot\"></span><span class=\"keys\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=\"eq\"></i></span></div>\n </div>\n <div><h2>هتشوف إيه عند الصايغ؟</h2>\n  <dl class=\"see\">\n   <div><dt>الميزان</dt><dd>لازم يبدأ من 0.00 قبل ما القطعة تتحط، ويكون بالجرام، والشاشة قدامك. اقرا الرقم بنفسك.</dd></div>\n   <div><dt>الآلة الحاسبة</dt><dd>بيضرب الوزن في سعر الجرام ويضيف المصنعية. خليه يقول كل رقم: <span class=\"sumline\" id=\"d2csum\"></span></dd></div>\n   <div><dt>الدمغة</dt><dd>رقم صغير محفور على القطعة بيقول العيار. اطلب تشوفه، ولو صغير اطلب عدسة.</dd></div>\n   <div><dt>الفاتورة</dt><dd>لازم يكون فيها الوزن والعيار وسعر الجرام والمصنعية والضريبة والدمغة.</dd></div>\n  </dl></div>\n</div></section>\n<section class=\"d2band d2dark\"><div class=\"d2w\">\n <h2>حاجات ممكن الصايغ ما يقولهاش لك</h2>\n <p class=\"lead2\">مش كل المحلات زي بعض. دي نقط اسأل عنها بنفسك قبل ما تدفع أو تبيع.</p>\n <div class=\"secrets\">\n  <article><h3>المصنعية غالبًا مش بترجع</h3><p>لما تبيع، بيتحسبلك الوزن في سعر الشراء بتاع اليوم. اللي دفعته مصنعية بيروح، إلا لو السبيكة ليها كاش باك.</p><p class=\"ask\">«المصنعية كام على الجرام؟ وبيرجع منها كام؟»</p></article>\n  <article><h3>خصم الـ2% مش قانون</h3><p>مفيش نسبة ثابتة بيفرضها القانون لما تبيع. ده عُرف في السوق، وبيختلف من تاجر للتاني.</p><p class=\"ask\">«هتخصم كام؟ وليه؟»</p></article>\n  <article><h3>الفصوص ممكن تتوزن مع الدهب</h3><p>يعني تدفع في الفص سعر دهب وإنت بتشتري، ويتخصم وزنه منك وإنت بتبيع.</p><p class=\"ask\">«الوزن ده من غير الفصوص؟»</p></article>\n  <article><h3>اللحام ممكن يكون عيار أقل</h3><p>بص على أماكن اللحام، وخد بالك من القطع المجوفة أو المحشية.</p><p class=\"ask\">«القطعة دي مصمتة ولا مجوفة؟ وفيها لحام؟»</p></article>\n </div>\n <div class=\"fees\"><h3>المصنعية بتفرق حسب اللي بتشتريه</h3><p>نسبة تقريبية من سعر الدهب، وبتختلف من محل لمحل.</p>\n  <div><span>سبايك وجنيهات</span><i style=\"width:16%\"></i><b>1 إلى 4%</b></div>\n  <div><span>مشغولات عادية</span><i style=\"width:32%\"></i><b>3 إلى 8%</b></div>\n  <div><span>شغل يدوي ومخصوص</span><i style=\"width:100%\"></i><b>10 إلى 25%</b></div></div>\n</div></section>");
+  after.innerHTML=tr("<section class=\"d2band\"><div class=\"d2w\">\n <h2 id=\"d2learn\" tabindex=\"-1\">يعني إيه عيار 24 و21 و18؟</h2>\n <p class=\"lead2\">العيار هو نسبة الدهب الصافي في القطعة. الباقي معادن تانية بتتحط عشان القطعة تبقى أصلب.</p>\n <div class=\"karats\">\n  <div><b>عيار 24</b><span class=\"pure\"><i style=\"width:99.9%\"></i></span><strong>99.9% دهب أو أكتر</strong><p>أنقى عيار. ده عيار السبايك، وبتلاقي مكتوب عليها 999.9.</p></div>\n  <div><b>عيار 21</b><span class=\"pure\"><i style=\"width:87.5%\"></i></span><strong>87.5% دهب</strong><p>الأكثر تداولًا في مصر، ومنه الجنيه الدهب. دمغته 875.</p></div>\n  <div><b>عيار 18</b><span class=\"pure\"><i style=\"width:75%\"></i></span><strong>75% دهب</strong><p>أصلب وسعر جرامه أقل، وبيتعمل منه مشغولات كتير. دمغته 750.</p></div>\n </div>\n</div></section>\n<section class=\"d2band d2shop\"><div class=\"d2w d2split2\">\n <div class=\"desk\" role=\"img\" aria-label=\"ميزان عليه سبيكة 10 جرام، وجنبه آلة حاسبة عليها السعر النهائي\">\n  <div class=\"scale\"><span class=\"ingot\">10</span><span class=\"plate\"></span><span class=\"d2sbody\"><span class=\"lcd\">10.00 g</span></span></div>\n  <div class=\"calc\"><span class=\"lcd\" id=\"d2ctot\"></span><span class=\"keys\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=\"eq\"></i></span></div>\n </div>\n <div><h2>هتشوف إيه عند الصايغ؟</h2>\n  <dl class=\"see\">\n   <div><dt>الميزان</dt><dd>لازم يبدأ من 0.00 قبل ما القطعة تتحط، ويكون بالجرام، والشاشة قدامك. اقرا الرقم بنفسك.</dd></div>\n   <div><dt>الآلة الحاسبة</dt><dd>بيضرب الوزن في سعر الجرام ويضيف المصنعية. خليه يقول كل رقم: <span class=\"sumline\" id=\"d2csum\"></span></dd></div>\n   <div><dt>الدمغة</dt><dd>رقم صغير محفور على القطعة بيقول العيار. اطلب تشوفه، ولو صغير اطلب عدسة.</dd></div>\n   <div><dt>الفاتورة</dt><dd>لازم يكون فيها الوزن والعيار وسعر الجرام والمصنعية والضريبة والدمغة.</dd></div>\n  </dl></div>\n</div></section>\n<section class=\"d2band d2dark\"><div class=\"d2w\">\n <h2>حاجات ممكن الصايغ ما يقولهاش لك</h2>\n <p class=\"lead2\">مش كل المحلات زي بعض. دي نقط اسأل عنها بنفسك قبل ما تدفع أو تبيع.</p>\n <div class=\"secrets\">\n  <article><h3>المصنعية غالبًا مش بترجع</h3><p>لما تبيع، بيتحسبلك الوزن في سعر الشراء بتاع اليوم. اللي دفعته مصنعية بيروح، إلا لو السبيكة ليها كاش باك.</p><p class=\"ask\">«المصنعية كام على الجرام؟ وبيرجع منها كام؟»</p></article>\n  <article><h3>خصم الـ2% مش قانون</h3><p>مفيش نسبة ثابتة بيفرضها القانون لما تبيع. ده عُرف في السوق، وبيختلف من تاجر للتاني.</p><p class=\"ask\">«هتخصم كام؟ وليه؟»</p></article>\n  <article><h3>الفصوص ممكن تتوزن مع الدهب</h3><p>يعني تدفع في الفص سعر دهب وإنت بتشتري، ويتخصم وزنه منك وإنت بتبيع.</p><p class=\"ask\">«الوزن ده من غير الفصوص؟»</p></article>\n  <article><h3>اللحام ممكن يكون عيار أقل</h3><p>بص على أماكن اللحام، وخد بالك من القطع المجوفة أو المحشية.</p><p class=\"ask\">«القطعة دي مصمتة ولا مجوفة؟ وفيها لحام؟»</p></article>\n </div>\n <div class=\"fees\"><h3>المصنعية بتفرق حسب اللي بتشتريه</h3><p>أرقام تقريبية من أخبار أسعار الدهب في ديسمبر 2026، وبتختلف من محل لمحل.</p>\n  <div><span>سبايك وجنيهات</span><i style=\"width:20%\"></i><b>1 إلى 3%</b></div>\n  <div><span>مشغولات عادية</span><i style=\"width:50%\"></i><b>100 لـ 200 ج للجرام</b></div>\n  <div><span>شغل يدوي ومخصوص</span><i style=\"width:100%\"></i><b>300 ج للجرام وأكتر</b></div></div>\n</div></section>");
   wrap.parentNode.insertBefore(after, wrap.nextSibling);
   // قسم الأسعار: كارت تفاصيل السعر + الدولار + جدول الأوزان
   var pc=$("priceCard"), uc=$("usdCard"), tb=$("tblBox"), zk=$("zakBox"), fq=$("faqBox");
@@ -2636,6 +2725,144 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   /* أول ضغطة في الزيارة على الروابط الجديدة بتتعد «nav» (عدّاد جديد) */
   window.addEventListener("click",function(e){ try{ if(!e.target.closest(".d2bar,.d2foot nav,#d2down,#d2up")) return; if(sessionStorage.getItem("gold_ft")) return; sessionStorage.setItem("gold_ft","nav"); cnt("ft_nav"); }catch(x){} },true);
   try{ var tc=d.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute("content","#140d04"); }catch(e){}
+
+  /* ===== 6) نوع الدهب زي الملف: سبايك (حسبتنا) / جنيهات / مشغولات ===== */
+  var KIND="bar", KAR="21", FEE_DEF={coin:145, jewel:150}; // تقدير من مصادر ديسمبر 2026: الجنيه 120-170 للجرام، المشغولات العادية 100-200 للجرام
+  function PP(){ try{ return window.gP ? window.gP() : null; }catch(e){ return null; } }
+  function nf(n,d){ try{ return Number(n).toLocaleString("en-US",{maximumFractionDigits:d||0}); }catch(e){ return String(Math.round(n)); } }
+  function num(v){ v=String(v||"").replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c);}).replace(/[^\d.]/g,""); return parseFloat(v)||0; }
+  function kPrice(k,side){ var P=PP(); if(!P||!P.k24) return 0; var o=P["k"+k];
+    if(o && o[side]>1000) return o[side];
+    if(k==="21" && o && o.sell>1000) return side==="buy"? Math.round(o.sell*(P.k24.buy/P.k24.sell)) : o.sell;
+    return Math.round(P.k24[side]*Number(k)/24); }
+  var SVG={bar:'<svg viewBox="0 0 160 100" aria-hidden="true"><defs><linearGradient id="d2gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeeb0"/><stop offset=".45" stop-color="#e2b13f"/><stop offset="1" stop-color="#c78f1d"/></linearGradient></defs><ellipse cx="80" cy="90" rx="74" ry="7" fill="#5a3a08" opacity=".14"/><g fill="url(#d2gd)" stroke="#9a6a12" stroke-width="1.5"><path d="M15 62h52l12 26H3z"/><path d="M93 62h52l12 26H81z"/><path d="M54 33h52l12 26H42z"/></g></svg>',
+    coin:'<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="91" rx="70" ry="6" fill="#5a3a08" opacity=".14"/><g fill="url(#d2gd)" stroke="#9a6a12" stroke-width="1.5"><ellipse cx="116" cy="80" rx="32" ry="9"/><ellipse cx="116" cy="69" rx="32" ry="9"/><ellipse cx="116" cy="58" rx="32" ry="9"/><circle cx="50" cy="52" r="38"/></g><path d="m50 32 5 13 14 1-11 9 4 13-12-8-12 8 4-13-11-9 14-1z" fill="#ffe59a" stroke="#9a6a12" stroke-width="1.2"/></svg>',
+    jewel:'<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="92" rx="70" ry="6" fill="#5a3a08" opacity=".14"/><ellipse cx="56" cy="50" rx="46" ry="34" fill="none" stroke="#9a6a12" stroke-width="15"/><ellipse cx="56" cy="50" rx="46" ry="34" fill="none" stroke="url(#d2gd)" stroke-width="12"/><circle cx="122" cy="66" r="22" fill="none" stroke="#9a6a12" stroke-width="10"/><circle cx="122" cy="66" r="22" fill="none" stroke="url(#d2gd)" stroke-width="7"/><path d="M109 27h26l8 9-21 20-21-20z" fill="#eaf6fb" stroke="#7fa6b5" stroke-width="1.5"/></svg>'};
+  var amt=$("amt"), goB=$("go"), chipsB=$("chips"), amtL=$("amtLabel");
+  if(amt && goB && amtL){
+    var kd=d.createElement("div"); kd.className="d2kind"; kd.id="d2kind";
+    kd.innerHTML='<p class="d2q" id="d2kq">'+L("نوع الدهب","Type of gold")+'</p><div class="d2opts d2three" role="group" aria-labelledby="d2kq">'+
+      '<button type="button" data-k="bar" aria-pressed="true">'+SVG.bar+'<span>'+L("سبايك","Bars")+'<small>'+L("عيار 24","24K")+'</small></span></button>'+
+      '<button type="button" data-k="coin" aria-pressed="false">'+SVG.coin+'<span>'+L("جنيهات دهب","Gold pounds")+'<small>'+L("عيار 21، ومنها نص وربع","21K, also half and quarter")+'</small></span></button>'+
+      '<button type="button" data-k="jewel" aria-pressed="false">'+SVG.jewel+'<span>'+L("مشغولات","Jewellery")+'<small>'+L("خواتم وغوايش وسلاسل","Rings, bangles, chains")+'</small></span></button></div>'+
+      '<div class="d2kar" id="d2kar" hidden><p class="d2q" id="d2karq">'+L("عيار المشغولات","Jewellery karat")+'</p><div class="d2opts d2two" role="group" aria-labelledby="d2karq">'+
+      '<button type="button" data-kar="21" aria-pressed="true"><span>'+L("عيار 21","21K")+'<small>'+L("الأكثر تداولًا في مصر","Most traded in Egypt")+'</small></span></button>'+
+      '<button type="button" data-kar="18" aria-pressed="false"><span>'+L("عيار 18","18K")+'<small>'+L("أصلب وجرامه أرخص","Harder, cheaper per gram")+'</small></span></button></div></div>';
+    amtL.parentNode.insertBefore(kd, amtL);
+    var fee=d.createElement("div"); fee.className="d2fee"; fee.id="d2fee"; fee.hidden=true;
+    fee.innerHTML='<p class="d2feeh"><b id="d2feen"></b></p><p class="d2feew" id="d2feew"></p>'+
+      '<details id="d2feed"><summary><span class="sumt"><b>'+L("المحل قالك رقم تاني؟ اكتبه","Shop gave you another figure? Type it")+'</b></span></summary>'+
+      '<label class="d2money"><span>'+L("المصنعية والدمغة لكل جرام","Making and hallmark per gram")+'</span><span class="d2mbox"><input type="text" id="d2feei" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="'+L("المصنعية لكل جرام بالجنيه","Making charge per gram in EGP")+'"><i>'+L("جنيه","EGP")+'</i></span></label></details>';
+    var go2=d.createElement("button"); go2.type="button"; go2.className="btn"; go2.id="d2go"; go2.hidden=true; go2.textContent=L("شوف هتجيب إيه","See what you can get");
+    goB.parentNode.insertBefore(fee, goB); goB.parentNode.insertBefore(go2, goB.nextSibling);
+    var alt=d.createElement("section"); alt.className="card hide"; alt.id="d2alt"; alt.setAttribute("aria-live","polite");
+    if(res) res.parentNode.insertBefore(alt,res);
+    var feeI=$("d2feei");
+    function feeNow(){ var v=num(feeI.value); return v>0? v : FEE_DEF[KIND]; }
+    function unit(){ return KIND==="coin"? kPrice("21","sell") : kPrice(KAR,"sell"); }
+    function feeInfo(){ var u=unit(), f=feeNow();
+      $("d2feen").textContent=L("المصنعية: حوالي ","Making charge: about ")+nf(f)+L(" جنيه للجرام"," EGP per gram");
+      $("d2feew").textContent= num(feeI.value)>0 ? L("ده الرقم اللي كتبته من المحل.","This is the figure you typed from the shop.")
+        : (KIND==="coin" ? L("تقدير من الموقع مش من محل: الجنيه الدهب مصنعيته غالبًا من 120 لـ 170 جنيه للجرام، يعني حوالي 1,160 جنيه للجنيه الكامل. اسأل المحل على رقمه.","Our estimate, not a shop's: gold pounds usually carry 120 to 170 EGP per gram, about 1,160 EGP for a full pound. Ask the shop for its figure.")
+          : L("تقدير من الموقع مش من محل: المشغولات العادية مصنعيتها غالبًا من 100 لـ 200 جنيه للجرام، والشغل اليدوي أكتر. اسأل المحل على رقمه.","Our estimate, not a shop's: ordinary jewellery usually carries 100 to 200 EGP per gram, handmade more. Ask the shop for its figure.")); }
+    function setKind(k, quiet){ KIND=k;
+      Array.prototype.forEach.call(kd.querySelectorAll("[data-k]"),function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-k")===k)); });
+      var a=k!=="bar"; $("d2kar").hidden = k!=="jewel"; fee.hidden=!a; go2.hidden=!a; goB.classList.toggle("d2off",a);
+      var orp=calc.querySelector(".orpick"); if(orp) orp.classList.toggle("d2off",a);
+      var br=calc.querySelector(".brandrow"); if(br) br.classList.toggle("d2off",a);
+      if(!a){ alt.classList.add("hide"); if(res) res.classList.remove("d2off"); }
+      else { if(res) res.classList.add("d2off"); feeI.value=""; feeInfo(); alt.classList.add("hide"); }
+      syncAltSt();
+      if(!quiet) cnt("kind_"+k);
+    }
+    function pieces(g){ var it=[],l=g; [8,4,2].forEach(function(z){ var n=Math.floor(l/z+1e-9); if(n){ it.push([z,n]); l-=n*z; } }); return it; }
+    var CN={8:L("جنيه دهب","Gold pound"),4:L("نص جنيه","Half pound"),2:L("ربع جنيه","Quarter pound")};
+    function runAlt(){
+      var B=num(amt.value), u=unit(), f=feeNow(), per=u+f, h=$("amtHint");
+      if(!u){ if(h){ h.textContent=L("بنجيب سعر النهارده، جرّب كمان ثانية.","Loading today's price, try again in a second."); } return; }
+      if(!(B>0)){ if(h){ h.textContent=L("اكتب المبلغ اللي معاك الأول.","Type your amount first."); h.classList.add("err"); } try{ amt.focus(); }catch(e){} return; }
+      var g, it=[], kar=KIND==="coin"?"21":KAR, back, min;
+      if(KIND==="coin"){ g=Math.floor(B/per/2+1e-9)*2; it=pieces(g); min=Math.ceil(per*2); }
+      else { g=Math.floor(B/per*10+1e-9)/10; if(g<1) g=0; min=Math.ceil(per); }
+      back=Math.round(g*kPrice(kar,"buy"));
+      var cost=Math.round(g*per), mk=Math.round(g*f), left=Math.round(B-cost), loss=back-cost;
+      var hh;
+      if(!g){ hh='<p class="d2altt">'+L("المبلغ ده مش مكفّي","That amount isn't enough")+'</p><p>'+(KIND==="coin"?L("أقل حاجة ربع جنيه (2 جرام)، وده حوالي ","The smallest is a quarter pound (2 g), about "):L("جرام واحد مشغولات حوالي ","One gram of jewellery is about "))+'<b>'+nf(min)+L(" جنيه"," EGP")+'</b>.</p>'; }
+      else {
+        hh='<p class="d2altf">✓ '+L("حسبنا لـ ","Worked out for ")+nf(B)+L(" جنيه بسعر النهارده"," EGP at today's price")+'</p>'+
+          '<p class="big-res">'+L("تقدر تجيب ","You can get ")+(KIND==="jewel"?L("حوالي ","about "):"")+'<em>'+nf(g,1)+L(" جرام"," g")+'</em> '+L("دهب عيار ","gold ")+kar+(EN?"K":"")+'</p>'+
+          (KIND==="coin" ? '<div class="d2pieces">'+it.map(function(x){ return '<div><span class="d2coin d2c'+x[0]+'">'+x[0]+'</span>'+CN[x[0]]+(x[1]>1?'<b> × '+x[1]+'</b>':'')+'</div>'; }).join("")+'</div>'
+            : '<div class="d2jw">'+SVG.jewel+'<p>'+L("كل قطعة ليها وزنها. اختار قطعة أو أكتر في حدود الوزن ده، والسعر النهائي على ميزان المحل.","Each piece has its own weight. Pick one or more within this weight; the final price is on the shop's scale.")+'</p></div>')+
+          '<dl class="d2facts"><div><dt>'+L("هتدفع حوالي","You'd pay about")+'</dt><dd><b>'+nf(cost)+L(" جنيه"," EGP")+'</b></dd></div>'+
+          '<div><dt>'+L("منها مصنعية ودمغة (تقدير)","Of which making and hallmark (estimate)")+'</dt><dd>'+nf(mk)+L(" جنيه"," EGP")+'</dd></div>'+
+          '<div><dt>'+L("يفضل معاك","Left with you")+'</dt><dd>'+nf(left)+L(" جنيه"," EGP")+'</dd></div>'+
+          '<div><dt>'+L("لو بعتها في نفس اليوم ترجعلك حوالي","Sold back the same day, about")+'</dt><dd>'+nf(back)+L(" جنيه"," EGP")+(loss<0?'<small class="d2down2">'+L("خسارة ","loss ")+nf(-loss)+'</small>':'')+'</dd></div></dl>'+
+          '<p class="small">'+L("سعر جرام عيار ","Gram price ")+kar+L(" النهارده "," today ")+nf(u)+L(" جنيه، والمصنعية تقدير لحد ما المحل يقولك رقمه."," EGP; the making charge is an estimate until the shop gives its figure.")+'</p>';
+      }
+      hh+='<button type="button" class="btn" id="d2altshop">'+L("لاقيلي محل قريب مني","Find me a shop nearby")+'</button>';
+      alt.innerHTML=hh; alt.classList.remove("hide"); syncAltSt();
+      var sb=$("d2altshop"); if(sb) sb.addEventListener("click",function(){ cnt("alt_shop_"+KIND); var bg=$("buyGo"); if(bg){ try{ bg.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} bg.click(); } });
+      cnt("alt_calc_"+KIND);
+      setTimeout(function(){ try{ var t=$("d2steps"); (t&&!t.hidden?t:alt).scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} },60);
+    }
+    kd.addEventListener("click",function(e){ var b=e.target.closest("[data-k]"); if(b){ setKind(b.getAttribute("data-k")); return; }
+      var k=e.target.closest("[data-kar]"); if(k){ KAR=k.getAttribute("data-kar"); Array.prototype.forEach.call(kd.querySelectorAll("[data-kar]"),function(x){ x.setAttribute("aria-pressed",String(x===k)); }); feeInfo(); if(!alt.classList.contains("hide")) runAlt(); } });
+    feeI.addEventListener("input",function(){ var v=feeI.value.replace(/[^\d٠-٩]/g,""); if(v!==feeI.value) feeI.value=v; feeInfo(); });
+    feeI.addEventListener("change",function(){ if(num(feeI.value)>0) cnt("alt_fee_edit"); if(!alt.classList.contains("hide")) runAlt(); });
+    go2.addEventListener("click",runAlt);
+    amt.addEventListener("keydown",function(e){ if(KIND!=="bar" && e.key==="Enter"){ e.preventDefault(); e.stopImmediatePropagation(); runAlt(); } },true);
+    if(chipsB) chipsB.addEventListener("click",function(e){ if(KIND==="bar") return; var b=e.target.closest("[data-v]"); if(!b) return; e.stopImmediatePropagation(); e.preventDefault(); amt.value=b.getAttribute("data-v"); amt.dispatchEvent(new Event("input")); runAlt(); },true);
+    function syncAltSt(){ var st2=$("d2steps"); if(!st2) return; var on = (KIND==="bar") ? (res && !res.classList.contains("hide")) : !alt.classList.contains("hide"); st2.hidden=!on; }
+    if(res) new MutationObserver(function(){ if(KIND==="bar") syncAltSt(); }).observe(res,{attributes:true,attributeFilter:["class"]});
+    // لو رجع لوضع «عندي سبايك» نخبّي نتيجة الجنيهات والمشغولات
+    if(own) new MutationObserver(function(){ if(!own.classList.contains("hide")){ alt.classList.add("hide"); syncAltSt(); } }).observe(own,{attributes:true,attributeFilter:["class"]});
+  }
+
+  /* ===== 7) الوضع الغامق وحجم الكلام وسهولة القراية (زي ملفك)، محفوظين على الجهاز بس ===== */
+  var PLAIN={theme:"light",z:"1",hc:false,space:false}, PR=PLAIN;
+  try{ PR=Object.assign({},PLAIN,JSON.parse(localStorage.getItem("d2_prefs")||"{}")); }catch(e){}
+  var H=d.documentElement;
+  function applyPrefs(){ H.setAttribute("data-theme",PR.theme); H.setAttribute("data-z",PR.z); H.toggleAttribute("data-hc",!!PR.hc); H.toggleAttribute("data-space",!!PR.space);
+    try{ var cs=d.querySelector('meta[name="color-scheme"]'); if(cs) cs.setAttribute("content",PR.theme==="dark"?"dark":"light"); }catch(e){}
+    var tb=$("d2theme"); if(tb){ tb.innerHTML=PR.theme==="dark"?SUN:MOON; tb.setAttribute("aria-label",PR.theme==="dark"?L("الوضع الفاتح","Light mode"):L("الوضع الغامق","Dark mode")); }
+    Array.prototype.forEach.call(d.querySelectorAll("[data-pz]"),function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-pz")===PR.z)); });
+    ["hc","space","dark"].forEach(function(k){ var s=d.querySelector('[data-pk="'+k+'"]'); if(s) s.setAttribute("aria-checked",String(k==="dark"?PR.theme==="dark":!!PR[k])); });
+  }
+  function setP(o){ PR=Object.assign({},PR,o); try{ localStorage.setItem("d2_prefs",JSON.stringify(PR)); }catch(e){} applyPrefs(); }
+  var MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  var SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>';
+  var ACC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M4.5 8.5 12 10l7.5-1.5M12 10v5M12 15l-3.5 6M12 15l3.5 6"/></svg>';
+  var tl=hero.querySelector(".d2tools");
+  if(tl){ var t1=d.createElement("button"); t1.type="button"; t1.id="d2theme"; t1.className="d2ic"; tl.appendChild(t1);
+    var t2=d.createElement("button"); t2.type="button"; t2.id="d2acc"; t2.className="d2ic"; t2.innerHTML=ACC; t2.setAttribute("aria-label",L("حجم الكلام وسهولة القراية","Text size and reading")); tl.appendChild(t2);
+    t1.addEventListener("click",function(){ setP({theme:PR.theme==="dark"?"light":"dark"}); cnt("pref_theme_"+PR.theme); });
+    t2.addEventListener("click",function(){ openSh("d2accs"); cnt("pref_open"); }); }
+  function sheet(id,title,body){ var dl=d.createElement("dialog"); dl.id=id; dl.className="d2sheet"; dl.setAttribute("aria-labelledby",id+"t");
+    dl.innerHTML='<h2 id="'+id+'t">'+title+'</h2>'+body; B.appendChild(dl);
+    dl.addEventListener("click",function(e){ if(e.target===dl || e.target.closest("[data-close]")) dl.close(); });
+    return dl; }
+  sheet("d2accs",L("سهولة الاستخدام","Accessibility"),
+    '<div role="group" aria-labelledby="d2szt"><p id="d2szt" class="d2q">'+L("حجم الكلام","Text size")+'</p><div class="d2opts d2three d2sz">'+
+    '<button type="button" data-pz="1">'+L("عادي","Normal")+'</button><button type="button" data-pz="1.15">'+L("كبير","Large")+'</button><button type="button" data-pz="1.3">'+L("أكبر","Larger")+'</button></div></div>'+
+    '<button type="button" class="d2sw" role="switch" data-pk="dark"><span>'+L("الوضع الغامق","Dark mode")+'<small>'+L("أريح للعين بالليل.","Easier on the eyes at night.")+'</small></span><i></i></button>'+
+    '<button type="button" class="d2sw" role="switch" data-pk="hc"><span>'+L("تباين أعلى","Higher contrast")+'<small>'+L("ألوان أوضح، والروابط تحتها خط.","Clearer colours, underlined links.")+'</small></span><i></i></button>'+
+    '<button type="button" class="d2sw" role="switch" data-pk="space"><span>'+L("مسافات أوسع بين السطور","More space between lines")+'<small>'+L("بيريّح العين في القراية.","Easier to read.")+'</small></span><i></i></button>'+
+    '<div class="d2shb"><button type="button" class="btn" data-close>'+L("تمام","Done")+'</button><button type="button" class="btn alt" id="d2reset">'+L("ارجع للشكل العادي","Back to normal")+'</button></div>');
+  sheet("d2priv",L("الخصوصية","Privacy"),
+    '<p>'+L("الحسبة بتتم على موبايلك. سبايكك اللي بتحفظها، وآخر سعر شفته، واختياراتك للغة والشكل، بيتحفظوا على جهازك بس.","The calculation runs on your phone. Bars you save, the last price you saw, and your language and display choices stay on your device only.")+'</p>'+
+    '<p>'+L("بنعدّ الزيارات والضغطات من غير اسم ولا رقم، عشان نعرف الحاجات المفيدة.","We count visits and taps without any name or number, to learn what helps.")+'</p>'+
+    '<p>'+L("لو كتبت منطقتك ورقمك في «عايز تشتري دهب؟»، بيوصلونا عشان نرد عليك بس، ورقمك مش بيتباع ومش بيظهر لحد. ولو شغّلت تذكير السعر، بنحفظ عنوان الإشعار بس عشان نبعتلك.","If you type your area and number in «Want to buy gold?», they reach us only so we can reply; your number is never sold or shown. If you turn on the price reminder, we keep only the notification address to send it.")+'</p>'+
+    '<p>'+L("لما تفتح الخريطة أو واتساب، اللي بتبعته بيروح للخدمة اللي فتحتها.","When you open Maps or WhatsApp, what you send goes to that service.")+'</p>'+
+    '<div class="d2shb"><button type="button" class="btn" data-close>'+L("تمام","Done")+'</button></div>');
+  function openSh(id){ var dl=$(id); if(!dl) return; try{ dl.showModal(); }catch(e){ dl.setAttribute("open",""); } }
+  d.addEventListener("click",function(e){ var z=e.target.closest("[data-pz]"); if(z){ setP({z:z.getAttribute("data-pz")}); cnt("pref_z_"+z.getAttribute("data-pz").replace(".","")); return; }
+    var s=e.target.closest(".d2sw[data-pk]"); if(s){ var k=s.getAttribute("data-pk"); if(k==="dark") setP({theme:PR.theme==="dark"?"light":"dark"}); else { var o={}; o[k]=!PR[k]; setP(o); } cnt("pref_"+k); return; }
+    if(e.target.closest("#d2reset")){ setP(Object.assign({},PLAIN)); cnt("pref_reset"); } });
+  // روابط الفوتر الجديدة
+  var nv=fd.querySelector("nav");
+  if(nv){ nv.insertAdjacentHTML("beforeend",'<a href="#" data-sh="d2accs">'+L("سهولة الاستخدام","Accessibility")+'</a><a href="#" data-sh="d2priv">'+L("الخصوصية","Privacy")+'</a>');
+    nv.addEventListener("click",function(e){ var a=e.target.closest("[data-sh]"); if(!a) return; e.preventDefault(); cnt("nav_f_"+a.getAttribute("data-sh")); openSh(a.getAttribute("data-sh")); }); }
+  applyPrefs();
 })();
 </script>
 </body>
