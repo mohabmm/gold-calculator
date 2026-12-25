@@ -966,6 +966,7 @@ body.d2 .d2mbox input[type=text]:focus{outline:0!important}
  .d2kind .d2opts button span{display:flex;flex-direction:column;align-items:flex-start}
  .d2kind .d2opts button small{font-size:14.5px}
 }
+body.d2 #d2alt .d2coinres em{white-space:normal;font-size:clamp(24px,9cqw,36px)!important;line-height:1.35;display:inline}
 </style>
 </head>
 <body>
@@ -2854,7 +2855,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
         var when = fresh ? L(" بسعر النهارده"," at today's price") : L(" بآخر سعر عندنا"," at our last saved price")+(pp.srcTime&&!EN?" ("+pp.srcTime+")":"");
         hh='<p class="d2altf" role="status">✓ '+L("حسبنا لـ ","Worked out for ")+nf(B)+L(" جنيه"," EGP")+when+'</p>'+
           (KIND==="coin"
-            ? '<p class="big-res" tabindex="-1">'+L("تقدر تجيب ","You can get ")+'<em>'+it.map(function(x){ return x[1]+" "+CN[x[0]]; }).join(L(" و"," + "))+'</em></p><p class="small">'+L("يعني ","That is ")+nf(g)+L(" جرام دهب عيار 21"," g of 21K gold")+'</p>'
+            ? '<p class="big-res d2coinres" tabindex="-1">'+L("تقدر تجيب ","You can get ")+'<em>'+it.map(function(x){ return x[1]+" "+CN[x[0]]; }).join(L(" و"," + "))+'</em></p><p class="small">'+L("يعني ","That is ")+nf(g)+L(" جرام دهب عيار 21"," g of 21K gold")+'</p>'
             : '<p class="big-res" tabindex="-1">'+L("تقدر تجيب حوالي ","You can get about ")+'<em>'+nf(g,1)+L(" جرام"," g")+'</em> '+L("دهب عيار ","gold ")+kar+(EN?"K":"")+'</p>')+
           (KIND==="coin" ? '<div class="d2pieces">'+it.map(function(x){ return '<div><span class="d2coin d2c'+x[0]+'" aria-hidden="true" dir="ltr">×'+x[1]+'</span><span>'+CN[x[0]]+'<small> ('+x[0]+L(" جرام"," g")+')</small></span></div>'; }).join("")+'</div>'
             : '<div class="d2jw">'+SVG.jewel+'<p>'+L("كل قطعة ليها وزنها. اختار قطعة أو أكتر في حدود الوزن ده، والسعر النهائي على ميزان المحل.","Each piece has its own weight. Pick one or more within this weight; the final price is on the shop's scale.")+'</p></div>')+
