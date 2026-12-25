@@ -674,7 +674,7 @@ body.d2 .seg .segb.on::before{content:none!important}
 .d2steps[hidden]{display:none!important}
 body.d2 .seg .segb{position:relative;min-height:56px;border:1px solid var(--edge)!important;border-radius:14px!important;background:var(--card)!important;color:var(--ink)!important;font:600 17px/1.3 "Mada",sans-serif!important;padding:6px!important}
 body.d2 .seg .segb.on{background:var(--main)!important;border-color:var(--main)!important;color:var(--on)!important}
-body.d2 .seg .segb.on::after{content:"✓";position:absolute;top:-14px;inset-inline-start:-10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#21170a;border:2px solid var(--card);font:700 14px/1 Tahoma,sans-serif}
+body.d2 .seg .segb.on::after{content:"✓";position:absolute;top:-17px;inset-inline-start:-11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#21170a;border:2px solid var(--card);font:700 14px/1 Tahoma,sans-serif}
 body.d2 .segb+.segb{border-inline-start:1px solid var(--edge)!important}
 body.d2 input[type=text],body.d2 input[type=tel]{min-height:54px;border:1px solid var(--edge)!important;border-radius:14px!important;background:var(--card)!important;color:var(--ink)!important;padding:10px 16px!important;font:700 19px/1.4 "Mada",sans-serif!important;box-shadow:none!important}
 body.d2 input[type=text]:focus,body.d2 input[type=tel]:focus{border-color:var(--main)!important;outline:3px solid var(--main)!important;outline-offset:2px}
@@ -844,7 +844,7 @@ body.d2 #res .pushbox #pushYes,body.d2 #res .a2hsSlot .btn{background:var(--card
 .d2opts button small{font-weight:400;font-size:14px;color:var(--soft);line-height:1.4}
 .d2opts button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on)}
 .d2opts button[aria-pressed=true] small{color:var(--on);opacity:.9}
-.d2opts button[aria-pressed=true]::after{content:"✓";position:absolute;top:-14px;inset-inline-start:-10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#21170a;border:2px solid var(--card);font:700 14px/1 Tahoma,sans-serif}
+.d2opts button[aria-pressed=true]::after{content:"✓";position:absolute;top:-17px;inset-inline-start:-11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#21170a;border:2px solid var(--card);font:700 14px/1 Tahoma,sans-serif}
 .d2kar{margin-top:14px}
 .d2fee{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--tint)}
 .d2fee p{margin:0}
@@ -970,6 +970,16 @@ body.d2 .d2mbox input[type=text]:focus{outline:0!important}
 body.d2 #d2alt .d2coinres em{white-space:normal;font-size:clamp(24px,9cqw,36px)!important;line-height:1.35;display:inline}
 body.d2 [tabindex="-1"]:focus,body.d2 [tabindex="-1"]:focus-visible{outline:none!important}
 body.d2 .seg .segb{padding-inline:10px!important}
+/* قياس الحواف والكروت الغامقة */
+body.d2 .seg .segb,.d2opts button{padding-block:9px!important}
+@container (max-width:400px){
+ body.d2 #todayP{grid-template-columns:1fr!important;gap:6px!important}
+ body.d2 #todayP .tp{flex-direction:row!important;justify-content:space-between!important;align-items:center!important;padding:8px 14px!important;min-height:46px}
+ body.d2 #todayP .tp b{font-size:19px!important}
+}
+body.d2 #calcCard .chip,body.d2 .chip{padding:4px 9px!important;white-space:normal}
+html[data-theme=dark] body.d2 .x{background:transparent!important;border-color:var(--bad)!important;color:var(--bad)!important}
+html[data-theme=dark] body.d2 .wabox{background:var(--ok-bg)!important;border-color:var(--good)!important;color:var(--ink)!important}
 </style>
 </head>
 <body>
@@ -2858,7 +2868,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
         var when = fresh ? L(" بسعر النهارده"," at today's price") : L(" بآخر سعر عندنا"," at our last saved price")+(pp.srcTime&&!EN?" ("+pp.srcTime+")":"");
         hh='<p class="d2altf" role="status">✓ '+L("حسبنا لـ ","Worked out for ")+nf(B)+L(" جنيه"," EGP")+when+'</p>'+
           (KIND==="coin"
-            ? '<p class="big-res d2coinres" tabindex="-1">'+L("تقدر تجيب ","You can get ")+'<em>'+it.map(function(x){ return x[1]+" "+CN[x[0]]; }).join(L(" و"," + "))+'</em></p><p class="small">'+L("يعني ","That is ")+nf(g)+L(" جرام دهب عيار 21"," g of 21K gold")+'</p>'
+            ? '<p class="big-res d2coinres" tabindex="-1">'+L("تقدر تجيب ","You can get ")+'<em>'+it.map(function(x){ return x[1]+" "+(EN&&x[1]>1?CN[x[0]].replace("pound","pounds"):CN[x[0]]); }).join(L(" و"," + "))+'</em></p><p class="small">'+L("يعني ","That is ")+nf(g)+L(" جرام دهب عيار 21"," g of 21K gold")+'</p>'
             : '<p class="big-res" tabindex="-1">'+L("تقدر تجيب حوالي ","You can get about ")+'<em>'+nf(g,1)+L(" جرام"," g")+'</em> '+L("دهب عيار ","gold ")+kar+(EN?"K":"")+'</p>')+
           (KIND==="coin" ? '<div class="d2pieces">'+it.map(function(x){ return '<div><span class="d2coin d2c'+x[0]+'" aria-hidden="true" dir="ltr">×'+x[1]+'</span><span>'+CN[x[0]]+'<small> ('+x[0]+L(" جرام"," g")+')</small></span></div>'; }).join("")+'</div>'
             : '<div class="d2jw">'+SVG.jewel+'<p>'+L("كل قطعة ليها وزنها. اختار قطعة أو أكتر في حدود الوزن ده، والسعر النهائي على ميزان المحل.","Each piece has its own weight. Pick one or more within this weight; the final price is on the shop's scale.")+'</p></div>')+
@@ -2866,7 +2876,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
           '<div><dt>'+(ty?L("منها مصنعية ودمغة (رقم المحل)","Of which making and hallmark (shop's figure)"):L("منها مصنعية ودمغة (تقدير)","Of which making and hallmark (estimate)"))+'</dt><dd>'+nf(mk)+L(" جنيه"," EGP")+'</dd></div>'+
           '<div><dt>'+L("يفضل معاك","Left with you")+'</dt><dd>'+nf(left)+L(" جنيه"," EGP")+'</dd></div>'+
           '<div><dt>'+L("لو بعتها في نفس اليوم ترجعلك حوالي","Sold back the same day, about")+'</dt><dd>'+nf(back)+L(" جنيه"," EGP")+(loss<0?'<small class="d2down2">'+L("خسارة ","loss ")+nf(-loss)+L(" جنيه"," EGP")+'</small>':'')+'</dd></div></dl>'+
-          '<p class="small">'+L("سعر جرام عيار ","Gram price ")+kar+(fresh?L(" النهارده "," today "):" ")+nf(u)+L(" جنيه"," EGP")+(ty?L("، والمصنعية من رقم المحل اللي كتبته. الضريبة ممكن تزيد عليها.","; the making charge is the shop's figure you typed. Tax may be added."):L("، والمصنعية تقدير لحد ما المحل يقولك رقمه. الضريبة ممكن تزيد عليها.","; the making charge is an estimate until the shop gives its figure. Tax may be added."))+'</p>';
+          '<p class="small">'+L("سعر جرام عيار ","Gram price ")+kar+(EN?"K":"")+(fresh?L(" النهارده "," today "):" ")+nf(u)+L(" جنيه"," EGP")+(ty?L("، والمصنعية من رقم المحل اللي كتبته. الضريبة ممكن تزيد عليها.","; the making charge is the shop's figure you typed. Tax may be added."):L("، والمصنعية تقدير لحد ما المحل يقولك رقمه. الضريبة ممكن تزيد عليها.","; the making charge is an estimate until the shop gives its figure. Tax may be added."))+'</p>';
       }
       hh+='<button type="button" class="btn" id="d2altshop">'+L("لاقيلي محل قريب مني","Find me a shop nearby")+'</button>';
       alt.innerHTML=hh; alt.classList.remove("hide"); syncAltSt();
@@ -2990,6 +3000,8 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     Array.prototype.forEach.call(root.querySelectorAll("button,.btn,.chip,.segb,#todayP .tp,summary,.ochg"),function(e){
       if(e.closest("#d2audit,svg")||!vis(e)||hiddenUp(e)) return;
       var r=e.getBoundingClientRect(); if(r.width<30) return; var ec=getComputedStyle(e);
+      var bgm=ec.backgroundColor.match(/[\d.]+/g), bga=bgm?(bgm.length>3?parseFloat(bgm[3]):1):0, bw0=(parseFloat(ec.borderLeftWidth)||0)+(parseFloat(ec.borderRightWidth)||0);
+      if(bga<0.1 && bw0<0.5) return; // من غير حدود ولا خلفية، البوكس اللي حواليه هو اللي يتقاس
       var L1=r.left+(parseFloat(ec.borderLeftWidth)||0), R1=r.right-(parseFloat(ec.borderRightWidth)||0);
       var w4=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null), x4, mn=1e9, rg4=document.createRange(), any=false;
       while((x4=w4.nextNode())){ if(!x4.nodeValue.trim()) continue; var pe=x4.parentElement; if(!vis(pe)||hiddenUp(pe)) continue; rg4.selectNodeContents(x4); Array.prototype.forEach.call(rg4.getClientRects(),function(q){ if(!q.width) return; any=true; mn=Math.min(mn,q.left-L1,R1-q.right); }); }
