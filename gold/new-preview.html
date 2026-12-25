@@ -872,25 +872,25 @@ body.d2 .d2mbox input[type=text]{border:0!important;flex:1;min-width:0;min-heigh
 .d2facts dt{color:var(--soft)}
 .d2facts dd{margin:0;text-align:end;font-weight:600;white-space:nowrap}
 .d2facts dd b{font-size:20px;color:var(--ink)}
-.d2down2{display:block;color:var(--bad);font-size:14px;font-weight:600}
+.d2down2{display:block;color:var(--bad);font-size:15.5px;font-weight:600}
 #d2altshop{width:100%;margin-top:12px}
 @container (max-width:360px){ .d2opts button svg{width:52px;height:32px} .d2opts button{font-size:15px;padding:8px 3px} .d2opts button small{font-size:13px} }
 
 /* ===== زراير فوق + الشيتات ===== */
 .d2ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.d2sheet{border:0;border-radius:24px 24px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:100%;max-height:92dvh;color:var(--ink);background:var(--card);line-height:1.8;font-family:"Mada",sans-serif}
+.d2sheet{border:0;border-radius:24px 24px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:100%;max-height:calc(92dvh / var(--z,1));overflow:auto;overscroll-behavior:contain;color:var(--ink);background:var(--card);line-height:1.8;font-family:"Mada",sans-serif}
 .d2sheet::backdrop{background:#2b1d0a99}
 .d2sheet h2{font:700 22px/1.5 "Kufam",Tahoma,sans-serif;margin:0 0 8px}
 .d2sheet p{margin:8px 0}
 .d2sw{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;margin-top:14px;padding:10px 16px;border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);text-align:start;font:600 17px/1.4 "Mada",sans-serif;cursor:pointer}
 .d2sw span{display:flex;flex-direction:column}
 .d2sw small{font-weight:400;font-size:15px;color:var(--soft)}
-.d2sw i{flex:none;width:52px;height:30px;border-radius:15px;background:var(--bar);position:relative}
-.d2sw i::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006;transition:inset-inline-start .15s}
-.d2sw[aria-checked=true] i{background:var(--main)}
-.d2sw[aria-checked=true] i::after{inset-inline-start:26px}
+.d2sw i{flex:none;width:52px;height:30px;border-radius:15px;background:var(--card);border:2px solid var(--edge);box-sizing:border-box;position:relative}
+.d2sw i::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:18px;height:18px;border-radius:50%;background:var(--edge);transition:inset-inline-start .15s}
+.d2sw[aria-checked=true] i{background:var(--main);border-color:var(--main)}
+.d2sw[aria-checked=true] i::after{inset-inline-start:26px;background:var(--on,#fff)}
 .d2sz button{min-height:52px}
-.d2shb{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.d2shb{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;position:sticky;bottom:calc(-1 * max(22px,env(safe-area-inset-bottom)));background:var(--card);padding:10px 0 max(6px,env(safe-area-inset-bottom))}
 body.d2 .d2shb .btn{flex:1 1 140px;margin:0!important}
 @media (min-width:620px){.d2sheet{margin:auto;width:560px;border-radius:24px;padding:28px}}
 @media (prefers-reduced-motion:reduce){.d2sw i::after{transition:none}}
@@ -948,6 +948,24 @@ body.d2 #tblBox .tbl th,body.d2 #tblBox .tbl td{padding:8px 4px!important;font-s
 body.d2 #calcCard .chip{white-space:normal!important;line-height:1.2!important}
 body.d2 #usdCard .urow{flex-wrap:wrap;column-gap:10px}
 @container (max-width:262px){ body.d2 #tblBox .tbl th,body.d2 #tblBox .tbl td{font-size:12.5px!important;padding:5px 1px!important} }
+
+/* مراجعة الإضافات */
+html[data-z="1.15"]{--z:1.15} html[data-z="1.3"]{--z:1.3}
+html[data-theme=dark]{--edge:#a8935c}
+.d2fee .d2mbox{border-color:var(--main)}
+body.d2 .d2mbox input[type=text]:focus{outline:0!important}
+.d2mbox:focus-within{outline:3px solid var(--main);outline-offset:2px;border-color:var(--main)}
+.d2feew.err{color:var(--bad);font-weight:600}
+.d2sheet h2:focus{outline:none}
+.d2foot nav .d2flink{display:inline-flex;align-items:center;min-height:48px;color:var(--soft);font-weight:600;font-family:inherit;font-size:inherit;text-decoration:none;padding:0 6px;background:none;border:0;cursor:pointer}
+.d2aa{font:700 19px/1 "Mada",sans-serif}
+.d2pieces small{font-weight:400;color:var(--soft)}
+@container (max-width:400px){
+ .d2three:not(.d2sz){grid-template-columns:1fr}
+ .d2kind .d2opts button{flex-direction:row;justify-content:flex-start;gap:12px;text-align:start;min-height:64px;padding:8px 14px}
+ .d2kind .d2opts button span{display:flex;flex-direction:column;align-items:flex-start}
+ .d2kind .d2opts button small{font-size:14.5px}
+}
 </style>
 </head>
 <body>
@@ -1408,6 +1426,7 @@ var MODE = "buy";
 /* ===== السعر ===== */
 var P = null, live = false, loading = true;
 window.gP = function(){ return P; };
+window.gLive = function(){ return live && !loading; };
 try{ var c = JSON.parse(LS.getItem("gold_price")||"null"); if (c && c.k24 && c.k24.sell > 1000) P = c; }catch(e){}
 if (!P) P = FALLBACK;
 var AR_M = [T("يناير"),T("فبراير"),T("مارس"),T("أبريل"),T("مايو"),T("يونيو"),T("يوليو"),T("أغسطس"),T("سبتمبر"),T("أكتوبر"),T("نوفمبر"),T("ديسمبر")];
@@ -2714,8 +2733,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     var st=d.createElement("ol"); st.className="d2steps"; st.id="d2steps"; st.hidden=true;
     st.innerHTML='<li><i>✓</i>'+L("نوع العملية","Type")+'</li><li><i>✓</i>'+L("المبلغ","Amount")+'</li><li class="now"><i>3</i>'+L("النتيجة","Result")+'</li>';
     res.parentNode.insertBefore(st,res);
-    var syncSt=function(){ st.hidden=res.classList.contains("hide"); };
-    new MutationObserver(syncSt).observe(res,{attributes:true,attributeFilter:["class"]}); syncSt();
+    st.hidden=res.classList.contains("hide");
   }
 
   /* 3) أقسام الشرح من الملف */
@@ -2791,35 +2809,40 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     var fee=d.createElement("div"); fee.className="d2fee"; fee.id="d2fee"; fee.hidden=true;
     fee.innerHTML='<p class="d2feeh"><b id="d2feen"></b></p><p class="d2feew" id="d2feew"></p>'+
       '<details id="d2feed"><summary><span class="sumt"><b>'+L("المحل قالك رقم تاني؟ اكتبه","Shop gave you another figure? Type it")+'</b></span></summary>'+
-      '<label class="d2money"><span>'+L("المصنعية والدمغة لكل جرام","Making and hallmark per gram")+'</span><span class="d2mbox"><input type="text" id="d2feei" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="'+L("المصنعية لكل جرام بالجنيه","Making charge per gram in EGP")+'"><i>'+L("جنيه","EGP")+'</i></span></label></details>';
+      '<label class="d2money"><span>'+L("المصنعية والدمغة لكل جرام","Making and hallmark per gram")+'</span><span class="d2mbox"><input type="text" id="d2feei" inputmode="numeric" autocomplete="off" maxlength="5" enterkeyhint="done" aria-describedby="d2feew"><i>'+L("جنيه","EGP")+'</i></span></label></details>';
     var go2=d.createElement("button"); go2.type="button"; go2.className="btn"; go2.id="d2go"; go2.classList.add("d2off"); go2.textContent=L("شوف هتجيب إيه","See what you can get");
     goB.parentNode.insertBefore(fee, goB); goB.parentNode.insertBefore(go2, goB.nextSibling);
-    var alt=d.createElement("section"); alt.className="card hide"; alt.id="d2alt"; alt.setAttribute("aria-live","polite");
+    var alt=d.createElement("section"); alt.className="card hide"; alt.id="d2alt";
     if(res) res.parentNode.insertBefore(alt,res);
     var feeI=$("d2feei");
     function feeNow(){ var v=num(feeI.value); return v>0? v : FEE_DEF[KIND]; }
     function unit(){ return KIND==="coin"? kPrice("21","sell") : kPrice(KAR,"sell"); }
-    function feeInfo(){ var u=unit(), f=feeNow();
-      $("d2feen").textContent=L("المصنعية: حوالي ","Making charge: about ")+nf(f)+L(" جنيه للجرام"," EGP per gram");
-      $("d2feew").textContent= num(feeI.value)>0 ? L("ده الرقم اللي كتبته من المحل.","This is the figure you typed from the shop.")
-        : (KIND==="coin" ? L("تقدير من الموقع مش من محل: الجنيه الدهب مصنعيته غالبًا من 120 لـ 170 جنيه للجرام، يعني حوالي 1,160 جنيه للجنيه الكامل. اسأل المحل على رقمه.","Our estimate, not a shop's: gold pounds usually carry 120 to 170 EGP per gram, about 1,160 EGP for a full pound. Ask the shop for its figure.")
+    function typed(){ return num(feeI.value)>0; }
+    function feeInfo(){ var u=unit(), f=feeNow(), ty=typed();
+      $("d2feen").textContent=L("المصنعية: ","Making charge: ")+(ty?"":L("حوالي ","about "))+nf(f)+L(" جنيه للجرام"," EGP per gram");
+      $("d2feew").classList.toggle("err", ty&&(f<40||f>1500));
+      $("d2feew").textContent= ty ? ((f<40||f>1500) ? L("الرقم ده للجرام الواحد؟ المعتاد من 100 لـ 300 جنيه. لو ده مصنعية القطعة كلها، اقسمه على وزنها.","Is this per gram? The usual is 100 to 300 EGP. If it's for the whole piece, divide it by its weight.") : L("ده الرقم اللي كتبته من المحل.","This is the figure you typed from the shop."))
+        : (KIND==="coin" ? L("تقدير من الموقع مش من محل: الجنيه الدهب مصنعيته غالبًا من 120 لـ 170 جنيه للجرام، يعني حوالي 1,160 جنيه للجنيه الكامل، والنص والربع مصنعيتهم للجرام أعلى شوية. اسأل المحل على رقمه.","Our estimate, not a shop's: gold pounds usually carry 120 to 170 EGP per gram, about 1,160 EGP for a full pound; half and quarter pounds cost a bit more per gram. Ask the shop for its figure.")
           : L("تقدير من الموقع مش من محل: المشغولات العادية مصنعيتها غالبًا من 100 لـ 200 جنيه للجرام، والشغل اليدوي أكتر. اسأل المحل على رقمه.","Our estimate, not a shop's: ordinary jewellery usually carries 100 to 200 EGP per gram, handmade more. Ask the shop for its figure.")); }
-    function setKind(k, quiet){ KIND=k;
+    var FEE_USER={};
+    function setKind(k, quiet){ if(KIND!=="bar") FEE_USER[KIND]=feeI.value; KIND=k;
       Array.prototype.forEach.call(kd.querySelectorAll("[data-k]"),function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-k")===k)); });
       var a=k!=="bar"; $("d2kar").hidden = k!=="jewel"; fee.hidden=!a; go2.classList.toggle("d2off",!a); goB.classList.toggle("d2off",a);
       var orp=calc.querySelector(".orpick"); if(orp) orp.classList.toggle("d2off",a);
       var br=calc.querySelector(".brandrow"); if(br) br.classList.toggle("d2off",a);
       if(!a){ alt.classList.add("hide"); if(res) res.classList.remove("d2off"); }
-      else { if(res) res.classList.add("d2off"); feeI.value=""; feeInfo(); alt.classList.add("hide"); }
+      else { if(res) res.classList.add("d2off"); feeI.value=FEE_USER[k]||""; feeInfo(); alt.classList.add("hide"); }
       syncAltSt();
       if(!quiet) cnt("kind_"+k);
     }
     function pieces(g){ var it=[],l=g; [8,4,2].forEach(function(z){ var n=Math.floor(l/z+1e-9); if(n){ it.push([z,n]); l-=n*z; } }); return it; }
     var CN={8:L("جنيه دهب","Gold pound"),4:L("نص جنيه","Half pound"),2:L("ربع جنيه","Quarter pound")};
-    function runAlt(){
-      var B=num(amt.value), u=unit(), f=feeNow(), per=u+f, h=$("amtHint");
+    function runAlt(silent){
+      var B=num(String(amt.value).replace(/[.,٬]/g,"")), u=unit(), f=feeNow(), per=u+f, h=$("amtHint"), ty=typed();
+      var fresh=window.gLive?window.gLive():true, pp=PP()||{};
       if(!u){ if(h){ h.textContent=L("بنجيب سعر النهارده، جرّب كمان ثانية.","Loading today's price, try again in a second."); } return; }
-      if(!(B>0)){ if(h){ h.textContent=L("اكتب المبلغ اللي معاك الأول.","Type your amount first."); h.classList.add("err"); } try{ amt.focus(); }catch(e){} return; }
+      if(!(B>0)){ if(silent) return; if(h){ h.textContent=L("اكتب المبلغ اللي معاك الأول.","Type your amount first."); h.classList.add("err"); } try{ amt.focus(); }catch(e){} return; }
+      if(B>50000000){ if(silent) return; if(h){ h.textContent=L("المبلغ كبير قوي، جرّب رقم أصغر من 50 مليون","That amount is very large, try less than 50 million"); h.classList.add("err"); } return; }
       var g, it=[], kar=KIND==="coin"?"21":KAR, back, min;
       if(KIND==="coin"){ g=Math.floor(B/per/2+1e-9)*2; it=pieces(g); min=Math.ceil(per*2); }
       else { g=Math.floor(B/per*10+1e-9)/10; if(g<1) g=0; min=Math.ceil(per); }
@@ -2828,31 +2851,38 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
       var hh;
       if(!g){ hh='<p class="d2altt">'+L("المبلغ ده مش مكفّي","That amount isn't enough")+'</p><p>'+(KIND==="coin"?L("أقل حاجة ربع جنيه (2 جرام)، وده حوالي ","The smallest is a quarter pound (2 g), about "):L("جرام واحد مشغولات حوالي ","One gram of jewellery is about "))+'<b>'+nf(min)+L(" جنيه"," EGP")+'</b>.</p>'; }
       else {
-        hh='<p class="d2altf">✓ '+L("حسبنا لـ ","Worked out for ")+nf(B)+L(" جنيه بسعر النهارده"," EGP at today's price")+'</p>'+
-          '<p class="big-res">'+L("تقدر تجيب ","You can get ")+(KIND==="jewel"?L("حوالي ","about "):"")+'<em>'+nf(g,1)+L(" جرام"," g")+'</em> '+L("دهب عيار ","gold ")+kar+(EN?"K":"")+'</p>'+
-          (KIND==="coin" ? '<div class="d2pieces">'+it.map(function(x){ return '<div><span class="d2coin d2c'+x[0]+'">'+x[0]+'</span>'+CN[x[0]]+(x[1]>1?'<b> × '+x[1]+'</b>':'')+'</div>'; }).join("")+'</div>'
+        var when = fresh ? L(" بسعر النهارده"," at today's price") : L(" بآخر سعر عندنا"," at our last saved price")+(pp.srcTime&&!EN?" ("+pp.srcTime+")":"");
+        hh='<p class="d2altf" role="status">✓ '+L("حسبنا لـ ","Worked out for ")+nf(B)+L(" جنيه"," EGP")+when+'</p>'+
+          (KIND==="coin"
+            ? '<p class="big-res" tabindex="-1">'+L("تقدر تجيب ","You can get ")+'<em>'+it.map(function(x){ return x[1]+" "+CN[x[0]]; }).join(L(" و"," + "))+'</em></p><p class="small">'+L("يعني ","That is ")+nf(g)+L(" جرام دهب عيار 21"," g of 21K gold")+'</p>'
+            : '<p class="big-res" tabindex="-1">'+L("تقدر تجيب حوالي ","You can get about ")+'<em>'+nf(g,1)+L(" جرام"," g")+'</em> '+L("دهب عيار ","gold ")+kar+(EN?"K":"")+'</p>')+
+          (KIND==="coin" ? '<div class="d2pieces">'+it.map(function(x){ return '<div><span class="d2coin d2c'+x[0]+'" aria-hidden="true">×'+x[1]+'</span><span>'+CN[x[0]]+'<small> ('+x[0]+L(" جرام"," g")+')</small></span></div>'; }).join("")+'</div>'
             : '<div class="d2jw">'+SVG.jewel+'<p>'+L("كل قطعة ليها وزنها. اختار قطعة أو أكتر في حدود الوزن ده، والسعر النهائي على ميزان المحل.","Each piece has its own weight. Pick one or more within this weight; the final price is on the shop's scale.")+'</p></div>')+
           '<dl class="d2facts"><div><dt>'+L("هتدفع حوالي","You'd pay about")+'</dt><dd><b>'+nf(cost)+L(" جنيه"," EGP")+'</b></dd></div>'+
-          '<div><dt>'+L("منها مصنعية ودمغة (تقدير)","Of which making and hallmark (estimate)")+'</dt><dd>'+nf(mk)+L(" جنيه"," EGP")+'</dd></div>'+
+          '<div><dt>'+(ty?L("منها مصنعية ودمغة (رقم المحل)","Of which making and hallmark (shop's figure)"):L("منها مصنعية ودمغة (تقدير)","Of which making and hallmark (estimate)"))+'</dt><dd>'+nf(mk)+L(" جنيه"," EGP")+'</dd></div>'+
           '<div><dt>'+L("يفضل معاك","Left with you")+'</dt><dd>'+nf(left)+L(" جنيه"," EGP")+'</dd></div>'+
-          '<div><dt>'+L("لو بعتها في نفس اليوم ترجعلك حوالي","Sold back the same day, about")+'</dt><dd>'+nf(back)+L(" جنيه"," EGP")+(loss<0?'<small class="d2down2">'+L("خسارة ","loss ")+nf(-loss)+'</small>':'')+'</dd></div></dl>'+
-          '<p class="small">'+L("سعر جرام عيار ","Gram price ")+kar+L(" النهارده "," today ")+nf(u)+L(" جنيه، والمصنعية تقدير لحد ما المحل يقولك رقمه."," EGP; the making charge is an estimate until the shop gives its figure.")+'</p>';
+          '<div><dt>'+L("لو بعتها في نفس اليوم ترجعلك حوالي","Sold back the same day, about")+'</dt><dd>'+nf(back)+L(" جنيه"," EGP")+(loss<0?'<small class="d2down2">'+L("خسارة ","loss ")+nf(-loss)+L(" جنيه"," EGP")+'</small>':'')+'</dd></div></dl>'+
+          '<p class="small">'+L("سعر جرام عيار ","Gram price ")+kar+(fresh?L(" النهارده "," today "):" ")+nf(u)+L(" جنيه"," EGP")+(ty?L("، والمصنعية من رقم المحل اللي كتبته. الضريبة ممكن تزيد عليها.","; the making charge is the shop's figure you typed. Tax may be added."):L("، والمصنعية تقدير لحد ما المحل يقولك رقمه. الضريبة ممكن تزيد عليها.","; the making charge is an estimate until the shop gives its figure. Tax may be added."))+'</p>';
       }
       hh+='<button type="button" class="btn" id="d2altshop">'+L("لاقيلي محل قريب مني","Find me a shop nearby")+'</button>';
       alt.innerHTML=hh; alt.classList.remove("hide"); syncAltSt();
       var sb=$("d2altshop"); if(sb) sb.addEventListener("click",function(){ cnt("alt_shop_"+KIND); var bg=$("buyGo"); if(bg){ try{ bg.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} bg.click(); } });
+      if(silent) return;
       cnt("alt_calc_"+KIND);
-      setTimeout(function(){ try{ var t=$("d2steps"); (t&&!t.hidden?t:alt).scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} },60);
+      setTimeout(function(){ try{ var t=$("d2steps"); (t&&!t.hidden?t:alt).scrollIntoView({behavior:"smooth",block:"start"}); var f2=alt.querySelector(".big-res"); if(f2) f2.focus({preventScroll:true}); }catch(e){} },60);
     }
     kd.addEventListener("click",function(e){ var b=e.target.closest("[data-k]"); if(b){ setKind(b.getAttribute("data-k")); return; }
       var k=e.target.closest("[data-kar]"); if(k){ KAR=k.getAttribute("data-kar"); Array.prototype.forEach.call(kd.querySelectorAll("[data-kar]"),function(x){ x.setAttribute("aria-pressed",String(x===k)); }); feeInfo(); if(!alt.classList.contains("hide")) runAlt(); } });
-    feeI.addEventListener("input",function(){ var v=feeI.value.replace(/[^\d٠-٩]/g,""); if(v!==feeI.value) feeI.value=v; feeInfo(); });
+    var feeT; feeI.addEventListener("input",function(){ var v=feeI.value.replace(/[^\d٠-٩]/g,""); if(v!==feeI.value) feeI.value=v; feeInfo(); clearTimeout(feeT); feeT=setTimeout(function(){ if(!alt.classList.contains("hide")) runAlt(true); },400); });
+    feeI.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); feeI.blur(); runAlt(); } });
     feeI.addEventListener("change",function(){ if(num(feeI.value)>0) cnt("alt_fee_edit"); if(!alt.classList.contains("hide")) runAlt(); });
-    go2.addEventListener("click",runAlt);
+    go2.addEventListener("click",function(){ runAlt(); });
+    // لما السعر الجديد يوصل، النتيجة تتحسب تاني بهدوء
+    var tp21=$("tp21"); if(tp21) new MutationObserver(function(){ if(KIND!=="bar"&&!alt.classList.contains("hide")) runAlt(true); }).observe(tp21,{childList:true,subtree:true,characterData:true});
     amt.addEventListener("keydown",function(e){ if(KIND!=="bar" && e.key==="Enter"){ e.preventDefault(); e.stopImmediatePropagation(); runAlt(); } },true);
     if(chipsB) chipsB.addEventListener("click",function(e){ if(KIND==="bar") return; var b=e.target.closest("[data-v]"); if(!b) return; e.stopImmediatePropagation(); e.preventDefault(); amt.value=b.getAttribute("data-v"); amt.dispatchEvent(new Event("input")); runAlt(); },true);
-    function syncAltSt(){ var st2=$("d2steps"); if(!st2) return; var on = (KIND==="bar") ? (res && !res.classList.contains("hide")) : !alt.classList.contains("hide"); st2.hidden=!on; }
-    if(res) new MutationObserver(function(){ if(KIND==="bar") syncAltSt(); }).observe(res,{attributes:true,attributeFilter:["class"]});
+    function syncAltSt(){ var st2=$("d2steps"); if(!st2) return; var on = (KIND==="bar") ? (res && !res.classList.contains("hide") && !res.classList.contains("d2off")) : !alt.classList.contains("hide"); st2.hidden=!on; }
+    if(res) new MutationObserver(syncAltSt).observe(res,{attributes:true,attributeFilter:["class"]});
     // لو رجع لوضع «عندي سبايك» نخبّي نتيجة الجنيهات والمشغولات
     if(own) new MutationObserver(function(){ if(!own.classList.contains("hide")){ alt.classList.add("hide"); syncAltSt(); } }).observe(own,{attributes:true,attributeFilter:["class"]});
   }
@@ -2873,12 +2903,12 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   var ACC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M4.5 8.5 12 10l7.5-1.5M12 10v5M12 15l-3.5 6M12 15l3.5 6"/></svg>';
   var tl=hero.querySelector(".d2tools");
   if(tl){ var t1=d.createElement("button"); t1.type="button"; t1.id="d2theme"; t1.className="d2ic"; tl.appendChild(t1);
-    var t2=d.createElement("button"); t2.type="button"; t2.id="d2acc"; t2.className="d2ic"; t2.innerHTML=ACC; t2.setAttribute("aria-label",L("حجم الكلام وسهولة القراية","Text size and reading")); tl.appendChild(t2);
+    var t2=d.createElement("button"); t2.type="button"; t2.id="d2acc"; t2.className="d2ic"; t2.innerHTML='<b class="d2aa" aria-hidden="true">'+L("أ+","A+")+'</b>'; t2.setAttribute("aria-label",L("حجم الكلام وسهولة القراية","Text size and reading")); tl.appendChild(t2);
     t1.addEventListener("click",function(){ setP({theme:PR.theme==="dark"?"light":"dark"}); cnt("pref_theme_"+PR.theme); });
     t2.addEventListener("click",function(){ openSh("d2accs"); cnt("pref_open"); }); }
   function sheet(id,title,body){ var dl=d.createElement("dialog"); dl.id=id; dl.className="d2sheet"; dl.setAttribute("aria-labelledby",id+"t");
-    dl.innerHTML='<h2 id="'+id+'t">'+title+'</h2>'+body; B.appendChild(dl);
-    dl.addEventListener("click",function(e){ if(e.target===dl || e.target.closest("[data-close]")) dl.close(); });
+    dl.innerHTML='<h2 id="'+id+'t" tabindex="-1">'+title+'</h2>'+body; B.appendChild(dl);
+    dl.addEventListener("click",function(e){ if(e.target===dl || e.target.closest("[data-close]")){ if(dl.close) dl.close(); else dl.removeAttribute("open"); } });
     return dl; }
   sheet("d2accs",L("سهولة الاستخدام","Accessibility"),
     '<div role="group" aria-labelledby="d2szt"><p id="d2szt" class="d2q">'+L("حجم الكلام","Text size")+'</p><div class="d2opts d2three d2sz">'+
@@ -2893,13 +2923,13 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     '<p>'+L("لو كتبت منطقتك ورقمك في «عايز تشتري دهب؟»، بيوصلونا عشان نرد عليك بس، ورقمك مش بيتباع ومش بيظهر لحد. ولو شغّلت تذكير السعر، بنحفظ عنوان الإشعار بس عشان نبعتلك.","If you type your area and number in «Want to buy gold?», they reach us only so we can reply; your number is never sold or shown. If you turn on the price reminder, we keep only the notification address to send it.")+'</p>'+
     '<p>'+L("لما تفتح الخريطة أو واتساب، اللي بتبعته بيروح للخدمة اللي فتحتها.","When you open Maps or WhatsApp, what you send goes to that service.")+'</p>'+
     '<div class="d2shb"><button type="button" class="btn" data-close>'+L("تمام","Done")+'</button></div>');
-  function openSh(id){ var dl=$(id); if(!dl) return; try{ dl.showModal(); }catch(e){ dl.setAttribute("open",""); } }
+  function openSh(id){ var dl=$(id); if(!dl) return; try{ dl.showModal(); }catch(e){ dl.setAttribute("open",""); } dl.scrollTop=0; try{ dl.querySelector("h2").focus({preventScroll:true}); }catch(e){} }
   d.addEventListener("click",function(e){ var z=e.target.closest("[data-pz]"); if(z){ setP({z:z.getAttribute("data-pz")}); cnt("pref_z_"+z.getAttribute("data-pz").replace(".","")); return; }
     var s=e.target.closest(".d2sw[data-pk]"); if(s){ var k=s.getAttribute("data-pk"); if(k==="dark") setP({theme:PR.theme==="dark"?"light":"dark"}); else { var o={}; o[k]=!PR[k]; setP(o); } cnt("pref_"+k); return; }
     if(e.target.closest("#d2reset")){ setP(Object.assign({},PLAIN)); cnt("pref_reset"); } });
   // روابط الفوتر الجديدة
   var nv=fd.querySelector("nav");
-  if(nv){ nv.insertAdjacentHTML("beforeend",'<a href="#" data-sh="d2accs">'+L("سهولة الاستخدام","Accessibility")+'</a><a href="#" data-sh="d2priv">'+L("الخصوصية","Privacy")+'</a>');
+  if(nv){ nv.insertAdjacentHTML("beforeend",'<button type="button" class="d2flink" aria-haspopup="dialog" data-sh="d2accs">'+L("سهولة الاستخدام","Accessibility")+'</button><button type="button" class="d2flink" aria-haspopup="dialog" data-sh="d2priv">'+L("الخصوصية","Privacy")+'</button>');
     nv.addEventListener("click",function(e){ var a=e.target.closest("[data-sh]"); if(!a) return; e.preventDefault(); cnt("nav_f_"+a.getAttribute("data-sh")); openSh(a.getAttribute("data-sh")); }); }
   applyPrefs();
 })();
