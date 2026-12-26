@@ -681,7 +681,8 @@ body.d2 input[type=text]:focus,body.d2 input[type=tel]:focus{border-color:var(--
 body.d2 select{min-height:54px;border:1px solid var(--edge)!important;border-radius:14px!important;background-color:var(--card)!important;color:var(--ink)!important;font:600 17px/1.4 var(--font)!important;max-width:100%}
 body.d2 .zrow input[type=text]{min-height:50px;font-size:17px!important}
 body.d2 .btn{min-height:56px;border-radius:16px!important;background:var(--main)!important;color:var(--on)!important;font:700 17px/1.4 var(--font)!important;border:0!important;box-shadow:none!important}
-body.d2 .btn:hover{background:var(--hover)!important}
+body.d2 .btn:not(.alt):not(.shgo):not(.shwa):not(.d2wait):hover{background:var(--hover)!important}
+body.d2 :is(.btn.alt,.shopbox .shgo):hover{background:var(--tint)!important}
 body.d2 .btn.alt,body.d2 .pushbox .btn:not(#pushYes),body.d2 .back .btn{background:var(--card)!important;color:var(--main)!important;border:2px solid var(--main)!important}
 body.d2 .btn.wa,body.d2 #shPrice{background:var(--card)!important;color:var(--main)!important;border:1px solid var(--edge)!important}
 body.d2 #shWa,body.d2 #shApp{background:var(--ok-bg)!important;color:var(--ok-ink)!important;border:1.5px solid var(--good)!important}
@@ -1034,6 +1035,10 @@ body.d2 .d2shb a.btn{display:flex;align-items:center;justify-content:center;text
 @media (max-width:430px){.d2pair2{grid-template-columns:1fr}}
 body.d2 #shopTop.d2off{display:none!important}
 .d2mineh{margin-top:14px}
+body.d2 .d2fee .d2mbox input[type=text]{padding-inline:10px!important}
+
+body.d2 .shopbox .shbtns{flex-wrap:wrap}
+body.d2 .shopbox .shbtns .btn{flex:1 1 130px!important;white-space:normal!important}
 </style>
 </head>
 <body>
