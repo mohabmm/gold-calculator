@@ -3083,6 +3083,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
       var g=0, parts=[]; b.cnt.forEach(function(n,i){ if(!n) return; g+=n*BR[i][0]; parts.push([BR[i][0],n]); });
       var cost=Math.round(b.cost); return {g:g,parts:parts,cost:cost,left:B-cost}; }
     function when(){ var P=PP()||{}, st=EN?"":String(P.srcTime||""), live=!(G.gLive&&!G.gLive()), pt=st.split("، "), today=pt.length>1 && new RegExp("(^|\\D)"+new Date().getDate()+" ").test(pt[pt.length-2]);
+      if(EN) return live?"at today's price":"at our last saved price";
       if(live && today) return L("بسعر النهارده","at today's price")+" ("+L("آخر تحديث ","")+pt[pt.length-1]+")";
       return (live?L("بسعر ","at the price of "):L("بآخر سعر عندنا","at our last saved price"))+(st?(live?st:" ("+st+")"):""); }
     var qHtml="", qR=false, qD=0;
