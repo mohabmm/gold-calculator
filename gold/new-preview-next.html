@@ -3167,7 +3167,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   var H=document.documentElement;
   var WS=q.get("ws")==="none"?[0]:(q.get("ws")||"320,360,375,390,430").split(",").map(Number);
   var ZS=(q.get("zs")||"1,1.15,1.3").split(",");
-  var SC=(q.get("sc")||"bar,coin,jewel,own,acc,priv").split(",");
+  var SC=(q.get("sc")||"quick,bar,coin,jewel,own,acc,priv,ask").split(",");
   if(q.get("th")) H.setAttribute("data-theme",q.get("th"));
   function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
   function path(e){ var s=[]; while(e&&e.nodeType===1&&s.length<3){ var t=e.tagName.toLowerCase(); if(e.id){ s.unshift(t+"#"+e.id); break; } var c=(e.className&&typeof e.className==="string")?"."+e.className.trim().split(/\s+/)[0]:""; s.unshift(t+c); e=e.parentElement; } return s.join(">"); }
@@ -3236,11 +3236,13 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     var own=$("ownCard");
     if(sc==="own"){ if(own.classList.contains("hide")){ var b=document.querySelector('.lnk[data-t="own"]'); if(b) b.click(); } await wait(300); var oP=$("oP"); if(oP){ oP.value="9999999"; oP.dispatchEvent(new Event("input")); } var bg=$("buyGo"); if(bg&&!bg.dataset.aud){ bg.dataset.aud=1; bg.click(); } }
     else if(sc==="acc"||sc==="priv"){ try{ $(sc==="acc"?"d2accs":"d2priv").showModal(); }catch(e){} }
+    else if(sc==="ask"){ try{ $("d2ask").showModal(); }catch(e){} }
     else {
       if(!own.classList.contains("hide")){ var b2=own.querySelector('.segb[data-t="buy"]'); if(b2) b2.click(); await wait(300); }
-      var kb=document.querySelector('#d2kind [data-k="'+sc+'"]'); if(kb) kb.click();
+      var cc=$("calcCard"); if(cc) cc.classList.toggle("d2qk", sc==="quick"||sc==="bar");
+      var kb=document.querySelector('#d2kind [data-k="'+(sc==="quick"?"bar":sc)+'"]'); if(kb) kb.click();
       var a=$("amt"); a.value="9999999"; a.dispatchEvent(new Event("input"));
-      if(sc==="bar") $("go").click(); else { var fi=$("d2feei"); if(fi){ fi.value="99999"; fi.dispatchEvent(new Event("input")); } $("d2go").click(); }
+      if(sc==="quick"){ var rr=$("res"); if(rr) rr.classList.add("hide"); } else if(sc==="bar") $("go").click(); else { var fi=$("d2feei"); if(fi){ fi.value="99999"; fi.dispatchEvent(new Event("input")); } $("d2go").click(); }
     }
     Array.prototype.forEach.call(document.querySelectorAll("details"),function(d){ d.open=true; });
   }
