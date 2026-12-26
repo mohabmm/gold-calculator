@@ -621,7 +621,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
 <script>if(window.GOLD_EN)Object.assign(window.GOLD_EN,{"سبايكك النهارده": "Your bars today", " من آخر زيارة (": " since your last visit (", " من امبارح": " since yesterday", " من يوم ": " since ", " سبيكة ": " × ", "، و": ", ", "ما اتغيرتش": "No change", "نزلت ": "Down ", "زادت ": "Up ", "لو بعتها النهارده ": "If you sold them today ", "<b class=\"up\">تكسب ": "<b class=\"up\">you'd gain ", "<b class=\"down\">تخسر ": "<b class=\"down\">you'd lose ", " في اللي كتبت سعرها": " on the bars you entered a price for", " جنيه</b>": " EGP</b>", "<table class=\"lines\"><tbody><tr><td>منهم كاش باك<br><span class=\"small\">لو في غلافها المقفول ومعاك الفاتورة</span></td><td>": "<table class=\"lines\"><tbody><tr><td>Of which cashback<br><span class=\"small\">if in its sealed pack, with the invoice</span></td><td>", "<p class=\"small\" style=\"margin:8px 0\">ده سعر بيعها للصاغة وهي في غلافها المقفول شامل الكاش باك، بجدول كل شركة، والمحل ممكن يفرق شوية.</p>": "<p class=\"small\" style=\"margin:8px 0\">This is what jewelers pay for them in the sealed pack, cashback included, per each maker's price list. The shop may differ a little.</p>", "محلات دهب قريبة منك": "Gold shops near you", "بتحسب إيه؟": "What are you working out?", "تفاصيل سبايكك": "Your bars in detail", "الكاش باك، وسعر الجرام اللي يرجّعلك فلوسك": "Cashback, and the gram price that gets your money back", "ضيف سبيكة تانية": "Add another bar", "وزنها وعددها وشركتها": "Its weight, count and maker", "سبايكك محفوظة على موبايلك بس، ومحدش يشوفها غيرك.": "Your bars are saved on your phone only, and no one else sees them."});</script>
 <meta name="color-scheme" content="light">
 <script>try{var _p=JSON.parse(localStorage.getItem("d2_prefs")||"{}"),_h=document.documentElement;if(_p.theme)_h.setAttribute("data-theme",_p.theme);if(_p.z)_h.setAttribute("data-z",_p.z);if(_p.hc)_h.setAttribute("data-hc","");if(_p.space)_h.setAttribute("data-space","");}catch(e){}</script>
-<script>window.gPreview=true;</script>
+<script>window.gPreview=true;if(/[?&]dbg=1/.test(location.search))window.addEventListener("error",function(e){var p=document.createElement("pre");p.setAttribute("data-dbg","");p.textContent="ERR "+e.message+" @"+e.lineno+":"+e.colno;(document.body||document.documentElement).appendChild(p);});</script>
 <script>try{var _w=+new URLSearchParams(location.search).get("w");if(_w>=300&&_w<=480)document.write("<style>html{width:"+_w+"px!important;overflow-x:hidden}</style>");}catch(e){}</script>
 <style id="d2css">
 /* ===== تصميم «مهاب سبيكة» (ملف موهاب 25 ديسمبر): خط الموبايل نفسه (ملف 26 ديسمبر)، ألوان كريمي وبني ودهبي، صورة سبايك فوق وبوكس أبيض للحسبة ===== */
@@ -1440,6 +1440,7 @@ function syncTop(){
   var h = shopInner("top"); if (!h) { t.classList.add("hide"); return; }
   t.innerHTML = h; t.classList.remove("hide"); shopSeen("top"); shopFirst();
 }
+window.gE = {best:function(b){ return best(b); }, BARS:function(){ return BARS; }, shop:function(){ return SHOP; }, bName:function(){ return bName(); }, toNum:function(v){ return toNum(v); }, go:function(){ go(); }, bars:function(){ return bars(); }, bBars:function(x){ return bBars(x); }, brand:function(k){ return BRANDS[k] || BRANDS.btc; }, totals:function(){ return ownTotals(); }, setBars:function(b){ setJ("gold_bars", b); renderOwn(); try{ renderBack(); }catch(e){} }, phoneOk:function(p){ return phoneOk(p); }, cleanPhone:function(v){ return cleanPhone(v); }, nudged:function(){ bNudged = true; }};
 window.gUse = function(k){ use(k); };
 window.gBump = function(k){ if (/^(calc_q|ask_|q1_)/.test(k)) bump(k); };
 window.gBuyTap = function(s){ bump("buy_tap"); once("buy_tap_dev", LS); if (s) bSrc = s; };
@@ -1988,7 +1989,7 @@ function ownTotals(){
   return t;
 }
 function jn(n){ return '<span dir="ltr">' + fmt(n) + "</span>" + T(" جنيه"); }
-function renderOwn(){ try{ if (MODE === "own") setTimeout(function(){ try{ syncTop(); }catch(e){ placeBuy(true); } }, 0); }catch(e){}
+function renderOwn(){ setTimeout(function(){ try{ if (window.gOwnHook) window.gOwnHook(); }catch(e){} }, 0); try{ if (MODE === "own") setTimeout(function(){ try{ syncTop(); }catch(e){ placeBuy(true); } }, 0); }catch(e){}
   var sel = $("oW");
   if (sel && !sel.options.length) BARS.forEach(function(b,i){ var o = document.createElement("option"); o.value = i; o.textContent = g1(b[0]) + T(" جرام"); if (b[0] === 10) o.selected = true; sel.appendChild(o); });
   var wl = $("oWl"); if (wl) wl.textContent = T("وزن سبيكة ") + bName();
@@ -3003,10 +3004,10 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     nv.addEventListener("click",function(e){ var a=e.target.closest("[data-sh]"); if(!a) return; e.preventDefault(); cnt("nav_f_"+a.getAttribute("data-sh")); openSh(a.getAttribute("data-sh")); }); }
 
   /* ===== 8) أول شاشة زي ملف 26 ديسمبر: تكتب المبلغ وتشوف النتيجة على طول، زرارين، صفحة «اطلب أقرب محل ليك»، وسبايكك المحفوظة ===== */
-  var G=window, PREV=!!G.gPreview;
+  var G=window, PREV=!!G.gPreview, E=G.gE||{};
   function gram(w){ return nf(w,1)+L(" جرام"," g"); }
   function cntN(k){ try{ if(G.gBump) G.gBump(k); }catch(e){} }
-  function rehab(){ try{ return !!G.SHOP; }catch(e){ return false; } }
+  function rehab(){ try{ return !!E.shop(); }catch(e){ return false; } }
   var CITY=["القاهرة","الجيزة","الإسكندرية","القليوبية","الدقهلية","الشرقية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","مطروح","الوادي الجديد","شمال سيناء","جنوب سيناء"];
 
   /* 8أ) صفحة «اطلب أقرب محل ليك»: شكل الملف، بس الطلب بيتبعت بفورم الموقع نفسه ونفس العدّ */
@@ -3038,11 +3039,11 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     var city=$("d2city").value, area=$("d2area").value.replace(/[<>=+@]/g,"").replace(/\s+/g," ").trim(), nm=$("d2name").value.replace(/[<>=+@]/g,"").trim().slice(0,30), raw=$("d2uph").value.trim();
     if(!city) return aMiss("d2city",L("اختار المحافظة.","Choose the governorate."));
     if(area.length<2) return aMiss("d2area",L("اكتب منطقتك.","Enter your area."));
-    if(raw && G.phoneOk && !G.phoneOk(G.cleanPhone(raw))) return aMiss("d2uph",L("الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي.","11 digits starting with 01, or leave it empty."));
+    if(raw && E.phoneOk && !E.phoneOk(E.cleanPhone(raw))) return aMiss("d2uph",L("الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي.","11 digits starting with 01, or leave it empty."));
     if(!raw && !askNudged){ askNudged=true; asend.textContent=L("ابعت من غير رقم","Send without a number"); asend.classList.add("alt"); aerr.textContent=L("رقمك هو اللي هنرد عليك عليه باسم محل قريب منك. اكتبه، أو دوس «ابعت من غير رقم».","Your number is how we reply with a shop near you. Type it, or press «Send without a number»."); aerr.className="hint nudge"; try{ $("d2uph").focus(); }catch(x){} return; }
     var ba=$("bArea"), bp=$("bPhone"), bf=$("buyForm"); if(!ba||!bp||!bf) return;
     G.gLeadX=[nm?"الاسم: "+nm:"", AOP==="sell"?"عايز يبيع":"عايز يشتري", "من صفحة اطلب أقرب محل"].filter(Boolean).join(" · ");
-    ba.value=(area+"، "+city).slice(0,40); bp.value=raw; try{ G.bNudged=true; }catch(x){}
+    ba.value=(area+"، "+city).slice(0,40); bp.value=raw; try{ E.nudged(); }catch(x){}
     bf.dispatchEvent(new Event("submit",{cancelable:true}));
     var bd=$("bDone"); $("d2adonet").innerHTML=bd&&bd.innerHTML?bd.innerHTML:L("تمام، وصلنا طلبك.","Done, we got your request.");
     af.hidden=true; $("d2adone").hidden=false; cntN("ask_send_"+askFrom);
@@ -3061,9 +3062,9 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     var more=d.createElement("button"); more.type="button"; more.className="d2link d2more"; more.id="d2lmore"; more.hidden=true; more.textContent=L("جنيهات أو مشغولات؟ شوف التفاصيل","Gold pounds or jewellery? See the details");
     var ah=$("amtHint")||mb; ah.parentNode.insertBefore(qk,ah.nextSibling); qk.parentNode.insertBefore(act,qk.nextSibling); act.parentNode.insertBefore(more,act.nextSibling);
     var lgo=$("d2lgo"), lask=$("d2lask"), qState=null, qT=0, qLast=0;
-    function money(){ var n=G.toNum?G.toNum(amt.value):num(amt.value); return n>0&&n<=50000000?Math.round(n):0; }
-    function qcalc(B){ var P=PP(); if(!P||!P.k24||typeof G.best!=="function"||!G.BARS) return null;
-      var BR=G.BARS, b=G.best(B); if(!b) return {none:true,min:Math.ceil((P.k24.sell+BR[0][1])*BR[0][0])};
+    function money(){ var n=E.toNum?E.toNum(amt.value):num(amt.value); return n>0&&n<=50000000?Math.round(n):0; }
+    function qcalc(B){ var P=PP(); if(!P||!P.k24||typeof E.best!=="function") return null;
+      var BR=E.BARS(), b=E.best(B); if(!b) return {none:true,min:Math.ceil((P.k24.sell+BR[0][1])*BR[0][0])};
       var g=0, parts=[]; b.cnt.forEach(function(n,i){ if(!n) return; g+=n*BR[i][0]; parts.push([BR[i][0],n]); });
       var cost=Math.round(b.cost); return {g:g,parts:parts,cost:cost,left:B-cost}; }
     function when(){ var P=PP()||{}, t=P.srcTime&&!EN?" ("+P.srcTime+")":""; return (G.gLive&&!G.gLive()) ? L("بآخر سعر عندنا","at our last saved price")+t : L("بسعر النهارده","at today's price")+t; }
@@ -3072,7 +3073,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
       if(q) qk.innerHTML= yes ? '<span>'+L("فلوسك تجيب حوالي","Your money gets about")+'</span><strong>'+gram(q.g)+L(" سبايك"," of bars")+'</strong>'+
           '<div class="d2qp">'+q.parts.map(function(p){ return (p[1]>1?'<span dir="ltr">'+p[1]+' ×</span> ':'')+L("سبيكة ","")+gram(p[0])+(EN?" bar":""); }).join(" + ")+'</div>'+
           '<p>'+L("هتدفع ","You pay ")+nf(q.cost)+L("، ويتبقى ",", leaving ")+nf(q.left)+L(" جنيه."," EGP.")+'</p>'+
-          '<p class="d2qh">'+L("سبايك ","")+(G.bName?G.bName():"")+L(" عيار 24 بالمصنعية، "," 24K bars incl. making, ")+when()+'.</p>'
+          '<p class="d2qh">'+L("سبايك ","")+(E.bName?E.bName():"")+L(" عيار 24 بالمصنعية، "," 24K bars incl. making, ")+when()+'.</p>'
         : '<p>'+L("المبلغ ده أقل من أصغر سبيكة، وهي حوالي ","That's less than the smallest bar, about ")+nf(q.min)+L(" جنيه."," EGP.")+'</p>';
       var r=rehab();
       act.className=yes?"d2pairs":"";
@@ -3087,7 +3088,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     amt.addEventListener("input",function(){ if(calc.classList.contains("d2qk")) qSync(); });
     amt.addEventListener("keydown",function(e){ if(e.key==="Enter" && calc.classList.contains("d2qk")){ e.preventDefault(); e.stopImmediatePropagation(); amt.blur(); qCount(); } },true);
     amt.addEventListener("blur",function(){ if(calc.classList.contains("d2qk")) qCount(); });
-    function full(){ try{ amt.blur(); }catch(e){} if(G.go) G.go(); else goB.click(); }
+    function full(){ try{ amt.blur(); }catch(e){} if(E.go) E.go(); else goB.click(); }
     lgo.addEventListener("click",function(){
       if(!qState){ var h=$("amtHint"); if(h){ h.textContent=money()?"":L("اكتب معاك كام الأول.","Type your amount first."); h.className="hint err"; } try{ amt.focus(); }catch(e){} return; }
       if(rehab()){ cnt("q1_shops"); full(); setTimeout(function(){ var sb=$("shopBox"); if(sb&&!sb.classList.contains("hide")) try{ sb.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} },900); }
@@ -3107,26 +3108,26 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     var mineB=d.createElement("button"); mineB.type="button"; mineB.id="d2mine"; mineB.hidden=true;
     box.parentNode.insertBefore(mineB,box);
     var ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
-    function mineSync(){ var bs=[], t=null; try{ bs=G.bars(); t=bs.length?G.ownTotals():null; }catch(e){}
+    function mineSync(){ var bs=[], t=null; try{ bs=E.bars(); t=bs.length?E.totals():null; }catch(e){}
       var P=PP(); mineB.hidden=!(t&&P&&P.k24&&!calc.classList.contains("hide"));
       if(!mineB.hidden) mineB.innerHTML='<span><span>'+L("سبايكك المحفوظة","Your saved bars")+'</span><small>'+L("سعرهم دلوقتي حوالي ","Worth about ")+nf(t.val)+L(" جنيه"," EGP now")+'</small></span>'+ARW; }
     mineB.addEventListener("click",function(){ cnt("q1_mine"); var sb=calc.querySelector('.segb[data-t="own"]'); if(sb) sb.click(); });
     new MutationObserver(mineSync).observe(calc,{attributes:true,attributeFilter:["class"]});
     var oo=$("ownOut"), ml=d.createElement("div"); ml.id="d2minel"; if(oo) oo.parentNode.insertBefore(ml,oo.nextSibling);
     var gone=null;
-    function drawMine(){ var P=PP(), bs=[]; try{ bs=G.bars(); }catch(e){} if(!P||!P.k24){ ml.innerHTML=""; return; }
+    function drawMine(){ var P=PP(), bs=[]; try{ bs=E.bars(); }catch(e){} if(!P||!P.k24){ ml.innerHTML=""; return; }
       var h=gone?'<div class="d2undo" role="status"><span>'+L("السبيكة اتمسحت.","The bar was deleted.")+'</span><button type="button" class="d2soft" data-undo>'+L("رجّعها","Undo")+'</button></div>':'';
-      if(bs.length) h+='<ul class="d2mine">'+bs.map(function(x,k){ var B=G.bBars(x)[x.i], gr=B[0]*x.n, v=Math.round((P.k24.buy+B[2])*gr), df=x.p>0?v-x.p:null, br=(G.BRANDS[x.b]||G.BRANDS.btc).n;
+      if(bs.length) h+='<ul class="d2mine">'+bs.map(function(x,k){ var B=E.bBars(x)[x.i], gr=B[0]*x.n, v=Math.round((P.k24.buy+B[2])*gr), df=x.p>0?v-x.p:null, br=E.brand(x.b).n;
         return '<li><div><b>'+(x.n>1?'<span dir="ltr">'+x.n+' ×</span> ':'')+L("سبيكة ","")+gram(B[0])+(EN?" bar":"")+'</b><span class="d2h">'+br+(x.p>0?L("، اشتريتها بـ ",", bought for ")+nf(x.p):"")+'</span></div>'+
           '<div class="d2v"><b>'+nf(v)+L(" جنيه"," EGP")+'</b>'+(df!==null?'<span class="d2h '+(df<0?"d2loss":"d2gain")+'">'+(df<0?L("خسارة ","Loss "):L("مكسب ","Gain "))+nf(Math.abs(df))+'</span>':'')+'</div>'+
           '<div class="d2go2"><button type="button" class="d2link" data-del="'+k+'" aria-label="'+L("امسح سبيكة ","Delete bar ")+gram(B[0])+'">'+L("امسحها","Delete")+'</button></div></li>'; }).join("")+'</ul>';
       ml.innerHTML=h; }
-    if(typeof G.renderOwn==="function"){ var RO=G.renderOwn; G.renderOwn=function(){ var r=RO.apply(this,arguments); try{ drawMine(); mineSync(); }catch(e){} return r; }; }
+    G.gOwnHook=function(){ drawMine(); mineSync(); };
     ml.addEventListener("click",function(e){ var x=e.target.closest("[data-del]"), u=e.target.closest("[data-undo]"); if(!x&&!u) return;
-      var bs=G.bars();
+      var bs=E.bars();
       if(x){ var k=+x.getAttribute("data-del"); gone=[k,bs.splice(k,1)[0]]; cnt("mine_del"); }
       else if(gone){ bs.splice(gone[0],0,gone[1]); gone=null; cnt("mine_undo"); }
-      G.setJ("gold_bars",bs); G.renderOwn(); try{ G.renderBack(); }catch(er){}
+      E.setBars(bs);
       setTimeout(function(){ try{ var f=ml.querySelector("[data-undo]")||$("ownH"); if(f){ if(!f.hasAttribute("tabindex")&&f.tagName==="H2") f.setAttribute("tabindex","-1"); f.focus({preventScroll:true}); } }catch(er){} },0); });
     var tpx=$("tp21"); if(tpx) new MutationObserver(function(){ mineSync(); if(!own.classList.contains("hide")) drawMine(); }).observe(tpx,{childList:true,subtree:true,characterData:true});
     mineSync(); drawMine();
