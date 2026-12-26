@@ -993,9 +993,9 @@ body.d2 .d2amt input[type=text]{font-size:19px!important}
 #d2quick p{margin:2px 0 0}
 #d2quick .d2qh{font-size:15.5px;color:var(--soft)}
 #d2lact{margin-top:14px}
-#d2lact.d2pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+#d2lact.d2pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
 body.d2 #d2lact .btn{width:100%;margin:0!important}
-body.d2 #d2lact.d2pairs .btn{padding-inline:8px!important;font-size:16px!important}
+body.d2 #d2lact.d2pairs .btn{padding-inline:8px!important;font-size:16px!important;white-space:normal;line-height:1.35!important}
 body.d2 #d2lact .btn.d2wait{background:var(--bar)!important;color:var(--ink)!important}
 .d2link{display:flex;width:100%;justify-content:center;align-items:center;min-height:44px;margin-top:8px;padding:0 6px;border:0;background:none;color:var(--main);font:600 16px/1.4 var(--font);text-align:center;cursor:pointer}
 .d2link[hidden],#d2lmore[hidden]{display:none}
@@ -1031,7 +1031,9 @@ body.d2 .d2shb a.btn{display:flex;align-items:center;justify-content:center;text
 .d2sheet .note{margin:8px 0}
 .d2sheet .note:focus{outline:none}
 @container (max-width:340px){.d2pair2{grid-template-columns:1fr}}
-@media (max-width:360px){.d2pair2{grid-template-columns:1fr}}
+@media (max-width:430px){.d2pair2{grid-template-columns:1fr}}
+body.d2 #shopTop.d2off,body.d2 #d2resask.d2off{display:none!important}
+body.d2 #d2resask{width:100%;margin-top:14px}
 </style>
 </head>
 <body>
@@ -3046,7 +3048,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     ba.value=(area+"، "+city).slice(0,40); bp.value=raw; try{ E.nudged(); }catch(x){}
     bf.dispatchEvent(new Event("submit",{cancelable:true}));
     var bd=$("bDone"); $("d2adonet").innerHTML=bd&&bd.innerHTML?bd.innerHTML:L("تمام، وصلنا طلبك.","Done, we got your request.");
-    af.hidden=true; $("d2adone").hidden=false; cntN("ask_send_"+askFrom);
+    af.hidden=true; $("d2adone").hidden=false; Array.prototype.forEach.call($("d2ask").querySelectorAll(".d2note,.d2sub,:scope>.d2link"),function(x){ x.hidden=true; }); cntN("ask_send_"+askFrom);
     try{ $("d2adonet").focus({preventScroll:true}); }catch(x){} });
   function openAsk(from){ askFrom=from; try{ if(G.gBuyTap) G.gBuyTap("ask_"+from); }catch(e){} cntN("ask_open_"+from); cnt("ask_open_dev");
     aOp(own&&!own.classList.contains("hide")?"sell":"buy"); aMap(); openSh("d2ask"); }
@@ -3067,7 +3069,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
       var BR=E.BARS(), b=E.best(B); if(!b) return {none:true,min:Math.ceil((P.k24.sell+BR[0][1])*BR[0][0])};
       var g=0, parts=[]; b.cnt.forEach(function(n,i){ if(!n) return; g+=n*BR[i][0]; parts.push([BR[i][0],n]); });
       var cost=Math.round(b.cost); return {g:g,parts:parts,cost:cost,left:B-cost}; }
-    function when(){ var P=PP()||{}, t=P.srcTime&&!EN?" ("+P.srcTime+")":""; return (G.gLive&&!G.gLive()) ? L("بآخر سعر عندنا","at our last saved price")+t : L("بسعر النهارده","at today's price")+t; }
+    function when(){ var P=PP()||{}, st=EN?"":String(P.srcTime||""), live=!(G.gLive&&!G.gLive()), hm=st.split("، ").pop(); return live ? L("بسعر النهارده","at today's price")+(hm?" ("+L("آخر تحديث ","")+hm+")":"") : L("بآخر سعر عندنا","at our last saved price")+(st?" ("+st+")":""); }
     function qSync(){ var B=money(), q=B?qcalc(B):null, yes=!!(q&&!q.none); qState=yes?{B:B,q:q}:null;
       qk.hidden=!q;
       if(q) qk.innerHTML= yes ? '<span>'+L("فلوسك تجيب حوالي","Your money gets about")+'</span><strong>'+gram(q.g)+L(" سبايك"," of bars")+'</strong>'+
@@ -3132,6 +3134,17 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     var tpx=$("tp21"); if(tpx) new MutationObserver(function(){ mineSync(); if(!own.classList.contains("hide")) drawMine(); }).observe(tpx,{childList:true,subtree:true,characterData:true});
     mineSync(); drawMine();
   }
+
+  /* 8د) زوار برا القاهرة والجيزة: الكارت اللي فوق بفورم الشرا بيتشال، لأن «اطلب أقرب محل ليك» بقى في البوكس وتحت النتيجة */
+  var sTop=$("shopTop");
+  function topSync(){ if(!sTop) return; var bb=$("buyBox"); sTop.classList.toggle("d2off", !!(bb && sTop.contains(bb) && !rehab())); }
+  if(sTop){ new MutationObserver(topSync).observe(sTop,{childList:true,subtree:true}); topSync(); setTimeout(topSync,1500); setTimeout(topSync,5000); }
+  if(res){ var ra=d.createElement("button"); ra.type="button"; ra.className="btn d2off"; ra.id="d2resask"; ra.textContent=L("اطلب أقرب محل ليك","Ask for your nearest shop");
+    var rs=$("rShort"); (rs||res.firstChild).parentNode.insertBefore(ra,(rs||res.firstChild).nextSibling);
+    ra.addEventListener("click",function(){ cnt("res_ask"); openAsk("result"); });
+    var raSync=function(){ var lst=$("rBig"), none=lst&&/ما تكفيش/.test(lst.textContent); ra.classList.toggle("d2off", rehab()||!!none); };
+    new MutationObserver(raSync).observe(res,{attributes:true,attributeFilter:["class"],childList:true,subtree:true}); raSync(); }
+  d.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#d2altshop")&&!rehab()){ e.preventDefault(); e.stopPropagation(); cnt("alt_shop_ask"); openAsk("alt"); } },true);
   applyPrefs();
 })();
 </script>
