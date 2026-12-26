@@ -3087,7 +3087,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
           '<p>'+L("هتدفع ","You pay ")+nf(q.cost)+L("، ويتبقى ",", leaving ")+nf(q.left)+L(" جنيه."," EGP.")+'</p>'+
           '<p class="d2qh">'+L("سبايك ","")+(E.bName?E.bName():"")+L(" عيار 24 بالمصنعية، "," 24K bars incl. making, ")+when()+'.</p>'
         : '<p>'+L("المبلغ ده أقل من أصغر سبيكة، وهي حوالي ","That's less than the smallest bar, about ")+nf(q.min)+L(" جنيه."," EGP.")+'</p>';
-      clearTimeout(qD); if(nh!==qHtml){ var put=function(){ qHtml=nh; qk.innerHTML=nh; }; if(now||!qHtml) put(); else qD=setTimeout(put,500); }
+      clearTimeout(qD); if(nh!==qHtml){ var put=function(){ qHtml=nh; qk.innerHTML=nh; }; if(now||!qHtml||(qHtml.indexOf("<strong>")<0)!==(nh.indexOf("<strong>")<0)) put(); else qD=setTimeout(put,500); }
       var r=rehab(); qR=r;
       act.className=yes?"d2pairs":"";
       lgo.textContent= yes ? (r?L("شوف محلات الرحاب","See Rehab shops"):L("اطلب أقرب محل ليك","Ask for your nearest shop")) : L("شوف فلوسك تجيب إيه","See what your money gets");
