@@ -3007,7 +3007,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
 
   /* ===== 8) أول شاشة زي ملف 26 ديسمبر: تكتب المبلغ وتشوف النتيجة على طول، زرارين، صفحة «اطلب أقرب محل ليك»، وسبايكك المحفوظة ===== */
   var G=window, PREV=!!G.gPreview, E=G.gE||{};
-  function gram(w){ return nf(w,1)+L(" جرام"," g"); }
+  function gram(w){ return nf(w,1)+L("\u00a0جرام","\u00a0g"); }
   function cntN(k){ try{ if(G.gBump) G.gBump(k); }catch(e){} }
   function rehab(){ try{ return !!E.shop(); }catch(e){ return false; } }
   var CITY=["القاهرة","الجيزة","الإسكندرية","القليوبية","الدقهلية","الشرقية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","مطروح","الوادي الجديد","شمال سيناء","جنوب سيناء"];
@@ -3139,11 +3139,8 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   var sTop=$("shopTop");
   function topSync(){ if(!sTop) return; var bb=$("buyBox"); sTop.classList.toggle("d2off", !!(bb && sTop.contains(bb) && !rehab())); }
   if(sTop){ new MutationObserver(topSync).observe(sTop,{childList:true,subtree:true}); topSync(); setTimeout(topSync,1500); setTimeout(topSync,5000); }
-  if(res){ var ra=d.createElement("button"); ra.type="button"; ra.className="btn d2off"; ra.id="d2resask"; ra.textContent=L("اطلب أقرب محل ليك","Ask for your nearest shop");
-    var rs=$("rShort"); (rs||res.firstChild).parentNode.insertBefore(ra,(rs||res.firstChild).nextSibling);
-    ra.addEventListener("click",function(){ cnt("res_ask"); openAsk("result"); });
-    var raSync=function(){ var lst=$("rBig"), none=lst&&/ما تكفيش/.test(lst.textContent); ra.classList.toggle("d2off", rehab()||!!none); };
-    new MutationObserver(raSync).observe(res,{attributes:true,attributeFilter:["class"],childList:true,subtree:true}); raSync(); }
+  // «لاقيلي محل قريب مني» لزوار برا القاهرة والجيزة بيفتح صفحة «اطلب أقرب محل ليك» (نفس الفورم ونفس العدّ buy_tap)
+  d.addEventListener("click",function(e){ var bg=e.target.closest&&e.target.closest("#buyGo"); if(!bg||rehab()||(own&&!own.classList.contains("hide"))) return; e.preventDefault(); e.stopImmediatePropagation(); openAsk("result"); },true);
   d.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#d2altshop")&&!rehab()){ e.preventDefault(); e.stopPropagation(); cnt("alt_shop_ask"); openAsk("alt"); } },true);
   applyPrefs();
 })();
