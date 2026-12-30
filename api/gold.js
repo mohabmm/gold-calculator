@@ -5,6 +5,26 @@
 const SRC = "https://www.gold-price-today.com/egypt/";
 let memo = null; // آخر سعر نجح، طول ما الفانكشن صاحية
 
+// سعر الأونصة العالمي بالدولار (طلب مهاب 30 ديسمبر): مصدر عالمي مجاني من غير مفتاح ومسموح للمواقع التجارية، ومعاه احتياطي.
+// xaus.com: «can be used in commercial websites and apps»، بيتحدث كل 30 ثانية. metalcharts.org: الاستخدام التجاري مسموح بشرط لينك للمصدر.
+const OZ_SRC = [
+  { name: "xaus.com", url: "https://xaus.com/api/v1/spot", pick: j => j && (j.spot_usd_oz ?? (j.data && j.data.spot_usd_oz)) },
+  { name: "metalcharts.org", url: "https://api.metalcharts.org/v1/gold", pick: j => j && (j.price ?? j.spot ?? j.value ?? (j.data && (j.data.price ?? j.data.spot))) },
+];
+async function worldOz() {
+  for (const s of OZ_SRC) {
+    try {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 4000);
+      const r = await fetch(s.url, { signal: c.signal, headers: { Accept: "application/json", "User-Agent": "eldahab.org price page" } });
+      if (!r.ok) { clearTimeout(t); continue; }
+      const j = await r.json(); clearTimeout(t);
+      const v = Number(s.pick(j));
+      if (v > 500 && v < 50000) return { v: Math.round(v * 100) / 100, src: s.name, at: new Date().toISOString() };
+    } catch (e) {}
+  }
+  return null;
+}
+
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const digits = s => String(s).replace(/[٠-٩]/g, d => String(AR.indexOf(d)));
 const num = s => Number(digits(s).replace(/[,٬\s]/g, ""));
@@ -67,9 +87,11 @@ module.exports = async (req, res) => {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.end(JSON.stringify(body));
   };
+  let wz = null;
   try {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 8000);
+    wz = Promise.race([worldOz(), new Promise(ok => setTimeout(ok, 4500, null))]); // بيشتغل في نفس الوقت مع قراية سعر الصاغة، وما يأخرش الرد أكتر من 4.5 ثانية
     const r = await fetch(SRC, {
       signal: ctl.signal,
       headers: {
@@ -82,12 +104,18 @@ module.exports = async (req, res) => {
     if (!r.ok) throw new Error("status " + r.status);
     const p = parse(await r.text());
     if (!p) throw new Error("parse");
-    memo = { ok: true, ...p, src: "gold-price-today.com", at: new Date().toISOString() };
+    const w = await wz;
+    // الأونصة اللي بتتعرض: العالمية لو وصلت ومش بعيدة أوي عن رقم موقع الصاغة، وإلا رقم موقع الصاغة نفسه
+    let oz = p.oz, ozSrc = p.oz ? "gold-price-today.com" : null, ozAt = p.oz ? new Date().toISOString() : null;
+    if (w && (!p.oz || Math.abs(w.v - p.oz) / p.oz < 0.05)) { oz = w.v; ozSrc = w.src; ozAt = w.at; }
+    memo = { ok: true, ...p, oz, ozSrc, ozAt, ozLive: !!oz, src: "gold-price-today.com", at: new Date().toISOString() };
     // ?fresh=1 = الزائر داس «حدّث السعر دلوقتي»: نتخزن دقيقة بس عشان ما نضغطش على موقع السعر
     const fresh = req.query && req.query.fresh;
-    return send(200, memo, fresh ? "public, s-maxage=60" : "public, s-maxage=900, stale-while-revalidate=600");
+    return send(200, memo, fresh ? "public, s-maxage=60" : "public, s-maxage=120, stale-while-revalidate=180"); // أقصى عمر للسعر حوالي 5 دقايق، والصفحة بتسأل كل 4 دقايق
   } catch (e) {
-    if (memo) return send(200, { ...memo, stale: true }, "public, s-maxage=120");
+    // سعر الصاغة فشل: نرجّع آخر سعر معروف على إنه قديم، والأونصة تفضل طازة بس لو المصدر العالمي رد دلوقتي
+    const w = wz ? await wz : null;
+    if (memo) return send(200, w ? { ...memo, oz: w.v, ozSrc: w.src, ozAt: w.at, ozLive: true, stale: true } : { ...memo, stale: true, ozLive: false }, "public, s-maxage=120");
     return send(200, { ok: false, why: String(e && e.message || e).slice(0, 60) }, "public, s-maxage=60");
   }
 };

@@ -918,7 +918,7 @@ var DSRC = "", SPLIT = {shop_wa_dev:1,shop_go_dev:1,shop_view_dev:1,visit:1,calc
 // أرقام يوم بيوم حسب المصدر (لصفحة الأرقام وللمستثمر)
 var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_view_area:1,shop_wa_area:1,shop_go_area:1,shop_view_near:1,shop_wa_near:1,shop_go_near:1,near_open:1,near_open_dev:1,geo_far_dev:1,geo_cai_dev:1,geo_unk_dev:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,day_dev:1,buy_tap_own:1,buy_tap_dev_own:1,buy_send_own:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
 function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + (QA ? "qa" : DSRC), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
-function bump(k){
+function bump(k){ if (QUIETB) return;
   if (ME && QA && window.fetch && DAILY[k]) { day1(DAILY[k] === 1 ? k : DAILY[k]); return; }
   if (ME || !window.fetch) return;
   hit(k);
@@ -1108,7 +1108,7 @@ function showPrice(){
   try{ $("tp24").textContent = fmt(P.k24.sell) + T(" جنيه"); if (P.k21) $("tp21").textContent = fmt(P.k21.sell) + T(" جنيه"); }catch(e){}
   try{ usdDraw(); }catch(e){}
   // أونصة الدهب عالميًا بالدولار: بتظهر بس لما السعر جاي طازة من المصدر، عشان ما نعرضش رقم قديم على إنه دلوقتي
-  try{ var ozOk = live && P.oz > 500; $("tpOzBox").classList.toggle("hide", !ozOk); if (ozOk) $("tpOz").textContent = Number(P.oz).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}) + T(" دولار"); }catch(e){}
+  ozDraw();
   $("p24b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k24.buy);
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + T(" ج"); $("p21b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];
@@ -1141,19 +1141,25 @@ function showPrice(){
   try{ renderOwn(); }catch(e){}
   try{ renderBack(); }catch(e){}
 }
-function loadPrice(fresh, done){
+var OZW = 0, QUIETB = false; // أونصة الدهب العالمية بالدولار، بس لو وصلت طازة. QUIETB: التحديث اللي بيحصل لوحده ما يعدّش في العدادات
+function ozDraw(){ try{ $("tpOzBox").classList.toggle("hide", !OZW); if (OZW) $("tpOz").textContent = Number(OZW).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}) + T(" دولار"); }catch(e){} }
+function loadPrice(fresh, done, quiet){
   if (!window.fetch) { loading = false; showPrice(); if (done) done(false); return; }
   var ctl = window.AbortController ? new AbortController() : null;
   var tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 9000);
   fetch("/api/gold" + (fresh ? "?fresh=1" : ""), {cache:"no-store", signal: ctl ? ctl.signal : undefined}).then(function(r){ return r.json(); }).then(function(j){
     clearTimeout(tm); loading = false; var ok = false;
+    QUIETB = !!quiet;
+    OZW = j && j.ok && (j.ozLive !== undefined ? j.ozLive : !j.stale) && j.oz > 500 ? j.oz : 0;
+    // التحديث اللي بيحصل لوحده: لو الزائر قدامه حسبة، نحدّث الأونصة بس عشان أرقامه ما تتغيرش في وشه
+    if (quiet && last) { ozDraw(); QUIETB = false; if (done) done(false); return; }
     if (j && j.ok && j.k24 && j.k24.sell > 1000) {
       P = {k24:j.k24, k21:j.k21, k18:j.k18, usd:j.usd || null, oz:j.oz || null, srcTime:j.srcTime, hist:(j.hist && j.hist.length ? j.hist : P.hist), at:j.at};
-      live = !j.stale; ok = live; LS.setItem("gold_price", JSON.stringify(P)); once(live ? "price_live" : "price_old");
-    } else { once("price_old"); }
-    showPrice(); if (last) calc(last.amount, true);
+      live = !j.stale; ok = live; LS.setItem("gold_price", JSON.stringify(P)); if (!quiet) once(live ? "price_live" : "price_old");
+    } else if (!quiet) { once("price_old"); }
+    showPrice(); if (last) calc(last.amount, true); QUIETB = false;
     if (done) done(ok);
-  }).catch(function(){ clearTimeout(tm); loading = false; once("price_old"); showPrice(); if (done) done(false); });
+  }).catch(function(){ clearTimeout(tm); loading = false; OZW = 0; QUIETB = !!quiet; if (!quiet) once("price_old"); showPrice(); QUIETB = false; if (done) done(false); });
 }
 // «حدّث السعر دلوقتي»: بيجيب أحدث سعر من غير ما الصفحة تتقفل، والحسبة اللي على الشاشة بتتحسب تاني بالسعر الجديد
 (function(){
@@ -1171,6 +1177,12 @@ function loadPrice(fresh, done){
   });
 })();
 showPrice(); loadPrice();
+// السعر بيتحدث لوحده كل حوالي 4 دقايق طول ما الصفحة قدام الزائر، ولما يرجع للتاب
+(function(){
+  var at = Date.now();
+  function tick(){ if (document.visibilityState === "visible" && !loading && Date.now() - at > 210000) { at = Date.now(); loadPrice(false, null, true); } }
+  setInterval(tick, 30000); document.addEventListener("visibilitychange", tick);
+})();
 
 /* ===== الحساب ===== */
 // أكبر عدد جرامات تقدر تجيبه بالفلوس دي، وبأقل مصنعية (بالـ 0.1 جرام)

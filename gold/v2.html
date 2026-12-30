@@ -869,7 +869,7 @@ function prefs(){
  for(const [k,v] of [['hc',P.hc],['space',P.space]])document.querySelector(`[data-pk=${k}]`).setAttribute('aria-checked',v);
 }
 function setPrefs(o){Object.assign(P,o);try{localStorage.setItem('ayar-look',JSON.stringify(P))}catch{}const y=scrollY;prefs();render();scrollTo(0,y)}
-const REF={pb:'6,394',ps:'6,425'},USD={bank:53.88,saga:54.98,oz:3633.85},KEY='ayar2';let P21=5620,B21=0,LIVE=null,OZV=0;const oz2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const REF={pb:'6,394',ps:'6,425'},USD={bank:53.88,saga:54.98,oz:3633.85},KEY='ayar2';let P21=5620,B21=0,LIVE=null,OZV=0;const ozOff=()=>{OZV=0;const o=$('ozl');if(o)o.hidden=true;if($('pf')){info();translate()}};const oz2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const OLDB={
   btc:{n:"بي تي سي", bars:[[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]]},
   master:{n:"ماستر جولد", bars:[[1,100,24],[2.5,75,24],[5,60,24],[10,58,24],[20,57,24],[31.1,55.5,24],[50,54.5,24]]},
@@ -908,7 +908,7 @@ function hit(k){
 var DSRC = "", SPLIT = {shop_wa_dev:1,shop_go_dev:1,shop_view_dev:1,visit:1,calc:1,calc_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,own_dev:1,a2hs_tap_dev:1,a2hs_ok:1,return_dev:1,push_on_dev:1,share_wa:"share",share_img:"share",share_any:"share"};
 var DAILY = {shop_wa:1,shop_wa_dev:1,shop_wa_buy:1,shop_wa_sell:1,shop_wa_top:1,shop_go:1,shop_go_dev:1,shop_go_buy:1,shop_go_sell:1,shop_go_top:1,shop_view:1,shop_view_dev:1,shop_view_buy:1,shop_view_sell:1,shop_view_top:1,shop_view_area:1,shop_wa_area:1,shop_go_area:1,shop_view_near:1,shop_wa_near:1,shop_go_near:1,near_open:1,near_open_dev:1,geo_far_dev:1,geo_cai_dev:1,geo_unk_dev:1,shop_top_more:1,pick_sell:1,pick_buy:1,visit:1,visitor:1,calc:1,calc_dev:1,share_wa:"share",share_img:"share",share_any:"share",share_price:"share",share_app:"share",share_cert:"share",push_on_dev:1,a2hs_ok:1,a2hs_tap_dev:1,return:1,return_dev:1,buy_tap_dev:1,buy_send:1,buy_send_phone:1,day_dev:1,buy_tap_own:1,buy_tap_dev_own:1,buy_send_own:1,own_dev:1,back_show:1,link_open_dev:1,lang_en:1,open_dev:1,real_dev:1,u_money_dev:1,u_own_dev:1,u_cert_dev:1,u_zak_dev:1};
 function day1(k){ try{ fetch("/api/m?k=" + k + "&s=" + (QAM ? "qa" : DSRC), {cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
-function bump(k){
+let QUIETB=0;function bump(k){if(QUIETB)return;
   if (ME && QAM && window.fetch && DAILY[k]) { day1(DAILY[k] === 1 ? k : DAILY[k]); return; }
   if (ME || !window.fetch) return;
   hit(k);
@@ -1349,10 +1349,11 @@ function start(d){
  if(/[?&]src=pushb(&|$)/.test(location.search)&&CALC&&calcOf(CALC).g>0)$('wopen').checked=true;
 }
 window.__ayarNear=()=>{if(!started)return;if(document.activeElement&&document.activeElement.matches('input,textarea,select')){live();translate()}else render()};
-function pull(){if(!window.fetch)return Promise.resolve();return fetch('/api/gold',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok||!j.k24||!(j.k24.sell>1000)){once('price_old');return}once(j.stale?'price_old':'price_live');if(!j.stale)setJ('gold_last',{day:TODAY,s:j.k24.sell,b:j.k24.buy});const L={k24:j.k24,k21:j.k21,k18:j.k18,usd:j.usd||null,oz:j.oz||null,srcTime:j.srcTime,at:j.at,hist:j.hist};OZV=!j.stale&&j.oz>500?j.oz:0;{const o=$('ozl');if(o){o.hidden=!OZV;if(OZV){o.innerHTML='أونصة الدهب عالميًا: <b>'+oz2(OZV)+' دولار</b>';translate()}}}
+function pull(q){if(!window.fetch)return Promise.resolve();return fetch('/api/gold',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIETB=!!q;if(!j||!j.ok||!j.k24||!(j.k24.sell>1000)){ozOff();q||once('price_old');return}q||once(j.stale?'price_old':'price_live');if(!j.stale)setJ('gold_last',{day:TODAY,s:j.k24.sell,b:j.k24.buy});const L={k24:j.k24,k21:j.k21,k18:j.k18,usd:j.usd||null,oz:j.oz||null,srcTime:j.srcTime,at:j.at,hist:j.hist};OZV=(j.ozLive??!j.stale)&&j.oz>500?j.oz:0;{const o=$('ozl');if(o){o.hidden=!OZV;if(OZV){o.innerHTML='أونصة الدهب عالميًا: <b>'+oz2(OZV)+' دولار</b>';translate()}}if(q&&(view!=='type'||num(s.budget)||$('wopen')?.checked)){if($('pf')){info();translate()}return}}
  const g=JSON.stringify([L.k24,L.k21,L.k18,L.usd,L.oz,L.srcTime]);if(g===pull.sig)return;const mine=started&&own();if(!seed(L))return;pull.sig=g;try{localStorage.setItem('gold_price',JSON.stringify(L))}catch{}
- if(!mine){s.ps=REF.ps;s.pb=REF.pb}QA[0][1]=qa0();if(started){disk();faq();const y=scrollY;if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))render();else{info();live();translate()}scrollTo(0,y)}}).catch(()=>{once('price_old')})}
+ if(!mine){s.ps=REF.ps;s.pb=REF.pb}QA[0][1]=qa0();if(started){disk();faq();const y=scrollY;if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))render();else{info();live();translate()}scrollTo(0,y)}}).catch(()=>{ozOff();q||once('price_old')}).finally(()=>{QUIETB=0})}
 pull();
+let pullAt=Date.now();const tick=()=>{if(document.visibilityState==='visible'&&Date.now()-pullAt>210000){pullAt=Date.now();pull(1)}};setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({...s,name:'',uphone:'',msg:null,v:4}));
 let ran=false;const boot=d=>{if(!ran){ran=true;start(d)}};if(hot?.ready){hot.ready(boot);setTimeout(()=>boot(),1500)}else boot(hot?.data);
