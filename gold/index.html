@@ -336,6 +336,7 @@ h2{font-size:var(--t-title-l);color:var(--md-on-surface)}
 .todayp{display:block!important;background:var(--md-surface-card);border-radius:var(--r-l);box-shadow:var(--elev1);padding:var(--s1) var(--s4);margin:0!important}
 .tp{display:flex!important;align-items:center;justify-content:space-between;gap:var(--s3);background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:var(--s3) 0!important;text-align:start!important;min-height:var(--touch)}
 .tp+.tp{border-top:1px solid var(--md-outline-variant)!important}
+.tp.hide{display:none!important}
 .tp span{display:block!important;font-size:var(--t-body-l)!important;font-weight:500!important;color:var(--md-on-surface-variant)!important;min-width:0}
 .tp b{display:block!important;font-size:var(--t-title-l)!important;font-weight:800!important;color:var(--md-on-surface)!important;white-space:nowrap!important;overflow-wrap:normal!important;font-variant-numeric:tabular-nums;flex:0 0 auto;line-height:1.3!important}
 .tpnote{text-align:start!important;margin:var(--s2) var(--s1) 0!important;font-size:var(--t-body-m)!important;color:var(--md-on-surface-variant)!important}
@@ -627,6 +628,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
    <div class="tp"><span>جرام عيار 24</span><b id="tp24">...</b></div>
    <div class="tp"><span>جرام عيار 21</span><b id="tpK21">...</b></div>
    <div class="tp" id="tp21box"><span id="tp21l">سبيكة 10 جرام</span><b id="tp21">...</b></div>
+   <div class="tp hide" id="tpOzBox"><span>أونصة الدهب عالميًا</span><b id="tpOz">...</b></div>
   </div>
   <p class="tpnote" id="tpNote"><span>سعر الصاغة<span id="tpTime"></span></span><button class="tpref" id="tpRef" type="button" aria-label="حدّث السعر">↻ حدّث</button></p>
  </header>
@@ -1105,6 +1107,8 @@ function showPrice(){
   $("p24s").textContent = fmt(P.k24.sell) + T(" ج");
   try{ $("tp24").textContent = fmt(P.k24.sell) + T(" جنيه"); if (P.k21) $("tp21").textContent = fmt(P.k21.sell) + T(" جنيه"); }catch(e){}
   try{ usdDraw(); }catch(e){}
+  // أونصة الدهب عالميًا بالدولار: بتظهر بس لما السعر جاي طازة من المصدر، عشان ما نعرضش رقم قديم على إنه دلوقتي
+  try{ var ozOk = live && P.oz > 500; $("tpOzBox").classList.toggle("hide", !ozOk); if (ozOk) $("tpOz").textContent = Number(P.oz).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}) + T(" دولار"); }catch(e){}
   $("p24b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k24.buy);
   if (P.k21) { $("p21s").textContent = fmt(P.k21.sell) + T(" ج"); $("p21b").textContent = T("تبيعه للصاغة بـ ") + fmt(P.k21.buy); }
   var b10 = BARS[wIdx(10)];

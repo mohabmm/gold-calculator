@@ -258,7 +258,7 @@ dialog{max-width:430px}
 .live{width:100%}.live h3{margin:0 0 10px;font-size:calc(17px*var(--z));text-align:center}
 .pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid #ffffff4d;border-radius:14px;background:#140d04b3;color:#fff;text-align:center;line-height:1.35}
-.pc span{font-size:calc(13px*var(--z));color:#f4e6c6}.pc b{font-size:calc(19px*var(--z))}.pc small{font-size:calc(12.5px*var(--z));color:#f4e6c6}
+.ozl{margin:10px 0 0;text-align:center;font-size:calc(14px*var(--z));color:#f4e6c6}.ozl b{color:#fff}.pc span{font-size:calc(13px*var(--z));color:#f4e6c6}.pc b{font-size:calc(19px*var(--z))}.pc small{font-size:calc(12.5px*var(--z));color:#f4e6c6}
 .pc.gold{background:#d9a93c;border-color:#d9a93c;color:#21170a}.pc.gold span,.pc.gold small{color:#3a2806}
 .upd{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:calc(13.5px*var(--z));color:#f4e6c6;line-height:1.5}
 .upd em{font-style:normal;display:block;font-size:calc(12px*var(--z));opacity:.85}
@@ -336,7 +336,7 @@ dialog{max-width:430px}
  <div class="intro">
   <div><h1 tabindex="-1">اعرف سعر دهبك قبل ما تدخل المحل</h1><p id="lhello"></p></div>
   <button id="lmine" data-go="mine" hidden></button>
-<div class="live"><h3>سعر سبيكة الدهب النهارده في مصر</h3><div class="pcs"><div class="pc"><label for="wopen" class="wbadge" hidden></label><span>جرام عيار 24</span><b data-pv="24">6,425</b><small>جنيه</small></div><div class="pc"><span>جرام عيار 21</span><b data-pv="21">5,620</b><small>جنيه</small></div><div class="pc"><span>سبيكة 10 جرام</span><b data-pv="bar">65,090</b><small>جنيه</small></div></div></div>
+<div class="live"><h3>سعر سبيكة الدهب النهارده في مصر</h3><div class="pcs"><div class="pc"><label for="wopen" class="wbadge" hidden></label><span>جرام عيار 24</span><b data-pv="24">6,425</b><small>جنيه</small></div><div class="pc"><span>جرام عيار 21</span><b data-pv="21">5,620</b><small>جنيه</small></div><div class="pc"><span>سبيكة 10 جرام</span><b data-pv="bar">65,090</b><small>جنيه</small></div></div><p class="ozl" id="ozl" hidden></p></div>
   <div class="box" id="box">
    <p class="q" id="lq">عايز تعمل إيه؟</p>
    <div class="opts pair" role="group" aria-labelledby="lq"><button data-lop="buy" aria-pressed="false">عايز أشتري</button><button data-lop="sell" aria-pressed="false">عايز أبيع</button></div>
@@ -766,6 +766,8 @@ const EN=Object.fromEntries(`جنيه=>EGP
 الدولار في البنك=>Dollar at the bank
 دولار الصاغة=>Gold-market dollar
 أونصة الدهب عالميًا=>Gold ounce, world price
+أونصة الدهب عالميًا:=>Gold ounce worldwide:
+مش متاح دلوقتي=>Not available right now
 دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. دلوقتي أعلى من البنك بـ # جنيه (#%).=>The gold-market dollar is the dollar rate built into Egypt's gold price. It is $1 EGP above the bank ($2%).
 دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. دلوقتي أقل من البنك بـ # جنيه (#%).=>The gold-market dollar is the dollar rate built into Egypt's gold price. It is $1 EGP below the bank ($2%).
 الحسابات كلها ماشية على السعر اللي كتبته.=>Everything now uses the price you entered.
@@ -867,7 +869,7 @@ function prefs(){
  for(const [k,v] of [['hc',P.hc],['space',P.space]])document.querySelector(`[data-pk=${k}]`).setAttribute('aria-checked',v);
 }
 function setPrefs(o){Object.assign(P,o);try{localStorage.setItem('ayar-look',JSON.stringify(P))}catch{}const y=scrollY;prefs();render();scrollTo(0,y)}
-const REF={pb:'6,394',ps:'6,425'},USD={bank:53.88,saga:54.98,oz:3633.85},KEY='ayar2';let P21=5620,B21=0,LIVE=null;
+const REF={pb:'6,394',ps:'6,425'},USD={bank:53.88,saga:54.98,oz:3633.85},KEY='ayar2';let P21=5620,B21=0,LIVE=null,OZV=0;const oz2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const OLDB={
   btc:{n:"بي تي سي", bars:[[1,187,28.5],[2.5,112,28.5],[5,87,28.5],[10,84,28.5],[20,82,28.5],[31.1,81,28.5],[50,79,28.5],[100,77,28.5],[250,35,12.2],[500,32.5,12.1],[1000,31.5,12.05]]},
   master:{n:"ماستر جولد", bars:[[1,100,24],[2.5,75,24],[5,60,24],[10,58,24],[20,57,24],[31.1,55.5,24],[50,54.5,24]]},
@@ -1258,7 +1260,7 @@ function info(){
  $('lprice').innerHTML=`عيار 21: ${fmt(p21())} جنيه<small>شوف كل الأسعار ${NEXT}</small>`;$('lhello').textContent=hello;wel();
  $('ctot').textContent=fmt(10*(num(s.ps)+num(s.fee)));$('csum').textContent=`10 × ${fmt(num(s.ps))} + ${fmt(10*num(s.fee))} مصنعية = ${fmt(10*(num(s.ps)+num(s.fee)))} جنيه`;
  const ps=num(s.ps),pb=num(s.pb),fee=num(s.fee),saga=own()?ps*31.1035/USD.oz:USD.saga,gap=saga-USD.bank;
- $('pf').innerHTML=facts([['الدولار في البنك',USD.bank.toFixed(2)+' جنيه'],['دولار الصاغة',saga.toFixed(2)+' جنيه'],['أونصة الدهب عالميًا',fmt(USD.oz,2)+' دولار']]);
+ $('pf').innerHTML=facts([['الدولار في البنك',USD.bank.toFixed(2)+' جنيه'],['دولار الصاغة',saga.toFixed(2)+' جنيه'],['أونصة الدهب عالميًا',OZV?oz2(OZV)+' دولار':'مش متاح دلوقتي']]);
  $('usd').textContent=`دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. دلوقتي ${gap<0?'أقل':'أعلى'} من البنك بـ ${Math.abs(gap).toFixed(2)} جنيه (${(Math.abs(gap)/USD.bank*100).toFixed(1)}%).`;
  $('when').textContent=own()?'الحسابات كلها ماشية على السعر اللي كتبته.':WHEN();
  const k=(p,n)=>Math.floor(p*n/24);
@@ -1347,7 +1349,7 @@ function start(d){
  if(/[?&]src=pushb(&|$)/.test(location.search)&&CALC&&calcOf(CALC).g>0)$('wopen').checked=true;
 }
 window.__ayarNear=()=>{if(!started)return;if(document.activeElement&&document.activeElement.matches('input,textarea,select')){live();translate()}else render()};
-function pull(){if(!window.fetch)return Promise.resolve();return fetch('/api/gold',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok||!j.k24||!(j.k24.sell>1000)){once('price_old');return}once(j.stale?'price_old':'price_live');if(!j.stale)setJ('gold_last',{day:TODAY,s:j.k24.sell,b:j.k24.buy});const L={k24:j.k24,k21:j.k21,k18:j.k18,usd:j.usd||null,oz:j.oz||null,srcTime:j.srcTime,at:j.at,hist:j.hist};
+function pull(){if(!window.fetch)return Promise.resolve();return fetch('/api/gold',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok||!j.k24||!(j.k24.sell>1000)){once('price_old');return}once(j.stale?'price_old':'price_live');if(!j.stale)setJ('gold_last',{day:TODAY,s:j.k24.sell,b:j.k24.buy});const L={k24:j.k24,k21:j.k21,k18:j.k18,usd:j.usd||null,oz:j.oz||null,srcTime:j.srcTime,at:j.at,hist:j.hist};OZV=!j.stale&&j.oz>500?j.oz:0;{const o=$('ozl');if(o){o.hidden=!OZV;if(OZV){o.innerHTML='أونصة الدهب عالميًا: <b>'+oz2(OZV)+' دولار</b>';translate()}}}
  const g=JSON.stringify([L.k24,L.k21,L.k18,L.usd,L.oz,L.srcTime]);if(g===pull.sig)return;const mine=started&&own();if(!seed(L))return;pull.sig=g;try{localStorage.setItem('gold_price',JSON.stringify(L))}catch{}
  if(!mine){s.ps=REF.ps;s.pb=REF.pb}QA[0][1]=qa0();if(started){disk();faq();const y=scrollY;if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))render();else{info();live();translate()}scrollTo(0,y)}}).catch(()=>{once('price_old')})}
 pull();
